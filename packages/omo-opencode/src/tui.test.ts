@@ -280,4 +280,20 @@ describe("TUI sidebar polling", () => {
 
     expect(() => handleTuiPollError(thrownValue)).toThrow(thrownValue)
   })
+
+  it("registers the V2 sidebar from the session list", async () => {
+    const { registerV2Sidebar } = await import("./tui")
+    const shown: string[] = []
+    let render: (() => unknown) | undefined
+    const lines = registerV2Sidebar({
+      data: { session: { list: () => [{ id: "ses_1", title: "Demo" }] } },
+      ui: {
+        toast: { show: (options: { message: string }) => { shown.push(options.message) } },
+        slot: (claim: { render: (input: { sessionID: string }) => unknown }) => { render = () => claim.render({ sessionID: "ses_1" }) },
+      },
+    } as never)
+    expect(shown).toEqual(["Sidebar ready"])
+    expect(render?.()).toEqual(["Demo"])
+    expect(lines()).toEqual(["Demo"])
+  })
 })
