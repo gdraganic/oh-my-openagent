@@ -61,6 +61,7 @@
   },
   "files": [
     "THIRD-PARTY-NOTICES.md",
+    "index.js",
     "dist",
     "bin",
     "postinstall.mjs",
@@ -204,6 +205,7 @@
   },
   "homepage": "https://github.com/code-yeongyu/oh-my-openagent#readme",
   "dependencies": {
+    "@opencode/plugin": "2.6.7",
     "@opentui/solid": "^0.9.19",
     "detect-libc": "^2.1.2",
     "solid-js": "^1.9.21",
@@ -260,7 +262,6 @@
     "@oh-my-opencode/utils": "workspace:*",
     "@opencode-ai/plugin": "1.19.6",
     "@opencode-ai/sdk": "1.19.6",
-    "@opencode/plugin": "2.6.7",
     "@opentui/core": "^0.9.19",
     "@opentui/keymap": "^0.9.19",
     "@types/node": "26.6.12",
