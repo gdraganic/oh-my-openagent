@@ -168,6 +168,8 @@ describe("TUI sidebar polling", () => {
 
     // when
     await tuiModule.tui(api as unknown as TuiPluginApi, undefined, {} as TuiPluginMeta)
+    expect(tuiModule.id).toBe("oh-my-openagent")
+    expect(typeof tuiModule.setup).toBe("function")
     expect(scheduledTicks).toHaveLength(1)
     const activeTick = scheduledTicks.at(-1)
     expect(activeTick?.name).toBe("tick")
