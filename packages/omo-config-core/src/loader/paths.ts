@@ -35,6 +35,8 @@ export function resolveUserOmoConfigPath(env: OmoConfigEnv = process.env): strin
  * routing from the owner's own omo config.
  */
 export function resolveUserOmoConfigDirectory(env: OmoConfigEnv = process.env): string {
+  const override = env.OMO_CONFIG_DIR?.trim()
+  if (override) return override.startsWith("/") ? posix.resolve(override) : toPosixPath(resolve(override))
   const agentDir = explicitAgentDir(env)
   if (agentDir !== undefined && resolveAgentDirOnly({ env, agentDir })) return agentDir
   return join(resolveHomeDir(env), ".omo")
