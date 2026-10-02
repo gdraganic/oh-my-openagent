@@ -28,9 +28,13 @@ The transcript checks are shared with `todo-continuation-enforcer` in `../shared
 
 A skip leaves the goal `active`, so the user's next turn resumes it. Do not persist a status change on abort: OpenCode V1 cannot tell a user abort from one the plugin started.
 
-## Not implemented
+## Usage, budget and turn cap
 
-- Nothing calls `accountUsage`, so `tokensUsed` and `timeUsedSeconds` stay 0 in the prompt and in the tool output.
-- There is no iteration cap. `goal.default_max_iterations` and `goal.auto_start` are accepted by the schema but not used by the hook.
+- Each `session.idle` records usage from the session messages (`usage.ts`, the same snapshot accounting OpenChamber uses) through `accountUsage`, which accrues only while the goal is `active`; paused goals keep their totals.
+- Reaching `tokenBudget` settles the goal as `budgetLimited`.
+- `goal.default_max_iterations` (default 100) caps continuations per goal (`turnsUsed`); reaching it settles the goal as `blocked`. Resume grants a fresh allowance and clears the abort window.
+- Usage, budget and the turn cap settle on every idle; only the continuation prompt waits on the skip guards above. It also waits while a background task launched from the session still runs.
+- On OpenCode 2 with OpenChamber, `../../v2/goal-sync.ts` mirrors the goal into `metadata.openchamber.goal` (`driver: "omo"`) and applies pause, resume, objective, budget and clear made in OpenChamber.
+- `goal.auto_start` is accepted by the schema but not used by the hook.
 
 Legacy `ralph_loop` config is migrated to `goal` in `src/config/validate.ts`.
