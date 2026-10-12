@@ -35,6 +35,7 @@ A skip leaves the goal `active`, so the user's next turn resumes it. Do not pers
 - `goal.default_max_iterations` (default 100) caps continuations per goal (`turnsUsed`); reaching it settles the goal as `blocked`. Resume grants a fresh allowance and clears the abort window.
 - Usage, budget and the turn cap settle on every idle; only the continuation prompt waits on the skip guards above. It also waits while a background task launched from the session still runs.
 - On OpenCode 2 with OpenChamber, `../../v2/goal-sync.ts` mirrors the goal into `metadata.openchamber.goal` (`driver: "omo"`) and applies pause, resume, objective, budget and clear made in OpenChamber.
+- A user change is a mirror that differs from what the sync last wrote, not a newer `updatedAt` (OMO bumps that on every usage tally). `sync-bridge.ts` joins the loop and `goal-sync.ts`: the idle handler syncs the session before continuing (a Pause aborts the turn, and that abort is the idle), and a Resume from OpenChamber wakes the loop.
 - `goal.auto_start` is accepted by the schema but not used by the hook.
 
 Legacy `ralph_loop` config is migrated to `goal` in `src/config/validate.ts`.
