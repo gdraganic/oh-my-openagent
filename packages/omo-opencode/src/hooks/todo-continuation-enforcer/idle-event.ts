@@ -109,24 +109,6 @@ export async function handleSessionIdle(args: {
     return
   }
 
-  let prefetchedMessages: MessageWithInfo[] | undefined
-  try {
-    const messagesResp = await ctx.client.session.messages({
-      path: { id: sessionID },
-      query: { directory: ctx.directory },
-    })
-    prefetchedMessages = normalizeSDKResponse(messagesResp, [] as MessageWithInfo[])
-    const transcriptSkipReason = getTranscriptContinuationSkipReason(prefetchedMessages)
-    if (transcriptSkipReason !== undefined) {
-      log(`[${HOOK_NAME}] Skipped: ${TRANSCRIPT_SKIP_LOG_MESSAGES[transcriptSkipReason]}`, { sessionID })
-      return
-    }
-  } catch (error) {
-    const loggedError = error instanceof Error ? { name: error.name, message: error.message } : String(error)
-    log(`[${HOOK_NAME}] Messages fetch failed, skipping continuation`, { sessionID, error: loggedError })
-    return
-  }
-
   let todos: Todo[] = []
   try {
     const response = await ctx.client.session.todo({ path: { id: sessionID } })
@@ -148,6 +130,26 @@ export async function handleSessionIdle(args: {
     state.allTodosCompletedAt = Date.now()
     sessionStateStore.resetContinuationProgress(sessionID)
     log(`[${HOOK_NAME}] All todos complete`, { sessionID, total: todos.length })
+    return
+  }
+
+  // Only now read the history: on OpenCode 2 it decodes and revalidates every stored
+  // attachment, and most idle sessions have no pending todos to continue.
+  let prefetchedMessages: MessageWithInfo[] | undefined
+  try {
+    const messagesResp = await ctx.client.session.messages({
+      path: { id: sessionID },
+      query: { directory: ctx.directory },
+    })
+    prefetchedMessages = normalizeSDKResponse(messagesResp, [] as MessageWithInfo[])
+    const transcriptSkipReason = getTranscriptContinuationSkipReason(prefetchedMessages)
+    if (transcriptSkipReason !== undefined) {
+      log(`[${HOOK_NAME}] Skipped: ${TRANSCRIPT_SKIP_LOG_MESSAGES[transcriptSkipReason]}`, { sessionID })
+      return
+    }
+  } catch (error) {
+    const loggedError = error instanceof Error ? { name: error.name, message: error.message } : String(error)
+    log(`[${HOOK_NAME}] Messages fetch failed, skipping continuation`, { sessionID, error: loggedError })
     return
   }
 
