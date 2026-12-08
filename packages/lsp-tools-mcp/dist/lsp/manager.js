@@ -21,6 +21,24 @@ var realTimerProvider = {
   setTimeout: (callback, delayMs) => setTimeout(callback, delayMs),
   clearTimeout: (handle) => clearTimeout(handle)
 };
+function repeatEvery(timers, intervalMs, tick) {
+  let handle = null;
+  const arm = () => {
+    handle = timers.setTimeout(() => {
+      tick();
+      if (handle !== null)
+        arm();
+    }, intervalMs);
+    if (typeof handle.unref === "function")
+      handle.unref();
+  };
+  arm();
+  return () => {
+    if (handle !== null)
+      timers.clearTimeout(handle);
+    handle = null;
+  };
+}
 
 // ../lsp-core/src/lsp/constants.ts
 var DEFAULT_MAX_REFERENCES = 200;
@@ -39,22 +57,15 @@ var CLIENT_RESPAWN_COOLDOWN_MS = 60000;
 
 // ../lsp-core/src/lsp/errors.ts
 class LspConnectionClosedError extends Error {
-  serverId;
-  root;
-  name = "LspConnectionClosedError";
   constructor(serverId, root, message) {
     super(message ?? `LSP connection closed for ${serverId} at ${root}`);
     this.serverId = serverId;
     this.root = root;
+    this.name = "LspConnectionClosedError";
   }
 }
 
 class LspProcessExitedError extends Error {
-  serverId;
-  root;
-  exitCode;
-  stderrTail;
-  name = "LspProcessExitedError";
   constructor(serverId, root, exitCode, stderrTail) {
     const stderrSuffix = stderrTail ? `
 stderr tail: ${stderrTail}` : "";
@@ -63,58 +74,58 @@ stderr tail: ${stderrTail}` : "";
     this.root = root;
     this.exitCode = exitCode;
     this.stderrTail = stderrTail;
+    this.name = "LspProcessExitedError";
   }
 }
 
 class LspRequestTimeoutError extends Error {
-  method;
-  stderrTail;
-  name = "LspRequestTimeoutError";
   constructor(method, stderrTail) {
     const stderrSuffix = stderrTail ? `
 recent stderr: ${stderrTail}` : "";
     super(`LSP request timeout (method: ${method})${stderrSuffix}`);
     this.method = method;
     this.stderrTail = stderrTail;
+    this.name = "LspRequestTimeoutError";
   }
 }
 
 class LspInvalidPathError extends Error {
-  name = "LspInvalidPathError";
+  constructor() {
+    super(...arguments);
+    this.name = "LspInvalidPathError";
+  }
 }
 
 class LspServerLookupError extends Error {
-  lookup;
-  name = "LspServerLookupError";
   constructor(message, lookup) {
     super(message);
     this.lookup = lookup;
+    this.name = "LspServerLookupError";
   }
 }
 
 class LspServerInitializingError extends Error {
-  originalError;
-  name = "LspServerInitializingError";
   constructor(originalError) {
     super(`LSP server is still initializing. Please retry in a few seconds. Original error: ${originalError.message}`);
     this.originalError = originalError;
+    this.name = "LspServerInitializingError";
   }
 }
 
 class LspProcessSpawnError extends Error {
-  name = "LspProcessSpawnError";
+  constructor() {
+    super(...arguments);
+    this.name = "LspProcessSpawnError";
+  }
 }
 
 class LspClientRespawnBudgetExceededError extends Error {
-  serverId;
-  root;
-  retryLimit;
-  name = "LspClientRespawnBudgetExceededError";
   constructor(serverId, root, retryLimit) {
     super(`LSP server ${serverId} at ${root} failed to stay alive; respawn budget exhausted ` + `(${retryLimit} consecutive dead generations). Retrying after the cooldown may succeed.`);
     this.serverId = serverId;
     this.root = root;
     this.retryLimit = retryLimit;
+    this.name = "LspClientRespawnBudgetExceededError";
   }
 }
 function isLspDeadConnectionError(err) {
@@ -131,20 +142,31 @@ var METHOD_NOT_FOUND = -32601;
 var INTERNAL_ERROR = -32603;
 
 class JsonRpcConnection {
-  reader;
-  writer;
-  pendingRequests = new Map;
-  notificationHandlers = new Map;
-  requestHandlers = new Map;
-  closeHandlers = [];
-  errorHandlers = [];
-  inputBuffer = Buffer.alloc(0);
-  nextRequestId = 1;
-  listening = false;
-  disposed = false;
   constructor(reader, writer) {
     this.reader = reader;
     this.writer = writer;
+    this.pendingRequests = new Map;
+    this.notificationHandlers = new Map;
+    this.requestHandlers = new Map;
+    this.closeHandlers = [];
+    this.errorHandlers = [];
+    this.inputBuffer = Buffer.alloc(0);
+    this.nextRequestId = 1;
+    this.listening = false;
+    this.disposed = false;
+    this.handleData = (chunk) => {
+      const chunkBuffer = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk, "utf8");
+      this.inputBuffer = Buffer.concat([this.inputBuffer, chunkBuffer]);
+      this.drainInputBuffer();
+    };
+    this.handleClose = () => {
+      for (const handler of this.closeHandlers) {
+        handler();
+      }
+    };
+    this.handleStreamError = (error) => {
+      this.emitError(error);
+    };
   }
   listen() {
     if (this.listening)
@@ -270,19 +292,6 @@ class JsonRpcConnection {
     this.notificationHandlers.clear();
     this.requestHandlers.clear();
   }
-  handleData = (chunk) => {
-    const chunkBuffer = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk, "utf8");
-    this.inputBuffer = Buffer.concat([this.inputBuffer, chunkBuffer]);
-    this.drainInputBuffer();
-  };
-  handleClose = () => {
-    for (const handler of this.closeHandlers) {
-      handler();
-    }
-  };
-  handleStreamError = (error) => {
-    this.emitError(error);
-  };
   drainInputBuffer() {
     while (true) {
       const headerEnd = this.inputBuffer.indexOf(HEADER_SEPARATOR);
@@ -640,33 +649,26 @@ function isPosition(value) {
 
 // ../lsp-core/src/lsp/transport.ts
 class LspClientNotStartedError extends Error {
-  serverId;
-  root;
-  name = "LspClientNotStartedError";
   constructor(serverId, root) {
     super("LSP client not started");
     this.serverId = serverId;
     this.root = root;
+    this.name = "LspClientNotStartedError";
   }
 }
 
 class LspClientTransport {
-  root;
-  server;
-  proc = null;
-  connection = null;
-  stderrBuffer = [];
-  processExited = false;
-  diagnosticsStore = new Map;
-  requestTimeoutMs;
-  initializeTimeoutMs;
-  timerProvider;
-  workspaceApplyEditHandler = null;
-  diagnosticPullSupported = false;
-  documentFormattingSupported = false;
   constructor(root, server, timeouts = {}) {
     this.root = root;
     this.server = server;
+    this.proc = null;
+    this.connection = null;
+    this.stderrBuffer = [];
+    this.processExited = false;
+    this.diagnosticsStore = new Map;
+    this.workspaceApplyEditHandler = null;
+    this.diagnosticPullSupported = false;
+    this.documentFormattingSupported = false;
     this.requestTimeoutMs = timeouts.requestTimeoutMs ?? REQUEST_TIMEOUT_MS;
     this.initializeTimeoutMs = timeouts.initializeTimeoutMs ?? INIT_TIMEOUT_MS;
     this.timerProvider = timeouts.timerProvider ?? realTimerProvider;
@@ -1201,17 +1203,12 @@ function movedPath(candidate, oldPath, newPath) {
 }
 
 class WorkspaceDocumentState {
-  sendNotification;
-  clearDiagnostics;
-  openDocuments = new Map;
-  openByUri = new Map;
-  openPromises = new Map;
-  now;
-  timerProvider;
-  versionlessPublishQuiescenceMs;
   constructor(sendNotification, clearDiagnostics, options = {}) {
     this.sendNotification = sendNotification;
     this.clearDiagnostics = clearDiagnostics;
+    this.openDocuments = new Map;
+    this.openByUri = new Map;
+    this.openPromises = new Map;
     this.timerProvider = options.timerProvider ?? {
       now: options.now ?? (() => Date.now()),
       setTimeout: (callback, delayMs) => setTimeout(callback, delayMs),
@@ -1482,13 +1479,11 @@ import { dirname, isAbsolute, relative as relative2, resolve as resolve2 } from 
 import { fileURLToPath } from "node:url";
 
 class WorkspaceEditPathError extends Error {
-  path;
-  detail;
-  name = "WorkspaceEditPathError";
   constructor(path, detail) {
     super(`${detail}: ${path}`);
     this.path = path;
     this.detail = detail;
+    this.name = "WorkspaceEditPathError";
   }
 }
 function isPathInsideWorkspace(filePath, workspaceRoot) {
@@ -1780,13 +1775,11 @@ function canonicalFingerprint(operations) {
 
 // ../lsp-core/src/lsp/workspace-edit-types.ts
 class WorkspaceEditValidationError extends Error {
-  changeIndex;
-  detail;
-  name = "WorkspaceEditValidationError";
   constructor(changeIndex, detail) {
     super(`change ${changeIndex}: ${detail}`);
     this.changeIndex = changeIndex;
     this.detail = detail;
+    this.name = "WorkspaceEditValidationError";
   }
 }
 
@@ -1872,14 +1865,14 @@ function parseSinglePathResource(input, kind) {
     return;
   }
   if (kind === "create") {
-    const options2 = parseOptions(change["options"], ["overwrite", "ignoreIfExists"], changeIndex);
+    const options = parseOptions(change["options"], ["overwrite", "ignoreIfExists"], changeIndex);
     target.operations.push({
       kind,
       changeIndex,
       path: resolvedPath.path,
       reportedPath: resolvedPath.requestedPath,
-      overwrite: options2["overwrite"] ?? false,
-      ignoreIfExists: options2["ignoreIfExists"] ?? false,
+      overwrite: options["overwrite"] ?? false,
+      ignoreIfExists: options["ignoreIfExists"] ?? false,
       followedSymbolicLink: resolvedPath.followedSymbolicLink
     });
     return;
@@ -2284,10 +2277,9 @@ function simulateDelete(operation, virtual) {
 import { existsSync as existsSync4, lstatSync as lstatSync3, readdirSync as readdirSync2 } from "node:fs";
 import { dirname as dirname3, resolve as resolve4 } from "node:path";
 class WorkspaceSnapshotBuilder {
-  workspaceRoot;
-  snapshots = new Map;
   constructor(workspaceRoot) {
     this.workspaceRoot = workspaceRoot;
+    this.snapshots = new Map;
   }
   build(operations) {
     this.add(this.workspaceRoot, false);
@@ -2331,8 +2323,10 @@ function snapshotOperations(operations, workspaceRoot) {
 
 // ../lsp-core/src/lsp/workspace-edit-plan.ts
 class PlanPathIndex {
-  firstChangeByPath = new Map;
-  reportedPathByCanonical = new Map;
+  constructor() {
+    this.firstChangeByPath = new Map;
+    this.reportedPathByCanonical = new Map;
+  }
   build(operations) {
     for (const operation of operations) {
       switch (operation.kind) {
@@ -2348,11 +2342,11 @@ class PlanPathIndex {
       }
     }
   }
-  add(path, reportedPath2, changeIndex) {
+  add(path, reportedPath, changeIndex) {
     if (!this.firstChangeByPath.has(path))
       this.firstChangeByPath.set(path, changeIndex);
     if (!this.reportedPathByCanonical.has(path))
-      this.reportedPathByCanonical.set(path, reportedPath2);
+      this.reportedPathByCanonical.set(path, reportedPath);
   }
 }
 function fingerprintWorkspaceEdit(edit, workspaceRoot) {
@@ -2421,14 +2415,11 @@ function isRecord3(value) {
 }
 
 class WorkspaceMutationController {
-  workspaceRoot;
-  documents;
-  activeLease = null;
-  nextLeaseId = 1;
-  io;
   constructor(workspaceRoot, documents) {
     this.workspaceRoot = workspaceRoot;
     this.documents = documents;
+    this.activeLease = null;
+    this.nextLeaseId = 1;
   }
   setIo(io) {
     this.io = io;
@@ -2467,8 +2458,8 @@ class WorkspaceMutationController {
       };
     }
     lease.phase = "applying";
-    lease.applyCompletion = new Promise((resolve5) => {
-      lease.resolveApply = resolve5;
+    lease.applyCompletion = new Promise((resolve) => {
+      lease.resolveApply = resolve;
     });
     const edit = isRecord3(params) ? params["edit"] : undefined;
     const record = edit === undefined ? { fingerprint: null, result: failure("workspace/applyEdit params.edit is required", 0) } : await this.applyEdit(edit, lease);
@@ -2541,12 +2532,9 @@ var DIAGNOSTICS_FRESHNESS_TIMEOUT_MS = 3000;
 var VERSIONLESS_PUBLISH_QUIESCENCE_MS = 250;
 
 class LspClient extends LspClientConnection {
-  diagnosticPullErrors = [];
-  documents;
-  workspaceMutations;
-  diagnosticsFreshnessTimeoutMs;
   constructor(root, server, options = {}) {
     super(root, server, options);
+    this.diagnosticPullErrors = [];
     this.diagnosticsFreshnessTimeoutMs = options.diagnosticsFreshnessTimeoutMs ?? DIAGNOSTICS_FRESHNESS_TIMEOUT_MS;
     this.documents = new WorkspaceDocumentState((method, params) => this.sendNotification(method, params), (uri) => this.diagnosticsStore.delete(uri), {
       timerProvider: this.timerProvider,
@@ -2666,13 +2654,13 @@ class LspClient extends LspClientConnection {
       if (!pushFallbackOnly) {
         const cached = this.documents.getPullCache(snapshot);
         try {
-          const remainingMs2 = deadlineAt - this.timerProvider.now();
-          if (remainingMs2 <= 0)
+          const remainingMs = deadlineAt - this.timerProvider.now();
+          if (remainingMs <= 0)
             return this.freshnessTimeout(absPath);
           const result = await this.sendRequest("textDocument/diagnostic", {
             textDocument: { uri },
             ...cached?.resultId === undefined ? {} : { previousResultId: cached.resultId }
-          }, { timeoutMs: remainingMs2, ...signal === undefined ? {} : { signal } });
+          }, { timeoutMs: remainingMs, ...signal === undefined ? {} : { signal } });
           if (!this.documents.isCurrentSnapshot(snapshot))
             continue;
           const report = this.parseDiagnosticPullReport(result);
@@ -2753,7 +2741,7 @@ function waitForDiagnosticsActivity(wait, signal) {
     return wait;
   if (signal.aborted)
     return Promise.reject(abortError2(signal));
-  return new Promise((resolve6, reject) => {
+  return new Promise((resolve, reject) => {
     const onAbort = () => {
       signal.removeEventListener("abort", onAbort);
       reject(abortError2(signal));
@@ -2761,7 +2749,7 @@ function waitForDiagnosticsActivity(wait, signal) {
     signal.addEventListener("abort", onAbort, { once: true });
     wait.then(() => {
       signal.removeEventListener("abort", onAbort);
-      resolve6();
+      resolve();
     }, (error) => {
       signal.removeEventListener("abort", onAbort);
       reject(error);
@@ -2800,6 +2788,88 @@ function abortError2(signal) {
   return error;
 }
 
+// ../lsp-core/src/lsp/client-key.ts
+function lspClientKey(root, server) {
+  return JSON.stringify([root, server.id, server.command]);
+}
+
+// ../lsp-core/src/lsp/client-startup.ts
+class ClientStartups {
+  constructor(now, discard) {
+    this.now = now;
+    this.discard = discard;
+  }
+  begin(request) {
+    const { client } = request;
+    const startedAt = this.now();
+    const initPromise = (async () => {
+      await client.start();
+      await client.initialize();
+    })();
+    const managed = {
+      ...request,
+      refCount: 0,
+      pendingWaiters: 0,
+      lastUsedAt: startedAt,
+      initPromise,
+      isInitializing: true,
+      initializingSince: startedAt
+    };
+    initPromise.then(() => {
+      managed.isInitializing = false;
+      managed.initializingSince = null;
+      managed.initPromise = null;
+      managed.lastUsedAt = this.now();
+    }, () => this.discard(managed));
+    return managed;
+  }
+  async wait(managed, initPromise, signal) {
+    managed.pendingWaiters++;
+    try {
+      await awaitWithSignal(initPromise, signal);
+    } catch (error) {
+      this.detach(managed);
+      throw error;
+    }
+  }
+  detach(managed) {
+    managed.pendingWaiters--;
+    if (managed.pendingWaiters === 0 && managed.refCount === 0 && managed.heldByWaiters)
+      this.discard(managed);
+  }
+}
+function awaitWithSignal(promise, signal) {
+  if (!signal)
+    return promise;
+  return new Promise((resolve, reject) => {
+    let settled = false;
+    const onAbort = () => {
+      if (settled)
+        return;
+      settled = true;
+      reject(new DOMException("Aborted", "AbortError"));
+    };
+    if (signal.aborted) {
+      onAbort();
+      return;
+    }
+    signal.addEventListener("abort", onAbort, { once: true });
+    promise.then((value) => {
+      if (settled)
+        return;
+      settled = true;
+      signal.removeEventListener("abort", onAbort);
+      resolve(value);
+    }, (err) => {
+      if (settled)
+        return;
+      settled = true;
+      signal.removeEventListener("abort", onAbort);
+      reject(err);
+    });
+  });
+}
+
 // ../lsp-core/src/lsp/process-signal-cleanup.ts
 function installProcessSignalCleanup(cleanup) {
   const signals = process.platform === "win32" ? ["SIGINT", "SIGTERM", "SIGBREAK"] : ["SIGINT", "SIGTERM"];
@@ -2826,73 +2896,23 @@ async function stopClientBestEffort(client) {
     reportBestEffortCleanupError("client stop", error);
   }
 }
-function awaitWithSignal(promise, signal) {
-  if (!signal)
-    return promise;
-  return new Promise((resolve6, reject) => {
-    let settled = false;
-    const onAbort = () => {
-      if (settled)
-        return;
-      settled = true;
-      reject(new DOMException("Aborted", "AbortError"));
-    };
-    if (signal.aborted) {
-      onAbort();
-      return;
-    }
-    signal.addEventListener("abort", onAbort, { once: true });
-    promise.then((value) => {
-      if (settled)
-        return;
-      settled = true;
-      signal.removeEventListener("abort", onAbort);
-      resolve6(value);
-    }, (err) => {
-      if (settled)
-        return;
-      settled = true;
-      signal.removeEventListener("abort", onAbort);
-      reject(err);
-    });
-  });
-}
 
 class LspManager {
-  clients = new Map;
-  pendingStops = new Map;
-  respawnBudgets = new Map;
-  reaperHandle = null;
-  signalDisposer = null;
-  disposed = false;
-  idleTimeoutMs;
-  initTimeoutMs;
-  maxResidentClients;
-  reaperIntervalMs;
-  clientFactory;
-  now;
   constructor(options = {}) {
+    this.clients = new Map;
+    this.pendingStops = new Map;
+    this.respawnBudgets = new Map;
+    this.signalDisposer = null;
+    this.disposed = false;
     this.idleTimeoutMs = options.idleTimeoutMs ?? IDLE_TIMEOUT_MS;
     this.initTimeoutMs = options.initTimeoutMs ?? INIT_TIMEOUT_MS;
     this.maxResidentClients = options.maxResidentClients ?? MAX_RESIDENT_CLIENTS;
-    this.reaperIntervalMs = options.reaperIntervalMs ?? REAPER_INTERVAL_MS;
     this.clientFactory = options.clientFactory ?? ((root, server) => new LspClient(root, server));
     this.now = options.now ?? (() => Date.now());
-    this.startReaper();
+    this.startups = new ClientStartups(this.now, (managed) => this.discard(managed));
+    const reaperIntervalMs = options.reaperIntervalMs ?? REAPER_INTERVAL_MS;
+    this.stopReaper = repeatEvery(options.timers ?? realTimerProvider, reaperIntervalMs, () => this.reapStale());
     this.signalDisposer = installProcessSignalCleanup(() => this.stopAll());
-  }
-  startReaper() {
-    if (this.reaperHandle)
-      return;
-    this.reaperHandle = setInterval(() => {
-      this.reapStale();
-    }, this.reaperIntervalMs);
-    if (typeof this.reaperHandle.unref === "function") {
-      this.reaperHandle.unref();
-    }
-  }
-  getKey(root, serverId) {
-    return `${root}::${serverId}`;
   }
   tombstoneStop(key, client) {
     const stop = stopClientBestEffort(client);
@@ -2929,18 +2949,15 @@ class LspManager {
     budget.deadGenerations = 0;
     budget.exhaustedAt = null;
   }
+  startupExpired(managed, t) {
+    return managed.isInitializing && managed.initializingSince !== null && t - managed.initializingSince > this.initTimeoutMs;
+  }
   reapStale() {
     const t = this.now();
-    for (const [key, managed] of this.clients) {
-      if (managed.isInitializing && managed.initializingSince !== null && t - managed.initializingSince > this.initTimeoutMs) {
-        this.clients.delete(key);
-        this.tombstoneStop(key, managed.client);
-        continue;
-      }
-      if (!managed.isInitializing && managed.refCount === 0 && managed.pendingWaiters === 0 && t - managed.lastUsedAt > this.idleTimeoutMs) {
-        this.clients.delete(key);
-        this.tombstoneStop(key, managed.client);
-      }
+    for (const managed of [...this.clients.values()]) {
+      const idle = !managed.isInitializing && managed.refCount === 0 && managed.pendingWaiters === 0 && t - managed.lastUsedAt > this.idleTimeoutMs;
+      if (idle || this.startupExpired(managed, t))
+        this.discard(managed);
     }
   }
   evictForAdmission() {
@@ -2948,152 +2965,96 @@ class LspManager {
       const victim = this.leastRecentlyUsedIdleClient();
       if (!victim)
         return;
-      this.clients.delete(victim.key);
-      this.tombstoneStop(victim.key, victim.managed.client);
+      this.discard(victim);
     }
   }
   leastRecentlyUsedIdleClient() {
     let candidate = null;
-    for (const [key, managed] of this.clients) {
+    for (const managed of this.clients.values()) {
       if (managed.refCount > 0 || managed.pendingWaiters > 0 || managed.isInitializing)
         continue;
-      if (candidate === null || managed.lastUsedAt < candidate.managed.lastUsedAt) {
-        candidate = { key, managed };
-      }
+      if (candidate === null || managed.lastUsedAt < candidate.lastUsedAt)
+        candidate = managed;
     }
     return candidate;
   }
-  async tryDeleteIfOrphaned(key, managed) {
-    if (managed.refCount === 0 && managed.pendingWaiters === 0 && !managed.isInitializing && this.clients.get(key) === managed) {
-      this.clients.delete(key);
-      await this.tombstoneStop(key, managed.client);
-    }
+  discard(managed) {
+    if (this.clients.get(managed.key) !== managed)
+      return;
+    this.clients.delete(managed.key);
+    this.tombstoneStop(managed.key, managed.client);
   }
   async getClient(root, server, signal) {
-    if (this.disposed) {
-      throw new Error("LspManager has been disposed");
-    }
-    signal?.throwIfAborted();
-    const key = this.getKey(root, server.id);
+    const key = lspClientKey(root, server);
     for (;; ) {
-      const pendingStop = this.pendingStops.get(key);
-      if (pendingStop === undefined)
-        break;
-      await awaitWithSignal(pendingStop, signal);
-      signal?.throwIfAborted();
-    }
-    if (this.disposed) {
-      throw new Error("LspManager has been disposed");
-    }
-    let managed = this.clients.get(key);
-    if (managed) {
-      const t = this.now();
-      if (managed.isInitializing && managed.initializingSince !== null && t - managed.initializingSince > this.initTimeoutMs) {
-        this.clients.delete(key);
-        await this.tombstoneStop(key, managed.client);
-        managed = undefined;
+      if (this.disposed) {
+        throw new Error("LspManager has been disposed");
       }
-    }
-    if (managed) {
-      if (managed.initPromise) {
-        managed.pendingWaiters++;
-        try {
-          await awaitWithSignal(managed.initPromise, signal);
-        } catch (err) {
-          managed.pendingWaiters--;
-          await this.tryDeleteIfOrphaned(key, managed);
-          throw err;
+      signal?.throwIfAborted();
+      const pendingStop = this.pendingStops.get(key);
+      if (pendingStop !== undefined) {
+        await awaitWithSignal(pendingStop, signal);
+        continue;
+      }
+      let managed = this.clients.get(key);
+      if (managed !== undefined && this.startupExpired(managed, this.now())) {
+        this.discard(managed);
+        continue;
+      }
+      if (managed === undefined) {
+        this.evictForAdmission();
+        this.ensureRespawnAllowed(key, root, server.id);
+        managed = this.startClient(key, root, server, true);
+      }
+      const { initPromise } = managed;
+      if (initPromise !== null) {
+        await this.startups.wait(managed, initPromise, signal);
+        if (signal?.aborted) {
+          this.startups.detach(managed);
+          signal.throwIfAborted();
         }
         managed.pendingWaiters--;
       }
-      if (signal?.aborted) {
-        await this.tryDeleteIfOrphaned(key, managed);
-        signal.throwIfAborted();
-      }
+      if (this.clients.get(key) !== managed)
+        continue;
       if (!managed.client.isAlive()) {
         this.recordDeadGeneration(key);
-        if (this.clients.get(key) === managed) {
-          this.clients.delete(key);
-        }
-        await this.tombstoneStop(key, managed.client);
-        return this.getClient(root, server, signal);
+        this.discard(managed);
+        continue;
       }
       this.markHealthyGeneration(key);
       managed.refCount++;
       managed.lastUsedAt = this.now();
       return managed.client;
     }
-    this.evictForAdmission();
-    this.ensureRespawnAllowed(key, root, server.id);
-    const client = this.clientFactory(root, server);
-    const initStartedAt = this.now();
-    const initPromise = (async () => {
-      await client.start();
-      await client.initialize();
-    })();
-    const newManaged = {
-      client,
-      refCount: 0,
-      pendingWaiters: 1,
-      lastUsedAt: initStartedAt,
-      initPromise,
-      isInitializing: true,
-      initializingSince: initStartedAt
-    };
-    this.clients.set(key, newManaged);
-    try {
-      await awaitWithSignal(initPromise, signal);
-    } catch (err) {
-      newManaged.pendingWaiters--;
-      if (this.clients.get(key) === newManaged) {
-        this.clients.delete(key);
-      }
-      await this.tombstoneStop(key, client);
-      throw err;
-    }
-    newManaged.pendingWaiters--;
-    newManaged.isInitializing = false;
-    newManaged.initializingSince = null;
-    newManaged.initPromise = null;
-    if (signal?.aborted) {
-      await this.tryDeleteIfOrphaned(key, newManaged);
-      signal.throwIfAborted();
-    }
-    if (!client.isAlive()) {
-      this.recordDeadGeneration(key);
-      if (this.clients.get(key) === newManaged) {
-        this.clients.delete(key);
-      }
-      await this.tombstoneStop(key, client);
-      return this.getClient(root, server, signal);
-    }
-    this.markHealthyGeneration(key);
-    newManaged.refCount++;
-    newManaged.lastUsedAt = this.now();
-    return client;
   }
-  releaseClient(root, serverId) {
-    const key = this.getKey(root, serverId);
-    const managed = this.clients.get(key);
+  startClient(key, root, server, heldByWaiters) {
+    const client = this.clientFactory(root, server);
+    const managed = this.startups.begin({ key, root, serverId: server.id, client, heldByWaiters });
+    this.clients.set(key, managed);
+    return managed;
+  }
+  releaseClient(root, server, client) {
+    const managed = this.clients.get(lspClientKey(root, server));
+    if (client !== undefined && managed?.client !== client)
+      return;
     if (managed && managed.refCount > 0) {
       managed.refCount--;
       managed.lastUsedAt = this.now();
     }
   }
-  invalidateClient(root, serverId, client) {
-    const key = this.getKey(root, serverId);
-    const managed = this.clients.get(key);
+  invalidateClient(root, server, client) {
+    const managed = this.clients.get(lspClientKey(root, server));
     if (!managed)
       return;
     if (client && managed.client !== client)
       return;
-    this.clients.delete(key);
-    this.tombstoneStop(key, managed.client);
+    this.discard(managed);
   }
   warmupClient(root, server) {
     if (this.disposed)
       return;
-    const key = this.getKey(root, server.id);
+    const key = lspClientKey(root, server);
     if (this.clients.has(key) || this.pendingStops.has(key))
       return;
     this.evictForAdmission();
@@ -3102,45 +3063,18 @@ class LspManager {
     } catch {
       return;
     }
-    const client = this.clientFactory(root, server);
-    const initStartedAt = this.now();
-    const initPromise = (async () => {
-      await client.start();
-      await client.initialize();
-    })();
-    const managed = {
-      client,
-      refCount: 0,
-      pendingWaiters: 0,
-      lastUsedAt: initStartedAt,
-      initPromise,
-      isInitializing: true,
-      initializingSince: initStartedAt
-    };
-    this.clients.set(key, managed);
-    initPromise.then(() => {
-      managed.isInitializing = false;
-      managed.initializingSince = null;
-      managed.initPromise = null;
-      managed.lastUsedAt = this.now();
-    }, () => {
-      if (this.clients.get(key) === managed) {
-        this.clients.delete(key);
-      }
-      this.tombstoneStop(key, client);
-    });
+    this.startClient(key, root, server, false);
   }
-  isServerInitializing(root, serverId) {
-    const managed = this.clients.get(this.getKey(root, serverId));
+  isServerInitializing(root, server) {
+    const managed = this.clients.get(lspClientKey(root, server));
     return managed?.isInitializing ?? false;
   }
   getSnapshot() {
     const snapshots = [];
-    for (const [key, managed] of this.clients) {
-      const [root, serverId] = key.split("::");
+    for (const managed of this.clients.values()) {
       snapshots.push({
-        root,
-        serverId,
+        root: managed.root,
+        serverId: managed.serverId,
         refCount: managed.refCount,
         pendingWaiters: managed.pendingWaiters,
         lastUsedAt: managed.lastUsedAt,
@@ -3151,18 +3085,15 @@ class LspManager {
     }
     return snapshots;
   }
-  hasClient(root, serverId) {
-    return this.clients.has(this.getKey(root, serverId));
+  hasClient(root, server) {
+    return this.clients.has(lspClientKey(root, server));
   }
   clientCount() {
     return this.clients.size;
   }
   async stopAll() {
     this.disposed = true;
-    if (this.reaperHandle) {
-      clearInterval(this.reaperHandle);
-      this.reaperHandle = null;
-    }
+    this.stopReaper();
     if (this.signalDisposer) {
       this.signalDisposer();
       this.signalDisposer = null;
@@ -3193,7 +3124,7 @@ async function disposeDefaultLspManager() {
   }
 }
 export {
-  getLspManager,
+  LspManager,
   disposeDefaultLspManager,
-  LspManager
+  getLspManager
 };

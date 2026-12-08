@@ -1,7 +1,8 @@
 import { Command } from "commander";
-import { beginLogin } from "./login-prelude";
-import { type ListedDevice } from "./protocol";
-import { type DeviceServiceHandoff } from "./session";
+import { DEFAULT_ACCOUNTS_ORIGIN } from "@oh-my-opencode/account-core/calls/sign-in";
+import { beginLogin } from "@oh-my-opencode/account-core/login-prelude";
+import { type ListedDevice } from "@oh-my-opencode/account-core/protocol";
+import { type DeviceServiceHandoff } from "@oh-my-opencode/account-core/session";
 type Options = {
     readonly api?: string;
     readonly accounts?: string;
@@ -19,11 +20,17 @@ export declare function deviceChoices(devices: readonly ListedDevice[]): {
     value: string;
     label: string;
 }[];
-/** The OmO sign-in page. `accounts.omo.dev` is the identity provider's own account portal (#9965). */
-export declare const DEFAULT_ACCOUNTS_ORIGIN = "https://signin.omo.dev";
+export { DEFAULT_ACCOUNTS_ORIGIN };
 /** The sign-in origin: the `--accounts` flag, then `OMO_SERVICE_ACCOUNTS_URL`, then the default. */
 export declare function accountsOrigin(options: Pick<Options, "accounts">, env: Record<string, string | undefined>): string;
-export { SERVICE_ACCOUNTS_OPEN } from "./accounts-gate";
+type ServiceAuthAction = "login" | "logout" | "whoami";
+/**
+ * #11065: a logout whose credential-store read failed is store-unavailable (exit 9, like omo account's native storage
+ * failures): the store was waited on exactly once, nothing was cleared, and the stored credentials were left as they
+ * were. Other actions and other errors exit 1. The SDK's exit projection for these verbs is checked against this.
+ */
+export declare const serviceAuthExit: (action: ServiceAuthAction, error: unknown) => 1 | 9;
+export { SERVICE_ACCOUNTS_OPEN } from "@oh-my-opencode/account-core/accounts-gate";
 /** #13265: the forms of omo login that still refuse while accounts are closed hear a refusal that names the route. */
 export declare const CLOSED_LOGIN_MESSAGE = "This form of omo login isn't available while OmO accounts are closed. Run plain omo login to sign in by device code (the route for a computer without the OmO desktop app's sign-in), or omo login --device.";
 export declare function configureServiceAuthCommands(program: Command, open?: boolean, hooks?: ServiceAuthHooks): void;

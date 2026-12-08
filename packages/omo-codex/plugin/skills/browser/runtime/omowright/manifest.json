@@ -1,10 +1,9 @@
 {
-  "version": "0.3.2",
-  "sourceDigest": "c723f2a6dc33c2adb3e74ad9e31ca92653fa5ac3aa342df6c606ffc6b20e82f0",
+  "version": "0.3.20",
+  "sourceDigest": "cc68bc897f734cd14dc56b0fcae8f817c8656f768fd65a901fb4ae4749c06c6f",
   "files": {
-    "index.js": "ae33230a982908db1ee39bbf85b88a3ae49e133389f83c42b136fd8c0f828610",
-    "page-bundle.js": "c517fa11a62a1b83dc79f72b288159a420831426418b1d4d9d492fc6c414f78c",
+    "index.js": "97ecbab1f1f9352da01f09c32759930b3f7ca4cf6f9be7a088b88fbce8ea71f9",
+    "page-bundle.js": "89e5e3e372d312822bbca8df3d6adabcbc0636cbdddda548821845b0e6976151",
     "LICENSE": "b083425948376611de9b92b0aeb7377e604505756ea427e541a34d9b030d4dc1"
-  },
-  "stagedAtUtc": "2026-11-23T20:57:46.931Z"
+  }
 }

@@ -107,14 +107,12 @@ var PROTOCOL_ERROR_CODE = -32002;
 var AUTH_TOKEN_BYTES = 32;
 
 class UnsafePrivateDirectoryError extends Error {
-  path;
-  reason;
-  name = "UnsafePrivateDirectoryError";
-  code = "unsafe_private_directory";
   constructor(path, reason) {
     super(`unsafe private directory ${path}: ${reason}`);
     this.path = path;
     this.reason = reason;
+    this.name = "UnsafePrivateDirectoryError";
+    this.code = "unsafe_private_directory";
   }
 }
 function authEnvelope(token) {
@@ -284,17 +282,19 @@ function protocolError(id) {
 
 // src/ownership.ts
 class DaemonAlreadyRunningError extends Error {
-  name = "DaemonAlreadyRunningError";
-  code = "daemon_already_running";
+  constructor() {
+    super(...arguments);
+    this.name = "DaemonAlreadyRunningError";
+    this.code = "daemon_already_running";
+  }
 }
 
 class DaemonStartupDeferredError extends Error {
-  reason;
-  name = "DaemonStartupDeferredError";
-  code = "daemon_startup_deferred";
   constructor(reason) {
     super(`LSP daemon startup deferred: ${reason}`);
     this.reason = reason;
+    this.name = "DaemonStartupDeferredError";
+    this.code = "daemon_startup_deferred";
   }
 }
 async function acquireStartupLease(paths, pingOwner) {
@@ -445,8 +445,8 @@ function parseEndpoint(value) {
 }
 
 // src/proxy.ts
-import { existsSync as existsSync15, realpathSync as realpathSync7 } from "node:fs";
-import { basename as basename4, delimiter as delimiter4, dirname as dirname14, isAbsolute as isAbsolute6 } from "node:path";
+import { existsSync as existsSync16, realpathSync as realpathSync8 } from "node:fs";
+import { basename as basename4, delimiter as delimiter4, dirname as dirname16, isAbsolute as isAbsolute6 } from "node:path";
 // ../mcp-stdio-core/src/responses.ts
 function successResponse(id, result) {
   return { jsonrpc: "2.0", id, result };
@@ -756,8 +756,8 @@ function createIdleTimer(idleTimeoutMs, log, onTimeout) {
   };
 }
 // ../lsp-core/src/lsp/client-wrapper.ts
-import { existsSync as existsSync11, realpathSync as realpathSync6, statSync as statSync4 } from "node:fs";
-import { basename as basename3, dirname as dirname11, join as join5, resolve as resolve8 } from "node:path";
+import { existsSync as existsSync12, realpathSync as realpathSync7, statSync as statSync5 } from "node:fs";
+import { basename as basename3, dirname as dirname12, join as join6, resolve as resolve9 } from "node:path";
 
 // ../lsp-core/src/request-context.ts
 import { AsyncLocalStorage } from "node:async_hooks";
@@ -766,18 +766,17 @@ import { homedir } from "node:os";
 import { basename, delimiter, dirname as dirname4, isAbsolute, join, relative, resolve } from "node:path";
 
 class LspRequestContextParseError extends Error {
-  code;
-  name = "LspRequestContextParseError";
   constructor(code, message) {
     super(message);
     this.code = code;
+    this.name = "LspRequestContextParseError";
   }
 }
 
 class LspRequestContextUnavailableError extends Error {
-  name = "LspRequestContextUnavailableError";
   constructor() {
     super("LSP request context is required. Standalone MCP startup must install one with runWithRequestContext(createStandaloneMcpRequestContext()).");
+    this.name = "LspRequestContextUnavailableError";
   }
 }
 var storage = new AsyncLocalStorage;
@@ -940,22 +939,15 @@ function effectiveExtension(filePath) {
 
 // ../lsp-core/src/lsp/errors.ts
 class LspConnectionClosedError extends Error {
-  serverId;
-  root;
-  name = "LspConnectionClosedError";
   constructor(serverId, root, message) {
     super(message ?? `LSP connection closed for ${serverId} at ${root}`);
     this.serverId = serverId;
     this.root = root;
+    this.name = "LspConnectionClosedError";
   }
 }
 
 class LspProcessExitedError extends Error {
-  serverId;
-  root;
-  exitCode;
-  stderrTail;
-  name = "LspProcessExitedError";
   constructor(serverId, root, exitCode, stderrTail) {
     const stderrSuffix = stderrTail ? `
 stderr tail: ${stderrTail}` : "";
@@ -964,58 +956,58 @@ stderr tail: ${stderrTail}` : "";
     this.root = root;
     this.exitCode = exitCode;
     this.stderrTail = stderrTail;
+    this.name = "LspProcessExitedError";
   }
 }
 
 class LspRequestTimeoutError extends Error {
-  method;
-  stderrTail;
-  name = "LspRequestTimeoutError";
   constructor(method, stderrTail) {
     const stderrSuffix = stderrTail ? `
 recent stderr: ${stderrTail}` : "";
     super(`LSP request timeout (method: ${method})${stderrSuffix}`);
     this.method = method;
     this.stderrTail = stderrTail;
+    this.name = "LspRequestTimeoutError";
   }
 }
 
 class LspInvalidPathError extends Error {
-  name = "LspInvalidPathError";
+  constructor() {
+    super(...arguments);
+    this.name = "LspInvalidPathError";
+  }
 }
 
 class LspServerLookupError extends Error {
-  lookup;
-  name = "LspServerLookupError";
   constructor(message, lookup) {
     super(message);
     this.lookup = lookup;
+    this.name = "LspServerLookupError";
   }
 }
 
 class LspServerInitializingError extends Error {
-  originalError;
-  name = "LspServerInitializingError";
   constructor(originalError) {
     super(`LSP server is still initializing. Please retry in a few seconds. Original error: ${originalError.message}`);
     this.originalError = originalError;
+    this.name = "LspServerInitializingError";
   }
 }
 
 class LspProcessSpawnError extends Error {
-  name = "LspProcessSpawnError";
+  constructor() {
+    super(...arguments);
+    this.name = "LspProcessSpawnError";
+  }
 }
 
 class LspClientRespawnBudgetExceededError extends Error {
-  serverId;
-  root;
-  retryLimit;
-  name = "LspClientRespawnBudgetExceededError";
   constructor(serverId, root, retryLimit) {
     super(`LSP server ${serverId} at ${root} failed to stay alive; respawn budget exhausted ` + `(${retryLimit} consecutive dead generations). Retrying after the cooldown may succeed.`);
     this.serverId = serverId;
     this.root = root;
     this.retryLimit = retryLimit;
+    this.name = "LspClientRespawnBudgetExceededError";
   }
 }
 function isLspDeadConnectionError(err) {
@@ -1045,6 +1037,24 @@ var realTimerProvider = {
   setTimeout: (callback, delayMs) => setTimeout(callback, delayMs),
   clearTimeout: (handle) => clearTimeout(handle)
 };
+function repeatEvery(timers, intervalMs, tick) {
+  let handle = null;
+  const arm = () => {
+    handle = timers.setTimeout(() => {
+      tick();
+      if (handle !== null)
+        arm();
+    }, intervalMs);
+    if (typeof handle.unref === "function")
+      handle.unref();
+  };
+  arm();
+  return () => {
+    if (handle !== null)
+      timers.clearTimeout(handle);
+    handle = null;
+  };
+}
 
 // ../lsp-core/src/lsp/constants.ts
 var DEFAULT_MAX_REFERENCES = 200;
@@ -1071,20 +1081,31 @@ var METHOD_NOT_FOUND = -32601;
 var INTERNAL_ERROR = -32603;
 
 class JsonRpcConnection {
-  reader;
-  writer;
-  pendingRequests = new Map;
-  notificationHandlers = new Map;
-  requestHandlers = new Map;
-  closeHandlers = [];
-  errorHandlers = [];
-  inputBuffer = Buffer.alloc(0);
-  nextRequestId = 1;
-  listening = false;
-  disposed = false;
   constructor(reader, writer) {
     this.reader = reader;
     this.writer = writer;
+    this.pendingRequests = new Map;
+    this.notificationHandlers = new Map;
+    this.requestHandlers = new Map;
+    this.closeHandlers = [];
+    this.errorHandlers = [];
+    this.inputBuffer = Buffer.alloc(0);
+    this.nextRequestId = 1;
+    this.listening = false;
+    this.disposed = false;
+    this.handleData = (chunk) => {
+      const chunkBuffer = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk, "utf8");
+      this.inputBuffer = Buffer.concat([this.inputBuffer, chunkBuffer]);
+      this.drainInputBuffer();
+    };
+    this.handleClose = () => {
+      for (const handler of this.closeHandlers) {
+        handler();
+      }
+    };
+    this.handleStreamError = (error) => {
+      this.emitError(error);
+    };
   }
   listen() {
     if (this.listening)
@@ -1120,7 +1141,7 @@ class JsonRpcConnection {
     let settled = false;
     const writeCancel = () => this.writeMessage({ jsonrpc: "2.0", method: "$/cancelRequest", params: { id } });
     let rejectAfterCancelWrite;
-    const responsePromise = new Promise((resolve2, reject) => {
+    const responsePromise = new Promise((resolve, reject) => {
       const cleanup = () => {
         options.signal?.removeEventListener("abort", onAbort);
       };
@@ -1150,7 +1171,7 @@ class JsonRpcConnection {
         resolve(result) {
           settled = true;
           cleanup();
-          resolve2(result);
+          resolve(result);
         },
         reject(error) {
           settled = true;
@@ -1210,19 +1231,6 @@ class JsonRpcConnection {
     this.notificationHandlers.clear();
     this.requestHandlers.clear();
   }
-  handleData = (chunk) => {
-    const chunkBuffer = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk, "utf8");
-    this.inputBuffer = Buffer.concat([this.inputBuffer, chunkBuffer]);
-    this.drainInputBuffer();
-  };
-  handleClose = () => {
-    for (const handler of this.closeHandlers) {
-      handler();
-    }
-  };
-  handleStreamError = (error) => {
-    this.emitError(error);
-  };
   drainInputBuffer() {
     while (true) {
       const headerEnd = this.inputBuffer.indexOf(HEADER_SEPARATOR2);
@@ -1322,13 +1330,13 @@ class JsonRpcConnection {
     const payload = `Content-Length: ${Buffer.byteLength(body, "utf8")}\r
 \r
 ${body}`;
-    return new Promise((resolve2, reject) => {
+    return new Promise((resolve, reject) => {
       this.writer.write(payload, (error) => {
         if (error) {
           reject(error);
           return;
         }
-        resolve2();
+        resolve();
       });
     });
   }
@@ -1422,9 +1430,9 @@ function guardPipeErrors(stream, pipe) {
   });
 }
 function wrap(proc) {
-  const exitedPromise = new Promise((resolve2) => {
-    proc.once("close", (code) => resolve2(code ?? 0));
-    proc.once("error", () => resolve2(1));
+  const exitedPromise = new Promise((resolve) => {
+    proc.once("close", (code) => resolve(code ?? 0));
+    proc.once("error", () => resolve(1));
   });
   if (!proc.stdin || !proc.stdout || !proc.stderr) {
     throw new LspProcessSpawnError("Spawned process is missing one of stdin/stdout/stderr pipes");
@@ -1580,33 +1588,26 @@ function isPosition(value) {
 
 // ../lsp-core/src/lsp/transport.ts
 class LspClientNotStartedError extends Error {
-  serverId;
-  root;
-  name = "LspClientNotStartedError";
   constructor(serverId, root) {
     super("LSP client not started");
     this.serverId = serverId;
     this.root = root;
+    this.name = "LspClientNotStartedError";
   }
 }
 
 class LspClientTransport {
-  root;
-  server;
-  proc = null;
-  connection = null;
-  stderrBuffer = [];
-  processExited = false;
-  diagnosticsStore = new Map;
-  requestTimeoutMs;
-  initializeTimeoutMs;
-  timerProvider;
-  workspaceApplyEditHandler = null;
-  diagnosticPullSupported = false;
-  documentFormattingSupported = false;
-  constructor(root, server2, timeouts = {}) {
+  constructor(root, server, timeouts = {}) {
     this.root = root;
-    this.server = server2;
+    this.server = server;
+    this.proc = null;
+    this.connection = null;
+    this.stderrBuffer = [];
+    this.processExited = false;
+    this.diagnosticsStore = new Map;
+    this.workspaceApplyEditHandler = null;
+    this.diagnosticPullSupported = false;
+    this.documentFormattingSupported = false;
     this.requestTimeoutMs = timeouts.requestTimeoutMs ?? REQUEST_TIMEOUT_MS;
     this.initializeTimeoutMs = timeouts.initializeTimeoutMs ?? INIT_TIMEOUT_MS;
     this.timerProvider = timeouts.timerProvider ?? realTimerProvider;
@@ -1780,8 +1781,8 @@ class LspClientTransport {
       try {
         proc.kill();
         let timeoutId;
-        const timeoutPromise = new Promise((resolve2) => {
-          timeoutId = setTimeout(resolve2, STOP_HARD_KILL_TIMEOUT_MS);
+        const timeoutPromise = new Promise((resolve) => {
+          timeoutId = setTimeout(resolve, STOP_HARD_KILL_TIMEOUT_MS);
         });
         await Promise.race([
           proc.exited.then(() => {
@@ -1797,7 +1798,7 @@ class LspClientTransport {
             proc.kill("SIGKILL");
             await Promise.race([
               proc.exited,
-              new Promise((resolve2) => setTimeout(resolve2, STOP_SIGKILL_GRACE_MS))
+              new Promise((resolve) => setTimeout(resolve, STOP_SIGKILL_GRACE_MS))
             ]);
           } catch (error) {
             reportBestEffortCleanupError("hard process kill", error instanceof Error ? error : String(error));
@@ -2131,17 +2132,12 @@ function movedPath(candidate, oldPath, newPath) {
 }
 
 class WorkspaceDocumentState {
-  sendNotification;
-  clearDiagnostics;
-  openDocuments = new Map;
-  openByUri = new Map;
-  openPromises = new Map;
-  now;
-  timerProvider;
-  versionlessPublishQuiescenceMs;
   constructor(sendNotification, clearDiagnostics, options = {}) {
     this.sendNotification = sendNotification;
     this.clearDiagnostics = clearDiagnostics;
+    this.openDocuments = new Map;
+    this.openByUri = new Map;
+    this.openPromises = new Map;
     this.timerProvider = options.timerProvider ?? {
       now: options.now ?? (() => Date.now()),
       setTimeout: (callback, delayMs) => setTimeout(callback, delayMs),
@@ -2412,13 +2408,11 @@ import { dirname as dirname5, isAbsolute as isAbsolute2, relative as relative3, 
 import { fileURLToPath } from "node:url";
 
 class WorkspaceEditPathError extends Error {
-  path;
-  detail;
-  name = "WorkspaceEditPathError";
   constructor(path, detail) {
     super(`${detail}: ${path}`);
     this.path = path;
     this.detail = detail;
+    this.name = "WorkspaceEditPathError";
   }
 }
 function isPathInsideWorkspace(filePath, workspaceRoot) {
@@ -2710,13 +2704,11 @@ function canonicalFingerprint(operations) {
 
 // ../lsp-core/src/lsp/workspace-edit-types.ts
 class WorkspaceEditValidationError extends Error {
-  changeIndex;
-  detail;
-  name = "WorkspaceEditValidationError";
   constructor(changeIndex, detail) {
     super(`change ${changeIndex}: ${detail}`);
     this.changeIndex = changeIndex;
     this.detail = detail;
+    this.name = "WorkspaceEditValidationError";
   }
 }
 
@@ -2802,14 +2794,14 @@ function parseSinglePathResource(input, kind) {
     return;
   }
   if (kind === "create") {
-    const options2 = parseOptions(change["options"], ["overwrite", "ignoreIfExists"], changeIndex);
+    const options = parseOptions(change["options"], ["overwrite", "ignoreIfExists"], changeIndex);
     target.operations.push({
       kind,
       changeIndex,
       path: resolvedPath.path,
       reportedPath: resolvedPath.requestedPath,
-      overwrite: options2["overwrite"] ?? false,
-      ignoreIfExists: options2["ignoreIfExists"] ?? false,
+      overwrite: options["overwrite"] ?? false,
+      ignoreIfExists: options["ignoreIfExists"] ?? false,
       followedSymbolicLink: resolvedPath.followedSymbolicLink
     });
     return;
@@ -3214,10 +3206,9 @@ function simulateDelete(operation, virtual) {
 import { existsSync as existsSync6, lstatSync as lstatSync5, readdirSync as readdirSync2 } from "node:fs";
 import { dirname as dirname7, resolve as resolve5 } from "node:path";
 class WorkspaceSnapshotBuilder {
-  workspaceRoot;
-  snapshots = new Map;
   constructor(workspaceRoot) {
     this.workspaceRoot = workspaceRoot;
+    this.snapshots = new Map;
   }
   build(operations) {
     this.add(this.workspaceRoot, false);
@@ -3261,8 +3252,10 @@ function snapshotOperations(operations, workspaceRoot) {
 
 // ../lsp-core/src/lsp/workspace-edit-plan.ts
 class PlanPathIndex {
-  firstChangeByPath = new Map;
-  reportedPathByCanonical = new Map;
+  constructor() {
+    this.firstChangeByPath = new Map;
+    this.reportedPathByCanonical = new Map;
+  }
   build(operations) {
     for (const operation of operations) {
       switch (operation.kind) {
@@ -3278,11 +3271,11 @@ class PlanPathIndex {
       }
     }
   }
-  add(path, reportedPath2, changeIndex) {
+  add(path, reportedPath, changeIndex) {
     if (!this.firstChangeByPath.has(path))
       this.firstChangeByPath.set(path, changeIndex);
     if (!this.reportedPathByCanonical.has(path))
-      this.reportedPathByCanonical.set(path, reportedPath2);
+      this.reportedPathByCanonical.set(path, reportedPath);
   }
 }
 function fingerprintWorkspaceEdit(edit, workspaceRoot) {
@@ -3351,14 +3344,11 @@ function isRecord4(value) {
 }
 
 class WorkspaceMutationController {
-  workspaceRoot;
-  documents;
-  activeLease = null;
-  nextLeaseId = 1;
-  io;
   constructor(workspaceRoot, documents) {
     this.workspaceRoot = workspaceRoot;
     this.documents = documents;
+    this.activeLease = null;
+    this.nextLeaseId = 1;
   }
   setIo(io) {
     this.io = io;
@@ -3397,15 +3387,15 @@ class WorkspaceMutationController {
       };
     }
     lease.phase = "applying";
-    lease.applyCompletion = new Promise((resolve6) => {
-      lease.resolveApply = resolve6;
+    lease.applyCompletion = new Promise((resolve) => {
+      lease.resolveApply = resolve;
     });
     const edit = isRecord4(params) ? params["edit"] : undefined;
-    const record2 = edit === undefined ? { fingerprint: null, result: failure("workspace/applyEdit params.edit is required", 0) } : await this.applyEdit(edit, lease);
-    lease.serverApply = record2;
+    const record = edit === undefined ? { fingerprint: null, result: failure("workspace/applyEdit params.edit is required", 0) } : await this.applyEdit(edit, lease);
+    lease.serverApply = record;
     lease.phase = "settled";
     lease.resolveApply?.();
-    return responseFor(record2.result);
+    return responseFor(record.result);
   }
   async reconcileRename(leaseToken, edit) {
     const lease = this.requireActiveLease(leaseToken);
@@ -3421,16 +3411,16 @@ class WorkspaceMutationController {
     const applied = await this.applyEdit(edit, lease);
     return { edit, apply: applied.result };
   }
-  reconcileServerApply(record2, edit) {
+  reconcileServerApply(record, edit) {
     if (!edit)
-      return { edit, apply: record2.result };
+      return { edit, apply: record.result };
     const fingerprint = fingerprintWorkspaceEdit(edit, this.workspaceRoot);
-    if (fingerprint.success && record2.fingerprint !== null && fingerprint.fingerprint === record2.fingerprint) {
-      return { edit, apply: record2.result };
+    if (fingerprint.success && record.fingerprint !== null && fingerprint.fingerprint === record.fingerprint) {
+      return { edit, apply: record.result };
     }
     return {
       edit,
-      apply: failure("rename result conflicts with server-applied workspace edit", 0, record2.result)
+      apply: failure("rename result conflicts with server-applied workspace edit", 0, record.result)
     };
   }
   async applyEdit(edit, lease) {
@@ -3471,12 +3461,9 @@ var DIAGNOSTICS_FRESHNESS_TIMEOUT_MS = 3000;
 var VERSIONLESS_PUBLISH_QUIESCENCE_MS = 250;
 
 class LspClient extends LspClientConnection {
-  diagnosticPullErrors = [];
-  documents;
-  workspaceMutations;
-  diagnosticsFreshnessTimeoutMs;
-  constructor(root, server2, options = {}) {
-    super(root, server2, options);
+  constructor(root, server, options = {}) {
+    super(root, server, options);
+    this.diagnosticPullErrors = [];
     this.diagnosticsFreshnessTimeoutMs = options.diagnosticsFreshnessTimeoutMs ?? DIAGNOSTICS_FRESHNESS_TIMEOUT_MS;
     this.documents = new WorkspaceDocumentState((method, params) => this.sendNotification(method, params), (uri) => this.diagnosticsStore.delete(uri), {
       timerProvider: this.timerProvider,
@@ -3596,13 +3583,13 @@ class LspClient extends LspClientConnection {
       if (!pushFallbackOnly) {
         const cached = this.documents.getPullCache(snapshot);
         try {
-          const remainingMs2 = deadlineAt - this.timerProvider.now();
-          if (remainingMs2 <= 0)
+          const remainingMs = deadlineAt - this.timerProvider.now();
+          if (remainingMs <= 0)
             return this.freshnessTimeout(absPath);
           const result = await this.sendRequest("textDocument/diagnostic", {
             textDocument: { uri },
             ...cached?.resultId === undefined ? {} : { previousResultId: cached.resultId }
-          }, { timeoutMs: remainingMs2, ...signal === undefined ? {} : { signal } });
+          }, { timeoutMs: remainingMs, ...signal === undefined ? {} : { signal } });
           if (!this.documents.isCurrentSnapshot(snapshot))
             continue;
           const report = this.parseDiagnosticPullReport(result);
@@ -3683,7 +3670,7 @@ function waitForDiagnosticsActivity(wait, signal) {
     return wait;
   if (signal.aborted)
     return Promise.reject(abortError2(signal));
-  return new Promise((resolve7, reject) => {
+  return new Promise((resolve, reject) => {
     const onAbort = () => {
       signal.removeEventListener("abort", onAbort);
       reject(abortError2(signal));
@@ -3691,7 +3678,7 @@ function waitForDiagnosticsActivity(wait, signal) {
     signal.addEventListener("abort", onAbort, { once: true });
     wait.then(() => {
       signal.removeEventListener("abort", onAbort);
-      resolve7();
+      resolve();
     }, (error) => {
       signal.removeEventListener("abort", onAbort);
       reject(error);
@@ -3730,6 +3717,88 @@ function abortError2(signal) {
   return error;
 }
 
+// ../lsp-core/src/lsp/client-key.ts
+function lspClientKey(root, server) {
+  return JSON.stringify([root, server.id, server.command]);
+}
+
+// ../lsp-core/src/lsp/client-startup.ts
+class ClientStartups {
+  constructor(now, discard) {
+    this.now = now;
+    this.discard = discard;
+  }
+  begin(request) {
+    const { client } = request;
+    const startedAt = this.now();
+    const initPromise = (async () => {
+      await client.start();
+      await client.initialize();
+    })();
+    const managed = {
+      ...request,
+      refCount: 0,
+      pendingWaiters: 0,
+      lastUsedAt: startedAt,
+      initPromise,
+      isInitializing: true,
+      initializingSince: startedAt
+    };
+    initPromise.then(() => {
+      managed.isInitializing = false;
+      managed.initializingSince = null;
+      managed.initPromise = null;
+      managed.lastUsedAt = this.now();
+    }, () => this.discard(managed));
+    return managed;
+  }
+  async wait(managed, initPromise, signal) {
+    managed.pendingWaiters++;
+    try {
+      await awaitWithSignal(initPromise, signal);
+    } catch (error) {
+      this.detach(managed);
+      throw error;
+    }
+  }
+  detach(managed) {
+    managed.pendingWaiters--;
+    if (managed.pendingWaiters === 0 && managed.refCount === 0 && managed.heldByWaiters)
+      this.discard(managed);
+  }
+}
+function awaitWithSignal(promise, signal) {
+  if (!signal)
+    return promise;
+  return new Promise((resolve, reject) => {
+    let settled = false;
+    const onAbort = () => {
+      if (settled)
+        return;
+      settled = true;
+      reject(new DOMException("Aborted", "AbortError"));
+    };
+    if (signal.aborted) {
+      onAbort();
+      return;
+    }
+    signal.addEventListener("abort", onAbort, { once: true });
+    promise.then((value) => {
+      if (settled)
+        return;
+      settled = true;
+      signal.removeEventListener("abort", onAbort);
+      resolve(value);
+    }, (err) => {
+      if (settled)
+        return;
+      settled = true;
+      signal.removeEventListener("abort", onAbort);
+      reject(err);
+    });
+  });
+}
+
 // ../lsp-core/src/lsp/process-signal-cleanup.ts
 function installProcessSignalCleanup(cleanup) {
   const signals = process.platform === "win32" ? ["SIGINT", "SIGTERM", "SIGBREAK"] : ["SIGINT", "SIGTERM"];
@@ -3756,73 +3825,23 @@ async function stopClientBestEffort(client) {
     reportBestEffortCleanupError("client stop", error);
   }
 }
-function awaitWithSignal(promise, signal) {
-  if (!signal)
-    return promise;
-  return new Promise((resolve7, reject) => {
-    let settled = false;
-    const onAbort = () => {
-      if (settled)
-        return;
-      settled = true;
-      reject(new DOMException("Aborted", "AbortError"));
-    };
-    if (signal.aborted) {
-      onAbort();
-      return;
-    }
-    signal.addEventListener("abort", onAbort, { once: true });
-    promise.then((value) => {
-      if (settled)
-        return;
-      settled = true;
-      signal.removeEventListener("abort", onAbort);
-      resolve7(value);
-    }, (err) => {
-      if (settled)
-        return;
-      settled = true;
-      signal.removeEventListener("abort", onAbort);
-      reject(err);
-    });
-  });
-}
 
 class LspManager {
-  clients = new Map;
-  pendingStops = new Map;
-  respawnBudgets = new Map;
-  reaperHandle = null;
-  signalDisposer = null;
-  disposed = false;
-  idleTimeoutMs;
-  initTimeoutMs;
-  maxResidentClients;
-  reaperIntervalMs;
-  clientFactory;
-  now;
   constructor(options = {}) {
+    this.clients = new Map;
+    this.pendingStops = new Map;
+    this.respawnBudgets = new Map;
+    this.signalDisposer = null;
+    this.disposed = false;
     this.idleTimeoutMs = options.idleTimeoutMs ?? IDLE_TIMEOUT_MS;
     this.initTimeoutMs = options.initTimeoutMs ?? INIT_TIMEOUT_MS;
     this.maxResidentClients = options.maxResidentClients ?? MAX_RESIDENT_CLIENTS;
-    this.reaperIntervalMs = options.reaperIntervalMs ?? REAPER_INTERVAL_MS;
-    this.clientFactory = options.clientFactory ?? ((root, server2) => new LspClient(root, server2));
+    this.clientFactory = options.clientFactory ?? ((root, server) => new LspClient(root, server));
     this.now = options.now ?? (() => Date.now());
-    this.startReaper();
+    this.startups = new ClientStartups(this.now, (managed) => this.discard(managed));
+    const reaperIntervalMs = options.reaperIntervalMs ?? REAPER_INTERVAL_MS;
+    this.stopReaper = repeatEvery(options.timers ?? realTimerProvider, reaperIntervalMs, () => this.reapStale());
     this.signalDisposer = installProcessSignalCleanup(() => this.stopAll());
-  }
-  startReaper() {
-    if (this.reaperHandle)
-      return;
-    this.reaperHandle = setInterval(() => {
-      this.reapStale();
-    }, this.reaperIntervalMs);
-    if (typeof this.reaperHandle.unref === "function") {
-      this.reaperHandle.unref();
-    }
-  }
-  getKey(root, serverId) {
-    return `${root}::${serverId}`;
   }
   tombstoneStop(key, client) {
     const stop = stopClientBestEffort(client);
@@ -3859,18 +3878,15 @@ class LspManager {
     budget.deadGenerations = 0;
     budget.exhaustedAt = null;
   }
+  startupExpired(managed, t) {
+    return managed.isInitializing && managed.initializingSince !== null && t - managed.initializingSince > this.initTimeoutMs;
+  }
   reapStale() {
     const t = this.now();
-    for (const [key, managed] of this.clients) {
-      if (managed.isInitializing && managed.initializingSince !== null && t - managed.initializingSince > this.initTimeoutMs) {
-        this.clients.delete(key);
-        this.tombstoneStop(key, managed.client);
-        continue;
-      }
-      if (!managed.isInitializing && managed.refCount === 0 && managed.pendingWaiters === 0 && t - managed.lastUsedAt > this.idleTimeoutMs) {
-        this.clients.delete(key);
-        this.tombstoneStop(key, managed.client);
-      }
+    for (const managed of [...this.clients.values()]) {
+      const idle = !managed.isInitializing && managed.refCount === 0 && managed.pendingWaiters === 0 && t - managed.lastUsedAt > this.idleTimeoutMs;
+      if (idle || this.startupExpired(managed, t))
+        this.discard(managed);
     }
   }
   evictForAdmission() {
@@ -3878,199 +3894,116 @@ class LspManager {
       const victim = this.leastRecentlyUsedIdleClient();
       if (!victim)
         return;
-      this.clients.delete(victim.key);
-      this.tombstoneStop(victim.key, victim.managed.client);
+      this.discard(victim);
     }
   }
   leastRecentlyUsedIdleClient() {
     let candidate = null;
-    for (const [key, managed] of this.clients) {
+    for (const managed of this.clients.values()) {
       if (managed.refCount > 0 || managed.pendingWaiters > 0 || managed.isInitializing)
         continue;
-      if (candidate === null || managed.lastUsedAt < candidate.managed.lastUsedAt) {
-        candidate = { key, managed };
-      }
+      if (candidate === null || managed.lastUsedAt < candidate.lastUsedAt)
+        candidate = managed;
     }
     return candidate;
   }
-  async tryDeleteIfOrphaned(key, managed) {
-    if (managed.refCount === 0 && managed.pendingWaiters === 0 && !managed.isInitializing && this.clients.get(key) === managed) {
-      this.clients.delete(key);
-      await this.tombstoneStop(key, managed.client);
-    }
+  discard(managed) {
+    if (this.clients.get(managed.key) !== managed)
+      return;
+    this.clients.delete(managed.key);
+    this.tombstoneStop(managed.key, managed.client);
   }
-  async getClient(root, server2, signal) {
-    if (this.disposed) {
-      throw new Error("LspManager has been disposed");
-    }
-    signal?.throwIfAborted();
-    const key = this.getKey(root, server2.id);
+  async getClient(root, server, signal) {
+    const key = lspClientKey(root, server);
     for (;; ) {
-      const pendingStop = this.pendingStops.get(key);
-      if (pendingStop === undefined)
-        break;
-      await awaitWithSignal(pendingStop, signal);
-      signal?.throwIfAborted();
-    }
-    if (this.disposed) {
-      throw new Error("LspManager has been disposed");
-    }
-    let managed = this.clients.get(key);
-    if (managed) {
-      const t = this.now();
-      if (managed.isInitializing && managed.initializingSince !== null && t - managed.initializingSince > this.initTimeoutMs) {
-        this.clients.delete(key);
-        await this.tombstoneStop(key, managed.client);
-        managed = undefined;
+      if (this.disposed) {
+        throw new Error("LspManager has been disposed");
       }
-    }
-    if (managed) {
-      if (managed.initPromise) {
-        managed.pendingWaiters++;
-        try {
-          await awaitWithSignal(managed.initPromise, signal);
-        } catch (err) {
-          managed.pendingWaiters--;
-          await this.tryDeleteIfOrphaned(key, managed);
-          throw err;
+      signal?.throwIfAborted();
+      const pendingStop = this.pendingStops.get(key);
+      if (pendingStop !== undefined) {
+        await awaitWithSignal(pendingStop, signal);
+        continue;
+      }
+      let managed = this.clients.get(key);
+      if (managed !== undefined && this.startupExpired(managed, this.now())) {
+        this.discard(managed);
+        continue;
+      }
+      if (managed === undefined) {
+        this.evictForAdmission();
+        this.ensureRespawnAllowed(key, root, server.id);
+        managed = this.startClient(key, root, server, true);
+      }
+      const { initPromise } = managed;
+      if (initPromise !== null) {
+        await this.startups.wait(managed, initPromise, signal);
+        if (signal?.aborted) {
+          this.startups.detach(managed);
+          signal.throwIfAborted();
         }
         managed.pendingWaiters--;
       }
-      if (signal?.aborted) {
-        await this.tryDeleteIfOrphaned(key, managed);
-        signal.throwIfAborted();
-      }
+      if (this.clients.get(key) !== managed)
+        continue;
       if (!managed.client.isAlive()) {
         this.recordDeadGeneration(key);
-        if (this.clients.get(key) === managed) {
-          this.clients.delete(key);
-        }
-        await this.tombstoneStop(key, managed.client);
-        return this.getClient(root, server2, signal);
+        this.discard(managed);
+        continue;
       }
       this.markHealthyGeneration(key);
       managed.refCount++;
       managed.lastUsedAt = this.now();
       return managed.client;
     }
-    this.evictForAdmission();
-    this.ensureRespawnAllowed(key, root, server2.id);
-    const client = this.clientFactory(root, server2);
-    const initStartedAt = this.now();
-    const initPromise = (async () => {
-      await client.start();
-      await client.initialize();
-    })();
-    const newManaged = {
-      client,
-      refCount: 0,
-      pendingWaiters: 1,
-      lastUsedAt: initStartedAt,
-      initPromise,
-      isInitializing: true,
-      initializingSince: initStartedAt
-    };
-    this.clients.set(key, newManaged);
-    try {
-      await awaitWithSignal(initPromise, signal);
-    } catch (err) {
-      newManaged.pendingWaiters--;
-      if (this.clients.get(key) === newManaged) {
-        this.clients.delete(key);
-      }
-      await this.tombstoneStop(key, client);
-      throw err;
-    }
-    newManaged.pendingWaiters--;
-    newManaged.isInitializing = false;
-    newManaged.initializingSince = null;
-    newManaged.initPromise = null;
-    if (signal?.aborted) {
-      await this.tryDeleteIfOrphaned(key, newManaged);
-      signal.throwIfAborted();
-    }
-    if (!client.isAlive()) {
-      this.recordDeadGeneration(key);
-      if (this.clients.get(key) === newManaged) {
-        this.clients.delete(key);
-      }
-      await this.tombstoneStop(key, client);
-      return this.getClient(root, server2, signal);
-    }
-    this.markHealthyGeneration(key);
-    newManaged.refCount++;
-    newManaged.lastUsedAt = this.now();
-    return client;
   }
-  releaseClient(root, serverId) {
-    const key = this.getKey(root, serverId);
-    const managed = this.clients.get(key);
+  startClient(key, root, server, heldByWaiters) {
+    const client = this.clientFactory(root, server);
+    const managed = this.startups.begin({ key, root, serverId: server.id, client, heldByWaiters });
+    this.clients.set(key, managed);
+    return managed;
+  }
+  releaseClient(root, server, client) {
+    const managed = this.clients.get(lspClientKey(root, server));
+    if (client !== undefined && managed?.client !== client)
+      return;
     if (managed && managed.refCount > 0) {
       managed.refCount--;
       managed.lastUsedAt = this.now();
     }
   }
-  invalidateClient(root, serverId, client) {
-    const key = this.getKey(root, serverId);
-    const managed = this.clients.get(key);
+  invalidateClient(root, server, client) {
+    const managed = this.clients.get(lspClientKey(root, server));
     if (!managed)
       return;
     if (client && managed.client !== client)
       return;
-    this.clients.delete(key);
-    this.tombstoneStop(key, managed.client);
+    this.discard(managed);
   }
-  warmupClient(root, server2) {
+  warmupClient(root, server) {
     if (this.disposed)
       return;
-    const key = this.getKey(root, server2.id);
+    const key = lspClientKey(root, server);
     if (this.clients.has(key) || this.pendingStops.has(key))
       return;
     this.evictForAdmission();
     try {
-      this.ensureRespawnAllowed(key, root, server2.id);
+      this.ensureRespawnAllowed(key, root, server.id);
     } catch {
       return;
     }
-    const client = this.clientFactory(root, server2);
-    const initStartedAt = this.now();
-    const initPromise = (async () => {
-      await client.start();
-      await client.initialize();
-    })();
-    const managed = {
-      client,
-      refCount: 0,
-      pendingWaiters: 0,
-      lastUsedAt: initStartedAt,
-      initPromise,
-      isInitializing: true,
-      initializingSince: initStartedAt
-    };
-    this.clients.set(key, managed);
-    initPromise.then(() => {
-      managed.isInitializing = false;
-      managed.initializingSince = null;
-      managed.initPromise = null;
-      managed.lastUsedAt = this.now();
-    }, () => {
-      if (this.clients.get(key) === managed) {
-        this.clients.delete(key);
-      }
-      this.tombstoneStop(key, client);
-    });
+    this.startClient(key, root, server, false);
   }
-  isServerInitializing(root, serverId) {
-    const managed = this.clients.get(this.getKey(root, serverId));
+  isServerInitializing(root, server) {
+    const managed = this.clients.get(lspClientKey(root, server));
     return managed?.isInitializing ?? false;
   }
   getSnapshot() {
     const snapshots = [];
-    for (const [key, managed] of this.clients) {
-      const [root, serverId] = key.split("::");
+    for (const managed of this.clients.values()) {
       snapshots.push({
-        root,
-        serverId,
+        root: managed.root,
+        serverId: managed.serverId,
         refCount: managed.refCount,
         pendingWaiters: managed.pendingWaiters,
         lastUsedAt: managed.lastUsedAt,
@@ -4081,18 +4014,15 @@ class LspManager {
     }
     return snapshots;
   }
-  hasClient(root, serverId) {
-    return this.clients.has(this.getKey(root, serverId));
+  hasClient(root, server) {
+    return this.clients.has(lspClientKey(root, server));
   }
   clientCount() {
     return this.clients.size;
   }
   async stopAll() {
     this.disposed = true;
-    if (this.reaperHandle) {
-      clearInterval(this.reaperHandle);
-      this.reaperHandle = null;
-    }
+    this.stopReaper();
     if (this.signalDisposer) {
       this.signalDisposer();
       this.signalDisposer = null;
@@ -4445,10 +4375,10 @@ function getMergedServers() {
       }
       if (seen.has(id))
         continue;
-      const server2 = createServerFromEntry(id, entry, source);
-      if (!server2)
+      const server = createServerFromEntry(id, entry, source);
+      if (!server)
         continue;
-      servers.push(server2);
+      servers.push(server);
       seen.add(id);
     }
   }
@@ -4461,6 +4391,7 @@ function getMergedServers() {
       extensions: config.extensions,
       priority: -100,
       source: "builtin",
+      inheritsBuiltinCommand: true,
       ...config.initialization === undefined ? {} : { initialization: config.initialization }
     });
   }
@@ -4481,46 +4412,51 @@ function createServerFromEntry(id, entry, source) {
   if (source === "project") {
     if (!builtin)
       return null;
-    const server3 = createServer({
+    const server = createServer({
       id,
       command: builtin.command,
       extensions: entry.extensions ?? builtin.extensions,
       priority: entry.priority ?? 0,
-      source
+      source,
+      inheritsBuiltinCommand: true
     });
-    const initialization2 = mergeInitialization(builtin.initialization, entry.initialization);
-    if (initialization2 !== undefined) {
-      server3.initialization = initialization2;
+    if (entry.initialization !== undefined)
+      server.configuredInitialization = entry.initialization;
+    const initialization = mergeInitialization(builtin.initialization, entry.initialization);
+    if (initialization !== undefined) {
+      server.initialization = initialization;
     }
-    return server3;
+    return server;
   }
   if (entry.command && entry.extensions) {
-    const server3 = createServer({
+    const server = createServer({
       id,
       command: entry.command,
       extensions: entry.extensions,
       priority: entry.priority ?? 0,
-      source
+      source,
+      inheritsBuiltinCommand: false
     });
-    applyOptionalServerFields(server3, entry);
-    return server3;
+    applyOptionalServerFields(server, entry);
+    return server;
   }
   if (!builtin)
     return null;
-  const server2 = createServer({
+  const server = createServer({
     id,
     command: entry.command ?? builtin.command,
     extensions: entry.extensions ?? builtin.extensions,
     priority: entry.priority ?? 0,
-    source
+    source,
+    inheritsBuiltinCommand: entry.command === undefined
   });
-  applyOptionalServerFields(server2, entry);
+  applyOptionalServerFields(server, entry);
   const builtinInitialization = entry.command === undefined ? builtin.initialization : undefined;
   const initialization = mergeInitialization(builtinInitialization, entry.initialization);
   if (initialization !== undefined) {
-    server2.initialization = initialization;
+    server.initialization = initialization;
   }
-  return server2;
+  return server;
 }
 function mergeInitialization(builtin, entry) {
   if (builtin === undefined)
@@ -4530,27 +4466,29 @@ function mergeInitialization(builtin, entry) {
   return { ...builtin, ...entry };
 }
 function createServer(input) {
-  const server2 = {
+  const server = {
     id: input.id,
     command: input.command,
     extensions: input.extensions,
     priority: input.priority,
-    source: input.source
+    source: input.source,
+    inheritsBuiltinCommand: input.inheritsBuiltinCommand
   };
   if (input.env !== undefined) {
-    server2.env = input.env;
+    server.env = input.env;
   }
   if (input.initialization !== undefined) {
-    server2.initialization = input.initialization;
+    server.initialization = input.initialization;
   }
-  return server2;
+  return server;
 }
-function applyOptionalServerFields(server2, entry) {
+function applyOptionalServerFields(server, entry) {
   if (entry.env !== undefined) {
-    server2.env = entry.env;
+    server.env = entry.env;
   }
   if (entry.initialization !== undefined) {
-    server2.initialization = entry.initialization;
+    server.initialization = entry.initialization;
+    server.configuredInitialization = entry.initialization;
   }
 }
 function isConfigJson(value) {
@@ -4642,14 +4580,24 @@ function readHead(path) {
   }
 }
 
+// ../lsp-core/src/lsp/native-typescript.ts
+import { existsSync as existsSync11, realpathSync as realpathSync6, statSync as statSync4 } from "node:fs";
+import { dirname as dirname11, join as join5, resolve as resolve8 } from "node:path";
+
 // ../lsp-core/src/lsp/server-installation.ts
 import { existsSync as existsSync10 } from "node:fs";
 import { delimiter as delimiter3, dirname as dirname10, isAbsolute as isAbsolute3, join as join4, resolve as resolve7 } from "node:path";
+var NODE_PROJECT_MARKERS = [
+  "package.json",
+  "bun.lock",
+  "bun.lockb",
+  "package-lock.json",
+  "yarn.lock",
+  "pnpm-lock.yaml"
+];
+var NODE_LOCAL_BIN_DIR = join4("node_modules", ".bin");
 var LOCAL_BIN_RULES = [
-  {
-    markers: ["package.json", "bun.lock", "bun.lockb", "package-lock.json", "yarn.lock", "pnpm-lock.yaml"],
-    binDirs: [join4("node_modules", ".bin")]
-  },
+  { markers: NODE_PROJECT_MARKERS, binDirs: [NODE_LOCAL_BIN_DIR] },
   {
     markers: [
       "pyproject.toml",
@@ -4777,6 +4725,57 @@ function isServerInstalled(command, workingDirectory, options = {}) {
   return resolveServerBinary(command, workingDirectory, options) !== null;
 }
 
+// ../lsp-core/src/lsp/native-typescript.ts
+function nativeTypescriptSearchDirectory(targetPath, workingDirectory) {
+  try {
+    const session = realpathSync6(workingDirectory);
+    if (targetPath === undefined)
+      return session;
+    const target = canonicalizeExistingOrNearestAncestor(resolve8(workingDirectory, targetPath));
+    if (!isPathInside(session, target))
+      return session;
+    return statSync4(target, { throwIfNoEntry: false })?.isDirectory() === true ? target : dirname11(target);
+  } catch {
+    return workingDirectory;
+  }
+}
+function nativeTypescriptCommand(server, searchDirectory) {
+  if (server.id !== "typescript" || !server.inheritsBuiltinCommand)
+    return null;
+  const found = findProjectTsc(searchDirectory);
+  if (found === null)
+    return null;
+  const speaksLsp = !existsSync11(join5(found.packageDir, "lib", "tsserver.js"));
+  return speaksLsp ? [found.tsc, "--lsp", "--stdio"] : null;
+}
+function findProjectTsc(searchDirectory) {
+  const suffixes = executableSuffixes(process.platform, undefined);
+  let current = searchDirectory;
+  for (;; ) {
+    if (NODE_PROJECT_MARKERS.some((marker) => probe(join5(current, marker)))) {
+      const binDir = join5(current, NODE_LOCAL_BIN_DIR);
+      const tsc = probeWithSuffixes(binDir, "tsc", suffixes);
+      const packageDir = join5(binDir, "..", "typescript");
+      if (tsc !== null && isRealDirectory(binDir) && existsSync11(join5(packageDir, "package.json"))) {
+        return { tsc, packageDir };
+      }
+    }
+    if (probe(join5(current, ".git")))
+      return null;
+    const parent = dirname11(current);
+    if (parent === current)
+      return null;
+    current = parent;
+  }
+}
+function isRealDirectory(directory) {
+  try {
+    return realpathSync6(directory) === directory;
+  } catch {
+    return false;
+  }
+}
+
 // ../lsp-core/src/lsp/server-resolution.ts
 function withResolvedCommand(command, binaryPath) {
   return [binaryPath, ...command.slice(1)];
@@ -4785,27 +4784,42 @@ function usesBuiltinCommand(id, command) {
   const builtin = BUILTIN_SERVERS[id]?.command;
   return builtin !== undefined && builtin.length === command.length && builtin.every((part, index) => part === command[index]);
 }
-function findServerForExtension(ext) {
+function findServerForExtension(ext, targetPath) {
   const servers = getMergedServers();
   const workingDirectory = contextCwd();
-  for (const server2 of servers) {
-    if (!server2.extensions.includes(ext))
+  const searchDirectory = nativeTypescriptSearchDirectory(targetPath, workingDirectory);
+  for (const server of servers) {
+    if (!server.extensions.includes(ext))
       continue;
-    const binaryPath = resolveServerBinary(server2.command, workingDirectory);
+    const nativeTypescript = nativeTypescriptCommand(server, searchDirectory);
+    if (nativeTypescript !== null) {
+      return {
+        status: "found",
+        server: {
+          id: server.id,
+          command: withHostJsRuntime(server.id, nativeTypescript),
+          extensions: server.extensions,
+          priority: server.priority,
+          ...server.env === undefined ? {} : { env: server.env },
+          ...server.configuredInitialization === undefined ? {} : { initialization: server.configuredInitialization }
+        }
+      };
+    }
+    const binaryPath = resolveServerBinary(server.command, workingDirectory);
     if (binaryPath !== null) {
       const resolvedServer = {
-        id: server2.id,
-        command: usesBuiltinCommand(server2.id, server2.command) ? withHostJsRuntime(server2.id, withResolvedCommand(server2.command, binaryPath)) : withResolvedCommand(server2.command, binaryPath),
-        extensions: server2.extensions,
-        priority: server2.priority
+        id: server.id,
+        command: usesBuiltinCommand(server.id, server.command) ? withHostJsRuntime(server.id, withResolvedCommand(server.command, binaryPath)) : withResolvedCommand(server.command, binaryPath),
+        extensions: server.extensions,
+        priority: server.priority
       };
-      if (server2.env !== undefined) {
+      if (server.env !== undefined) {
         return {
           status: "found",
           server: {
             ...resolvedServer,
-            env: server2.env,
-            ...server2.initialization === undefined ? {} : { initialization: server2.initialization }
+            env: server.env,
+            ...server.initialization === undefined ? {} : { initialization: server.initialization }
           }
         };
       }
@@ -4813,50 +4827,57 @@ function findServerForExtension(ext) {
         status: "found",
         server: {
           ...resolvedServer,
-          ...server2.initialization === undefined ? {} : { initialization: server2.initialization }
+          ...server.initialization === undefined ? {} : { initialization: server.initialization }
         }
       };
     }
   }
-  for (const server2 of servers) {
-    if (server2.extensions.includes(ext)) {
-      const installHint = LSP_INSTALL_HINTS[server2.id] ?? `Install '${server2.command[0]}' and ensure it's in your PATH`;
+  for (const server of servers) {
+    if (server.extensions.includes(ext)) {
+      const installHint = LSP_INSTALL_HINTS[server.id] ?? `Install '${server.command[0]}' and ensure it's in your PATH`;
       return {
         status: "not_installed",
         server: {
-          id: server2.id,
-          command: server2.command,
-          extensions: server2.extensions
+          id: server.id,
+          command: server.command,
+          extensions: server.extensions
         },
         installHint
       };
     }
   }
-  const availableServers = [...new Set(servers.map((s) => s.id))];
+  return notConfiguredLookup(ext, servers);
+}
+function unclaimedExtensionLookup(ext) {
+  const servers = getMergedServers();
+  return servers.some((server) => server.extensions.includes(ext)) ? undefined : notConfiguredLookup(ext, servers);
+}
+function notConfiguredLookup(ext, servers) {
   return {
     status: "not_configured",
     extension: ext,
-    availableServers
+    availableServers: [...new Set(servers.map((s) => s.id))]
   };
 }
 function getAllServers() {
   const servers = getMergedServers();
   const disabled = getDisabledServerIds();
   const workingDirectory = contextCwd();
+  const nativeSearchDirectory = nativeTypescriptSearchDirectory(undefined, workingDirectory);
   const result = [];
   const seen = new Set;
-  for (const server2 of servers) {
-    if (seen.has(server2.id))
+  for (const server of servers) {
+    if (seen.has(server.id))
       continue;
     result.push({
-      id: server2.id,
-      installed: isServerInstalled(server2.command, workingDirectory),
-      extensions: server2.extensions,
+      id: server.id,
+      installed: isServerInstalled(server.command, workingDirectory) || nativeTypescriptCommand(server, nativeSearchDirectory) !== null,
+      extensions: server.extensions,
       disabled: false,
-      source: server2.source,
-      priority: server2.priority
+      source: server.source,
+      priority: server.priority
     });
-    seen.add(server2.id);
+    seen.add(server.id);
   }
   for (const id of disabled) {
     if (seen.has(id))
@@ -4877,7 +4898,7 @@ function getAllServers() {
 // ../lsp-core/src/lsp/client-wrapper.ts
 function isDirectoryPath(filePath) {
   try {
-    return statSync4(filePath).isDirectory();
+    return statSync5(filePath).isDirectory();
   } catch {
     return false;
   }
@@ -4887,7 +4908,7 @@ function findWorkspaceRoot(filePath) {
   const abs = resolveReadablePathInsideContext(filePath);
   let dir = abs;
   if (!isDirectoryPath(dir)) {
-    dir = dirname11(dir);
+    dir = dirname12(dir);
   }
   if (!isPathInside(cwd, abs))
     return findWorkspaceRootOutsideContext(dir);
@@ -4896,7 +4917,7 @@ function findWorkspaceRoot(filePath) {
   while (isPathInside(cwd, dir)) {
     const canonicalDir = existingDirectoryInsideContext(dir, cwd);
     if (canonicalDir !== undefined) {
-      if (existsSync11(join5(dir, GIT_WORKSPACE_MARKER))) {
+      if (existsSync12(join6(dir, GIT_WORKSPACE_MARKER))) {
         return canonicalDir;
       }
       if (nearestPackageRoot === undefined && hasProjectWorkspaceMarker(dir)) {
@@ -4905,16 +4926,16 @@ function findWorkspaceRoot(filePath) {
     }
     if (dir === cwd)
       break;
-    dir = dirname11(dir);
+    dir = dirname12(dir);
   }
   return nearestPackageRoot ?? fallbackRoot;
 }
 function hasProjectWorkspaceMarker(directory) {
-  return PROJECT_WORKSPACE_MARKERS.some((marker) => existsSync11(join5(directory, marker)));
+  return PROJECT_WORKSPACE_MARKERS.some((marker) => existsSync12(join6(directory, marker)));
 }
 function resolveReadablePathInsideContext(filePath) {
   const cwd = contextCwd();
-  const abs = resolve8(cwd, filePath);
+  const abs = resolve9(cwd, filePath);
   if (isPathInside(cwd, abs))
     return abs;
   const rebased = rebaseThroughCanonicalAncestor(abs, cwd);
@@ -4935,12 +4956,12 @@ function rebaseThroughCanonicalAncestor(path, cwd) {
   let current = path;
   const suffix = [];
   while (true) {
-    if (existsSync11(current)) {
-      const canonical = realpathSync6(current);
+    if (existsSync12(current)) {
+      const canonical = realpathSync7(current);
       if (isPathInside(cwd, canonical))
-        return suffix.length === 0 ? canonical : join5(canonical, ...suffix);
+        return suffix.length === 0 ? canonical : join6(canonical, ...suffix);
     }
-    const parent = dirname11(current);
+    const parent = dirname12(current);
     if (parent === current)
       return;
     suffix.unshift(basename3(current));
@@ -4948,10 +4969,10 @@ function rebaseThroughCanonicalAncestor(path, cwd) {
   }
 }
 function existingDirectoryInsideContext(directory, cwd) {
-  if (!existsSync11(directory))
+  if (!existsSync12(directory))
     return;
-  const canonical = realpathSync6(directory);
-  if (!statSync4(canonical).isDirectory())
+  const canonical = realpathSync7(directory);
+  if (!statSync5(canonical).isDirectory())
     return;
   return isPathInside(cwd, canonical) ? canonical : undefined;
 }
@@ -4963,7 +4984,7 @@ function nearestExistingDirectoryInsideContext(directory, cwd) {
       return canonical;
     if (current === cwd)
       return;
-    current = dirname11(current);
+    current = dirname12(current);
   }
   return;
 }
@@ -5004,20 +5025,20 @@ function formatInstallOptions(serverId, installHint) {
   ];
 }
 function formatNotInstalled(result) {
-  const { server: server2, installHint } = result;
-  const extensions = server2.extensions.join(", ");
-  const decision = loadInstallDecision(server2.id)?.decision;
+  const { server, installHint } = result;
+  const extensions = server.extensions.join(", ");
+  const decision = loadInstallDecision(server.id)?.decision;
   const context = lspRequestContext();
   if (decision === "declined") {
-    return `LSP server '${server2.id}' (${extensions}) is NOT INSTALLED; user previously declined installation: proceed without LSP.`;
+    return `LSP server '${server.id}' (${extensions}) is NOT INSTALLED; user previously declined installation: proceed without LSP.`;
   }
   const header = [
-    `LSP server '${server2.id}' for ${extensions} is NOT INSTALLED.`,
+    `LSP server '${server.id}' for ${extensions} is NOT INSTALLED.`,
     "",
-    `Command not found: ${server2.command[0]}`,
+    `Command not found: ${server.command[0]}`,
     ""
   ];
-  const installOptions = formatInstallOptions(server2.id, installHint);
+  const installOptions = formatInstallOptions(server.id, installHint);
   if (decision === "allowed") {
     return [
       ...header,
@@ -5043,7 +5064,7 @@ function formatNotInstalled(result) {
     "ACTION REQUIRED: ASK THE USER whether to install this LSP server.",
     "- If the user agrees: run the install command above, then retry this tool.",
     "- If the user declines, OR has NOT explicitly asked for LSP installation:",
-    `    call lsp_install_decision { server_id: "${server2.id}", decision: "declined" },`,
+    `    call lsp_install_decision { server_id: "${server.id}", decision: "declined" },`,
     `    which writes to ${context.installDecisionsPath},`,
     "    then ignore this message and proceed WITHOUT LSP."
   ].join(`
@@ -5063,38 +5084,166 @@ async function withLspClient(filePath, fn, toolName, options = {}) {
     throw new LspInvalidPathError("Directory paths are not supported by this LSP tool. " + "Use lsp.diagnostics with a directory path for directory diagnostics.");
   }
   const ext = effectiveExtension(absPath);
-  const result = findServerForExtension(ext);
+  const result = findServerForExtension(ext, absPath);
   if (result.status !== "found") {
     throw new LspServerLookupError(formatServerLookupError(result), result);
   }
-  const server2 = result.server;
+  const server = result.server;
   const root = findWorkspaceRoot(absPath);
   const manager = options.manager ?? getLspManager();
   const acquireAndCall = async (allowRetry) => {
-    const client = await manager.getClient(root, server2, options.signal);
+    const client = await manager.getClient(root, server, options.signal);
     try {
       return await fn(client, root, absPath);
     } catch (err) {
       if (allowRetry && READ_ONLY_TOOLS.has(toolName) && isLspDeadConnectionError(err)) {
-        manager.invalidateClient(root, server2.id, client);
+        manager.invalidateClient(root, server, client);
         return acquireAndCall(false);
       }
       if (err instanceof LspRequestTimeoutError) {
-        if (manager.isServerInitializing(root, server2.id)) {
+        if (manager.isServerInitializing(root, server)) {
           throw new LspServerInitializingError(err);
         }
       }
       throw err;
     } finally {
-      manager.releaseClient(root, server2.id);
+      manager.releaseClient(root, server, client);
     }
   };
   return acquireAndCall(true);
 }
 
 // ../lsp-core/src/lsp/directory-diagnostics.ts
-import { existsSync as existsSync12, lstatSync as lstatSync6, readdirSync as readdirSync3 } from "node:fs";
-import { join as join6, resolve as resolve9 } from "node:path";
+import { existsSync as existsSync13, lstatSync as lstatSync6, readdirSync as readdirSync3 } from "node:fs";
+import { join as join7, resolve as resolve10 } from "node:path";
+
+// ../lsp-core/src/lsp/directory-group-scan.ts
+async function scanServedGroups(options) {
+  const { groups, signal } = options;
+  const limit = Math.max(1, options.maxConcurrency);
+  const fileSlots = createSlots(limit);
+  let nextGroup = 0;
+  let startedGroups = 0;
+  let firstError;
+  const runners = Array.from({ length: Math.min(limit, groups.length) }, async () => {
+    for (;; ) {
+      if (signal?.aborted)
+        return;
+      const group = groups[nextGroup];
+      nextGroup += 1;
+      if (group === undefined)
+        return;
+      let client;
+      try {
+        client = await acquireWithinInitTimeout(options, group);
+      } catch (error) {
+        if (signal?.aborted)
+          return;
+        firstError ??= error;
+        options.onGroupUnavailable(group, error instanceof Error ? error.message : String(error));
+        continue;
+      }
+      startedGroups += 1;
+      try {
+        await Promise.all(group.files.map(async (file) => {
+          const release = await fileSlots.acquire();
+          try {
+            if (!signal?.aborted)
+              await options.checkFile(client, file);
+          } finally {
+            release();
+          }
+        }));
+      } finally {
+        options.manager.releaseClient(group.root, group.server, client);
+      }
+    }
+  });
+  await Promise.all(runners);
+  signal?.throwIfAborted();
+  if (startedGroups === 0 && firstError !== undefined)
+    throw firstError;
+}
+async function acquireWithinInitTimeout(options, group) {
+  const { signal } = options;
+  const timers = options.timers ?? realTimerProvider;
+  const controller = new AbortController;
+  const forwardAbort = () => controller.abort(signal?.reason);
+  signal?.addEventListener("abort", forwardAbort, { once: true });
+  if (signal?.aborted)
+    forwardAbort();
+  let timedOut = false;
+  const timer = timers.setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, INIT_TIMEOUT_MS);
+  try {
+    return await options.manager.getClient(group.root, group.server, controller.signal);
+  } catch (error) {
+    if (timedOut && signal?.aborted !== true) {
+      throw new Error(`${group.server.id} did not start within ${INIT_TIMEOUT_MS}ms`);
+    }
+    throw error;
+  } finally {
+    timers.clearTimeout(timer);
+    signal?.removeEventListener("abort", forwardAbort);
+  }
+}
+function createSlots(limit) {
+  let free = limit;
+  const waiting = [];
+  const release = () => {
+    const next = waiting.shift();
+    if (next === undefined)
+      free += 1;
+    else
+      next();
+  };
+  return {
+    acquire() {
+      if (free > 0) {
+        free -= 1;
+        return Promise.resolve(release);
+      }
+      return new Promise((resolve) => waiting.push(() => resolve(release)));
+    }
+  };
+}
+
+// ../lsp-core/src/lsp/directory-server-groups.ts
+import { dirname as dirname13 } from "node:path";
+function groupFilesByClient(files, extension, fixed = {}) {
+  const byDirectory = new Map;
+  const served = new Map;
+  const unserved = new Map;
+  for (const file of files) {
+    const directory = dirname13(file);
+    let resolution = byDirectory.get(directory);
+    if (resolution === undefined) {
+      resolution = resolveDirectory(directory, extension, fixed);
+      byDirectory.set(directory, resolution);
+    }
+    if (resolution.kind === "served") {
+      const group = served.get(resolution.key) ?? { root: resolution.root, server: resolution.server, files: [] };
+      group.files.push(file);
+      served.set(resolution.key, group);
+    } else {
+      const group = unserved.get(resolution.key) ?? { lookup: resolution.lookup, files: [] };
+      group.files.push(file);
+      unserved.set(resolution.key, group);
+    }
+  }
+  return { served: [...served.values()], unserved: [...unserved.values()] };
+}
+function resolveDirectory(directory, extension, fixed) {
+  const lookup = fixed.server === undefined ? findServerForExtension(extension, directory) : { status: "found", server: fixed.server };
+  if (lookup.status !== "found") {
+    const serverId = lookup.status === "not_installed" ? lookup.server.id : "";
+    return { kind: "unserved", key: JSON.stringify([lookup.status, serverId]), lookup };
+  }
+  const root = fixed.workspaceRoot ?? findWorkspaceRoot(directory);
+  return { kind: "served", key: lspClientKey(root, lookup.server), root, server: lookup.server };
+}
 
 // ../lsp-core/src/lsp/formatters.ts
 import { fileURLToPath as fileURLToPath2 } from "node:url";
@@ -5109,10 +5258,10 @@ function uriToPath(uri) {
 }
 function formatLocation(loc) {
   if ("targetUri" in loc) {
-    const uri2 = uriToPath(loc.targetUri);
-    const line2 = loc.targetRange.start.line + 1;
-    const char2 = loc.targetRange.start.character;
-    return `${uri2}:${line2}:${char2}`;
+    const uri = uriToPath(loc.targetUri);
+    const line = loc.targetRange.start.line + 1;
+    const char = loc.targetRange.start.character;
+    return `${uri}:${line}:${char}`;
   }
   const uri = uriToPath(loc.uri);
   const line = loc.range.start.line + 1;
@@ -5224,7 +5373,7 @@ function collectFilesWithExtension(dir, extension, maxFiles) {
     for (const entry of entries) {
       if (files.length >= maxFiles)
         return;
-      const fullPath = join6(currentDir, entry);
+      const fullPath = join7(currentDir, entry);
       let stat;
       try {
         stat = lstatSync6(fullPath);
@@ -5249,15 +5398,10 @@ async function aggregateDiagnosticsForDirectory(directory, extension, severity, 
   if (!extension.startsWith(".")) {
     throw new LspInvalidPathError(`Extension must start with a dot (e.g., ".ts", not "${extension}"). Use ".${extension}" instead.`);
   }
-  const absDir = resolve9(options.workspaceRoot ?? contextCwd(), directory);
-  if (!existsSync12(absDir)) {
+  const absDir = resolve10(options.workspaceRoot ?? contextCwd(), directory);
+  if (!existsSync13(absDir)) {
     throw new LspInvalidPathError(`Directory does not exist: ${absDir}`);
   }
-  const serverResult = options.server === undefined ? findServerForExtension(extension) : { status: "found", server: options.server };
-  if (serverResult.status !== "found") {
-    throw new LspServerLookupError(formatServerLookupError(serverResult));
-  }
-  const server2 = serverResult.server;
   const allFiles = (options.listFiles ?? collectFilesWithExtension)(absDir, extension, maxFiles + 1);
   const wasCapped = allFiles.length > maxFiles;
   const filesToProcess = allFiles.slice(0, maxFiles);
@@ -5271,42 +5415,43 @@ async function aggregateDiagnosticsForDirectory(directory, extension, severity, 
 `);
     return { output, totalDiagnostics: 0, fileFailures: [] };
   }
-  const root = options.workspaceRoot ?? findWorkspaceRoot(absDir);
+  const groups = groupFilesByClient(filesToProcess, extension, {
+    ...options.server === undefined ? {} : { server: options.server },
+    ...options.workspaceRoot === undefined ? {} : { workspaceRoot: options.workspaceRoot }
+  });
+  const firstUnserved = groups.unserved[0];
+  if (groups.served.length === 0 && firstUnserved !== undefined) {
+    throw new LspServerLookupError(formatServerLookupError(firstUnserved.lookup));
+  }
   const manager = options.manager ?? getLspManager();
   const allDiagnostics = [];
   const fileErrors = [];
   const maxConcurrency = Math.max(1, options.maxConcurrency ?? DIRECTORY_DIAGNOSTICS_MAX_CONCURRENCY);
-  options.signal?.throwIfAborted();
-  const client = await manager.getClient(root, server2, options.signal);
-  try {
-    let nextIndex = 0;
-    const workers = Array.from({ length: Math.min(maxConcurrency, filesToProcess.length) }, async () => {
-      for (;; ) {
-        if (options.signal?.aborted)
-          return;
-        const file = filesToProcess[nextIndex];
-        nextIndex += 1;
-        if (file === undefined)
-          return;
-        try {
-          const result = await client.diagnostics(file, options.signal);
-          const filtered = filterDiagnosticsBySeverity(result.items, severity);
-          allDiagnostics.push(...filtered.map((diagnostic) => ({
-            filePath: file,
-            diagnostic
-          })));
-        } catch (e) {
-          fileErrors.push({
-            file,
-            error: e instanceof Error ? e.message : String(e)
-          });
-        }
-      }
-    });
-    await Promise.all(workers);
-  } finally {
-    manager.releaseClient(root, server2.id);
+  for (const group of groups.unserved) {
+    const error = formatServerLookupError(group.lookup).split(`
+`)[0] ?? "No LSP server";
+    fileErrors.push(...group.files.map((file) => ({ file, error })));
   }
+  options.signal?.throwIfAborted();
+  await scanServedGroups({
+    manager,
+    groups: groups.served,
+    maxConcurrency,
+    ...options.signal === undefined ? {} : { signal: options.signal },
+    ...options.timers === undefined ? {} : { timers: options.timers },
+    onGroupUnavailable: (group, error) => {
+      fileErrors.push(...group.files.map((file) => ({ file, error })));
+    },
+    checkFile: async (client, file) => {
+      try {
+        const result = await client.diagnostics(file, options.signal);
+        const filtered = filterDiagnosticsBySeverity(result.items, severity);
+        allDiagnostics.push(...filtered.map((diagnostic) => ({ filePath: file, diagnostic })));
+      } catch (e) {
+        fileErrors.push({ file, error: e instanceof Error ? e.message : String(e) });
+      }
+    }
+  });
   const displayDiagnostics = allDiagnostics.slice(0, DEFAULT_MAX_DIAGNOSTICS);
   const wasDiagCapped = allDiagnostics.length > DEFAULT_MAX_DIAGNOSTICS;
   const lines = [
@@ -5337,7 +5482,7 @@ async function aggregateDiagnosticsForDirectory(directory, extension, severity, 
 
 // ../lsp-core/src/lsp/infer-extension.ts
 import { lstatSync as lstatSync7, readdirSync as readdirSync4 } from "node:fs";
-import { join as join7 } from "node:path";
+import { join as join8 } from "node:path";
 var SKIP_DIRECTORIES2 = new Set(["node_modules", ".git", "dist", "build", ".next", "out"]);
 var MAX_SCAN_ENTRIES = 500;
 function inferExtensionFromDirectory(directory) {
@@ -5355,7 +5500,7 @@ function inferExtensionFromDirectory(directory) {
     for (const entry of entries) {
       if (scanned >= MAX_SCAN_ENTRIES)
         return;
-      const fullPath = join7(dir, entry);
+      const fullPath = join8(dir, entry);
       let stat;
       try {
         stat = lstatSync7(fullPath);
@@ -5474,7 +5619,7 @@ function missingDependencyAvailability(error) {
 }
 
 // ../lsp-core/src/lsp/bun-command-output.ts
-import { resolve as resolve10 } from "node:path";
+import { resolve as resolve11 } from "node:path";
 var TSC_LINE = /^(.+?)\((\d+),(\d+)\): (error|warning|message) (TS\d+): (.*)$/;
 var TSC_SEVERITY = { error: 1, warning: 2, message: 3 };
 function parseBunCheckOutput(stdout, cwd) {
@@ -5485,7 +5630,7 @@ function parseBunCheckOutput(stdout, cwd) {
       const [, path, lineNumber, column, severity, code, message] = match;
       const start = { line: Number(lineNumber) - 1, character: Number(column) - 1 };
       results.push({
-        file: resolve10(cwd, path ?? ""),
+        file: resolve11(cwd, path ?? ""),
         diagnostic: {
           range: { start, end: start },
           severity: TSC_SEVERITY[severity ?? "error"] ?? 1,
@@ -5544,9 +5689,9 @@ function parseBunLintJson(stdout) {
 
 // ../lsp-core/src/lsp/bun-project-checks.ts
 import { spawn as spawn2 } from "node:child_process";
-import { existsSync as existsSync13, mkdtempSync, readFileSync as readFileSync8, rmSync as rmSync2, statSync as statSync5, writeFileSync as writeFileSync3 } from "node:fs";
+import { existsSync as existsSync14, mkdtempSync, readFileSync as readFileSync8, rmSync as rmSync2, statSync as statSync6, writeFileSync as writeFileSync3 } from "node:fs";
 import { homedir as homedir2, tmpdir } from "node:os";
-import { dirname as dirname12, join as join8, resolve as resolve11 } from "node:path";
+import { dirname as dirname14, join as join9, resolve as resolve12 } from "node:path";
 var BUN_LOCKFILES = ["bun.lock", "bun.lockb", "bunfig.toml"];
 var RUNNABLE_EXTENSIONS = [".tsx", ".ts", ".jsx", ".cts", ".cjs", ".js", ".mjs", ".mts"];
 var BIN_SUFFIXES = process.platform === "win32" ? [".exe", ".bunx", ".cmd", ""] : [""];
@@ -5555,18 +5700,18 @@ var UNFORMATTED_PROBE = `const a=1
 `;
 var probeCache = new Map;
 function findBunProjectRoot(start, home = homedir2()) {
-  const stopAt = resolve11(home);
-  let dir = resolve11(start);
+  const stopAt = resolve12(home);
+  let dir = resolve12(start);
   for (;; ) {
     if (dir === stopAt)
       return;
-    if (BUN_LOCKFILES.some((name) => existsSync13(join8(dir, name))))
+    if (BUN_LOCKFILES.some((name) => existsSync14(join9(dir, name))))
       return dir;
-    if (packageManagerIsBun(join8(dir, "package.json")))
+    if (packageManagerIsBun(join9(dir, "package.json")))
       return dir;
-    if (existsSync13(join8(dir, ".git")))
+    if (existsSync14(join9(dir, ".git")))
       return;
-    const parent = dirname12(dir);
+    const parent = dirname14(dir);
     if (parent === dir)
       return;
     dir = parent;
@@ -5578,7 +5723,7 @@ function packageManagerIsBun(packageJsonPath) {
   return typeof packageManager === "string" && packageManager.startsWith("bun@");
 }
 function readJsonObject(path) {
-  if (!existsSync13(path))
+  if (!existsSync14(path))
     return;
   try {
     const parsed = JSON.parse(readFileSync8(path, "utf8"));
@@ -5589,14 +5734,14 @@ function readJsonObject(path) {
 }
 function isFile(path) {
   try {
-    return statSync5(path).isFile();
+    return statSync6(path).isFile();
   } catch {
     return false;
   }
 }
 function isDirectory(path) {
   try {
-    return statSync5(path).isDirectory();
+    return statSync6(path).isDirectory();
   } catch {
     return false;
   }
@@ -5604,35 +5749,35 @@ function isDirectory(path) {
 function projectShadowsBunCommand(command, cwd) {
   const packageJsonDir = nearestPackageJsonDir(cwd);
   if (packageJsonDir !== undefined) {
-    const scripts = readJsonObject(join8(packageJsonDir, "package.json"))?.["scripts"];
+    const scripts = readJsonObject(join9(packageJsonDir, "package.json"))?.["scripts"];
     if (scripts !== null && typeof scripts === "object" && typeof scripts[command] === "string") {
       return true;
     }
   }
   if (command === "check")
     return false;
-  const base = join8(cwd, command);
+  const base = join9(cwd, command);
   if (isFile(base) || RUNNABLE_EXTENSIONS.some((extension) => isFile(`${base}${extension}`)))
     return true;
-  if (isDirectory(base) && (isFile(join8(base, "package.json")) || RUNNABLE_EXTENSIONS.some((extension) => isFile(join8(base, `index${extension}`))))) {
+  if (isDirectory(base) && (isFile(join9(base, "package.json")) || RUNNABLE_EXTENSIONS.some((extension) => isFile(join9(base, `index${extension}`))))) {
     return true;
   }
-  let dir = resolve11(cwd);
+  let dir = resolve12(cwd);
   for (;; ) {
-    if (BIN_SUFFIXES.some((suffix) => existsSync13(join8(dir, "node_modules", ".bin", `${command}${suffix}`))))
+    if (BIN_SUFFIXES.some((suffix) => existsSync14(join9(dir, "node_modules", ".bin", `${command}${suffix}`))))
       return true;
-    const parent = dirname12(dir);
+    const parent = dirname14(dir);
     if (parent === dir)
       return false;
     dir = parent;
   }
 }
 function nearestPackageJsonDir(start) {
-  let dir = resolve11(start);
+  let dir = resolve12(start);
   for (;; ) {
-    if (existsSync13(join8(dir, "package.json")))
+    if (existsSync14(join9(dir, "package.json")))
       return dir;
-    const parent = dirname12(dir);
+    const parent = dirname14(dir);
     if (parent === dir)
       return;
     dir = parent;
@@ -5640,7 +5785,7 @@ function nearestPackageJsonDir(start) {
 }
 function binaryIdentity(bunPath) {
   try {
-    const stats = statSync5(bunPath);
+    const stats = statSync6(bunPath);
     return `${stats.mtimeMs}:${stats.size}`;
   } catch {
     return "missing";
@@ -5651,16 +5796,16 @@ function bunHasCommand(bunPath, command, timeoutMs = PROBE_TIMEOUT_MS) {
   const cached = probeCache.get(key);
   if (cached !== undefined)
     return cached;
-  const probe2 = probeOnce(bunPath, command, timeoutMs).then((answer) => {
+  const probe = probeOnce(bunPath, command, timeoutMs).then((answer) => {
     if (answer === undefined)
       probeCache.delete(key);
     return answer === true;
   });
-  probeCache.set(key, probe2);
-  return probe2;
+  probeCache.set(key, probe);
+  return probe;
 }
 async function probeOnce(bunPath, command, timeoutMs) {
-  const emptyDir = mkdtempSync(join8(tmpdir(), "omo-bun-probe-"));
+  const emptyDir = mkdtempSync(join9(tmpdir(), "omo-bun-probe-"));
   const timeout = AbortSignal.timeout(timeoutMs);
   try {
     const help = await runBunCommand(bunPath, [command, "--help"], emptyDir, timeout);
@@ -5670,7 +5815,7 @@ async function probeOnce(bunPath, command, timeoutMs) {
       return false;
     if (command !== "format")
       return true;
-    const probeFile = join8(emptyDir, "probe.ts");
+    const probeFile = join9(emptyDir, "probe.ts");
     writeFileSync3(probeFile, UNFORMATTED_PROBE);
     const write = await runBunCommand(bunPath, ["format", "--write", "probe.ts"], emptyDir, timeout);
     if (write.exitCode === null)
@@ -5836,8 +5981,8 @@ function clientOptions(signal) {
 }
 
 // ../lsp-core/src/tools/result.ts
-function text(text2, details, isError = false) {
-  return { content: [{ type: "text", text: text2 }], details, isError };
+function text(text, details, isError = false) {
+  return { content: [{ type: "text", text }], details, isError };
 }
 
 // ../lsp-core/src/tools/diagnostics.ts
@@ -5857,7 +6002,7 @@ async function executeLspDiagnostics(params, signal, bunOptions = {}) {
       const extension = inferExtensionFromDirectory(absPath);
       if (!extension) {
         const message = `No supported source files found in directory: ${absPath}`;
-        const details3 = {
+        const details = {
           filePath,
           severity,
           mode: "directory",
@@ -5867,11 +6012,11 @@ async function executeLspDiagnostics(params, signal, bunOptions = {}) {
           error: message,
           errorKind: "no_files"
         };
-        return text(message, details3);
+        return text(message, details);
       }
       const bun = await runBunDirectoryDiagnostics(absPath, extension, severity, signal, bunOptions);
       if (bun !== undefined) {
-        const details3 = {
+        const details = {
           filePath,
           severity,
           mode: "directory",
@@ -5880,24 +6025,24 @@ async function executeLspDiagnostics(params, signal, bunOptions = {}) {
           truncated: bun.diagnostics.length > DEFAULT_MAX_DIAGNOSTICS,
           projectCommands: [...bun.projectCommands]
         };
-        return text(bun.output, details3);
+        return text(bun.output, details);
       }
-      const output2 = await aggregateDiagnosticsForDirectory(absPath, extension, severity, undefined, signal === undefined ? {} : { signal });
-      const details2 = {
+      const output = await aggregateDiagnosticsForDirectory(absPath, extension, severity, undefined, signal === undefined ? {} : { signal });
+      const details = {
         filePath,
         severity,
         mode: "directory",
         diagnostics: [],
-        totalDiagnostics: output2.totalDiagnostics,
+        totalDiagnostics: output.totalDiagnostics,
         truncated: false,
-        fileFailures: [...output2.fileFailures]
+        fileFailures: [...output.fileFailures]
       };
-      return text(output2.output, details2);
+      return text(output.output, details);
     }
     const result = await withLspClient(filePath, async (client, _workspaceRoot, resolvedFilePath) => client.diagnostics(resolvedFilePath, signal), "diagnostics", clientOptions(signal));
     if (result.transientError) {
       const message = result.transientError.message;
-      const details2 = {
+      const details = {
         filePath,
         severity,
         mode: "file",
@@ -5907,7 +6052,7 @@ async function executeLspDiagnostics(params, signal, bunOptions = {}) {
         error: message,
         errorKind: result.transientError.kind
       };
-      return text(message, details2, true);
+      return text(message, details, true);
     }
     const diagnostics = filterDiagnosticsBySeverity(asDiagnosticArray(result), severity);
     const total = diagnostics.length;
@@ -5928,18 +6073,27 @@ async function executeLspDiagnostics(params, signal, bunOptions = {}) {
     };
     return text(output, details);
   } catch (error) {
-    const missingDependency = missingDependencyResult(error, {
-      filePath,
-      severity,
-      mode: "file",
-      diagnostics: [],
-      totalDiagnostics: 0,
-      truncated: false
-    });
+    const missingDependency = missingDependencyResult(error, fileFailureDetails(filePath, severity));
     if (missingDependency)
       return missingDependency;
     throw error;
   }
+}
+function unclaimedFileDiagnostics(params) {
+  const filePath = params["filePath"];
+  if (typeof filePath !== "string" || filePath.length === 0)
+    return;
+  const absPath = resolveReadablePathInsideContext(filePath);
+  if (isDirectoryPath(absPath))
+    return;
+  const lookup = unclaimedExtensionLookup(effectiveExtension(absPath));
+  if (lookup === undefined)
+    return;
+  const error = new LspServerLookupError(formatServerLookupError(lookup), lookup);
+  return missingDependencyResult(error, fileFailureDetails(filePath, severityFilter(params))) ?? undefined;
+}
+function fileFailureDetails(filePath, severity) {
+  return { filePath, severity, mode: "file", diagnostics: [], totalDiagnostics: 0, truncated: false };
 }
 // ../lsp-core/src/lsp/format-document.ts
 import { readFileSync as readFileSync9, renameSync as renameSync3, unlinkSync as unlinkSync4, writeFileSync as writeFileSync4 } from "node:fs";
@@ -6038,7 +6192,7 @@ async function executeLspInstallDecision(params) {
   if (!isInstallDecision(decision)) {
     return text(`Invalid decision '${String(decision)}'. Expected "declined" or "allowed".`, { serverId, errorKind: "invalid_decision" }, true);
   }
-  const serverIds = [...new Set(getMergedServers().map((server2) => server2.id))];
+  const serverIds = [...new Set(getMergedServers().map((server) => server.id))];
   if (!serverIds.includes(serverId)) {
     const preview = serverIds.slice(0, 20).join(", ");
     return text(`Unknown LSP server '${serverId}'. Known servers: ${preview}${serverIds.length > 20 ? "..." : ""}`, { serverId, errorKind: "unknown_server" }, true);
@@ -6178,10 +6332,10 @@ function objectSchema(properties, required = []) {
 async function executeLspStatus() {
   const servers = getAllServers();
   const snapshots = getLspManager().getSnapshot();
-  const installed = servers.filter((server2) => server2.installed && !server2.disabled);
-  const configuredLines = servers.map((server2) => {
-    const state = server2.disabled ? "disabled" : server2.installed ? "installed" : "missing";
-    return `- ${server2.id}: ${state}; source=${server2.source}; extensions=${server2.extensions.join(", ")}`;
+  const installed = servers.filter((server) => server.installed && !server.disabled);
+  const configuredLines = servers.map((server) => {
+    const state = server.disabled ? "disabled" : server.installed ? "installed" : "missing";
+    return `- ${server.id}: ${state}; source=${server.source}; extensions=${server.extensions.join(", ")}`;
   });
   const activeLines = snapshots.map((snapshot) => {
     const state = snapshot.alive ? snapshot.isInitializing ? "initializing" : "alive" : "dead";
@@ -6224,8 +6378,8 @@ async function executeLspSymbols(params, signal) {
           errorKind: "missing_query"
         });
       }
-      const symbols2 = await withLspClient(filePath, async (client) => client.workspaceSymbols(query, signal), "workspaceSymbols", clientOptions(signal));
-      return formatSymbolsResult(filePath, scope, symbols2, limit, query);
+      const symbols = await withLspClient(filePath, async (client) => client.workspaceSymbols(query, signal), "workspaceSymbols", clientOptions(signal));
+      return formatSymbolsResult(filePath, scope, symbols, limit, query);
     }
     const symbols = await withLspClient(filePath, async (client, _workspaceRoot, resolvedFilePath) => client.documentSymbols(resolvedFilePath, signal), "documentSymbols", clientOptions(signal));
     return formatSymbolsResult(filePath, scope, symbols, limit);
@@ -6470,14 +6624,13 @@ function requestedProtocolVersion(params) {
 }
 
 // src/daemon-client.ts
-import { connect } from "node:net";
+import { connect as connect2 } from "node:net";
 import { homedir as homedir4 } from "node:os";
-import { join as join9 } from "node:path";
+import { join as join10 } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 
 // src/daemon-request-error.ts
 class DaemonRequestError extends Error {
-  requestWritten;
   constructor(message, requestWritten) {
     super(message);
     this.name = "DaemonRequestError";
@@ -6500,7 +6653,6 @@ class DaemonRequestCancelledError extends DaemonRequestError {
 }
 
 class DaemonRequestTimedOutError extends DaemonRequestError {
-  timeoutMs;
   constructor(requestWritten, timeoutMs) {
     super("daemon request timed out", requestWritten);
     this.name = "DaemonRequestTimedOutError";
@@ -6517,26 +6669,26 @@ function daemonFailureResult(paths, error) {
   return daemonUnreachableResult(paths, error);
 }
 function daemonCancelledResult(paths) {
-  const text2 = [
+  const text = [
     "LSP daemon request cancelled: the caller aborted this request (for example, the turn was interrupted).",
     "The daemon stays available; no LSP work was applied. Retry when you are ready.",
     `Socket: ${paths.socket}`
   ].join(`
 `);
-  return { content: [{ type: "text", text: text2 }], isError: true };
+  return { content: [{ type: "text", text }], isError: true };
 }
 function daemonTimedOutResult(paths, timeoutMs) {
-  const text2 = [
+  const text = [
     `LSP daemon request timed out after ${timeoutMs}ms: the daemon did not respond in time.`,
     "The daemon stays available but may be busy. Retry when you are ready.",
     `Socket: ${paths.socket}`,
     `Logs: ${paths.log}`
   ].join(`
 `);
-  return { content: [{ type: "text", text: text2 }], isError: true };
+  return { content: [{ type: "text", text }], isError: true };
 }
 function daemonUnreachableResult(paths, error) {
-  const text2 = [
+  const text = [
     `LSP daemon unreachable: ${errorText(error)}.`,
     "The MCP server is a thin proxy and never runs language servers in-process.",
     `Socket: ${paths.socket}`,
@@ -6544,17 +6696,115 @@ function daemonUnreachableResult(paths, error) {
     "The daemon is auto-started on demand and will be retried on the next request."
   ].join(`
 `);
-  return { content: [{ type: "text", text: text2 }], isError: true };
+  return { content: [{ type: "text", text }], isError: true };
 }
 function errorText(error) {
   return error instanceof Error ? error.message : String(error);
 }
 
+// src/daemon-lease.ts
+import { connect } from "node:net";
+
+// src/socket-jsonrpc.ts
+function encodeJsonLine(message) {
+  return `${JSON.stringify(message)}
+`;
+}
+function createLineDecoder(onMessage, onParseError) {
+  let buffer = "";
+  return {
+    push(chunk) {
+      buffer += typeof chunk === "string" ? chunk : chunk.toString("utf8");
+      let index = buffer.indexOf(`
+`);
+      while (index !== -1) {
+        const raw = buffer.slice(0, index).trim();
+        buffer = buffer.slice(index + 1);
+        if (raw.length > 0) {
+          try {
+            onMessage(JSON.parse(raw));
+          } catch (error) {
+            if (error instanceof Error) {
+              onParseError?.(raw, error);
+            } else {
+              throw error;
+            }
+          }
+        }
+        index = buffer.indexOf(`
+`);
+      }
+    }
+  };
+}
+
+// src/daemon-lease.ts
+var LEASE_ATTACH_TIMEOUT_MS = 2000;
+var LEASE_METHOD = "omo/attach";
+var leases = new Map;
+function holdDaemonLease(paths, token) {
+  const held = leases.get(paths.socket);
+  if (held)
+    return held;
+  const release = () => {
+    if (leases.get(paths.socket) === attaching)
+      leases.delete(paths.socket);
+  };
+  const attaching = attachLease(paths, token, release);
+  leases.set(paths.socket, attaching);
+  attaching.catch(release);
+  return attaching;
+}
+function attachLease(paths, token, onClosed) {
+  return new Promise((resolve, reject) => {
+    const socket = connect(paths.socket);
+    let attached = false;
+    const fail = (error) => {
+      clearTimeout(timer);
+      socket.destroy();
+      reject(error);
+    };
+    const timer = setTimeout(() => fail(new DaemonRequestError("daemon lease attach timed out", false)), LEASE_ATTACH_TIMEOUT_MS);
+    timer.unref();
+    const decoder = createLineDecoder((message) => {
+      if (attached)
+        return;
+      if (isAuthErrorResponse(message)) {
+        fail(new DaemonAuthenticationRejectedError);
+        return;
+      }
+      const result = isPlainRecord(message) ? message["result"] : undefined;
+      if (!isPlainRecord(result) || result["attached"] !== true) {
+        fail(new DaemonRequestError("daemon refused the lease", false));
+        return;
+      }
+      attached = true;
+      clearTimeout(timer);
+      socket.unref();
+      resolve();
+    });
+    socket.once("connect", () => {
+      socket.write(encodeJsonLine({ jsonrpc: "2.0", id: 1, method: LEASE_METHOD, params: { _omo: authEnvelope(token) } }));
+    });
+    socket.on("data", (chunk) => decoder.push(chunk));
+    socket.on("error", (error) => {
+      if (!attached)
+        fail(new DaemonRequestError(error.message, false));
+    });
+    socket.once("close", () => {
+      if (attached)
+        onClosed();
+      else
+        fail(new DaemonRequestError("daemon closed the lease before attaching", false));
+    });
+  });
+}
+
 // src/ensure-daemon.ts
 import { spawn as spawn3 } from "node:child_process";
-import { closeSync as closeSync4, existsSync as existsSync14, mkdirSync as mkdirSync4, openSync as openSync4, writeSync as writeSync3 } from "node:fs";
+import { closeSync as closeSync4, existsSync as existsSync15, mkdirSync as mkdirSync4, openSync as openSync4, writeSync as writeSync3 } from "node:fs";
 import { Socket } from "node:net";
-import { dirname as dirname13, isAbsolute as isAbsolute5 } from "node:path";
+import { dirname as dirname15, isAbsolute as isAbsolute5 } from "node:path";
 import { argv0, execPath } from "node:process";
 
 // src/paths.ts
@@ -6565,7 +6815,7 @@ import * as path from "node:path";
 import { fileURLToPath as fileURLToPath3 } from "node:url";
 
 // src/runtime-contract.ts
-import { statSync as statSync6 } from "node:fs";
+import { statSync as statSync7 } from "node:fs";
 import { isAbsolute as isAbsolute4 } from "node:path";
 var OMO_LSP_DAEMON_DIR = "OMO_LSP_DAEMON_DIR";
 var OMO_LSP_DAEMON_CLI = "OMO_LSP_DAEMON_CLI";
@@ -6573,20 +6823,18 @@ var OMO_LSP_DAEMON_VERSION = "OMO_LSP_DAEMON_VERSION";
 var DAEMON_VERSION_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._+-]{0,127}$/;
 
 class InvalidRuntimeOverrideError extends Error {
-  code = "invalid_runtime_override";
-  reason;
   constructor(reason, message) {
     super(message);
+    this.code = "invalid_runtime_override";
     this.name = "InvalidRuntimeOverrideError";
     this.reason = reason;
   }
 }
 
 class InvalidDaemonVersionError extends Error {
-  code = "invalid_daemon_version";
-  version;
   constructor(version) {
     super("LSP daemon version must match [A-Za-z0-9][A-Za-z0-9._+-]{0,127}");
+    this.code = "invalid_daemon_version";
     this.name = "InvalidDaemonVersionError";
     this.version = version;
   }
@@ -6615,7 +6863,7 @@ function resolveDaemonRuntime(env, defaults) {
   }
   let cliStats;
   try {
-    cliStats = statSync6(cliOverride);
+    cliStats = statSync7(cliOverride);
   } catch (error) {
     if (!(error instanceof Error))
       throw error;
@@ -6632,10 +6880,9 @@ var requireFromHere = createRequire(import.meta.url);
 var MAX_SOCKET_PATH_LENGTH = 100;
 
 class InvalidDaemonDirectoryError extends Error {
-  code = "invalid_daemon_directory";
-  directory;
   constructor(directory) {
     super(`${OMO_LSP_DAEMON_DIR} must be an absolute path`);
+    this.code = "invalid_daemon_directory";
     this.name = "InvalidDaemonDirectoryError";
     this.directory = directory;
   }
@@ -6716,39 +6963,6 @@ function shortDigest(value) {
   return createHash2("sha256").update(value).digest("hex").slice(0, 16);
 }
 
-// src/socket-jsonrpc.ts
-function encodeJsonLine(message) {
-  return `${JSON.stringify(message)}
-`;
-}
-function createLineDecoder(onMessage, onParseError) {
-  let buffer = "";
-  return {
-    push(chunk) {
-      buffer += typeof chunk === "string" ? chunk : chunk.toString("utf8");
-      let index = buffer.indexOf(`
-`);
-      while (index !== -1) {
-        const raw = buffer.slice(0, index).trim();
-        buffer = buffer.slice(index + 1);
-        if (raw.length > 0) {
-          try {
-            onMessage(JSON.parse(raw));
-          } catch (error) {
-            if (error instanceof Error) {
-              onParseError?.(raw, error);
-            } else {
-              throw error;
-            }
-          }
-        }
-        index = buffer.indexOf(`
-`);
-      }
-    }
-  };
-}
-
 // src/ensure-daemon.ts
 var PROBE_TIMEOUT_MS2 = 2000;
 var DEFAULT_READY_TIMEOUT_MS = 5000;
@@ -6802,7 +7016,7 @@ async function probeDaemon(paths, timeoutMs = PROBE_TIMEOUT_MS2, signal) {
   return await pingDaemon(paths, token, timeoutMs, signal) !== null;
 }
 function pingDaemon(paths, token, timeoutMs = PROBE_TIMEOUT_MS2, signal) {
-  return new Promise((resolve12) => {
+  return new Promise((resolve) => {
     const socket = new Socket;
     let settled = false;
     let timer;
@@ -6814,7 +7028,7 @@ function pingDaemon(paths, token, timeoutMs = PROBE_TIMEOUT_MS2, signal) {
         clearTimeout(timer);
       signal?.removeEventListener("abort", onAbort);
       socket.destroy();
-      resolve12(value);
+      resolve(value);
     };
     const onAbort = () => finish(null);
     const decoder = createLineDecoder((message) => {
@@ -6838,7 +7052,7 @@ function pingDaemon(paths, token, timeoutMs = PROBE_TIMEOUT_MS2, signal) {
   });
 }
 function spawnDaemonProcess(paths, deps = {}) {
-  mkdirSync4(dirname13(paths.log), { recursive: true });
+  mkdirSync4(dirname15(paths.log), { recursive: true });
   const logFd = openSync4(paths.log, "a");
   try {
     const spawnDaemonChild = deps.spawn ?? spawn3;
@@ -6861,7 +7075,7 @@ function spawnDaemonProcess(paths, deps = {}) {
     throw error;
   }
 }
-function resolveDaemonNodeExecutable(cachedExecPath = execPath, originalArgv0 = argv0, pathExists = existsSync14) {
+function resolveDaemonNodeExecutable(cachedExecPath = execPath, originalArgv0 = argv0, pathExists = existsSync15) {
   if (pathExists(cachedExecPath))
     return cachedExecPath;
   if (isAbsolute5(originalArgv0) && pathExists(originalArgv0))
@@ -6877,7 +7091,7 @@ function defaultEnsureDaemonDeps() {
   };
 }
 function sleepWithSignal(ms, signal) {
-  return new Promise((resolve12) => {
+  return new Promise((resolve) => {
     let settled = false;
     const finish = () => {
       if (settled)
@@ -6885,7 +7099,7 @@ function sleepWithSignal(ms, signal) {
       settled = true;
       clearTimeout(timer);
       signal?.removeEventListener("abort", finish);
-      resolve12();
+      resolve();
     };
     const timer = setTimeout(finish, ms);
     if (signal?.aborted) {
@@ -6900,7 +7114,7 @@ function awaitWithSignal2(promise, signal) {
     return promise;
   if (signal.aborted)
     return Promise.reject(abortError3(signal));
-  return new Promise((resolve12, reject) => {
+  return new Promise((resolve, reject) => {
     let settled = false;
     const finish = (run) => {
       if (settled)
@@ -6911,7 +7125,7 @@ function awaitWithSignal2(promise, signal) {
     };
     const onAbort = () => finish(() => reject(abortError3(signal)));
     signal.addEventListener("abort", onAbort, { once: true });
-    promise.then((value) => finish(() => resolve12(value)), (error) => finish(() => reject(error)));
+    promise.then((value) => finish(() => resolve(value)), (error) => finish(() => reject(error)));
   });
 }
 function throwIfAborted(signal) {
@@ -6940,18 +7154,18 @@ function parsePingResponse(message) {
     return null;
   if (!endpoint || typeof endpoint !== "object" || Array.isArray(endpoint))
     return null;
-  const path2 = Reflect.get(endpoint, "path");
+  const path = Reflect.get(endpoint, "path");
   const kind = Reflect.get(endpoint, "kind");
-  if (typeof path2 !== "string")
+  if (typeof path !== "string")
     return null;
   if (kind === "windows")
-    return { pid, nonce, startedAt, endpoint: { kind, path: path2 } };
+    return { pid, nonce, startedAt, endpoint: { kind, path } };
   if (kind === "missing")
-    return { pid, nonce, startedAt, endpoint: { kind, path: path2 } };
+    return { pid, nonce, startedAt, endpoint: { kind, path } };
   const dev = Reflect.get(endpoint, "dev");
   const ino = Reflect.get(endpoint, "ino");
   if (kind === "unix" && typeof dev === "number" && typeof ino === "number") {
-    return { pid, nonce, startedAt, endpoint: { kind, path: path2, dev, ino } };
+    return { pid, nonce, startedAt, endpoint: { kind, path, dev, ino } };
   }
   return null;
 }
@@ -6960,7 +7174,10 @@ function parsePingResponse(message) {
 var CONTEXT_KEY = "_context";
 
 class InvalidDaemonRequestError extends Error {
-  name = "InvalidDaemonRequestError";
+  constructor() {
+    super(...arguments);
+    this.name = "InvalidDaemonRequestError";
+  }
 }
 function extractRequestContext(raw) {
   if (!isPlainRecord(raw) || raw["method"] !== "tools/call")
@@ -6989,6 +7206,15 @@ function handleDaemonMessage(raw, state) {
       jsonrpc: "2.0",
       id: authenticated.id,
       result: { protocolVersion: OMO_DAEMON_PROTOCOL_VERSION, ...state.owner }
+    });
+  }
+  if (authenticated.method === LEASE_METHOD) {
+    if (state.attachLease?.() === true)
+      return Promise.resolve({ jsonrpc: "2.0", id: authenticated.id, result: { attached: true } });
+    return Promise.resolve({
+      jsonrpc: "2.0",
+      id: authenticated.id,
+      error: { code: -32603, message: "daemon is shutting down", data: { code: "daemon_shutting_down" } }
     });
   }
   if (authenticated.method === "$/cancelRequest") {
@@ -7046,11 +7272,16 @@ var STARTUP_BACKOFF_MS = [0, 100, 300];
 var nextProxyRequestId = 1;
 async function callToolViaDaemon(name, args, options) {
   const context = requireContext(options.context);
+  if (name === "diagnostics") {
+    const unclaimed = runWithRequestContext(context, () => unclaimedFileDiagnostics(args));
+    if (unclaimed !== undefined)
+      return unclaimed;
+  }
   const paths = options.paths ?? daemonPaths();
-  const ensure = options.ensure ?? ((ensurePaths, signal) => ensureDaemonRunning(ensurePaths, undefined, signal === undefined ? {} : { signal }));
+  const ensure = options.ensure ?? ensureLeasedDaemon;
   const timeoutMs = options.requestTimeoutMs ?? DEFAULT_REQUEST_TIMEOUT_MS;
   const requestArgs = withContext(args, context);
-  const probe2 = options.probe ?? ((probePaths, signal) => probeDaemon(probePaths, undefined, signal));
+  const probe = options.probe ?? ((probePaths, signal) => probeDaemon(probePaths, undefined, signal));
   const sleep = options.sleep ?? ((ms, signal) => delay(ms, undefined, { signal }));
   let lastError;
   let authRefreshUsed = false;
@@ -7062,7 +7293,7 @@ async function callToolViaDaemon(name, args, options) {
         throw new DaemonRequestCancelledError(false);
       if (attempt === 0) {
         await ensureDaemonAvailable(paths, ensure, options.signal);
-      } else if (!await probe2(paths, options.signal)) {
+      } else if (!await probe(paths, options.signal)) {
         throw new DaemonUnreachableError(paths.socket);
       }
       const token = readAuthToken(paths);
@@ -7099,9 +7330,9 @@ function currentRequestContext(env = process.env) {
   const home = env["HOME"] ?? homedir4();
   return parseLspRequestContext({
     cwd,
-    projectConfigPaths: [join9(cwd, ".codex", "lsp-client.json")],
-    userConfigPath: join9(home, ".codex", "lsp-client.json"),
-    installDecisionsPath: join9(home, ".codex", "lsp-install-decisions.json"),
+    projectConfigPaths: [join10(cwd, ".codex", "lsp-client.json")],
+    userConfigPath: join10(home, ".codex", "lsp-client.json"),
+    installDecisionsPath: join10(home, ".codex", "lsp-install-decisions.json"),
     capabilities: { installDecisionTool: true }
   });
 }
@@ -7113,10 +7344,25 @@ function requireContext(context) {
 function withContext(args, context) {
   return { ...args, [CONTEXT_KEY]: context };
 }
+async function ensureLeasedDaemon(paths, signal) {
+  for (let attempt = 0;; attempt += 1) {
+    await ensureDaemonRunning(paths, undefined, signal === undefined ? {} : { signal });
+    const token = readAuthToken(paths);
+    if (!token)
+      throw new DaemonRequestError("daemon auth token missing", false);
+    try {
+      await holdDaemonLease(paths, token);
+      return;
+    } catch (error) {
+      if (attempt > 0 || signal?.aborted || error instanceof DaemonAuthenticationRejectedError)
+        throw error;
+    }
+  }
+}
 function ensureDaemonAvailable(paths, ensure, signal) {
   if (!signal)
     return ensure(paths);
-  return new Promise((resolve12, reject) => {
+  return new Promise((resolve, reject) => {
     let settled = false;
     const finish = (run) => {
       if (settled)
@@ -7131,12 +7377,12 @@ function ensureDaemonAvailable(paths, ensure, signal) {
       return;
     }
     signal.addEventListener("abort", onAbort, { once: true });
-    Promise.resolve().then(() => ensure(paths, signal)).then(() => finish(() => resolve12()), (error) => finish(() => reject(signal.aborted ? new DaemonRequestCancelledError(false) : error)));
+    Promise.resolve().then(() => ensure(paths, signal)).then(() => finish(() => resolve()), (error) => finish(() => reject(signal.aborted ? new DaemonRequestCancelledError(false) : error)));
   });
 }
 function sendToolCall(paths, token, name, args, options) {
-  return new Promise((resolve12, reject) => {
-    const socket = connect(paths.socket);
+  return new Promise((resolve, reject) => {
+    const socket = connect2(paths.socket);
     const requestId = allocateProxyRequestId();
     let settled = false;
     let requestWritten = false;
@@ -7188,7 +7434,7 @@ function sendToolCall(paths, token, name, args, options) {
       }
       const result = toToolResult(message, requestId);
       if (result)
-        finish(() => resolve12(result));
+        finish(() => resolve(result));
       else
         finish(() => reject(new DaemonRequestError("invalid daemon response", requestWritten)));
     });
@@ -7356,18 +7602,18 @@ function canonicalizePathList(value) {
   return value.split(delimiter4).map((entry) => canonicalizePath(entry) ?? entry).join(delimiter4);
 }
 function canonicalizePath(value) {
-  if (value === undefined || !isAbsolute6(value) || !existsSync15(value))
+  if (value === undefined || !isAbsolute6(value) || !existsSync16(value))
     return value;
-  return realpathSync7(value);
+  return realpathSync8(value);
 }
-function projectRootFromOpenCodeConfigPath(path2) {
-  if (basename4(path2) !== "lsp.json" && basename4(path2) !== "lsp-client.json")
+function projectRootFromOpenCodeConfigPath(path) {
+  if (basename4(path) !== "lsp.json" && basename4(path) !== "lsp-client.json")
     return;
-  const configDir = dirname14(path2);
+  const configDir = dirname16(path);
   const configDirName = basename4(configDir);
   if (configDirName !== ".opencode" && configDirName !== ".omo")
     return;
-  return dirname14(configDir);
+  return dirname16(configDir);
 }
 
 // src/daemon-server.ts
@@ -7377,7 +7623,7 @@ import { createServer as createServer2 } from "node:net";
 // src/version-reap.ts
 import { execFile } from "node:child_process";
 import { readdir, readFile, rm } from "node:fs/promises";
-import { basename as basename5, dirname as dirname15, join as join10 } from "node:path";
+import { basename as basename5, dirname as dirname17, join as join11 } from "node:path";
 var TERM_GRACE_MS = 5000;
 var KILL_GRACE_MS = 1000;
 var VERSION_ENTRY_PATTERN = /^v([A-Za-z0-9][A-Za-z0-9._+-]{0,127})$/;
@@ -7398,13 +7644,13 @@ async function attestDaemonCliProcess(pid, platform, deps = {}) {
   return isNodeCliDaemonCommand(command.trim());
 }
 async function reapStaleDaemonVersions(ownPaths, deps = {}) {
-  const baseDir = dirname15(ownPaths.dir);
+  const baseDir = dirname17(ownPaths.dir);
   const platform = deps.platform ?? process.platform;
   const isAlive = deps.isAlive ?? isProcessAlive;
   const attest = deps.attest ?? ((pid) => attestDaemonCliProcess(pid, platform));
   const sendSignal = deps.sendSignal ?? defaultSendSignal;
   const waitForExit = deps.waitForExit ?? defaultWaitForExit;
-  const removeDir = deps.removeDir ?? ((path2) => rm(path2, { recursive: true, force: true }));
+  const removeDir = deps.removeDir ?? ((path) => rm(path, { recursive: true, force: true }));
   const readOwner = deps.readOwner ?? readDaemonOwner;
   const log = deps.log ?? defaultLog;
   const termGraceMs = deps.termGraceMs ?? TERM_GRACE_MS;
@@ -7417,7 +7663,7 @@ async function reapStaleDaemonVersions(ownPaths, deps = {}) {
     const version = parseVersionEntry(entry.name);
     if (version === null || !entry.isDirectory())
       continue;
-    const versionDir = join10(baseDir, entry.name);
+    const versionDir = join11(baseDir, entry.name);
     const siblingPaths = daemonPaths({ [OMO_LSP_DAEMON_DIR]: baseDir }, { cliPath: ownPaths.cliPath, version });
     results.push(await reapOneVersion({
       version,
@@ -7441,7 +7687,7 @@ async function reapOneVersion(context) {
   const { version, versionDir } = context;
   const owner = context.readOwner(context.siblingPaths);
   if (!owner) {
-    const lockPid = readLockPid(join10(versionDir, "daemon.lock"));
+    const lockPid = readLockPid(join11(versionDir, "daemon.lock"));
     if (lockPid !== null && context.isAlive(lockPid)) {
       context.log(`reap: sparing v${version}: owner metadata missing but daemon.lock is held by live pid ${lockPid}`);
       return { version, status: "spared", reason: `owner metadata missing but lock held by live pid ${lockPid}` };
@@ -7515,17 +7761,17 @@ function isNodeCliDaemonArgv(argv) {
 function isNodeCliDaemonCommand(command) {
   return /\bnode(?:\.exe)?\b/i.test(command) && /\bcli\.js\b/.test(command) && /\bdaemon\b/.test(command);
 }
-function defaultReadProcFile(path2) {
-  return readFile(path2);
+function defaultReadProcFile(path) {
+  return readFile(path);
 }
 function defaultExecuteForStdout(file, args) {
-  return new Promise((resolve12) => {
+  return new Promise((resolve) => {
     execFile(file, [...args], { encoding: "utf8", maxBuffer: 1024 * 1024, timeout: 1000, windowsHide: true }, (error, stdout) => {
       if (error !== null) {
-        resolve12(null);
+        resolve(null);
         return;
       }
-      resolve12(stdout);
+      resolve(stdout);
     });
   });
 }
@@ -7544,7 +7790,7 @@ async function defaultWaitForExit(pid, timeoutMs) {
       return true;
     if (Date.now() >= deadline)
       return false;
-    await new Promise((resolve12) => setTimeout(resolve12, 100));
+    await new Promise((resolve) => setTimeout(resolve, 100));
   }
 }
 function defaultLog(message) {
@@ -7560,18 +7806,27 @@ async function startDaemonServer(paths, options = {}) {
   const idleCheckIntervalMs = options.idleCheckIntervalMs ?? DEFAULT_IDLE_CHECK_INTERVAL_MS;
   const lease = await acquireStartupLease(paths, (token) => pingDaemon(paths, token));
   const connections = new Set;
+  const leases = new Set;
+  let everLeased = false;
+  let closed = false;
   let lastActiveAt = Date.now();
   const touch = () => {
     lastActiveAt = Date.now();
   };
   let routeOwner = lease.owner;
-  const server2 = createServer2((socket) => {
+  const server = createServer2((socket) => {
     connections.add(socket);
     const activeRequests = new Map;
     touch();
     const decoder = createLineDecoder((message) => {
       touch();
-      respond(socket, message, lease.token, routeOwner, activeRequests);
+      respond(socket, message, lease.token, routeOwner, activeRequests, () => {
+        if (closed)
+          return false;
+        leases.add(socket);
+        everLeased = true;
+        return true;
+      });
     });
     socket.on("data", (chunk) => decoder.push(chunk));
     socket.on("error", () => socket.destroy());
@@ -7581,12 +7836,14 @@ async function startDaemonServer(paths, options = {}) {
       activeRequests.clear();
       connections.delete(socket);
       touch();
+      if (leases.delete(socket) && leases.size === 0)
+        endWithLastLease();
     });
   });
-  server2.on("error", (error) => logServerError(error));
+  server.on("error", (error) => logServerError(error));
   let owner;
   try {
-    await listen(server2, paths.socket);
+    await listen(server, paths.socket);
     if (process.platform !== "win32")
       chmodSync2(paths.socket, 384);
     owner = { ...lease.owner, endpoint: endpointIdentity(paths.socket) };
@@ -7599,7 +7856,6 @@ async function startDaemonServer(paths, options = {}) {
   }
   lease.lock.release();
   reapStaleDaemonVersions(paths).catch((error) => logServerError(error));
-  let closed = false;
   const close = async () => {
     if (closed)
       return;
@@ -7608,7 +7864,7 @@ async function startDaemonServer(paths, options = {}) {
     for (const socket of connections)
       socket.destroy();
     connections.clear();
-    await closeServer(server2);
+    await closeServer(server);
     removeDaemonMetadataForOwner(paths, owner);
     await disposeDefaultLspManager();
   };
@@ -7628,12 +7884,21 @@ async function startDaemonServer(paths, options = {}) {
     close().then(() => process.exit(0));
   }, idleCheckIntervalMs);
   idleTimer.unref();
+  function endWithLastLease() {
+    if (closed || !everLeased)
+      return;
+    if (options.onLastLeaseReleased) {
+      options.onLastLeaseReleased();
+      return;
+    }
+    close().then(() => process.exit(0));
+  }
   installSignalHandlers(close);
-  return { server: server2, close };
+  return { server, close };
 }
-async function respond(socket, message, token, owner, activeRequests) {
+async function respond(socket, message, token, owner, activeRequests, attachLease) {
   try {
-    const response = await handleDaemonMessage(message, { token, owner, activeRequests });
+    const response = await handleDaemonMessage(message, { token, owner, activeRequests, attachLease });
     if (response && socket.writable)
       socket.write(encodeJsonLine(response));
   } catch (error) {
@@ -7650,18 +7915,18 @@ async function assertSelfProbe(paths, token, owner) {
   if (!ping || ping.nonce !== owner.nonce)
     throw new DaemonStartupDeferredError("self_probe_failed");
 }
-function listen(server2, socketPath) {
-  return new Promise((resolve12, reject) => {
+function listen(server, socketPath) {
+  return new Promise((resolve, reject) => {
     const onError = (error) => reject(error);
-    server2.once("error", onError);
-    server2.listen(socketPath, () => {
-      server2.removeListener("error", onError);
-      resolve12();
+    server.once("error", onError);
+    server.listen(socketPath, () => {
+      server.removeListener("error", onError);
+      resolve();
     });
   });
 }
-function closeServer(server2) {
-  return new Promise((resolve12) => server2.close(() => resolve12()));
+function closeServer(server) {
+  return new Promise((resolve) => server.close(() => resolve()));
 }
 function installSignalHandlers(close) {
   const handler = () => {
