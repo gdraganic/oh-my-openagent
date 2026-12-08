@@ -10,6 +10,26 @@ Releases of [gdraganic/oh-my-openagent](https://github.com/gdraganic/oh-my-opena
 
 To release: add a `## [<version>] - YYYY-MM-DD` section here on `main` (with the `Fork-Patch: v2-support` trailer), then run the **Fork release** workflow with that version.
 
+## [5.1.101-fork.1] - 2026-12-08
+
+Rebased on upstream `dev` of 2026-12-08 (6,467 commits since fork.1): upstream releases 5.1.82 to 5.1.101, mostly OmO Native (sign-in, SDK, remote, memory). Relevant to the OpenCode edition:
+
+- Aborting a turn (Esc) no longer makes goal continuation fire a second later.
+- A delegated task whose first model is refused (context window too small, model not resolvable) starts on the next model in its chain.
+- A delegated task whose model returns empty output is reported as a failure, not a success.
+- The `git-master` skill is now `git`; the old name keeps working.
+- One setting turns telemetry off everywhere: `"telemetry": { "enabled": false }` at the top level of `~/.omo/omo.jsonc`.
+- Model chains resolve "latest family" steps to the newest generally available model the provider lists.
+- Default models are unchanged.
+
+### Fork changes
+
+- The fork's goal loop (usage, token budget, turn cap, OpenChamber Pause/Resume) is merged with upstream's new idle guards: usage and the budget are settled on every idle, only the continuation prompt waits on the guards, and an explicit Resume clears the abort its Pause caused.
+- `@opencode/plugin` stays a runtime dependency (upstream lists it as a dev dependency); the lockfile records it.
+- Builds now need Bun 1.4.4, as upstream does.
+
+Verified on OpenCode 2.4.4, including a first start with an empty model cache.
+
 ## [5.1.81-fork.1] - 2026-11-23
 
 Rebased on upstream `dev` of 2026-11-23 (814 commits since fork.1), which contains upstream release 5.1.81 (5.1.80 was not published separately). Relevant to the OpenCode edition:
