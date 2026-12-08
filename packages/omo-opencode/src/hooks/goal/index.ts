@@ -140,13 +140,6 @@ export function createGoalHook(ctx: PluginInput, options: GoalHookOptions): Goal
     }
     inFlightContinuations.add(sessionID)
     try {
-      // An explicit Resume follows the abort its Pause caused; that abort must not hold it back.
-      if (resumed) abortDetectedAt.delete(sessionID)
-      const skip = await resolveIdleContinuationSkip(sessionID)
-      if (skip !== undefined) {
-        log(`[${HOOK_NAME}] Skipped idle continuation`, { sessionID, ...skip })
-        return
-      }
       const messages = await readMessages(sessionID)
       if (messages) controller.recordUsage(sessionID, goalUsageFromMessages(messages, initial.createdAt))
       const goal = controller.getGoal(sessionID)
@@ -157,6 +150,15 @@ export function createGoalHook(ctx: PluginInput, options: GoalHookOptions): Goal
       }
       if (goal.turnsUsed >= maxTurns) {
         controller.settle(sessionID, "blocked")
+        return
+      }
+      // Usage and the budget are settled on every idle; only the continuation
+      // itself waits on the skip predicates. An explicit Resume follows the
+      // abort its Pause caused, and that abort must not hold it back.
+      if (resumed) abortDetectedAt.delete(sessionID)
+      const skip = await resolveIdleContinuationSkip(sessionID)
+      if (skip !== undefined) {
+        log(`[${HOOK_NAME}] Skipped idle continuation`, { sessionID, ...skip })
         return
       }
       const promptText = resumed ? buildResumePrompt(goal) : buildContinuationPrompt(goal)
