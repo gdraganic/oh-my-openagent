@@ -350,7 +350,7 @@ describe("external browser provider", () => {
         expect(names).not.toContain(name)
         expect(available).not.toContain(name)
       }
-      expect(names).toContain("git-master")
+      expect(names).toContain("git")
       expect(skillContext.browserProvider).toBe("external")
     } finally {
       rmSync(directory, { recursive: true, force: true })
