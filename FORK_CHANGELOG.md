@@ -10,6 +10,18 @@ Releases of [gdraganic/oh-my-openagent](https://github.com/gdraganic/oh-my-opena
 
 To release: add a `## [<version>] - YYYY-MM-DD` section here on `main` (with the `Fork-Patch: v2-support` trailer), then run the **Fork release** workflow with that version.
 
+## [5.1.110-fork.1] - 2026-12-13
+
+Rebased on upstream `dev` of 2026-12-13 (1,615 commits since fork.1), which contains upstream 5.1.110 (npm `beta`; npm `latest` is 5.1.108). Relevant to the OpenCode edition:
+
+- **`deep-low` and `deep-high` are one `deep` category**, running `gpt-6.3-astra` (medium) with no fallback. A startup migration (`2026-12-category-deep-merge`) folds old `deep-low`/`deep-high` entries in a user config into `deep`; a config without them is left alone.
+- **GPT-6.3 Astra is the latest Astra:** `ultrabrain` (max, no fallback) and Momus (xhigh) run `gpt-6.3-astra`. Momus no longer falls back to `gpt-6-astra`; its next step is `anthropic/claude-opus-5-5`.
+- `multimodal-looker` falls back to `gpt-6-luna` instead of the retired `gpt-5-nano`.
+- Strict language servers (C#/Razor) no longer exit on startup.
+- Other defaults are unchanged.
+
+Fork change: the `OMO_CONFIG_DIR` patch returns upstream's new migration result fields. Upstream workflows added since fork.1 are dropped, as usual. Verified on OpenCode 2.4.4.
+
 ## [5.1.101-fork.1] - 2026-12-08
 
 Rebased on upstream `dev` of 2026-12-08 (6,467 commits since fork.1): upstream releases 5.1.82 to 5.1.101, mostly OmO Native (sign-in, SDK, remote, memory). Relevant to the OpenCode edition:
