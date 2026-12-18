@@ -10,6 +10,26 @@ Releases of [gdraganic/oh-my-openagent](https://github.com/gdraganic/oh-my-opena
 
 To release: add a `## [<version>] - YYYY-MM-DD` section here on `main` (with the `Fork-Patch: v2-support` trailer), then run the **Fork release** workflow with that version.
 
+## [5.1.155-fork.1] - 2026-12-19
+
+Rebased on upstream `dev` of 2026-12-19 (2,567 commits since fork.1): upstream releases 5.1.111 to 5.1.155. Relevant to the OpenCode edition:
+
+- **`visual-engineering` starts on Claude Fable 5.2.** Gemini Argon is no longer the first choice, so hosts with Google connected now use Fable there too.
+- **`task.allowedProviders`**: a new fail-closed allowlist of providers that delegated tasks may use, enforced at dispatch, in fallbacks and in continuations.
+- Configured variants are validated against the live model list.
+- Compaction keeps auto-continue when the todo read fails without throwing.
+- A resumed background task is no longer finished by its earlier run's answer; background tasks return the latest continuation result.
+- README injection is deduplicated across parallel reads; path rules are injected after `apply_patch` too.
+- `OMO_HOME` / `--omo-home` relocate everything omo keeps under `~/.omo`.
+- `@opencode/plugin` moves to 2.5.1 (kept as a runtime dependency).
+- Other defaults are unchanged.
+
+### Fixes
+
+- On a fresh host, the first session's `deep` and `ultrabrain` tasks could still be refused: the server's first model-list answer can arrive before its catalog has loaded, so the one background refresh missed `gpt-6.3-astra`. The cache is now rebuilt each time the server's model count grows.
+
+Verified on OpenCode 2.5.1.
+
 ## [5.1.110-fork.1] - 2026-12-13
 
 Rebased on upstream `dev` of 2026-12-13 (1,615 commits since fork.1), which contains upstream 5.1.110 (npm `beta`; npm `latest` is 5.1.108). Relevant to the OpenCode edition:
