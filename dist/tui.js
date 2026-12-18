@@ -2185,10 +2185,16 @@ var init_jsonc_parser = __esm(() => {
 
 // packages/utils/src/home-directory.ts
 import { homedir } from "os";
+import * as nodePath from "path";
 function userHomeDir(env = process.env, platform = process.platform) {
   const fromEnv = platform === "win32" ? env["USERPROFILE"] : env["HOME"];
   return fromEnv ? fromEnv : homedir();
 }
+function omoHomeDir(env = process.env, home = userHomeDir(env), paths = nodePath) {
+  const configured = env[OMO_HOME_ENV]?.trim();
+  return configured ? paths.resolve(configured) : paths.join(home, ".omo");
+}
+var OMO_HOME_ENV = "OMO_HOME";
 var init_home_directory = () => {};
 
 // packages/utils/src/xdg-data-dir.ts
@@ -3609,7 +3615,6 @@ var init_category_model_requirements = __esm(() => {
   CATEGORY_MODEL_REQUIREMENTS = {
     "visual-engineering": {
       fallbackChain: [
-        { providers: ["google", "google-vertex", "opencode"], model: LATEST_MODEL_BY_FAMILY.geminiPro, variant: "low" },
         {
           providers: ["anthropic", "anthropic-api", "github-copilot", "opencode"],
           model: LATEST_MODEL_BY_FAMILY.claudeFable,
@@ -5247,7 +5252,26 @@ var init_claude_config_dir = () => {};
 var init_jsonc_parser2 = () => {};
 
 // packages/omo-opencode/src/shared/agent-display-names.ts
-var AGENT_DISPLAY_NAMES, REVERSE_DISPLAY_NAMES;
+function stripInvisibleAgentCharacters(agentName) {
+  return agentName.replace(INVISIBLE_AGENT_CHARACTERS_REGEX, "");
+}
+function getAgentDisplayName(configKey, overrides) {
+  if (overrides) {
+    const override = overrides[configKey] ?? Object.entries(overrides).find(([k]) => k.toLowerCase() === configKey.toLowerCase())?.[1];
+    if (override?.displayName)
+      return override.displayName;
+  }
+  const exactMatch = AGENT_DISPLAY_NAMES[configKey];
+  if (exactMatch !== undefined)
+    return exactMatch;
+  const lowerKey = configKey.toLowerCase();
+  for (const [k, v] of Object.entries(AGENT_DISPLAY_NAMES)) {
+    if (k.toLowerCase() === lowerKey)
+      return v;
+  }
+  return configKey;
+}
+var AGENT_DISPLAY_NAMES, INVISIBLE_AGENT_CHARACTERS_REGEX, REVERSE_DISPLAY_NAMES;
 var init_agent_display_names = __esm(() => {
   AGENT_DISPLAY_NAMES = {
     sisyphus: "Sisyphus - ultraworker",
@@ -5265,6 +5289,7 @@ var init_agent_display_names = __esm(() => {
     "multimodal-looker": "multimodal-looker",
     "council-member": "council-member"
   };
+  INVISIBLE_AGENT_CHARACTERS_REGEX = /[\u200B\u200C\u200D\uFEFF]/g;
   REVERSE_DISPLAY_NAMES = Object.fromEntries(Object.entries(AGENT_DISPLAY_NAMES).map(([key, displayName]) => [displayName.toLowerCase(), key]));
 });
 // packages/omo-opencode/src/shared/model-requirements.ts
@@ -5388,7 +5413,7 @@ var init_google_categories = __esm(() => {
   GOOGLE_CATEGORIES = [
     {
       name: "visual-engineering",
-      config: { model: `google/${LATEST_MODEL_BY_FAMILY.geminiPro}`, variant: "low" },
+      config: { model: `anthropic/${LATEST_MODEL_BY_FAMILY.claudeFable}`, variant: "max" },
       description: "Visual design, UI/UX, frontend, styling, animation, and design systems",
       promptAppend: VISUAL_CATEGORY_PROMPT_APPEND
     },
@@ -107798,6 +107823,23 @@ var init_model_capabilities2 = __esm(() => {
 });
 
 // packages/omo-opencode/src/shared/agent-variant.ts
+function findAgentOverride(config, agentName) {
+  const stripped = stripInvisibleAgentCharacters(agentName);
+  const agentOverrides = config.agents;
+  return agentOverrides ? agentOverrides[stripped] ?? Object.entries(agentOverrides).find(([key]) => key.toLowerCase() === stripped.toLowerCase())?.[1] : undefined;
+}
+function getCategoryConfig(config, categoryName) {
+  return categoryName ? config.categories?.[categoryName] : undefined;
+}
+function resolveAgentVariant(config, agentName) {
+  if (!agentName)
+    return;
+  const agentOverride = findAgentOverride(config, agentName);
+  if (!agentOverride)
+    return;
+  const categoryConfig = getCategoryConfig(config, agentOverride.category);
+  return agentOverride.reasoning ?? categoryConfig?.reasoning ?? agentOverride.variant ?? categoryConfig?.variant;
+}
 var init_agent_variant = __esm(() => {
   init_agent_display_names();
   init_model_capabilities2();
@@ -109854,11 +109896,15 @@ var require_path_key = __commonJS(function(exports, module) {
   module.exports.default = pathKey;
 });
 
-// node_modules/.bun/cross-spawn@7.0.6/node_modules/cross-spawn/lib/util/resolveCommand.js
+// node_modules/.bun/cross-spawn@7.1.2/node_modules/cross-spawn/lib/util/resolveCommand.js
 var require_resolveCommand = __commonJS(function(exports, module) {
   var path = __require("path");
   var which = require_which();
   var getPathKey = require_path_key();
+  function getPathExt(env) {
+    const key = Object.keys(env).find((name) => name.toUpperCase() === "PATHEXT");
+    return key ? env[key] : undefined;
+  }
   function resolveCommandAttempt(parsed, withoutPathExt) {
     const env = parsed.options.env || process.env;
     const cwd = process.cwd();
@@ -109873,7 +109919,7 @@ var require_resolveCommand = __commonJS(function(exports, module) {
     try {
       resolved = which.sync(parsed.command, {
         path: env[getPathKey({ env })],
-        pathExt: withoutPathExt ? path.delimiter : undefined
+        pathExt: withoutPathExt ? path.delimiter : getPathExt(env)
       });
     } catch (e) {} finally {
       if (shouldSwitchCwd) {
@@ -109891,26 +109937,59 @@ var require_resolveCommand = __commonJS(function(exports, module) {
   module.exports = resolveCommand;
 });
 
-// node_modules/.bun/cross-spawn@7.0.6/node_modules/cross-spawn/lib/util/escape.js
+// node_modules/.bun/cross-spawn@7.1.2/node_modules/cross-spawn/lib/util/escape.js
 var require_escape = __commonJS(function(exports, module) {
-  var metaCharsRegExp = /([()\][%!^"`<>&|;, *?])/g;
+  var metaCharsRegExp = /([()\][!^"`<>&|;, *?])/g;
+  var lineBreakRegExp = /[\r\n]/;
+  function assertNoLineBreaks(arg) {
+    if (lineBreakRegExp.test(arg)) {
+      throw new TypeError("The command and its arguments cannot contain line breaks when executed through cmd.exe");
+    }
+  }
+  function escapePercent(arg) {
+    return arg.replace(/%/g, "%%cd:~,%");
+  }
+  function quoteArgument(arg, escapedQuote) {
+    let quoted = '"';
+    let backslashes = 0;
+    for (const char of arg) {
+      if (char === "\\") {
+        backslashes += 1;
+        continue;
+      }
+      if (char === '"') {
+        quoted += "\\".repeat(backslashes * 2) + escapedQuote;
+      } else {
+        quoted += "\\".repeat(backslashes) + char;
+      }
+      backslashes = 0;
+    }
+    return `${quoted}${"\\".repeat(backslashes * 2)}"`;
+  }
   function escapeCommand(arg) {
-    arg = arg.replace(metaCharsRegExp, "^$1");
+    assertNoLineBreaks(arg);
+    return `"${escapePercent(arg)}"`;
+  }
+  function escapeArgument(arg) {
+    arg = `${arg}`;
+    assertNoLineBreaks(arg);
+    arg = quoteArgument(arg, "\\\"");
+    arg = escapePercent(arg.replace(metaCharsRegExp, "^$1"));
     return arg;
   }
-  function escapeArgument(arg, doubleEscapeMetaChars) {
+  function escapeBatchCommand(arg) {
+    assertNoLineBreaks(arg);
+    return `"${escapePercent(arg)}"`;
+  }
+  function escapeBatchArgument(arg) {
     arg = `${arg}`;
-    arg = arg.replace(/(?=(\\+?)?)\1"/g, "$1$1\\\"");
-    arg = arg.replace(/(?=(\\+?)?)\1$/, "$1$1");
-    arg = `"${arg}"`;
-    arg = arg.replace(metaCharsRegExp, "^$1");
-    if (doubleEscapeMetaChars) {
-      arg = arg.replace(metaCharsRegExp, "^$1");
-    }
-    return arg;
+    assertNoLineBreaks(arg);
+    return escapePercent(quoteArgument(arg, '""'));
   }
   exports.command = escapeCommand;
   exports.argument = escapeArgument;
+  exports.batchCommand = escapeBatchCommand;
+  exports.batchArgument = escapeBatchArgument;
 });
 
 // node_modules/.bun/shebang-regex@3.0.0/node_modules/shebang-regex/index.js
@@ -109935,7 +110014,7 @@ var require_shebang_command = __commonJS(function(exports, module) {
   };
 });
 
-// node_modules/.bun/cross-spawn@7.0.6/node_modules/cross-spawn/lib/util/readShebang.js
+// node_modules/.bun/cross-spawn@7.1.2/node_modules/cross-spawn/lib/util/readShebang.js
 var require_readShebang = __commonJS(function(exports, module) {
   var fs = __require("fs");
   var shebangCommand = require_shebang_command();
@@ -109946,14 +110025,19 @@ var require_readShebang = __commonJS(function(exports, module) {
     try {
       fd = fs.openSync(command, "r");
       fs.readSync(fd, buffer, 0, size, 0);
-      fs.closeSync(fd);
-    } catch (e) {}
+    } catch (e) {} finally {
+      if (fd !== undefined) {
+        try {
+          fs.closeSync(fd);
+        } catch (e) {}
+      }
+    }
     return shebangCommand(buffer.toString());
   }
   module.exports = readShebang;
 });
 
-// node_modules/.bun/cross-spawn@7.0.6/node_modules/cross-spawn/lib/parse.js
+// node_modules/.bun/cross-spawn@7.1.2/node_modules/cross-spawn/lib/parse.js
 var require_parse = __commonJS(function(exports, module) {
   var path = __require("path");
   var resolveCommand = require_resolveCommand();
@@ -109961,7 +110045,8 @@ var require_parse = __commonJS(function(exports, module) {
   var readShebang = require_readShebang();
   var isWin = process.platform === "win32";
   var isExecutableRegExp = /\.(?:com|exe)$/i;
-  var isCmdShimRegExp = /node_modules[\\/].bin[\\/][^\\/]+\.cmd$/i;
+  var isBatchFileRegExp = /\.(?:bat|cmd)$/i;
+  var trailingDotsAndSpacesRegExp = /[.\s]+$/;
   function detectShebang(parsed) {
     parsed.file = resolveCommand(parsed);
     const shebang = parsed.file && readShebang(parsed.file);
@@ -109972,19 +110057,32 @@ var require_parse = __commonJS(function(exports, module) {
     }
     return parsed.file;
   }
+  function isBatchFile(parsed, commandFile) {
+    if (commandFile) {
+      return isBatchFileRegExp.test(commandFile.replace(trailingDotsAndSpacesRegExp, ""));
+    }
+    const command = parsed.command.replace(trailingDotsAndSpacesRegExp, "");
+    const file = command !== parsed.command ? resolveCommand(Object.assign({}, parsed, { command })) : null;
+    return isBatchFileRegExp.test(file || command);
+  }
   function parseNonShell(parsed) {
     if (!isWin) {
       return parsed;
     }
+    parsed.command = parsed.command.replace(/"/g, "");
     const commandFile = detectShebang(parsed);
     const needsShell = !isExecutableRegExp.test(commandFile);
     if (parsed.options.forceShell || needsShell) {
-      const needsDoubleEscapeMetaChars = isCmdShimRegExp.test(commandFile);
       parsed.command = path.normalize(parsed.command);
-      parsed.command = escape.command(parsed.command);
-      parsed.args = parsed.args.map((arg) => escape.argument(arg, needsDoubleEscapeMetaChars));
+      if (isBatchFile(parsed, commandFile)) {
+        parsed.command = escape.batchCommand(commandFile ? path.normalize(commandFile) : parsed.command);
+        parsed.args = parsed.args.map((arg) => escape.batchArgument(arg));
+      } else {
+        parsed.command = escape.command(parsed.command);
+        parsed.args = parsed.args.map((arg) => escape.argument(arg));
+      }
       const shellCommand = [parsed.command].concat(parsed.args).join(" ");
-      parsed.args = ["/d", "/s", "/c", `"${shellCommand}"`];
+      parsed.args = ["/d", "/e:on", "/v:off", "/s", "/c", `"${shellCommand}"`];
       parsed.command = process.env.comspec || "cmd.exe";
       parsed.options.windowsVerbatimArguments = true;
     }
@@ -110012,7 +110110,7 @@ var require_parse = __commonJS(function(exports, module) {
   module.exports = parse;
 });
 
-// node_modules/.bun/cross-spawn@7.0.6/node_modules/cross-spawn/lib/enoent.js
+// node_modules/.bun/cross-spawn@7.1.2/node_modules/cross-spawn/lib/enoent.js
 var require_enoent = __commonJS(function(exports, module) {
   var isWin = process.platform === "win32";
   function notFoundError(original, syscall) {
@@ -110059,7 +110157,7 @@ var require_enoent = __commonJS(function(exports, module) {
   };
 });
 
-// node_modules/.bun/cross-spawn@7.0.6/node_modules/cross-spawn/index.js
+// node_modules/.bun/cross-spawn@7.1.2/node_modules/cross-spawn/index.js
 var require_cross_spawn = __commonJS(function(exports, module) {
   var cp = __require("child_process");
   var parse = require_parse();
@@ -117150,6 +117248,22 @@ var init_github_cli_reminder = __esm(() => {
   }).strict();
 });
 
+// packages/omo-config-core/src/schema/evidence.ts
+var OmoEvidenceSettingsSchema, POLICY_UNRELIABLE_KINDS;
+var init_evidence = __esm(() => {
+  init_zod();
+  OmoEvidenceSettingsSchema = object({
+    retention_days: number2().int().min(0).optional()
+  }).strict();
+  POLICY_UNRELIABLE_KINDS = new Set([
+    "invalid-value",
+    "parse",
+    "profile",
+    "read",
+    "validation"
+  ]);
+});
+
 // packages/omo-config-core/src/schema/harness.ts
 var HARNESS_IDS, OMO_CONFIG_HARNESS_IDS, OmoHarnessIdSchema, OMO_CONFIG_LEGACY_HARNESS_ALIASES, OMO_CONFIG_LEGACY_HARNESS_IDS;
 var init_harness = __esm(() => {
@@ -117630,6 +117744,7 @@ var init_task = __esm(() => {
     provider_concurrency: record(string2(), number2().int().nonnegative()).optional(),
     model_concurrency: record(string2(), number2().int().nonnegative()).optional(),
     max_depth: number2().int().nonnegative().default(1),
+    allowedProviders: array(string2().trim().min(1)).optional(),
     residency_max_children: ResidencyMaxChildrenInputSchema.default(DEFAULT_RESIDENCY_MAX_CHILDREN),
     resident_idle_timeout_ms: number2().int().positive().max(Number.MAX_SAFE_INTEGER).default(900000),
     ttl_ms: number2().int().positive().default(86400000),
@@ -117680,6 +117795,7 @@ var init_task = __esm(() => {
     provider_concurrency: record(string2(), number2().int().nonnegative()).optional(),
     model_concurrency: record(string2(), number2().int().nonnegative()).optional(),
     max_depth: number2().int().nonnegative().optional(),
+    allowedProviders: array(string2().trim().min(1)).optional(),
     residency_max_children: ResidencyMaxChildrenInputSchema.optional(),
     resident_idle_timeout_ms: number2().int().positive().max(Number.MAX_SAFE_INTEGER).optional(),
     ttl_ms: number2().int().positive().optional(),
@@ -117837,6 +117953,7 @@ var init_config = __esm(() => {
   init_git_master();
   init_keyword_detector();
   init_github_cli_reminder();
+  init_evidence();
   init_memory();
   init_model_catalog();
   init_model_pad();
@@ -117877,6 +117994,7 @@ var init_config = __esm(() => {
     enabled_skills: OmoEnabledSkillsSchema.optional(),
     keyword_detector: OmoKeywordDetectorSettingsSchema.optional(),
     github_cli_reminder: OmoGithubCliReminderSettingsSchema.optional(),
+    evidence: OmoEvidenceSettingsSchema.optional(),
     exclude_models: OmoExcludedModelsSchema.optional()
   }).strict();
   OmoConfigProfileSchema = object({
@@ -117902,6 +118020,7 @@ var init_config = __esm(() => {
     enabled_skills: OmoEnabledSkillsSchema.optional(),
     keyword_detector: OmoKeywordDetectorSettingsSchema.optional(),
     github_cli_reminder: OmoGithubCliReminderSettingsSchema.optional(),
+    evidence: OmoEvidenceSettingsSchema.optional(),
     exclude_models: OmoExcludedModelsSchema.optional(),
     "[opencode]": OmoOpenCodeHarnessConfigSchema.optional(),
     "[native]": OmoTypedHarnessConfigSchema.optional(),
@@ -117932,6 +118051,7 @@ var init_config = __esm(() => {
     enabled_skills: OmoEnabledSkillsSchema.optional(),
     keyword_detector: OmoKeywordDetectorSettingsSchema.optional(),
     github_cli_reminder: OmoGithubCliReminderSettingsSchema.optional(),
+    evidence: OmoEvidenceSettingsSchema.optional(),
     exclude_models: OmoExcludedModelsSchema.optional(),
     "[opencode]": OmoOpenCodeHarnessConfigSchema.optional(),
     "[native]": OmoTypedHarnessConfigSchema.optional(),
@@ -117965,6 +118085,7 @@ var init_config = __esm(() => {
     enabled_skills: OmoEnabledSkillsSchema.optional(),
     keyword_detector: OmoKeywordDetectorSettingsSchema.optional(),
     github_cli_reminder: OmoGithubCliReminderSettingsSchema.optional(),
+    evidence: OmoEvidenceSettingsSchema.optional(),
     exclude_models: OmoExcludedModelsSchema.optional(),
     "[opencode]": OmoOpenCodeHarnessConfigSchema.optional(),
     "[native]": OmoTypedHarnessConfigSchema.optional(),
@@ -118100,6 +118221,7 @@ var init_schema = __esm(() => {
   init_harness();
   init_keyword_detector();
   init_github_cli_reminder();
+  init_evidence();
   init_legacy_category_names();
   init_legacy_harness_names();
   init_memory();
@@ -118287,6 +118409,27 @@ function scopesOf(config, harness) {
 }
 function collectExcludedModels(options) {
   return collectUnionedList("exclude_models", options);
+}
+function collectAllowedProviders(options) {
+  let allowed;
+  for (const layer of options.layers) {
+    const config = toRecord(layer.config);
+    if (config === undefined)
+      continue;
+    const profile = options.profile === undefined ? undefined : toRecord(toRecord(config["profiles"])?.[options.profile]);
+    for (const scope of [
+      ...scopesOf(config, options.harness),
+      ...profile === undefined ? [] : scopesOf(profile, options.harness)
+    ]) {
+      const task = toRecord(scope?.["task"]);
+      if (task === undefined || !("allowedProviders" in task))
+        continue;
+      const value = task["allowedProviders"];
+      const names = Array.isArray(value) && value.every((entry) => typeof entry === "string" && entry.trim() !== "") ? value.map((entry) => entry.trim()) : [];
+      allowed = allowed === undefined ? [...new Set(names)] : allowed.filter((name) => names.includes(name));
+    }
+  }
+  return allowed;
 }
 function collectUnionedList(key, options) {
   const names = new Set;
@@ -118561,16 +118704,28 @@ function toRecord2(value) {
   return record;
 }
 function validateConfigLayer(path, data) {
-  const sanitized = sanitizeUnsafeKeys(data);
+  const unsafeSanitized = sanitizeUnsafeKeys(data);
+  const allowlists = denyMalformedAllowlists(unsafeSanitized.value);
+  const sanitized = { ...unsafeSanitized, value: allowlists.value };
   const record = toRecord2(sanitized.value);
   const unsafeIssuePaths = sanitized.issues.flatMap((issue) => issue.keys.map((key) => [...issue.path, key].join(".")));
-  const unsafeDiagnostics = unsafeIssuePaths.length === 0 ? [] : [
-    {
-      kind: "unknown-keys",
-      message: `Ignored unknown keys in ${path}: ${unsafeIssuePaths.join(", ")}`,
-      path,
-      issuePaths: unsafeIssuePaths
-    }
+  const unsafeDiagnostics = [
+    ...unsafeIssuePaths.length === 0 ? [] : [
+      {
+        kind: "unknown-keys",
+        message: `Ignored unknown keys in ${path}: ${unsafeIssuePaths.join(", ")}`,
+        path,
+        issuePaths: unsafeIssuePaths
+      }
+    ],
+    ...allowlists.issuePaths.length === 0 ? [] : [
+      {
+        kind: "validation",
+        message: `Invalid omo config at ${path}: ${allowlists.issuePaths.join(", ")} must be a list of provider ids; it allows no provider until fixed`,
+        path,
+        issuePaths: allowlists.issuePaths
+      }
+    ]
   ];
   const validation = OmoConfigLayerSchema.safeParse(sanitized.value);
   if (validation.success) {
@@ -118613,10 +118768,32 @@ function validateConfigLayer(path, data) {
     value: pruned.config
   };
 }
+function denyMalformedAllowlists(value) {
+  const issuePaths = [];
+  const visit = (node, at) => {
+    if (!isRecord11(node))
+      return node;
+    const next = { ...node };
+    const task = next["task"];
+    if (isRecord11(task) && Object.hasOwn(task, "allowedProviders") && !isProviderList(task["allowedProviders"])) {
+      next["task"] = { ...task, allowedProviders: [] };
+      issuePaths.push([...at, "task", "allowedProviders"].join("."));
+    }
+    for (const [key, child] of Object.entries(next)) {
+      if (key === "profiles" && isRecord11(child)) {
+        next[key] = Object.fromEntries(Object.entries(child).map(([name, profile]) => [name, visit(profile, [...at, key, name])]));
+      } else if (key.startsWith("[") && key.endsWith("]")) {
+        next[key] = visit(child, [...at, key]);
+      }
+    }
+    return next;
+  };
+  return { value: visit(value, []), issuePaths };
+}
 var RETIRED_SECTION_DIGESTS, HARNESS_BLOCKS, validateLayerRecord = (record) => {
   const parsed = OmoConfigLayerSchema.safeParse(record);
   return parsed.success ? { success: true } : { success: false, issues: parsed.error.issues };
-};
+}, isProviderList = (value) => Array.isArray(value) && value.every((entry) => typeof entry === "string" && entry.trim() !== "");
 var init_layer_validation = __esm(() => {
   init_schema();
   init_merge();
@@ -118640,6 +118817,12 @@ function resolveHomeDir(env = process.env) {
   const homeDir = env.HOME ?? env.USERPROFILE ?? process.cwd();
   return homeDir.startsWith("/") ? posix2.resolve(homeDir) : toPosixPath(resolve4(homeDir));
 }
+function resolveOmoHomeDir(env = process.env) {
+  const configured = env["OMO_HOME"]?.trim();
+  if (!configured)
+    return join8(resolveHomeDir(env), ".omo");
+  return configured.startsWith("/") ? posix2.resolve(configured) : toPosixPath(resolve4(configured));
+}
 function resolveUserOmoConfigDirectory(env = process.env) {
   const override = env.OMO_CONFIG_DIR?.trim();
   if (override)
@@ -118647,7 +118830,7 @@ function resolveUserOmoConfigDirectory(env = process.env) {
   const agentDir = explicitAgentDir(env);
   if (agentDir !== undefined && resolveAgentDirOnly({ env, agentDir }))
     return agentDir;
-  return join8(resolveHomeDir(env), ".omo");
+  return resolveOmoHomeDir(env);
 }
 function detectUserOmoJsonPath(env, fileSystem) {
   const configDir = resolveUserOmoConfigDirectory(env);
@@ -118917,7 +119100,18 @@ function loadOmoConfig(options = {}) {
     ...options.harness === undefined ? {} : { harness: options.harness },
     ...resolved.profile === undefined ? {} : { profile: resolved.profile }
   });
-  const withExcludedModels = (config) => excludeModels.length === 0 ? config : { ...config, exclude_models: [...excludeModels] };
+  const allowedProviders = collectAllowedProviders({
+    layers,
+    ...options.harness === undefined ? {} : { harness: options.harness },
+    ...resolved.profile === undefined ? {} : { profile: resolved.profile }
+  });
+  const withExcludedModels = (config) => {
+    const excluded = excludeModels.length === 0 ? config : { ...config, exclude_models: [...excludeModels] };
+    return allowedProviders === undefined ? excluded : {
+      ...excluded,
+      task: { ...excluded.task ?? resolveOmoTaskSettings({}), allowedProviders: [...allowedProviders] }
+    };
+  };
   if (finalConfig.success) {
     return {
       config: withExcludedModels(stripResolutionControlKeys(finalConfig.data)),
@@ -118945,7 +119139,7 @@ function loadOmoConfig(options = {}) {
     };
   }
   return {
-    config: stripResolutionControlKeys(OmoConfigSchema.parse(DEFAULT_RAW_CONFIG)),
+    config: withExcludedModels(stripResolutionControlKeys(OmoConfigSchema.parse(DEFAULT_RAW_CONFIG))),
     diagnostics: [
       ...diagnostics,
       ...resolved.diagnostics,
@@ -119155,7 +119349,28 @@ function resolveModelReferences(view) {
 var init_model_reference_resolution = () => {};
 
 // packages/omo-config-core/src/models/models-distribution.ts
-var init_models_distribution = () => {};
+function createModelDistributor() {
+  const cursors = new Map;
+  return (target, models, distribution) => {
+    if (distribution !== "round_robin" || models.length === 0)
+      return models;
+    const seen = new Set;
+    const unique = models.filter((entry) => {
+      const model = typeof entry === "string" ? entry : entry.model;
+      const key = splitReasoningSuffix2(model, { allowMaxSuffix: true }).base.replace(/\([^()]+\)\s*$/, "").replace(/\s+[a-z][a-z0-9_-]*$/i, "").trim();
+      if (seen.has(key))
+        return false;
+      seen.add(key);
+      return true;
+    });
+    const start = (cursors.get(target) ?? 0) % unique.length;
+    cursors.set(target, (start + 1) % unique.length);
+    return [...unique.slice(start), ...unique.slice(0, start)];
+  };
+}
+var init_models_distribution = __esm(() => {
+  init_reasoning_vocabulary();
+});
 
 // packages/omo-config-core/src/models/index.ts
 var init_models = __esm(() => {
@@ -119629,7 +119844,7 @@ function knownUserSkillRoots() {
   return [
     join17(getClaudeConfigDir(), "skills"),
     join17(home, ".agents", "skills"),
-    join17(home, ".omo", "agent", "skills"),
+    join17(omoHomeDir(process.env, home), "agent", "skills"),
     join17(home, ".senpi", "agent", "skills"),
     sharedSkillsRootPath(),
     ...getOpenCodeConfigDirs2({ binary: "opencode" }).flatMap((dir) => [join17(dir, "skills"), join17(dir, "skill")])
@@ -119900,6 +120115,15 @@ function loadOmoOpenCodeConfigChain(directory, environment = process.env) {
   if (Object.keys(resolvedModels.config).length > 0) {
     const source = loaded.layers[0]?.source.path ?? directory;
     views.push({ config: resolvedModels.config, keyPrefix: "", path: source });
+  }
+  const allowedProviders = collectAllowedProviders({
+    layers: loaded.layers,
+    harness: "opencode",
+    ...selectedProfile === undefined ? {} : { profile: selectedProfile }
+  });
+  if (allowedProviders !== undefined) {
+    const source = loaded.layers[0]?.source.path ?? directory;
+    views.push({ config: { task: { allowedProviders: [...allowedProviders] } }, keyPrefix: "", path: source });
   }
   let protectedUserView = {};
   for (const layer of loaded.layers) {
@@ -120812,6 +121036,7 @@ var init_oh_my_opencode_config = __esm(() => {
     ralph_loop: record(string2(), unknown()).optional(),
     runtime_fallback: union([boolean2(), RuntimeFallbackConfigSchema]).optional(),
     background_task: BackgroundTaskConfigSchema.optional(),
+    task: object({ allowedProviders: array(string2()).optional() }).optional(),
     notification: NotificationConfigSchema.optional(),
     model_capabilities: ModelCapabilitiesConfigSchema.optional(),
     openclaw: OpenClawConfigSchema.optional(),
@@ -121063,7 +121288,8 @@ function validatePluginConfig(directory, environment = process.env) {
     messages,
     warnings,
     path: failing[0]?.path ?? firstFailingView?.path ?? firstView?.path ?? null,
-    config: migrateRalphLoopConfig(migrateLegacyUlwExecuteKey(config))
+    config: migrateRalphLoopConfig(migrateLegacyUlwExecuteKey(config)),
+    unreadable: chain.diagnostics.some((diagnostic) => diagnostic.kind === "read" || diagnostic.kind === "parse")
   };
 }
 var START_WORK_DEPRECATION_MESSAGE = 'config key "start_work" is deprecated, rename to "ulw_execute" - will be removed next release', deprecationWarningSink;
@@ -121079,6 +121305,73 @@ var init_validate = __esm(() => {
   init_prune_plugin_view();
   init_schema2();
   deprecationWarningSink = log2;
+});
+
+// packages/omo-opencode/src/shared/merge-categories.ts
+var init_merge_categories = __esm(() => {
+  init_constants();
+});
+
+// packages/omo-opencode/src/tools/delegate-task/sisyphus-junior-agent.ts
+var SISYPHUS_JUNIOR_AGENT;
+var init_sisyphus_junior_agent = __esm(() => {
+  init_agent_display_names();
+  SISYPHUS_JUNIOR_AGENT = getAgentDisplayName("sisyphus-junior");
+});
+
+// packages/omo-opencode/src/tools/delegate-task/categories.ts
+var init_categories2 = __esm(() => {
+  init_constants();
+  init_model_resolver2();
+  init_model_availability();
+  init_model_normalization();
+  init_model_string_parser2();
+  init_model_requirements2();
+  init_fallback_model_availability();
+  init_logger2();
+});
+// packages/omo-opencode/src/tools/delegate-task/category-prompt-append.ts
+var init_category_prompt_append = __esm(() => {
+  init_constants();
+});
+
+// packages/omo-opencode/src/shared/fallback-chain-from-models.ts
+var init_fallback_chain_from_models2 = () => {};
+
+// packages/omo-opencode/src/tools/delegate-task/available-models.ts
+var init_available_models = __esm(() => {
+  init_logger2();
+  init_record_type_guard();
+  init_connected_providers_cache();
+});
+
+// packages/omo-opencode/src/tools/delegate-task/model-selection.ts
+var init_model_selection = __esm(() => {
+  init_connected_providers_cache();
+  init_logger2();
+});
+// packages/omo-opencode/src/tools/delegate-task/models-distribution.ts
+var distributeTaskModels;
+var init_models_distribution2 = __esm(() => {
+  init_src4();
+  distributeTaskModels = createModelDistributor();
+});
+
+// packages/omo-opencode/src/tools/delegate-task/category-resolver.ts
+var init_category_resolver = __esm(() => {
+  init_merge_categories();
+  init_sisyphus_junior_agent();
+  init_categories2();
+  init_constants();
+  init_category_prompt_append();
+  init_model_string_parser2();
+  init_model_requirements2();
+  init_model_resolver2();
+  init_fallback_chain_from_models2();
+  init_available_models();
+  init_model_selection();
+  init_agent_variant();
+  init_models_distribution2();
 });
 
 // node_modules/.bun/picocolors@1.1.1/node_modules/picocolors/picocolors.js
@@ -121260,10 +121553,10 @@ function attachCapabilityDiagnostics(entry) {
     }).diagnostics
   };
 }
-function getModelResolutionInfoWithOverrides(config) {
+function getModelResolutionInfoWithOverrides(config, runtimeCategories = new Map) {
   const agents = Object.entries(AGENT_MODEL_REQUIREMENTS).map(([name, requirement]) => {
     const userOverride = config.agents?.[name]?.model;
-    const userVariant = config.agents?.[name]?.variant;
+    const userVariant = resolveAgentVariant(config, name);
     return attachCapabilityDiagnostics({
       name,
       requirement,
@@ -121274,14 +121567,26 @@ function getModelResolutionInfoWithOverrides(config) {
     });
   });
   const categories = Object.entries(CATEGORY_MODEL_REQUIREMENTS).map(([name, requirement]) => {
-    const userOverride = config.categories?.[name]?.model;
-    const userVariant = config.categories?.[name]?.variant;
+    const category = config.categories?.[name];
+    const runtime = runtimeCategories.get(name);
+    if (category?.disable || runtime?.error) {
+      return {
+        name,
+        requirement,
+        disabled: category?.disable,
+        runtimeError: runtime?.error,
+        effectiveModel: "",
+        effectiveResolution: runtime?.error ?? "Disabled"
+      };
+    }
+    const userOverride = runtime ? runtime.modelInfo?.type === "user-defined" ? runtime.actualModel : undefined : category?.model;
+    const userVariant = runtime ? runtime.categoryModel?.reasoning ?? runtime.categoryModel?.variant : category?.variant;
     return attachCapabilityDiagnostics({
       name,
       requirement,
       userOverride,
       userVariant,
-      effectiveModel: getEffectiveModel(requirement, userOverride),
+      effectiveModel: runtime?.actualModel ?? getEffectiveModel(requirement, userOverride),
       effectiveResolution: buildEffectiveResolution(requirement, userOverride)
     });
   });
@@ -121290,6 +121595,8 @@ function getModelResolutionInfoWithOverrides(config) {
 var init_model_resolution = __esm(() => {
   init_model_requirements2();
   init_model_capabilities2();
+  init_agent_variant();
+  init_category_resolver();
   init_constants5();
   init_model_resolution_cache();
   init_model_resolution_config();
@@ -122805,7 +123112,7 @@ init_shared();
 // package.json
 var package_default = {
   name: "oh-my-opencode",
-  version: "5.1.110-fork.1",
+  version: "5.1.155-fork.1",
   description: "The Best AI Agent Harness - Batteries-Included OpenCode Plugin with Multi-Model Orchestration, Parallel Background Agents, and Crafted LSP/AST Tools",
   main: "./dist/index.js",
   types: "dist/index.d.ts",
@@ -122964,7 +123271,7 @@ var package_default = {
     prepare: "bun run build",
     postinstall: "node postinstall.mjs",
     prepublishOnly: "bun run clean && bun run build:lsp-tools-mcp && bun run build:lsp-daemon && bun run build",
-    "test:model-capabilities": "bun test --timeout 20000 packages/model-core/src/model-capability-aliases.test.ts packages/model-core/src/model-capability-guardrails.test.ts packages/model-core/src/model-capabilities.test.ts packages/omo-opencode/src/cli/doctor/checks/model-resolution.test.ts --bail",
+    "test:model-capabilities": "bun test --timeout 20000 packages/model-core/src/model-capability-aliases.test.ts packages/model-core/src/model-capability-guardrails.test.ts packages/model-core/src/model-capabilities.test.ts packages/model-core/src/model-capabilities-snapshot-schema.test.ts packages/omo-opencode/src/cli/doctor/checks/model-resolution.test.ts --bail",
     "check:copy": "bun script/check-copy.ts",
     "check:tls-client": "bun script/no-raw-tls-client-check.ts",
     typecheck: "bun run check:copy && bun check --no-script --all -p tsconfig.json && bun run typecheck:script && bun run typecheck:packages && bun run typecheck:skill-scripts",
@@ -122973,7 +123280,7 @@ var package_default = {
     "typecheck:script": "bun check --no-script --all -p script/tsconfig.json",
     test: "bun test --timeout 20000",
     "changelog:section": "bun script/changelog-section.ts",
-    "test:codex": "bun run build:codex-install && bun run build:git-bash-mcp && bun run build:lsp-tools-mcp && bun run build:lsp-daemon && npm --prefix packages/lsp-tools-mcp test && npm --prefix packages/omo-codex/plugin ci && npm --prefix packages/omo-codex/plugin/components/ulw-loop test && bun run --cwd packages/omo-codex/plugin build && node scripts/check-third-party-notices.mjs --ship && bun test --timeout 20000 packages/omo-opencode/src/cli/cli-installer.platform.test.ts packages/omo-codex/src/install/codex-cache.test.ts packages/omo-codex/src/install/codex-cleanup.test.ts packages/omo-codex/src/install/codex-config-agent-cleanup.test.ts packages/omo-codex/src/install/codex-config-autonomous-features.test.ts packages/omo-codex/src/install/codex-config-reasoning.test.ts packages/omo-codex/src/install/codex-config-toml.test.ts packages/omo-codex/src/install/codex-project-local-cleanup.test.ts packages/omo-codex/src/install/install-codex-project-local-cleanup.test.ts packages/omo-codex/src/install/install-codex.test.ts packages/omo-codex/src/install/install-codex-packaged.test.ts packages/omo-codex/src/install/link-cached-plugin-agents.test.ts packages/omo-codex/src/**/*.test.ts packages/utils/src/jsonc-parser.test.ts packages/utils/src/frontmatter.test.ts packages/hashline-core/src/hash-computation.test.ts packages/hashline-core/src/smoke-untested-modules.test.ts packages/rules-engine/src/index.test.ts packages/rules-engine/src/security-boundary.test.ts packages/agents-md-core/src/injector.test.ts packages/omo-codex/plugin/components/lsp/test/package-smoke.test.ts && node --test packages/omo-codex/plugin/test/*.test.mjs packages/omo-codex/scripts/install-sandbox.test.mjs packages/omo-codex/scripts/install-cache-copy.test.mjs packages/omo-codex/scripts/install-cli-args.test.mjs packages/omo-codex/scripts/install-delegated-command.test.mjs packages/omo-codex/scripts/install-config-autonomous-features.test.mjs packages/omo-codex/scripts/install-config-autonomous.test.mjs packages/omo-codex/scripts/install-config-reasoning.test.mjs packages/omo-codex/scripts/install-config.test.mjs packages/omo-codex/scripts/install-hook-targets.test.mjs packages/omo-codex/scripts/install-project-local-cleanup.test.mjs packages/omo-codex/scripts/install-lazycodex-version-stamp.test.mjs packages/omo-codex/scripts/install-local-entrypoint.test.mjs packages/omo-codex/scripts/install-local-git-bash-preflight.test.mjs packages/omo-codex/scripts/install-local.test.mjs packages/omo-codex/scripts/install-marketplace-cache.test.mjs packages/omo-codex/scripts/install-mcp-context7-runtime.test.mjs packages/omo-codex/scripts/install-mcp-runtime.test.mjs packages/omo-codex/scripts/install-packaged-local.test.mjs packages/omo-codex/scripts/install-generated-bundle.test.mjs packages/omo-codex/scripts/install-agent-links.test.mjs packages/omo-codex/scripts/install-bin-links.test.mjs",
+    "test:codex": "bun run build:codex-install && bun run build:git-bash-mcp && bun run build:lsp-tools-mcp && bun run build:lsp-daemon && npm --prefix packages/lsp-tools-mcp test && npm --prefix packages/omo-codex/plugin ci && npm --prefix packages/omo-codex/plugin/components/ulw-loop test && bun run --cwd packages/omo-codex/plugin build && node scripts/check-third-party-notices.mjs --ship && bun test --timeout 20000 packages/omo-opencode/src/cli/cli-installer.platform.test.ts packages/omo-codex/src/install/codex-cache.test.ts packages/omo-codex/src/install/codex-cleanup.test.ts packages/omo-codex/src/install/codex-config-agent-cleanup.test.ts packages/omo-codex/src/install/codex-config-autonomous-features.test.ts packages/omo-codex/src/install/codex-config-reasoning.test.ts packages/omo-codex/src/install/codex-config-toml.test.ts packages/omo-codex/src/install/codex-config-plugin-mcp-toml.test.ts packages/omo-codex/src/install/codex-project-local-cleanup.test.ts packages/omo-codex/src/install/install-codex-project-local-cleanup.test.ts packages/omo-codex/src/install/install-codex.test.ts packages/omo-codex/src/install/install-codex-packaged.test.ts packages/omo-codex/src/install/link-cached-plugin-agents.test.ts packages/omo-codex/src/**/*.test.ts packages/utils/src/jsonc-parser.test.ts packages/utils/src/frontmatter.test.ts packages/hashline-core/src/hash-computation.test.ts packages/hashline-core/src/smoke-untested-modules.test.ts packages/rules-engine/src/index.test.ts packages/rules-engine/src/security-boundary.test.ts packages/agents-md-core/src/injector.test.ts packages/omo-codex/plugin/components/lsp/test/package-smoke.test.ts && node --test packages/omo-codex/plugin/test/*.test.mjs packages/omo-codex/scripts/install-sandbox.test.mjs packages/omo-codex/scripts/install-cache-copy.test.mjs packages/omo-codex/scripts/install-cli-args.test.mjs packages/omo-codex/scripts/install-delegated-command.test.mjs packages/omo-codex/scripts/install-config-autonomous-features.test.mjs packages/omo-codex/scripts/install-config-autonomous.test.mjs packages/omo-codex/scripts/install-config-reasoning.test.mjs packages/omo-codex/scripts/install-config.test.mjs packages/omo-codex/scripts/install-hook-targets.test.mjs packages/omo-codex/scripts/install-project-local-cleanup.test.mjs packages/omo-codex/scripts/install-lazycodex-version-stamp.test.mjs packages/omo-codex/scripts/install-local-entrypoint.test.mjs packages/omo-codex/scripts/install-local-git-bash-preflight.test.mjs packages/omo-codex/scripts/install-local.test.mjs packages/omo-codex/scripts/install-marketplace-cache.test.mjs packages/omo-codex/scripts/install-mcp-context7-runtime.test.mjs packages/omo-codex/scripts/install-mcp-runtime.test.mjs packages/omo-codex/scripts/install-packaged-local.test.mjs packages/omo-codex/scripts/install-generated-bundle.test.mjs packages/omo-codex/scripts/install-agent-links.test.mjs packages/omo-codex/scripts/install-bin-links.test.mjs",
     "test:fast": "bun run script/test-fast.ts",
     "test:senpi": "bun run build:senpi-plugin && bun check --no-script --all -p packages/omo-senpi/tsconfig.json && bun test --timeout 20000 packages/omo-senpi && bun test ./.agents/skills/senpi-qa/scripts/resolve-evidence-dir.test.mjs",
     "test:windows-codex": "bun run test:codex",
@@ -123009,15 +123316,16 @@ var package_default = {
   },
   homepage: "https://github.com/code-yeongyu/oh-my-openagent#readme",
   dependencies: {
-    "@opencode/plugin": "2.0.32",
+    "@opencode/plugin": "2.5.1",
     "@opentui/solid": "^0.9.9",
     "detect-libc": "^2.1.2",
     "solid-js": "^1.9.20",
-    zod: "^4.6.6"
+    zod: "4.6.7"
   },
   devDependencies: {
+    "@actions/expressions": "^0.3.62",
     "@clack/prompts": "^1.8.1",
-    "@code-yeongyu/senpi": "2026.12.13",
+    "@code-yeongyu/senpi": "2026.12.18-11",
     "@modelcontextprotocol/sdk": "^1.30.0",
     "@oh-my-opencode/account-core": "workspace:*",
     "@oh-my-opencode/agents-md-core": "workspace:*",
@@ -123082,30 +123390,35 @@ var package_default = {
     knip: "6.43.0",
     "libsodium-wrappers": "^0.8.4",
     "node-pty": "^1.1.0",
-    omowright: "^0.3.20",
+    omowright: "^0.5.1",
     "oxc-parser": "0.148.0",
     oxlint: "1.89.0",
     picocolors: "^1.1.1",
     picomatch: "^4.0.7",
     "posthog-node": "^5.52.4",
-    "puppeteer-core": "^25.11.0",
+    "puppeteer-core": "^25.19.0",
     typescript: "^7.0.2"
   },
   optionalDependencies: {
-    "oh-my-opencode-darwin-arm64": "5.1.110",
-    "oh-my-opencode-darwin-x64": "5.1.110",
-    "oh-my-opencode-darwin-x64-baseline": "5.1.110",
-    "oh-my-opencode-linux-arm64": "5.1.110",
-    "oh-my-opencode-linux-arm64-musl": "5.1.110",
-    "oh-my-opencode-linux-x64": "5.1.110",
-    "oh-my-opencode-linux-x64-baseline": "5.1.110",
-    "oh-my-opencode-linux-x64-musl": "5.1.110",
-    "oh-my-opencode-linux-x64-musl-baseline": "5.1.110",
-    "oh-my-opencode-windows-arm64": "5.1.110",
-    "oh-my-opencode-windows-x64": "5.1.110",
-    "oh-my-opencode-windows-x64-baseline": "5.1.110"
+    "oh-my-opencode-darwin-arm64": "5.1.151",
+    "oh-my-opencode-darwin-x64": "5.1.151",
+    "oh-my-opencode-darwin-x64-baseline": "5.1.151",
+    "oh-my-opencode-linux-arm64": "5.1.151",
+    "oh-my-opencode-linux-arm64-musl": "5.1.151",
+    "oh-my-opencode-linux-x64": "5.1.151",
+    "oh-my-opencode-linux-x64-baseline": "5.1.151",
+    "oh-my-opencode-linux-x64-musl": "5.1.151",
+    "oh-my-opencode-linux-x64-musl-baseline": "5.1.151",
+    "oh-my-opencode-windows-arm64": "5.1.151",
+    "oh-my-opencode-windows-x64": "5.1.151",
+    "oh-my-opencode-windows-x64-baseline": "5.1.151"
   },
   overrides: {
+    "cross-spawn": "7.1.2",
+    "node-gyp": "13.2.0",
+    tar: "8.1.8",
+    toml: "5.0.1",
+    zod: "4.6.7",
     hono: "^4.13.8",
     "@hono/node-server": "2.1.1",
     "express-rate-limit": "^8.7.0",
@@ -123114,6 +123427,9 @@ var package_default = {
     qs: "^6.16.0",
     "ip-address": "^10.7.2",
     "@types/node": "26.6.2"
+  },
+  patchedDependencies: {
+    "pacote@21.5.1": "patches/pacote@21.5.1.patch"
   },
   trustedDependencies: []
 };

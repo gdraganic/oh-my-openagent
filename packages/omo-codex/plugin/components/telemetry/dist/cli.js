@@ -535,7 +535,7 @@ function createTelemetryClient(input) {
   const sharedProperties = getSharedProperties(input);
   return {
     enabled: true,
-    trackActive: ({ dayUTC, distinctId, reason }) => {
+    trackActive: ({ dayUTC, distinctId, reason, installHash, idScheme }) => {
       try {
         transport.capture({
           distinctId,
@@ -544,7 +544,9 @@ function createTelemetryClient(input) {
             ...sharedProperties,
             $process_person_profile: false,
             day_utc: dayUTC,
-            reason
+            reason,
+            ...installHash === undefined ? {} : { install_hash: installHash },
+            ...idScheme === undefined ? {} : { id_scheme: idScheme }
           }
         });
       } catch (error) {
@@ -9755,15 +9757,106 @@ function createDefaultPostHogTransport(apiKey, options) {
   return new PostHogTelemetryTransport(apiKey, options);
 }
 
+// ../../telemetry-core/src/device-id.ts
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { readFileSync as readFileSync3 } from "node:fs";
+var TELEMETRY_DEVICE_ID_ENV = "OMO_TELEMETRY_DEVICE_ID";
+var DEVICE_HASH_DOMAIN = "omo:device:v1\x00";
+var UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+var HEX32_PATTERN = /^[0-9a-f]{32}$/;
+var HEX64_PATTERN = /^[0-9a-f]{64}$/;
+var DISABLE_VALUES = new Set(["0", "false", "no", "none", "off"]);
+var COMMAND_TIMEOUT_MS = 2000;
+var osReaders = {
+  readFile: (path) => readFileSync3(path, "utf8"),
+  runCommand: (command, args) => execFileSync(command, [...args], {
+    encoding: "utf8",
+    maxBuffer: 1024 * 1024,
+    stdio: ["ignore", "pipe", "ignore"],
+    timeout: COMMAND_TIMEOUT_MS,
+    windowsHide: true
+  })
+};
+function normalizeDeviceId(value, pattern) {
+  const normalized = value.trim().toLowerCase();
+  if (!pattern.test(normalized))
+    return;
+  return /^0+$/.test(normalized.replaceAll("-", "")) ? undefined : normalized;
+}
+function parseDarwinPlatformUuid(ioregOutput) {
+  const match = /"IOPlatformUUID"\s*=\s*"([^"]+)"/.exec(ioregOutput);
+  return match === null ? undefined : normalizeDeviceId(match[1] ?? "", UUID_PATTERN);
+}
+function parseWindowsMachineGuid(regOutput) {
+  const match = /^\s*MachineGuid\s+REG_\w+\s+(\S+)\s*$/im.exec(regOutput);
+  return match === null ? undefined : normalizeDeviceId(match[1] ?? "", UUID_PATTERN);
+}
+function readRawDeviceId(deps) {
+  const platform = deps.platform ?? process.platform;
+  const readFile = deps.readFile ?? osReaders.readFile;
+  const runCommand = deps.runCommand ?? osReaders.runCommand;
+  try {
+    if (platform === "linux") {
+      for (const file of ["/etc/machine-id", "/var/lib/dbus/machine-id"]) {
+        try {
+          const value = normalizeDeviceId(readFile(file), HEX32_PATTERN);
+          if (value !== undefined)
+            return value;
+        } catch {}
+      }
+      return;
+    }
+    if (platform === "darwin")
+      return parseDarwinPlatformUuid(runCommand("/usr/sbin/ioreg", ["-rd1", "-c", "IOPlatformExpertDevice"]));
+    if (platform === "win32") {
+      return parseWindowsMachineGuid(runCommand("reg", ["query", "HKLM\\SOFTWARE\\Microsoft\\Cryptography", "/v", "MachineGuid"]));
+    }
+    return;
+  } catch {
+    return;
+  }
+}
+function readEnvOverride(env) {
+  const raw = env[TELEMETRY_DEVICE_ID_ENV]?.trim().toLowerCase() ?? "";
+  if (raw === "")
+    return { kind: "unset" };
+  if (DISABLE_VALUES.has(raw))
+    return { kind: "off" };
+  const value = normalizeDeviceId(raw, UUID_PATTERN) ?? normalizeDeviceId(raw, HEX32_PATTERN) ?? normalizeDeviceId(raw, HEX64_PATTERN);
+  return value === undefined ? { kind: "unset" } : { kind: "id", value };
+}
+function hashDeviceId(rawId) {
+  return createHash("sha256").update(DEVICE_HASH_DOMAIN).update(rawId).digest("hex");
+}
+var cachedDefault;
+function getTelemetryDeviceHash(deps = {}) {
+  const override = readEnvOverride(deps.env ?? process.env);
+  if (override.kind === "off")
+    return;
+  if (override.kind === "id")
+    return hashDeviceId(override.value);
+  const injected = deps.platform !== undefined || deps.readFile !== undefined || deps.runCommand !== undefined;
+  if (injected) {
+    const raw = readRawDeviceId(deps);
+    return raw === undefined ? undefined : hashDeviceId(raw);
+  }
+  if (cachedDefault === undefined) {
+    const raw = readRawDeviceId(deps);
+    cachedDefault = { value: raw === undefined ? undefined : hashDeviceId(raw) };
+  }
+  return cachedDefault.value;
+}
+
 // ../../telemetry-core/src/install-id.ts
-import { createHash, randomBytes } from "node:crypto";
-import { mkdirSync as mkdirSync5, readFileSync as readFileSync3, writeFileSync as writeFileSync2 } from "node:fs";
+import { createHash as createHash2, randomBytes } from "node:crypto";
+import { mkdirSync as mkdirSync5, readFileSync as readFileSync4, writeFileSync as writeFileSync2 } from "node:fs";
 import { dirname as dirname3, join as join4 } from "node:path";
 var TELEMETRY_INSTALL_ID_FILE_NAME = "install-id";
 var INSTALL_ID_PATTERN = /^[0-9a-f]{64}$/;
 var fallbackInstallIds = new Map;
 function getTelemetryInstallDistinctId(stateDir) {
-  return createHash("sha256").update(readOrCreateInstallId(join4(stateDir, TELEMETRY_INSTALL_ID_FILE_NAME))).digest("hex");
+  return createHash2("sha256").update(readOrCreateInstallId(join4(stateDir, TELEMETRY_INSTALL_ID_FILE_NAME))).digest("hex");
 }
 function readOrCreateInstallId(path) {
   const persisted = readInstallId(path);
@@ -9795,11 +9888,18 @@ function readOrCreateInstallId(path) {
 }
 function readInstallId(path) {
   try {
-    const value = readFileSync3(path, "utf8").trim();
+    const value = readFileSync4(path, "utf8").trim();
     return INSTALL_ID_PATTERN.test(value) ? value : undefined;
   } catch {
     return;
   }
+}
+
+// ../../telemetry-core/src/identity.ts
+function getTelemetryIdentity(stateDir, input = {}) {
+  const installHash = getTelemetryInstallDistinctId(stateDir);
+  const deviceHash = getTelemetryDeviceHash({ ...input.deviceId, env: input.env ?? process.env });
+  return deviceHash === undefined ? { distinctId: installHash, installHash, idScheme: "install" } : { distinctId: deviceHash, installHash, idScheme: "device" };
 }
 
 // ../../telemetry-core/src/posthog-client.ts
@@ -15974,6 +16074,18 @@ var OmoGithubCliReminderSettingsSchema = object({
   enabled: boolean2().optional()
 }).strict();
 
+// ../../omo-config-core/src/schema/evidence.ts
+var OmoEvidenceSettingsSchema = object({
+  retention_days: number2().int().min(0).optional()
+}).strict();
+var POLICY_UNRELIABLE_KINDS = new Set([
+  "invalid-value",
+  "parse",
+  "profile",
+  "read",
+  "validation"
+]);
+
 // ../../omo-config-core/src/schema/harness.ts
 var HARNESS_IDS = ["codex", "opencode", "omo"];
 var OMO_CONFIG_HARNESS_IDS = ["opencode", "native", "codex"];
@@ -16411,6 +16523,7 @@ var OmoTaskSettingsSchema = object({
   provider_concurrency: record(string2(), number2().int().nonnegative()).optional(),
   model_concurrency: record(string2(), number2().int().nonnegative()).optional(),
   max_depth: number2().int().nonnegative().default(1),
+  allowedProviders: array(string2().trim().min(1)).optional(),
   residency_max_children: ResidencyMaxChildrenInputSchema.default(DEFAULT_RESIDENCY_MAX_CHILDREN),
   resident_idle_timeout_ms: number2().int().positive().max(Number.MAX_SAFE_INTEGER).default(900000),
   ttl_ms: number2().int().positive().default(86400000),
@@ -16461,6 +16574,7 @@ var OmoTaskSettingsLayerSchema = object({
   provider_concurrency: record(string2(), number2().int().nonnegative()).optional(),
   model_concurrency: record(string2(), number2().int().nonnegative()).optional(),
   max_depth: number2().int().nonnegative().optional(),
+  allowedProviders: array(string2().trim().min(1)).optional(),
   residency_max_children: ResidencyMaxChildrenInputSchema.optional(),
   resident_idle_timeout_ms: number2().int().positive().max(Number.MAX_SAFE_INTEGER).optional(),
   ttl_ms: number2().int().positive().optional(),
@@ -16618,6 +16732,7 @@ var OmoTypedHarnessConfigSchema = object({
   enabled_skills: OmoEnabledSkillsSchema.optional(),
   keyword_detector: OmoKeywordDetectorSettingsSchema.optional(),
   github_cli_reminder: OmoGithubCliReminderSettingsSchema.optional(),
+  evidence: OmoEvidenceSettingsSchema.optional(),
   exclude_models: OmoExcludedModelsSchema.optional()
 }).strict();
 var OmoConfigProfileSchema = object({
@@ -16643,6 +16758,7 @@ var OmoConfigProfileSchema = object({
   enabled_skills: OmoEnabledSkillsSchema.optional(),
   keyword_detector: OmoKeywordDetectorSettingsSchema.optional(),
   github_cli_reminder: OmoGithubCliReminderSettingsSchema.optional(),
+  evidence: OmoEvidenceSettingsSchema.optional(),
   exclude_models: OmoExcludedModelsSchema.optional(),
   "[opencode]": OmoOpenCodeHarnessConfigSchema.optional(),
   "[native]": OmoTypedHarnessConfigSchema.optional(),
@@ -16673,6 +16789,7 @@ var OmoConfigSchema = object({
   enabled_skills: OmoEnabledSkillsSchema.optional(),
   keyword_detector: OmoKeywordDetectorSettingsSchema.optional(),
   github_cli_reminder: OmoGithubCliReminderSettingsSchema.optional(),
+  evidence: OmoEvidenceSettingsSchema.optional(),
   exclude_models: OmoExcludedModelsSchema.optional(),
   "[opencode]": OmoOpenCodeHarnessConfigSchema.optional(),
   "[native]": OmoTypedHarnessConfigSchema.optional(),
@@ -16706,6 +16823,7 @@ var OmoConfigLayerSchema = object({
   enabled_skills: OmoEnabledSkillsSchema.optional(),
   keyword_detector: OmoKeywordDetectorSettingsSchema.optional(),
   github_cli_reminder: OmoGithubCliReminderSettingsSchema.optional(),
+  evidence: OmoEvidenceSettingsSchema.optional(),
   exclude_models: OmoExcludedModelsSchema.optional(),
   "[opencode]": OmoOpenCodeHarnessConfigSchema.optional(),
   "[native]": OmoTypedHarnessConfigSchema.optional(),
@@ -17688,12 +17806,12 @@ function parseJsoncSafe(content) {
 }
 
 // ../../omo-config-core/src/loader/types.ts
-import { existsSync as existsSync3, lstatSync, readFileSync as readFileSync4, realpathSync } from "node:fs";
+import { existsSync as existsSync3, lstatSync, readFileSync as readFileSync5, realpathSync } from "node:fs";
 var MERGED_OMO_CONFIG_PATH = "(merged omo config)";
 var DEFAULT_READ_FILE_SYSTEM = {
   existsSync: existsSync3,
   lstatSync,
-  readFileSync: readFileSync4,
+  readFileSync: readFileSync5,
   realpathSync
 };
 
@@ -17780,6 +17898,27 @@ function scopesOf(config, harness) {
 function collectExcludedModels(options) {
   return collectUnionedList("exclude_models", options);
 }
+function collectAllowedProviders(options) {
+  let allowed;
+  for (const layer of options.layers) {
+    const config = toRecord(layer.config);
+    if (config === undefined)
+      continue;
+    const profile = options.profile === undefined ? undefined : toRecord(toRecord(config["profiles"])?.[options.profile]);
+    for (const scope of [
+      ...scopesOf(config, options.harness),
+      ...profile === undefined ? [] : scopesOf(profile, options.harness)
+    ]) {
+      const task = toRecord(scope?.["task"]);
+      if (task === undefined || !("allowedProviders" in task))
+        continue;
+      const value = task["allowedProviders"];
+      const names = Array.isArray(value) && value.every((entry) => typeof entry === "string" && entry.trim() !== "") ? value.map((entry) => entry.trim()) : [];
+      allowed = allowed === undefined ? [...new Set(names)] : allowed.filter((name) => names.includes(name));
+    }
+  }
+  return allowed;
+}
 function collectUnionedList(key, options) {
   const names = new Set;
   for (const layer of options.layers) {
@@ -17800,7 +17939,7 @@ function collectUnionedList(key, options) {
 }
 
 // ../../omo-config-core/src/loader/layer-validation.ts
-import { createHash as createHash2 } from "node:crypto";
+import { createHash as createHash3 } from "node:crypto";
 
 // ../../omo-config-core/src/loader/merge.ts
 var DANGEROUS_KEYS = new Set(["__proto__", "constructor", "prototype"]);
@@ -17980,7 +18119,7 @@ var RETIRED_SECTION_DIGESTS = new Set([
   "4ea5ee68fea05586106890ded5733820bb77d919cda27bc4b8139b7cd33b8889"
 ]);
 function isRetiredSection(key) {
-  return RETIRED_SECTION_DIGESTS.has(createHash2("sha256").update(key.toLowerCase()).digest("hex"));
+  return RETIRED_SECTION_DIGESTS.has(createHash3("sha256").update(key.toLowerCase()).digest("hex"));
 }
 var HARNESS_BLOCKS = new Set(["[opencode]", "[native]", "[senpi]", "[codex]"]);
 function sanitizeUnsafeKeys(value, path = []) {
@@ -18058,16 +18197,28 @@ var validateLayerRecord = (record) => {
   return parsed.success ? { success: true } : { success: false, issues: parsed.error.issues };
 };
 function validateConfigLayer(path, data) {
-  const sanitized = sanitizeUnsafeKeys(data);
+  const unsafeSanitized = sanitizeUnsafeKeys(data);
+  const allowlists = denyMalformedAllowlists(unsafeSanitized.value);
+  const sanitized = { ...unsafeSanitized, value: allowlists.value };
   const record = toRecord2(sanitized.value);
   const unsafeIssuePaths = sanitized.issues.flatMap((issue) => issue.keys.map((key) => [...issue.path, key].join(".")));
-  const unsafeDiagnostics = unsafeIssuePaths.length === 0 ? [] : [
-    {
-      kind: "unknown-keys",
-      message: `Ignored unknown keys in ${path}: ${unsafeIssuePaths.join(", ")}`,
-      path,
-      issuePaths: unsafeIssuePaths
-    }
+  const unsafeDiagnostics = [
+    ...unsafeIssuePaths.length === 0 ? [] : [
+      {
+        kind: "unknown-keys",
+        message: `Ignored unknown keys in ${path}: ${unsafeIssuePaths.join(", ")}`,
+        path,
+        issuePaths: unsafeIssuePaths
+      }
+    ],
+    ...allowlists.issuePaths.length === 0 ? [] : [
+      {
+        kind: "validation",
+        message: `Invalid omo config at ${path}: ${allowlists.issuePaths.join(", ")} must be a list of provider ids; it allows no provider until fixed`,
+        path,
+        issuePaths: allowlists.issuePaths
+      }
+    ]
   ];
   const validation = OmoConfigLayerSchema.safeParse(sanitized.value);
   if (validation.success) {
@@ -18110,6 +18261,29 @@ function validateConfigLayer(path, data) {
     value: pruned.config
   };
 }
+function denyMalformedAllowlists(value) {
+  const issuePaths = [];
+  const visit = (node, at) => {
+    if (!isRecord10(node))
+      return node;
+    const next = { ...node };
+    const task = next["task"];
+    if (isRecord10(task) && Object.hasOwn(task, "allowedProviders") && !isProviderList(task["allowedProviders"])) {
+      next["task"] = { ...task, allowedProviders: [] };
+      issuePaths.push([...at, "task", "allowedProviders"].join("."));
+    }
+    for (const [key, child] of Object.entries(next)) {
+      if (key === "profiles" && isRecord10(child)) {
+        next[key] = Object.fromEntries(Object.entries(child).map(([name, profile]) => [name, visit(profile, [...at, key, name])]));
+      } else if (key.startsWith("[") && key.endsWith("]")) {
+        next[key] = visit(child, [...at, key]);
+      }
+    }
+    return next;
+  };
+  return { value: visit(value, []), issuePaths };
+}
+var isProviderList = (value) => Array.isArray(value) && value.every((entry) => typeof entry === "string" && entry.trim() !== "");
 
 // ../../omo-config-core/src/loader/paths.ts
 import { userInfo } from "node:os";
@@ -18127,6 +18301,12 @@ function resolveHomeDir(env = process.env) {
   const homeDir = env.HOME ?? env.USERPROFILE ?? process.cwd();
   return homeDir.startsWith("/") ? posix2.resolve(homeDir) : toPosixPath(resolve2(homeDir));
 }
+function resolveOmoHomeDir(env = process.env) {
+  const configured = env["OMO_HOME"]?.trim();
+  if (!configured)
+    return join6(resolveHomeDir(env), ".omo");
+  return configured.startsWith("/") ? posix2.resolve(configured) : toPosixPath(resolve2(configured));
+}
 function resolveUserOmoConfigDirectory(env = process.env) {
   const override = env.OMO_CONFIG_DIR?.trim();
   if (override)
@@ -18134,7 +18314,7 @@ function resolveUserOmoConfigDirectory(env = process.env) {
   const agentDir = explicitAgentDir(env);
   if (agentDir !== undefined && resolveAgentDirOnly({ env, agentDir }))
     return agentDir;
-  return join6(resolveHomeDir(env), ".omo");
+  return resolveOmoHomeDir(env);
 }
 function detectUserOmoJsonPath(env, fileSystem) {
   const configDir = resolveUserOmoConfigDirectory(env);
@@ -18398,7 +18578,18 @@ function loadOmoConfig(options = {}) {
     ...options.harness === undefined ? {} : { harness: options.harness },
     ...resolved.profile === undefined ? {} : { profile: resolved.profile }
   });
-  const withExcludedModels = (config) => excludeModels.length === 0 ? config : { ...config, exclude_models: [...excludeModels] };
+  const allowedProviders = collectAllowedProviders({
+    layers,
+    ...options.harness === undefined ? {} : { harness: options.harness },
+    ...resolved.profile === undefined ? {} : { profile: resolved.profile }
+  });
+  const withExcludedModels = (config) => {
+    const excluded = excludeModels.length === 0 ? config : { ...config, exclude_models: [...excludeModels] };
+    return allowedProviders === undefined ? excluded : {
+      ...excluded,
+      task: { ...excluded.task ?? resolveOmoTaskSettings({}), allowedProviders: [...allowedProviders] }
+    };
+  };
   if (finalConfig.success) {
     return {
       config: withExcludedModels(stripResolutionControlKeys(finalConfig.data)),
@@ -18426,7 +18617,7 @@ function loadOmoConfig(options = {}) {
     };
   }
   return {
-    config: stripResolutionControlKeys(OmoConfigSchema.parse(DEFAULT_RAW_CONFIG)),
+    config: withExcludedModels(stripResolutionControlKeys(OmoConfigSchema.parse(DEFAULT_RAW_CONFIG))),
     diagnostics: [
       ...diagnostics,
       ...resolved.diagnostics,
@@ -18440,10 +18631,11 @@ function loadOmoConfig(options = {}) {
 
 // ../../omo-config-core/src/loader/telemetry-switch.ts
 import { userInfo as userInfo2 } from "node:os";
-import { join as join7 } from "node:path";
+import { join as join7, resolve as resolve3 } from "node:path";
 function isTelemetrySwitchedOffInUserConfig(env = process.env, fileSystem = DEFAULT_READ_FILE_SYSTEM) {
   try {
-    const directory = join7(env.HOME ?? env.USERPROFILE ?? userInfo2().homedir, ".omo");
+    const omoHome = env["OMO_HOME"]?.trim();
+    const directory = omoHome ? resolve3(omoHome) : join7(env.HOME ?? env.USERPROFILE ?? userInfo2().homedir, ".omo");
     const jsoncPath = join7(directory, "omo.jsonc");
     const path = fileSystem.existsSync(jsoncPath) ? jsoncPath : join7(directory, "omo.json");
     if (!fileSystem.existsSync(path))
@@ -18472,7 +18664,7 @@ function isCodexTelemetryConfigEnabled(env = process.env) {
 }
 
 // components/telemetry/src/product-identity.ts
-import { readFileSync as readFileSync5 } from "node:fs";
+import { readFileSync as readFileSync6 } from "node:fs";
 var PRODUCT_NAME = "omo-codex";
 var PACKAGE_NAME = "@oh-my-opencode/omo-codex";
 var CACHE_DIR_NAME = "omo-codex";
@@ -18484,7 +18676,7 @@ function isComponentPackageManifest(value) {
 function readComponentVersionFromManifest() {
   try {
     const manifestUrl = new URL("../package.json", import.meta.url);
-    const manifestText = readFileSync5(manifestUrl, "utf-8");
+    const manifestText = readFileSync6(manifestUrl, "utf-8");
     const parsed = JSON.parse(manifestText);
     if (isComponentPackageManifest(parsed) && typeof parsed.version === "string") {
       return parsed.version;
@@ -18593,9 +18785,14 @@ function createPluginPostHogClient(options = {}) {
       if (!activityState.captureDaily) {
         return;
       }
+      const identity = getTelemetryIdentity(options.stateDir ?? getComponentTelemetryStateDir(), {
+        env: options.env ?? process.env
+      });
       client.trackActive({
         dayUTC: activityState.dayUTC,
-        distinctId: getTelemetryInstallDistinctId(options.stateDir ?? getComponentTelemetryStateDir()),
+        distinctId: identity.distinctId,
+        idScheme: identity.idScheme,
+        installHash: identity.installHash,
         reason
       });
     },

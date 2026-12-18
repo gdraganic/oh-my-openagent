@@ -222,9 +222,15 @@ import { readFile as readFile3 } from "node:fs/promises";
 
 // ../../utils/src/home-directory.ts
 import { homedir as homedir2 } from "node:os";
+import * as nodePath from "node:path";
 function userHomeDir(env = process.env, platform = process.platform) {
   const fromEnv = platform === "win32" ? env["USERPROFILE"] : env["HOME"];
   return fromEnv ? fromEnv : homedir2();
+}
+var OMO_HOME_ENV = "OMO_HOME";
+function omoHomeDir(env = process.env, home = userHomeDir(env), paths = nodePath) {
+  const configured = env[OMO_HOME_ENV]?.trim();
+  return configured ? paths.resolve(configured) : paths.join(home, ".omo");
 }
 
 // components/bootstrap/src/environment.ts
@@ -543,7 +549,7 @@ function omoRuntimeCandidates(options) {
   const codexHome = nonEmptyValue(options.env["CODEX_HOME"]);
   if (codexHome !== null)
     paths.push(join4(codexHome, "runtime", "ast-grep", slug, binaryName));
-  paths.push(join4(options.homeDir, ".omo", "runtime", "ast-grep", slug, binaryName));
+  paths.push(join4(omoHomeDir(options.env, options.homeDir), "runtime", "ast-grep", slug, binaryName));
   return paths.map((path) => candidate("omo-runtime", path));
 }
 function skillBinCandidates(options) {
@@ -7177,6 +7183,18 @@ var OmoGithubCliReminderSettingsSchema = object({
   enabled: boolean2().optional()
 }).strict();
 
+// ../../omo-config-core/src/schema/evidence.ts
+var OmoEvidenceSettingsSchema = object({
+  retention_days: number2().int().min(0).optional()
+}).strict();
+var POLICY_UNRELIABLE_KINDS = new Set([
+  "invalid-value",
+  "parse",
+  "profile",
+  "read",
+  "validation"
+]);
+
 // ../../omo-config-core/src/schema/harness.ts
 var HARNESS_IDS = ["codex", "opencode", "omo"];
 var OMO_CONFIG_HARNESS_IDS = ["opencode", "native", "codex"];
@@ -7614,6 +7632,7 @@ var OmoTaskSettingsSchema = object({
   provider_concurrency: record(string2(), number2().int().nonnegative()).optional(),
   model_concurrency: record(string2(), number2().int().nonnegative()).optional(),
   max_depth: number2().int().nonnegative().default(1),
+  allowedProviders: array(string2().trim().min(1)).optional(),
   residency_max_children: ResidencyMaxChildrenInputSchema.default(DEFAULT_RESIDENCY_MAX_CHILDREN),
   resident_idle_timeout_ms: number2().int().positive().max(Number.MAX_SAFE_INTEGER).default(900000),
   ttl_ms: number2().int().positive().default(86400000),
@@ -7664,6 +7683,7 @@ var OmoTaskSettingsLayerSchema = object({
   provider_concurrency: record(string2(), number2().int().nonnegative()).optional(),
   model_concurrency: record(string2(), number2().int().nonnegative()).optional(),
   max_depth: number2().int().nonnegative().optional(),
+  allowedProviders: array(string2().trim().min(1)).optional(),
   residency_max_children: ResidencyMaxChildrenInputSchema.optional(),
   resident_idle_timeout_ms: number2().int().positive().max(Number.MAX_SAFE_INTEGER).optional(),
   ttl_ms: number2().int().positive().optional(),
@@ -7818,6 +7838,7 @@ var OmoTypedHarnessConfigSchema = object({
   enabled_skills: OmoEnabledSkillsSchema.optional(),
   keyword_detector: OmoKeywordDetectorSettingsSchema.optional(),
   github_cli_reminder: OmoGithubCliReminderSettingsSchema.optional(),
+  evidence: OmoEvidenceSettingsSchema.optional(),
   exclude_models: OmoExcludedModelsSchema.optional()
 }).strict();
 var OmoConfigProfileSchema = object({
@@ -7843,6 +7864,7 @@ var OmoConfigProfileSchema = object({
   enabled_skills: OmoEnabledSkillsSchema.optional(),
   keyword_detector: OmoKeywordDetectorSettingsSchema.optional(),
   github_cli_reminder: OmoGithubCliReminderSettingsSchema.optional(),
+  evidence: OmoEvidenceSettingsSchema.optional(),
   exclude_models: OmoExcludedModelsSchema.optional(),
   "[opencode]": OmoOpenCodeHarnessConfigSchema.optional(),
   "[native]": OmoTypedHarnessConfigSchema.optional(),
@@ -7873,6 +7895,7 @@ var OmoConfigSchema = object({
   enabled_skills: OmoEnabledSkillsSchema.optional(),
   keyword_detector: OmoKeywordDetectorSettingsSchema.optional(),
   github_cli_reminder: OmoGithubCliReminderSettingsSchema.optional(),
+  evidence: OmoEvidenceSettingsSchema.optional(),
   exclude_models: OmoExcludedModelsSchema.optional(),
   "[opencode]": OmoOpenCodeHarnessConfigSchema.optional(),
   "[native]": OmoTypedHarnessConfigSchema.optional(),
@@ -7906,6 +7929,7 @@ var OmoConfigLayerSchema = object({
   enabled_skills: OmoEnabledSkillsSchema.optional(),
   keyword_detector: OmoKeywordDetectorSettingsSchema.optional(),
   github_cli_reminder: OmoGithubCliReminderSettingsSchema.optional(),
+  evidence: OmoEvidenceSettingsSchema.optional(),
   exclude_models: OmoExcludedModelsSchema.optional(),
   "[opencode]": OmoOpenCodeHarnessConfigSchema.optional(),
   "[native]": OmoTypedHarnessConfigSchema.optional(),
@@ -8980,6 +9004,27 @@ function scopesOf(config, harness) {
 function collectExcludedModels(options) {
   return collectUnionedList("exclude_models", options);
 }
+function collectAllowedProviders(options) {
+  let allowed;
+  for (const layer of options.layers) {
+    const config = toRecord(layer.config);
+    if (config === undefined)
+      continue;
+    const profile = options.profile === undefined ? undefined : toRecord(toRecord(config["profiles"])?.[options.profile]);
+    for (const scope of [
+      ...scopesOf(config, options.harness),
+      ...profile === undefined ? [] : scopesOf(profile, options.harness)
+    ]) {
+      const task = toRecord(scope?.["task"]);
+      if (task === undefined || !("allowedProviders" in task))
+        continue;
+      const value = task["allowedProviders"];
+      const names = Array.isArray(value) && value.every((entry) => typeof entry === "string" && entry.trim() !== "") ? value.map((entry) => entry.trim()) : [];
+      allowed = allowed === undefined ? [...new Set(names)] : allowed.filter((name) => names.includes(name));
+    }
+  }
+  return allowed;
+}
 function collectUnionedList(key, options) {
   const names = new Set;
   for (const layer of options.layers) {
@@ -9258,16 +9303,28 @@ var validateLayerRecord = (record) => {
   return parsed.success ? { success: true } : { success: false, issues: parsed.error.issues };
 };
 function validateConfigLayer(path, data) {
-  const sanitized = sanitizeUnsafeKeys(data);
+  const unsafeSanitized = sanitizeUnsafeKeys(data);
+  const allowlists = denyMalformedAllowlists(unsafeSanitized.value);
+  const sanitized = { ...unsafeSanitized, value: allowlists.value };
   const record = toRecord2(sanitized.value);
   const unsafeIssuePaths = sanitized.issues.flatMap((issue) => issue.keys.map((key) => [...issue.path, key].join(".")));
-  const unsafeDiagnostics = unsafeIssuePaths.length === 0 ? [] : [
-    {
-      kind: "unknown-keys",
-      message: `Ignored unknown keys in ${path}: ${unsafeIssuePaths.join(", ")}`,
-      path,
-      issuePaths: unsafeIssuePaths
-    }
+  const unsafeDiagnostics = [
+    ...unsafeIssuePaths.length === 0 ? [] : [
+      {
+        kind: "unknown-keys",
+        message: `Ignored unknown keys in ${path}: ${unsafeIssuePaths.join(", ")}`,
+        path,
+        issuePaths: unsafeIssuePaths
+      }
+    ],
+    ...allowlists.issuePaths.length === 0 ? [] : [
+      {
+        kind: "validation",
+        message: `Invalid omo config at ${path}: ${allowlists.issuePaths.join(", ")} must be a list of provider ids; it allows no provider until fixed`,
+        path,
+        issuePaths: allowlists.issuePaths
+      }
+    ]
   ];
   const validation = OmoConfigLayerSchema.safeParse(sanitized.value);
   if (validation.success) {
@@ -9310,6 +9367,29 @@ function validateConfigLayer(path, data) {
     value: pruned.config
   };
 }
+function denyMalformedAllowlists(value) {
+  const issuePaths = [];
+  const visit = (node, at) => {
+    if (!isRecord9(node))
+      return node;
+    const next = { ...node };
+    const task = next["task"];
+    if (isRecord9(task) && Object.hasOwn(task, "allowedProviders") && !isProviderList(task["allowedProviders"])) {
+      next["task"] = { ...task, allowedProviders: [] };
+      issuePaths.push([...at, "task", "allowedProviders"].join("."));
+    }
+    for (const [key, child] of Object.entries(next)) {
+      if (key === "profiles" && isRecord9(child)) {
+        next[key] = Object.fromEntries(Object.entries(child).map(([name, profile]) => [name, visit(profile, [...at, key, name])]));
+      } else if (key.startsWith("[") && key.endsWith("]")) {
+        next[key] = visit(child, [...at, key]);
+      }
+    }
+    return next;
+  };
+  return { value: visit(value, []), issuePaths };
+}
+var isProviderList = (value) => Array.isArray(value) && value.every((entry) => typeof entry === "string" && entry.trim() !== "");
 
 // ../../omo-config-core/src/loader/paths.ts
 import { userInfo } from "node:os";
@@ -9327,6 +9407,12 @@ function resolveHomeDir(env = process.env) {
   const homeDir = env.HOME ?? env.USERPROFILE ?? process.cwd();
   return homeDir.startsWith("/") ? posix.resolve(homeDir) : toPosixPath(resolve4(homeDir));
 }
+function resolveOmoHomeDir(env = process.env) {
+  const configured = env["OMO_HOME"]?.trim();
+  if (!configured)
+    return join9(resolveHomeDir(env), ".omo");
+  return configured.startsWith("/") ? posix.resolve(configured) : toPosixPath(resolve4(configured));
+}
 function resolveUserOmoConfigDirectory(env = process.env) {
   const override = env.OMO_CONFIG_DIR?.trim();
   if (override)
@@ -9334,7 +9420,7 @@ function resolveUserOmoConfigDirectory(env = process.env) {
   const agentDir = explicitAgentDir(env);
   if (agentDir !== undefined && resolveAgentDirOnly({ env, agentDir }))
     return agentDir;
-  return join9(resolveHomeDir(env), ".omo");
+  return resolveOmoHomeDir(env);
 }
 function detectUserOmoJsonPath(env, fileSystem) {
   const configDir = resolveUserOmoConfigDirectory(env);
@@ -9598,7 +9684,18 @@ function loadOmoConfig(options = {}) {
     ...options.harness === undefined ? {} : { harness: options.harness },
     ...resolved.profile === undefined ? {} : { profile: resolved.profile }
   });
-  const withExcludedModels = (config) => excludeModels.length === 0 ? config : { ...config, exclude_models: [...excludeModels] };
+  const allowedProviders = collectAllowedProviders({
+    layers,
+    ...options.harness === undefined ? {} : { harness: options.harness },
+    ...resolved.profile === undefined ? {} : { profile: resolved.profile }
+  });
+  const withExcludedModels = (config) => {
+    const excluded = excludeModels.length === 0 ? config : { ...config, exclude_models: [...excludeModels] };
+    return allowedProviders === undefined ? excluded : {
+      ...excluded,
+      task: { ...excluded.task ?? resolveOmoTaskSettings({}), allowedProviders: [...allowedProviders] }
+    };
+  };
   if (finalConfig.success) {
     return {
       config: withExcludedModels(stripResolutionControlKeys(finalConfig.data)),
@@ -9626,7 +9723,7 @@ function loadOmoConfig(options = {}) {
     };
   }
   return {
-    config: stripResolutionControlKeys(OmoConfigSchema.parse(DEFAULT_RAW_CONFIG)),
+    config: withExcludedModels(stripResolutionControlKeys(OmoConfigSchema.parse(DEFAULT_RAW_CONFIG))),
     diagnostics: [
       ...diagnostics,
       ...resolved.diagnostics,
@@ -11377,7 +11474,7 @@ async function readGeneratedFileHead(path, homeDir = userHomeDir()) {
 async function isNativeInstallTarget(path, homeDir) {
   let record;
   try {
-    record = JSON.parse(await readFile11(join18(homeDir, ".omo", "install.json"), "utf8"));
+    record = JSON.parse(await readFile11(join18(omoHomeDir(process.env, homeDir), "install.json"), "utf8"));
   } catch {
     return false;
   }
@@ -11759,6 +11856,15 @@ import { mkdir as mkdir6, readFile as readFile13 } from "node:fs/promises";
 import { dirname as dirname9 } from "node:path";
 
 // ../src/install/toml-setting-reader.ts
+function hasTomlSetting(config, keyPath) {
+  const targetPath = parseTomlDottedKey(keyPath);
+  if (!targetPath)
+    return false;
+  return hasTomlAssignment(config, (tablePath, settingPath) => {
+    const fullPath = [...tablePath, ...settingPath];
+    return fullPath.length === targetPath.length && fullPath.every((part, index) => part === targetPath[index]);
+  });
+}
 function hasTomlRootDottedKeyPrefix(config, rootKey) {
   return hasTomlAssignment(config, (tablePath, settingPath) => tablePath.length === 0 && settingPath.length > 1 && settingPath[0] === rootKey);
 }
@@ -12006,14 +12112,52 @@ trusted_hash = ${JSON.stringify(state.trustedHash)}
   return replaceOrInsertSetting(config, section, "trusted_hash", JSON.stringify(state.trustedHash));
 }
 function ensurePluginMcpEnabled(config, pluginKey, serverName, enabled) {
-  const header = `plugins.${JSON.stringify(pluginKey)}.mcp_servers.${serverName}`;
-  const section = findTomlSection(config, header);
+  const pluginHeader = `plugins.${JSON.stringify(pluginKey)}`;
+  const header = `${pluginHeader}.mcp_servers.${serverName}`;
   const enabledValue = enabled ? "true" : "false";
-  if (!section)
-    return appendBlock(config, `[${header}]
+  const section = findTomlSection(config, header);
+  if (section)
+    return replaceOrInsertSetting(config, section, "enabled", enabledValue);
+  const pluginSection = findTomlSection(config, pluginHeader);
+  if (pluginSection) {
+    const inline = findInlineMcpServersLine(pluginSection.text);
+    if (inline)
+      return insertInlineMcpServer(config, pluginSection, inline, serverName, enabledValue);
+    if (hasTomlSetting(pluginSection.text, `${pluginHeader}.mcp_servers.${serverName}`))
+      return config;
+    if (hasDottedMcpServersKey(pluginSection.text)) {
+      return replaceOrInsertSetting(config, pluginSection, `mcp_servers.${serverName}.enabled`, enabledValue);
+    }
+  }
+  return appendBlock(config, `[${header}]
 enabled = ${enabledValue}
 `);
-  return replaceOrInsertSetting(config, section, "enabled", enabledValue);
+}
+function findInlineMcpServersLine(sectionText) {
+  let offset = 0;
+  for (const line of sectionText.split(`
+`)) {
+    if (/^\s*(?:mcp_servers|"mcp_servers"|'mcp_servers')\s*=\s*\{/.test(line))
+      return { offset, line };
+    offset += line.length + 1;
+  }
+  return null;
+}
+function hasDottedMcpServersKey(sectionText) {
+  return sectionText.split(`
+`).some((line) => /^\s*(?:mcp_servers|"mcp_servers"|'mcp_servers')\s*\./.test(line));
+}
+function insertInlineMcpServer(config, pluginSection, inline, serverName, enabledValue) {
+  const value = stripUnquotedInlineComment3(inline.line).trimEnd();
+  const body = value.slice(value.indexOf("{") + 1, value.lastIndexOf("}"));
+  if (new RegExp(`(?:^|[{,\\s])(?:${serverName}|"${serverName}"|'${serverName}')\\s*[=.]`).test(body))
+    return config;
+  const closeIndex = value.lastIndexOf("}");
+  const separator = body.trim().length === 0 ? " " : ", ";
+  const head = value.slice(0, closeIndex).trimEnd();
+  const nextLine = `${head}${separator}${serverName} = { enabled = ${enabledValue} } ${inline.line.slice(closeIndex)}`;
+  const lineStart = pluginSection.start + inline.offset;
+  return config.slice(0, lineStart) + nextLine + config.slice(lineStart + inline.line.length);
 }
 function removeStaleContext7PlaceholderMcp(config) {
   return removeTomlSections(config, (header, section) => header === "mcp_servers.context7" && isContext7PlaceholderSection(section.text));

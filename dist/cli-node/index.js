@@ -65,7 +65,7 @@ var package_default;
 var init_package = __esm(() => {
   package_default = {
     name: "oh-my-opencode",
-    version: "5.1.110-fork.1",
+    version: "5.1.155-fork.1",
     description: "The Best AI Agent Harness - Batteries-Included OpenCode Plugin with Multi-Model Orchestration, Parallel Background Agents, and Crafted LSP/AST Tools",
     main: "./dist/index.js",
     types: "dist/index.d.ts",
@@ -224,7 +224,7 @@ var init_package = __esm(() => {
       prepare: "bun run build",
       postinstall: "node postinstall.mjs",
       prepublishOnly: "bun run clean && bun run build:lsp-tools-mcp && bun run build:lsp-daemon && bun run build",
-      "test:model-capabilities": "bun test --timeout 20000 packages/model-core/src/model-capability-aliases.test.ts packages/model-core/src/model-capability-guardrails.test.ts packages/model-core/src/model-capabilities.test.ts packages/omo-opencode/src/cli/doctor/checks/model-resolution.test.ts --bail",
+      "test:model-capabilities": "bun test --timeout 20000 packages/model-core/src/model-capability-aliases.test.ts packages/model-core/src/model-capability-guardrails.test.ts packages/model-core/src/model-capabilities.test.ts packages/model-core/src/model-capabilities-snapshot-schema.test.ts packages/omo-opencode/src/cli/doctor/checks/model-resolution.test.ts --bail",
       "check:copy": "bun script/check-copy.ts",
       "check:tls-client": "bun script/no-raw-tls-client-check.ts",
       typecheck: "bun run check:copy && bun check --no-script --all -p tsconfig.json && bun run typecheck:script && bun run typecheck:packages && bun run typecheck:skill-scripts",
@@ -233,7 +233,7 @@ var init_package = __esm(() => {
       "typecheck:script": "bun check --no-script --all -p script/tsconfig.json",
       test: "bun test --timeout 20000",
       "changelog:section": "bun script/changelog-section.ts",
-      "test:codex": "bun run build:codex-install && bun run build:git-bash-mcp && bun run build:lsp-tools-mcp && bun run build:lsp-daemon && npm --prefix packages/lsp-tools-mcp test && npm --prefix packages/omo-codex/plugin ci && npm --prefix packages/omo-codex/plugin/components/ulw-loop test && bun run --cwd packages/omo-codex/plugin build && node scripts/check-third-party-notices.mjs --ship && bun test --timeout 20000 packages/omo-opencode/src/cli/cli-installer.platform.test.ts packages/omo-codex/src/install/codex-cache.test.ts packages/omo-codex/src/install/codex-cleanup.test.ts packages/omo-codex/src/install/codex-config-agent-cleanup.test.ts packages/omo-codex/src/install/codex-config-autonomous-features.test.ts packages/omo-codex/src/install/codex-config-reasoning.test.ts packages/omo-codex/src/install/codex-config-toml.test.ts packages/omo-codex/src/install/codex-project-local-cleanup.test.ts packages/omo-codex/src/install/install-codex-project-local-cleanup.test.ts packages/omo-codex/src/install/install-codex.test.ts packages/omo-codex/src/install/install-codex-packaged.test.ts packages/omo-codex/src/install/link-cached-plugin-agents.test.ts packages/omo-codex/src/**/*.test.ts packages/utils/src/jsonc-parser.test.ts packages/utils/src/frontmatter.test.ts packages/hashline-core/src/hash-computation.test.ts packages/hashline-core/src/smoke-untested-modules.test.ts packages/rules-engine/src/index.test.ts packages/rules-engine/src/security-boundary.test.ts packages/agents-md-core/src/injector.test.ts packages/omo-codex/plugin/components/lsp/test/package-smoke.test.ts && node --test packages/omo-codex/plugin/test/*.test.mjs packages/omo-codex/scripts/install-sandbox.test.mjs packages/omo-codex/scripts/install-cache-copy.test.mjs packages/omo-codex/scripts/install-cli-args.test.mjs packages/omo-codex/scripts/install-delegated-command.test.mjs packages/omo-codex/scripts/install-config-autonomous-features.test.mjs packages/omo-codex/scripts/install-config-autonomous.test.mjs packages/omo-codex/scripts/install-config-reasoning.test.mjs packages/omo-codex/scripts/install-config.test.mjs packages/omo-codex/scripts/install-hook-targets.test.mjs packages/omo-codex/scripts/install-project-local-cleanup.test.mjs packages/omo-codex/scripts/install-lazycodex-version-stamp.test.mjs packages/omo-codex/scripts/install-local-entrypoint.test.mjs packages/omo-codex/scripts/install-local-git-bash-preflight.test.mjs packages/omo-codex/scripts/install-local.test.mjs packages/omo-codex/scripts/install-marketplace-cache.test.mjs packages/omo-codex/scripts/install-mcp-context7-runtime.test.mjs packages/omo-codex/scripts/install-mcp-runtime.test.mjs packages/omo-codex/scripts/install-packaged-local.test.mjs packages/omo-codex/scripts/install-generated-bundle.test.mjs packages/omo-codex/scripts/install-agent-links.test.mjs packages/omo-codex/scripts/install-bin-links.test.mjs",
+      "test:codex": "bun run build:codex-install && bun run build:git-bash-mcp && bun run build:lsp-tools-mcp && bun run build:lsp-daemon && npm --prefix packages/lsp-tools-mcp test && npm --prefix packages/omo-codex/plugin ci && npm --prefix packages/omo-codex/plugin/components/ulw-loop test && bun run --cwd packages/omo-codex/plugin build && node scripts/check-third-party-notices.mjs --ship && bun test --timeout 20000 packages/omo-opencode/src/cli/cli-installer.platform.test.ts packages/omo-codex/src/install/codex-cache.test.ts packages/omo-codex/src/install/codex-cleanup.test.ts packages/omo-codex/src/install/codex-config-agent-cleanup.test.ts packages/omo-codex/src/install/codex-config-autonomous-features.test.ts packages/omo-codex/src/install/codex-config-reasoning.test.ts packages/omo-codex/src/install/codex-config-toml.test.ts packages/omo-codex/src/install/codex-config-plugin-mcp-toml.test.ts packages/omo-codex/src/install/codex-project-local-cleanup.test.ts packages/omo-codex/src/install/install-codex-project-local-cleanup.test.ts packages/omo-codex/src/install/install-codex.test.ts packages/omo-codex/src/install/install-codex-packaged.test.ts packages/omo-codex/src/install/link-cached-plugin-agents.test.ts packages/omo-codex/src/**/*.test.ts packages/utils/src/jsonc-parser.test.ts packages/utils/src/frontmatter.test.ts packages/hashline-core/src/hash-computation.test.ts packages/hashline-core/src/smoke-untested-modules.test.ts packages/rules-engine/src/index.test.ts packages/rules-engine/src/security-boundary.test.ts packages/agents-md-core/src/injector.test.ts packages/omo-codex/plugin/components/lsp/test/package-smoke.test.ts && node --test packages/omo-codex/plugin/test/*.test.mjs packages/omo-codex/scripts/install-sandbox.test.mjs packages/omo-codex/scripts/install-cache-copy.test.mjs packages/omo-codex/scripts/install-cli-args.test.mjs packages/omo-codex/scripts/install-delegated-command.test.mjs packages/omo-codex/scripts/install-config-autonomous-features.test.mjs packages/omo-codex/scripts/install-config-autonomous.test.mjs packages/omo-codex/scripts/install-config-reasoning.test.mjs packages/omo-codex/scripts/install-config.test.mjs packages/omo-codex/scripts/install-hook-targets.test.mjs packages/omo-codex/scripts/install-project-local-cleanup.test.mjs packages/omo-codex/scripts/install-lazycodex-version-stamp.test.mjs packages/omo-codex/scripts/install-local-entrypoint.test.mjs packages/omo-codex/scripts/install-local-git-bash-preflight.test.mjs packages/omo-codex/scripts/install-local.test.mjs packages/omo-codex/scripts/install-marketplace-cache.test.mjs packages/omo-codex/scripts/install-mcp-context7-runtime.test.mjs packages/omo-codex/scripts/install-mcp-runtime.test.mjs packages/omo-codex/scripts/install-packaged-local.test.mjs packages/omo-codex/scripts/install-generated-bundle.test.mjs packages/omo-codex/scripts/install-agent-links.test.mjs packages/omo-codex/scripts/install-bin-links.test.mjs",
       "test:fast": "bun run script/test-fast.ts",
       "test:senpi": "bun run build:senpi-plugin && bun check --no-script --all -p packages/omo-senpi/tsconfig.json && bun test --timeout 20000 packages/omo-senpi && bun test ./.agents/skills/senpi-qa/scripts/resolve-evidence-dir.test.mjs",
       "test:windows-codex": "bun run test:codex",
@@ -269,15 +269,16 @@ var init_package = __esm(() => {
     },
     homepage: "https://github.com/code-yeongyu/oh-my-openagent#readme",
     dependencies: {
-      "@opencode/plugin": "2.0.32",
+      "@opencode/plugin": "2.5.1",
       "@opentui/solid": "^0.9.9",
       "detect-libc": "^2.1.2",
       "solid-js": "^1.9.20",
-      zod: "^4.6.6"
+      zod: "4.6.7"
     },
     devDependencies: {
+      "@actions/expressions": "^0.3.62",
       "@clack/prompts": "^1.8.1",
-      "@code-yeongyu/senpi": "2026.12.13",
+      "@code-yeongyu/senpi": "2026.12.18-11",
       "@modelcontextprotocol/sdk": "^1.30.0",
       "@oh-my-opencode/account-core": "workspace:*",
       "@oh-my-opencode/agents-md-core": "workspace:*",
@@ -342,30 +343,35 @@ var init_package = __esm(() => {
       knip: "6.43.0",
       "libsodium-wrappers": "^0.8.4",
       "node-pty": "^1.1.0",
-      omowright: "^0.3.20",
+      omowright: "^0.5.1",
       "oxc-parser": "0.148.0",
       oxlint: "1.89.0",
       picocolors: "^1.1.1",
       picomatch: "^4.0.7",
       "posthog-node": "^5.52.4",
-      "puppeteer-core": "^25.11.0",
+      "puppeteer-core": "^25.19.0",
       typescript: "^7.0.2"
     },
     optionalDependencies: {
-      "oh-my-opencode-darwin-arm64": "5.1.110",
-      "oh-my-opencode-darwin-x64": "5.1.110",
-      "oh-my-opencode-darwin-x64-baseline": "5.1.110",
-      "oh-my-opencode-linux-arm64": "5.1.110",
-      "oh-my-opencode-linux-arm64-musl": "5.1.110",
-      "oh-my-opencode-linux-x64": "5.1.110",
-      "oh-my-opencode-linux-x64-baseline": "5.1.110",
-      "oh-my-opencode-linux-x64-musl": "5.1.110",
-      "oh-my-opencode-linux-x64-musl-baseline": "5.1.110",
-      "oh-my-opencode-windows-arm64": "5.1.110",
-      "oh-my-opencode-windows-x64": "5.1.110",
-      "oh-my-opencode-windows-x64-baseline": "5.1.110"
+      "oh-my-opencode-darwin-arm64": "5.1.151",
+      "oh-my-opencode-darwin-x64": "5.1.151",
+      "oh-my-opencode-darwin-x64-baseline": "5.1.151",
+      "oh-my-opencode-linux-arm64": "5.1.151",
+      "oh-my-opencode-linux-arm64-musl": "5.1.151",
+      "oh-my-opencode-linux-x64": "5.1.151",
+      "oh-my-opencode-linux-x64-baseline": "5.1.151",
+      "oh-my-opencode-linux-x64-musl": "5.1.151",
+      "oh-my-opencode-linux-x64-musl-baseline": "5.1.151",
+      "oh-my-opencode-windows-arm64": "5.1.151",
+      "oh-my-opencode-windows-x64": "5.1.151",
+      "oh-my-opencode-windows-x64-baseline": "5.1.151"
     },
     overrides: {
+      "cross-spawn": "7.1.2",
+      "node-gyp": "13.2.0",
+      tar: "8.1.8",
+      toml: "5.0.1",
+      zod: "4.6.7",
       hono: "^4.13.8",
       "@hono/node-server": "2.1.1",
       "express-rate-limit": "^8.7.0",
@@ -374,6 +380,9 @@ var init_package = __esm(() => {
       qs: "^6.16.0",
       "ip-address": "^10.7.2",
       "@types/node": "26.6.2"
+    },
+    patchedDependencies: {
+      "pacote@21.5.1": "patches/pacote@21.5.1.patch"
     },
     trustedDependencies: []
   };
@@ -5076,10 +5085,16 @@ var init_jsonc_parser = __esm(() => {
 
 // packages/utils/src/home-directory.ts
 import { homedir } from "node:os";
+import * as nodePath from "node:path";
 function userHomeDir(env = process.env, platform = process.platform) {
   const fromEnv = platform === "win32" ? env["USERPROFILE"] : env["HOME"];
   return fromEnv ? fromEnv : homedir();
 }
+function omoHomeDir(env = process.env, home = userHomeDir(env), paths = nodePath) {
+  const configured = env[OMO_HOME_ENV]?.trim();
+  return configured ? paths.resolve(configured) : paths.join(home, ".omo");
+}
+var OMO_HOME_ENV = "OMO_HOME";
 var init_home_directory = () => {};
 
 // packages/utils/src/xdg-data-dir.ts
@@ -5856,7 +5871,7 @@ function omoRuntimeCandidates(options) {
   const codexHome = nonEmptyValue(options.env["CODEX_HOME"]);
   if (codexHome !== null)
     paths.push(join4(codexHome, "runtime", "ast-grep", slug, binaryName));
-  paths.push(join4(options.homeDir, ".omo", "runtime", "ast-grep", slug, binaryName));
+  paths.push(join4(omoHomeDir(options.env, options.homeDir), "runtime", "ast-grep", slug, binaryName));
   return paths.map((path) => candidate("omo-runtime", path));
 }
 function skillBinCandidates(options) {
@@ -7624,7 +7639,6 @@ var init_category_model_requirements = __esm(() => {
   CATEGORY_MODEL_REQUIREMENTS = {
     "visual-engineering": {
       fallbackChain: [
-        { providers: ["google", "google-vertex", "opencode"], model: LATEST_MODEL_BY_FAMILY.geminiPro, variant: "low" },
         {
           providers: ["anthropic", "anthropic-api", "github-copilot", "opencode"],
           model: LATEST_MODEL_BY_FAMILY.claudeFable,
@@ -7787,8 +7801,23 @@ var init_model_requirements = __esm(() => {
 });
 
 // packages/model-core/src/reasoning-level.ts
+function isReasoningLevel(value) {
+  return REASONING_LEVEL_SET.has(value);
+}
 function isReasoningLevelOrAuto(value) {
   return REASONING_LEVEL_OR_AUTO_SET.has(value);
+}
+function normalizeReasoning(input) {
+  const normalized = input.trim().toLowerCase();
+  if (!normalized)
+    return {};
+  if (normalized === "none")
+    return { level: "off" };
+  if (normalized === REASONING_AUTO)
+    return { level: REASONING_AUTO };
+  if (isReasoningLevel(normalized))
+    return { level: normalized };
+  return { passthrough: normalized };
 }
 function clampReasoningLevel(value, allowed) {
   const ladder = REASONING_LEVELS;
@@ -7854,6 +7883,27 @@ function parseVariantFromModelID(rawModelID, options) {
     }
   }
   return { modelID: trimmedModelID };
+}
+function parseModelString(model) {
+  if (typeof model !== "string")
+    return;
+  const trimmedModel = model.trim();
+  if (!trimmedModel)
+    return;
+  const separatorIndex = trimmedModel.indexOf("/");
+  if (separatorIndex === -1) {
+    return;
+  }
+  const providerID = trimmedModel.slice(0, separatorIndex).trim();
+  const rawModelID = trimmedModel.slice(separatorIndex + 1).trim();
+  if (!providerID || !rawModelID) {
+    return;
+  }
+  const parsedModel = parseVariantFromModelID(rawModelID, { allowMaxSuffix: true });
+  if (!parsedModel.modelID) {
+    return;
+  }
+  return parsedModel.variant ? { providerID, modelID: parsedModel.modelID, variant: parsedModel.variant } : { providerID, modelID: parsedModel.modelID };
 }
 var init_model_string_parser = __esm(() => {
   init_reasoning_level();
@@ -7973,6 +8023,10 @@ var init_model_capability_aliases = __esm(() => {
 });
 
 // packages/model-core/src/model-normalization.ts
+function normalizeModel(model) {
+  const trimmed = model?.trim();
+  return trimmed || undefined;
+}
 function normalizeModelID(modelID) {
   return modelID.replace(/\.(\d+)/g, "-$1");
 }
@@ -8263,6 +8317,119 @@ var init_model_settings_compatibility = __esm(() => {
   init_reasoning_level();
 });
 
+// packages/model-core/src/model-availability.ts
+function normalizeModelName(name) {
+  return name.toLowerCase().replace(/claude-(opus|sonnet|haiku)-(\d+)[.-](\d+)/g, "claude-$1-$2.$3").replace(/kimi-k2[.-](\d+)/g, "kimi-k2.$1").replace(/\b(glm|gpt)-(\d+)[.-](\d+)/g, "$1-$2.$3");
+}
+function modelIdOf(model) {
+  return model.split("/").slice(1).join("/");
+}
+function closestMatch(matches, providers) {
+  const providerRank = (model) => providers === undefined || providers.length === 0 ? 0 : providers.indexOf(model.split("/")[0] ?? "");
+  return matches.reduce((best, current) => {
+    const rankDelta = providerRank(current) - providerRank(best);
+    if (rankDelta !== 0)
+      return rankDelta < 0 ? current : best;
+    return modelIdOf(current).length < modelIdOf(best).length ? current : best;
+  });
+}
+function fuzzyMatchModel(target, available, providers) {
+  if (available.size === 0) {
+    return null;
+  }
+  const targetNormalized = normalizeModelName(target);
+  let candidates = Array.from(available);
+  if (providers && providers.length > 0) {
+    const providerSet = new Set(providers);
+    candidates = candidates.filter((model) => {
+      const [provider] = model.split("/");
+      return providerSet.has(provider);
+    });
+  }
+  if (candidates.length === 0) {
+    return null;
+  }
+  const matches = candidates.filter((model) => normalizeModelName(model).includes(targetNormalized));
+  if (matches.length === 0) {
+    return null;
+  }
+  const exactMatch = matches.find((model) => normalizeModelName(model) === targetNormalized);
+  if (exactMatch) {
+    return exactMatch;
+  }
+  const exactModelIdMatches = matches.filter((model) => normalizeModelName(modelIdOf(model)) === targetNormalized);
+  if (exactModelIdMatches.length > 0) {
+    return closestMatch(exactModelIdMatches, providers);
+  }
+  return closestMatch(matches, providers);
+}
+
+// packages/model-core/src/model-family-matchers.ts
+function bareModelId(model) {
+  return model.slice(model.lastIndexOf("/") + 1).toLowerCase();
+}
+function familyVersion(pattern, model) {
+  const match = pattern.exec(bareModelId(model));
+  if (match === null)
+    return;
+  return [Number(match[1]), Number(match[2] ?? 0)];
+}
+function compareVersions(left, right) {
+  return left[0] - right[0] || left[1] - right[1];
+}
+function familyOfLatestModel(model) {
+  const family = FAMILY_BY_LATEST_ID.get(bareModelId(model));
+  return family !== undefined && FAMILY_PATTERNS[family] !== undefined ? family : undefined;
+}
+function newestFamilyModelOnProvider(rungModel, provider, available) {
+  const family = familyOfLatestModel(rungModel);
+  const pattern = family === undefined ? undefined : FAMILY_PATTERNS[family];
+  const floor = pattern === undefined ? undefined : familyVersion(pattern, rungModel);
+  if (pattern === undefined || floor === undefined)
+    return null;
+  let newest;
+  for (const model of available) {
+    if (!model.startsWith(`${provider}/`))
+      continue;
+    const version = familyVersion(pattern, model.slice(provider.length + 1));
+    if (version === undefined || compareVersions(version, floor) < 0)
+      continue;
+    if (newest === undefined || compareVersions(version, newest.version) > 0)
+      newest = { model, version };
+  }
+  return newest?.model ?? null;
+}
+function matchFallbackRungOnProvider(rungModel, provider, available, candidateModelIds, fuzzyMatch = fuzzyMatchModel) {
+  const newest = newestFamilyModelOnProvider(rungModel, provider, available);
+  if (newest !== null)
+    return newest;
+  for (const modelId of candidateModelIds) {
+    const match = fuzzyMatch(`${provider}/${modelId}`, available, [provider]);
+    if (match !== null)
+      return match;
+  }
+  return null;
+}
+var FAMILY_PATTERNS, FAMILY_BY_LATEST_ID;
+var init_model_family_matchers = __esm(() => {
+  init_latest_models();
+  FAMILY_PATTERNS = {
+    claudeOpus: /^claude-opus-(\d{1,2})(?:[.-](\d{1,2}))?$/,
+    claudeSonnet: /^claude-sonnet-(\d{1,2})(?:[.-](\d{1,2}))?$/,
+    claudeHaiku: /^claude-haiku-(\d{1,2})(?:[.-](\d{1,2}))?$/,
+    claudeFable: /^claude-fable-(\d{1,2})(?:[.-](\d{1,2}))?$/,
+    gptAstra: /^gpt-(\d{1,2})(?:\.(\d{1,2}))?-astra$/,
+    gptSol: /^gpt-(\d{1,2})(?:\.(\d{1,2}))?-sol$/,
+    gptSolFast: /^gpt-(\d{1,2})(?:\.(\d{1,2}))?-sol-fast$/,
+    gptLunaFast: /^gpt-(\d{1,2})(?:\.(\d{1,2}))?-luna-fast$/,
+    glm: /^glm-(\d{1,2})(?:\.(\d{1,2}))?$/,
+    glmFlash: /^glm-(\d{1,2})(?:\.(\d{1,2}))?-flash$/,
+    kimi: /^(?:kimi-)?k(\d{1,2})(?:\.(\d{1,2}))?-pro$/,
+    geminiPro: /^gemini-(\d{1,2})(?:\.(\d{1,2}))?-argon$/
+  };
+  FAMILY_BY_LATEST_ID = new Map(Object.entries(LATEST_MODEL_BY_FAMILY).map(([family, id]) => [id, family]));
+});
+
 // packages/model-core/src/provider-model-id-transform.ts
 function inferSubProvider(model) {
   if (model.startsWith("claude-"))
@@ -8324,6 +8491,9 @@ function transformModelForProviderUsingAnthropicBehavior(provider, model) {
   }
   return model;
 }
+function transformModelForProvider(provider, model) {
+  return transformModelForProviderUsingAnthropicBehavior(provider, model);
+}
 function transformModelForProviderDisplay(provider, model) {
   return transformModelForProviderUsingAnthropicBehavior(provider, model);
 }
@@ -8335,6 +8505,9 @@ var init_provider_model_id_transform = __esm(() => {
 });
 
 // packages/model-core/src/model-resolver.ts
+function resolveModel(input) {
+  return normalizeModel(input.userModel) ?? normalizeModel(input.inheritedModel) ?? input.systemDefault;
+}
 function normalizeFallbackModels(models) {
   if (!models)
     return;
@@ -8342,10 +8515,126 @@ function normalizeFallbackModels(models) {
     return [models];
   return models;
 }
-var init_model_resolver = () => {};
+function flattenToFallbackModelStrings(models) {
+  if (!models)
+    return;
+  return models.map((entry) => {
+    if (typeof entry === "string")
+      return entry;
+    const variant = entry.variant;
+    if (variant) {
+      const model = entry.model.replace(/\([^()]+\)\s*$/, "").replace(/\s+([a-z][a-z0-9_-]*)\s*$/i, (match, suffix) => {
+        const normalized = String(suffix).toLowerCase();
+        return isReasoningLevel(normalized) ? "" : match;
+      }).trim();
+      return `${model}(${variant})`;
+    }
+    return entry.model;
+  });
+}
+var init_model_resolver = __esm(() => {
+  init_reasoning_level();
+});
 
 // packages/model-core/src/fallback-chain-from-models.ts
-var init_fallback_chain_from_models = () => {};
+function parseVariantFromModel(rawModel) {
+  const parsed = splitReasoningSuffix(rawModel);
+  if (parsed.level) {
+    return { modelID: parsed.base, variant: parsed.level };
+  }
+  if (typeof rawModel !== "string") {
+    return { modelID: "" };
+  }
+  const trimmedModel = rawModel.trim();
+  if (!trimmedModel) {
+    return { modelID: "" };
+  }
+  const parenthesizedVariant = trimmedModel.match(/^(.*)\(([^()]+)\)\s*$/);
+  if (parenthesizedVariant) {
+    const modelID = parenthesizedVariant[1]?.trim() ?? "";
+    const variant = parenthesizedVariant[2]?.trim();
+    return variant ? { modelID, variant } : { modelID };
+  }
+  const spaceVariant = trimmedModel.match(/^(.*\S)\s+([a-z][a-z0-9_-]*)$/i);
+  if (spaceVariant) {
+    const modelID = spaceVariant[1]?.trim() ?? "";
+    const variant = spaceVariant[2]?.trim().toLowerCase();
+    if (variant) {
+      return { modelID, variant };
+    }
+  }
+  return { modelID: trimmedModel };
+}
+function parseFallbackModelEntry(model, contextProviderID, defaultProviderID = "opencode") {
+  if (typeof model !== "string")
+    return;
+  const trimmed = model.trim();
+  if (!trimmed)
+    return;
+  const parts = trimmed.split("/");
+  const providerID = parts.length >= 2 ? parts[0].trim() : contextProviderID?.trim() || defaultProviderID;
+  const rawModelID = parts.length >= 2 ? parts.slice(1).join("/").trim() : trimmed;
+  if (!providerID || !rawModelID)
+    return;
+  const parsed = parseVariantFromModel(rawModelID);
+  if (!parsed.modelID)
+    return;
+  return {
+    providers: [providerID],
+    model: parsed.modelID,
+    variant: parsed.variant
+  };
+}
+function parseFallbackModelObjectEntry(obj, contextProviderID, defaultProviderID = "opencode") {
+  const base = parseFallbackModelEntry(obj.model, contextProviderID, defaultProviderID);
+  if (!base)
+    return;
+  return {
+    ...base,
+    variant: obj.variant ?? base.variant,
+    reasoning: obj.reasoning,
+    reasoningEffort: obj.reasoningEffort,
+    temperature: obj.temperature,
+    top_p: obj.top_p,
+    maxTokens: obj.maxTokens,
+    thinking: obj.thinking
+  };
+}
+function findMostSpecificFallbackEntry(providerID, modelID, chain) {
+  const resolved = `${providerID}/${modelID}`.toLowerCase();
+  const matches = [];
+  for (const entry of chain) {
+    for (const p of entry.providers) {
+      const candidate = `${p}/${entry.model}`.toLowerCase();
+      if (resolved.startsWith(candidate)) {
+        matches.push({ entry, matchLen: candidate.length });
+        break;
+      }
+    }
+  }
+  if (matches.length === 0)
+    return;
+  matches.sort((a, b) => b.matchLen - a.matchLen);
+  return matches[0].entry;
+}
+function buildFallbackChainFromModels(fallbackModels, contextProviderID, defaultProviderID = "opencode") {
+  const normalized = normalizeFallbackModels(fallbackModels);
+  if (!normalized || normalized.length === 0)
+    return;
+  const parsed = normalized.map((entry) => {
+    if (typeof entry === "string") {
+      return parseFallbackModelEntry(entry, contextProviderID, defaultProviderID);
+    }
+    return parseFallbackModelObjectEntry(entry, contextProviderID, defaultProviderID);
+  }).filter((entry) => entry !== undefined);
+  if (parsed.length === 0)
+    return;
+  return parsed;
+}
+var init_fallback_chain_from_models = __esm(() => {
+  init_model_resolver();
+  init_reasoning_level();
+});
 
 // packages/model-core/src/runtime-fallback-auto-retry-signal.ts
 var init_runtime_fallback_auto_retry_signal = () => {};
@@ -9377,6 +9666,7 @@ var MODELS_DEV_SOURCE_URL = "https://models.dev/api.json";
 // packages/model-core/src/index.ts
 var init_src2 = __esm(() => {
   init_model_resolver();
+  init_model_family_matchers();
   init_provider_model_id_transform();
   init_model_requirements();
   init_latest_models();
@@ -9599,7 +9889,9 @@ var init_model_requirements2 = __esm(() => {
 });
 
 // packages/omo-opencode/src/shared/provider-model-id-transform.ts
-var init_provider_model_id_transform2 = () => {};
+var init_provider_model_id_transform2 = __esm(() => {
+  init_src2();
+});
 
 // packages/omo-opencode/src/tools/delegate-task/google-categories.ts
 var VISUAL_CATEGORY_PROMPT_APPEND = `<Category_Context>
@@ -9714,7 +10006,7 @@ var init_google_categories = __esm(() => {
   GOOGLE_CATEGORIES = [
     {
       name: "visual-engineering",
-      config: { model: `google/${LATEST_MODEL_BY_FAMILY.geminiPro}`, variant: "low" },
+      config: { model: `anthropic/${LATEST_MODEL_BY_FAMILY.claudeFable}`, variant: "max" },
       description: "Visual design, UI/UX, frontend, styling, animation, and design systems",
       promptAppend: VISUAL_CATEGORY_PROMPT_APPEND
     },
@@ -9924,8 +10216,26 @@ var init_openai_categories = __esm(() => {
 function buildCategoryRecord(selector) {
   return Object.fromEntries(BUILTIN_CATEGORIES.map((definition) => [definition.name, selector(definition)]));
 }
+function builtinCategoryGateModels(categoryName, requirementGateModel) {
+  if (requirementGateModel !== undefined)
+    return [requirementGateModel];
+  return BUILTIN_CATEGORY_REQUIRES_MODEL[categoryName] ?? [];
+}
+function categoryGateServedModels(categoryName, availableModels) {
+  const requirement = CATEGORY_MODEL_REQUIREMENTS[categoryName];
+  const gateModels = builtinCategoryGateModels(categoryName, requirement?.requiresModel);
+  if (gateModels.length === 0)
+    return;
+  const chainProviders = requirement?.fallbackChain.flatMap((rung) => rung.providers) ?? [];
+  return new Set(gateModels.flatMap((gateModel) => chainProviders.flatMap((provider) => [
+    `${provider}/${gateModel}`,
+    `${provider}/${transformModelForProvider(provider, gateModel)}`,
+    newestFamilyModelOnProvider(gateModel, provider, availableModels)
+  ].filter((id) => id !== null && availableModels.has(id)))));
+}
 var BUILTIN_CATEGORIES, DEFAULT_CATEGORIES, CATEGORY_PROMPT_APPENDS, CATEGORY_DESCRIPTIONS, CATEGORY_CALLER_GUIDANCE, CATEGORY_PROMPT_APPEND_RESOLVERS, BUILTIN_CATEGORY_REQUIRES_MODEL;
 var init_builtin_categories = __esm(() => {
+  init_src2();
   init_model_requirements2();
   init_provider_model_id_transform2();
   init_google_categories();
@@ -10202,7 +10512,7 @@ function parseVersion(version) {
   const cleaned = version.replace(/^v/, "").split("-")[0];
   return cleaned.split(".").map((n) => parseInt(n, 10) || 0);
 }
-function compareVersions(a, b) {
+function compareVersions2(a, b) {
   const partsA = parseVersion(a);
   const partsB = parseVersion(b);
   const maxLen = Math.max(partsA.length, partsB.length);
@@ -10283,7 +10593,7 @@ function isOpenCodeVersionAtLeast(version) {
   const current = getOpenCodeVersion();
   if (!current)
     return true;
-  return compareVersions(current, version) >= 0;
+  return compareVersions2(current, version) >= 0;
 }
 var OPENCODE_SQLITE_VERSION = "1.1.53", NOT_CACHED, cachedVersion, defaultDeps;
 var init_opencode_version = __esm(() => {
@@ -112377,7 +112687,44 @@ var init_model_capabilities2 = __esm(() => {
 });
 
 // packages/omo-opencode/src/shared/agent-variant.ts
+function lowerReasoningForModel(reasoning, model) {
+  if (reasoning === undefined)
+    return {};
+  const normalized = normalizeReasoning(reasoning);
+  if (normalized.passthrough) {
+    return { variant: normalized.passthrough };
+  }
+  if (!normalized.level)
+    return {};
+  const capabilities = getModelCapabilities2(model);
+  if (capabilities.variants?.includes(normalized.level)) {
+    return { variant: normalized.level };
+  }
+  if (normalized.level === "auto")
+    return {};
+  return {
+    reasoningEffort: normalized.level === "off" ? "none" : normalized.level
+  };
+}
+function findAgentOverride(config, agentName) {
+  const stripped = stripInvisibleAgentCharacters(agentName);
+  const agentOverrides = config.agents;
+  return agentOverrides ? agentOverrides[stripped] ?? Object.entries(agentOverrides).find(([key]) => key.toLowerCase() === stripped.toLowerCase())?.[1] : undefined;
+}
+function getCategoryConfig(config, categoryName) {
+  return categoryName ? config.categories?.[categoryName] : undefined;
+}
+function resolveAgentVariant(config, agentName) {
+  if (!agentName)
+    return;
+  const agentOverride = findAgentOverride(config, agentName);
+  if (!agentOverride)
+    return;
+  const categoryConfig = getCategoryConfig(config, agentOverride.category);
+  return agentOverride.reasoning ?? categoryConfig?.reasoning ?? agentOverride.variant ?? categoryConfig?.variant;
+}
 var init_agent_variant = __esm(() => {
+  init_src2();
   init_agent_display_names();
   init_model_capabilities2();
   init_model_requirements2();
@@ -112422,7 +112769,9 @@ var init_model_resolver2 = __esm(() => {
 });
 
 // packages/omo-opencode/src/shared/model-normalization.ts
-var init_model_normalization = () => {};
+var init_model_normalization = __esm(() => {
+  init_src2();
+});
 
 // packages/omo-opencode/src/shared/model-resolution-pipeline.ts
 var init_model_resolution_pipeline = __esm(() => {
@@ -112430,6 +112779,56 @@ var init_model_resolution_pipeline = __esm(() => {
 });
 
 // packages/omo-opencode/src/shared/model-availability.ts
+function normalizeModelName2(name) {
+  return name.toLowerCase().replace(/claude-(opus|sonnet|haiku)-(\d+)[.-](\d+)/g, "claude-$1-$2.$3").replace(/kimi-k2[.-](\d+)/g, "kimi-k2.$1").replace(/\b(glm|gpt)-(\d+)[.-](\d+)/g, "$1-$2.$3");
+}
+function fuzzyMatchModel2(target, available, providers) {
+  log2("[fuzzyMatchModel] called", { target, availableCount: available.size, providers });
+  if (available.size === 0) {
+    log2("[fuzzyMatchModel] empty available set");
+    return null;
+  }
+  const targetNormalized = normalizeModelName2(target);
+  let candidates = Array.from(available);
+  if (providers && providers.length > 0) {
+    const providerSet = new Set(providers);
+    candidates = candidates.filter((model) => {
+      const [provider] = model.split("/");
+      return providerSet.has(provider);
+    });
+    log2("[fuzzyMatchModel] filtered by providers", {
+      candidateCount: candidates.length,
+      candidates: candidates.slice(0, 10)
+    });
+  }
+  if (candidates.length === 0) {
+    log2("[fuzzyMatchModel] no candidates after filter");
+    return null;
+  }
+  const matches = candidates.filter((model) => normalizeModelName2(model).includes(targetNormalized));
+  log2("[fuzzyMatchModel] substring matches", { targetNormalized, matchCount: matches.length, matches });
+  if (matches.length === 0) {
+    log2("[fuzzyMatchModel] WARNING: no match found", { target, availableCount: available.size, providers });
+    return null;
+  }
+  const exactMatch = matches.find((model) => normalizeModelName2(model) === targetNormalized);
+  if (exactMatch) {
+    log2("[fuzzyMatchModel] exact match found", { exactMatch });
+    return exactMatch;
+  }
+  const exactModelIdMatches = matches.filter((model) => {
+    const modelId = model.split("/").slice(1).join("/");
+    return normalizeModelName2(modelId) === targetNormalized;
+  });
+  if (exactModelIdMatches.length > 0) {
+    const result = exactModelIdMatches.reduce((shortest, current) => current.length < shortest.length ? current : shortest);
+    log2("[fuzzyMatchModel] exact model ID match found", { result, candidateCount: exactModelIdMatches.length });
+    return result;
+  }
+  const result = matches.reduce((shortest, current) => current.length < shortest.length ? current : shortest);
+  log2("[fuzzyMatchModel] shortest match", { result });
+  return result;
+}
 var init_model_availability = __esm(() => {
   init_logger2();
   init_data_path();
@@ -112490,7 +112889,52 @@ var init_model_capabilities_cache = __esm(() => {
 var init_model_settings_compatibility2 = () => {};
 
 // packages/omo-opencode/src/shared/fallback-model-availability.ts
+function resolveFirstAvailableFallback(fallbackChain, availableModels) {
+  for (const entry of fallbackChain) {
+    for (const provider of entry.providers) {
+      const matchedModel = newestFamilyModelOnProvider(entry.model, provider, availableModels) ?? fuzzyMatchModel2(entry.model, availableModels, [provider]);
+      log2("[resolveFirstAvailableFallback] attempt", {
+        provider,
+        requestedModel: entry.model,
+        resolvedModel: matchedModel
+      });
+      if (matchedModel !== null) {
+        log2("[resolveFirstAvailableFallback] resolved", {
+          provider,
+          requestedModel: entry.model,
+          resolvedModel: matchedModel
+        });
+        return { provider, model: matchedModel };
+      }
+    }
+  }
+  log2("[resolveFirstAvailableFallback] WARNING: no fallback model resolved", {
+    chain: fallbackChain.map((entry) => ({
+      model: entry.model,
+      providers: entry.providers
+    })),
+    availableCount: availableModels.size
+  });
+  return null;
+}
+function isAnyFallbackModelAvailable(fallbackChain, availableModels) {
+  if (resolveFirstAvailableFallback(fallbackChain, availableModels) !== null) {
+    return true;
+  }
+  const connectedProviders = readConnectedProvidersCache();
+  if (connectedProviders) {
+    const connectedSet = new Set(connectedProviders);
+    for (const entry of fallbackChain) {
+      if (entry.providers.some((p) => connectedSet.has(p))) {
+        log2("[isAnyFallbackModelAvailable] WARNING: No fuzzy match found for any model in fallback chain, but provider is connected. Agent may fail at runtime.", { chain: fallbackChain.map((entryItem) => entryItem.model), availableCount: availableModels.size });
+        return true;
+      }
+    }
+  }
+  return false;
+}
 var init_fallback_model_availability = __esm(() => {
+  init_src2();
   init_connected_providers_cache();
   init_logger2();
   init_model_availability();
@@ -114548,11 +114992,15 @@ var require_path_key = __commonJS(function(exports, module) {
   module.exports.default = pathKey;
 });
 
-// node_modules/.bun/cross-spawn@7.0.6/node_modules/cross-spawn/lib/util/resolveCommand.js
+// node_modules/.bun/cross-spawn@7.1.2/node_modules/cross-spawn/lib/util/resolveCommand.js
 var require_resolveCommand = __commonJS(function(exports, module) {
   var path = __require("path");
   var which = require_which();
   var getPathKey = require_path_key();
+  function getPathExt(env) {
+    const key = Object.keys(env).find((name) => name.toUpperCase() === "PATHEXT");
+    return key ? env[key] : undefined;
+  }
   function resolveCommandAttempt(parsed, withoutPathExt) {
     const env = parsed.options.env || process.env;
     const cwd = process.cwd();
@@ -114567,7 +115015,7 @@ var require_resolveCommand = __commonJS(function(exports, module) {
     try {
       resolved = which.sync(parsed.command, {
         path: env[getPathKey({ env })],
-        pathExt: withoutPathExt ? path.delimiter : undefined
+        pathExt: withoutPathExt ? path.delimiter : getPathExt(env)
       });
     } catch (e) {} finally {
       if (shouldSwitchCwd) {
@@ -114585,26 +115033,59 @@ var require_resolveCommand = __commonJS(function(exports, module) {
   module.exports = resolveCommand;
 });
 
-// node_modules/.bun/cross-spawn@7.0.6/node_modules/cross-spawn/lib/util/escape.js
+// node_modules/.bun/cross-spawn@7.1.2/node_modules/cross-spawn/lib/util/escape.js
 var require_escape = __commonJS(function(exports, module) {
-  var metaCharsRegExp = /([()\][%!^"`<>&|;, *?])/g;
+  var metaCharsRegExp = /([()\][!^"`<>&|;, *?])/g;
+  var lineBreakRegExp = /[\r\n]/;
+  function assertNoLineBreaks(arg) {
+    if (lineBreakRegExp.test(arg)) {
+      throw new TypeError("The command and its arguments cannot contain line breaks when executed through cmd.exe");
+    }
+  }
+  function escapePercent(arg) {
+    return arg.replace(/%/g, "%%cd:~,%");
+  }
+  function quoteArgument(arg, escapedQuote) {
+    let quoted = '"';
+    let backslashes = 0;
+    for (const char of arg) {
+      if (char === "\\") {
+        backslashes += 1;
+        continue;
+      }
+      if (char === '"') {
+        quoted += "\\".repeat(backslashes * 2) + escapedQuote;
+      } else {
+        quoted += "\\".repeat(backslashes) + char;
+      }
+      backslashes = 0;
+    }
+    return `${quoted}${"\\".repeat(backslashes * 2)}"`;
+  }
   function escapeCommand(arg) {
-    arg = arg.replace(metaCharsRegExp, "^$1");
+    assertNoLineBreaks(arg);
+    return `"${escapePercent(arg)}"`;
+  }
+  function escapeArgument(arg) {
+    arg = `${arg}`;
+    assertNoLineBreaks(arg);
+    arg = quoteArgument(arg, "\\\"");
+    arg = escapePercent(arg.replace(metaCharsRegExp, "^$1"));
     return arg;
   }
-  function escapeArgument(arg, doubleEscapeMetaChars) {
+  function escapeBatchCommand(arg) {
+    assertNoLineBreaks(arg);
+    return `"${escapePercent(arg)}"`;
+  }
+  function escapeBatchArgument(arg) {
     arg = `${arg}`;
-    arg = arg.replace(/(?=(\\+?)?)\1"/g, "$1$1\\\"");
-    arg = arg.replace(/(?=(\\+?)?)\1$/, "$1$1");
-    arg = `"${arg}"`;
-    arg = arg.replace(metaCharsRegExp, "^$1");
-    if (doubleEscapeMetaChars) {
-      arg = arg.replace(metaCharsRegExp, "^$1");
-    }
-    return arg;
+    assertNoLineBreaks(arg);
+    return escapePercent(quoteArgument(arg, '""'));
   }
   exports.command = escapeCommand;
   exports.argument = escapeArgument;
+  exports.batchCommand = escapeBatchCommand;
+  exports.batchArgument = escapeBatchArgument;
 });
 
 // node_modules/.bun/shebang-regex@3.0.0/node_modules/shebang-regex/index.js
@@ -114629,7 +115110,7 @@ var require_shebang_command = __commonJS(function(exports, module) {
   };
 });
 
-// node_modules/.bun/cross-spawn@7.0.6/node_modules/cross-spawn/lib/util/readShebang.js
+// node_modules/.bun/cross-spawn@7.1.2/node_modules/cross-spawn/lib/util/readShebang.js
 var require_readShebang = __commonJS(function(exports, module) {
   var fs = __require("fs");
   var shebangCommand = require_shebang_command();
@@ -114640,14 +115121,19 @@ var require_readShebang = __commonJS(function(exports, module) {
     try {
       fd = fs.openSync(command, "r");
       fs.readSync(fd, buffer, 0, size, 0);
-      fs.closeSync(fd);
-    } catch (e) {}
+    } catch (e) {} finally {
+      if (fd !== undefined) {
+        try {
+          fs.closeSync(fd);
+        } catch (e) {}
+      }
+    }
     return shebangCommand(buffer.toString());
   }
   module.exports = readShebang;
 });
 
-// node_modules/.bun/cross-spawn@7.0.6/node_modules/cross-spawn/lib/parse.js
+// node_modules/.bun/cross-spawn@7.1.2/node_modules/cross-spawn/lib/parse.js
 var require_parse = __commonJS(function(exports, module) {
   var path = __require("path");
   var resolveCommand = require_resolveCommand();
@@ -114655,7 +115141,8 @@ var require_parse = __commonJS(function(exports, module) {
   var readShebang = require_readShebang();
   var isWin = process.platform === "win32";
   var isExecutableRegExp = /\.(?:com|exe)$/i;
-  var isCmdShimRegExp = /node_modules[\\/].bin[\\/][^\\/]+\.cmd$/i;
+  var isBatchFileRegExp = /\.(?:bat|cmd)$/i;
+  var trailingDotsAndSpacesRegExp = /[.\s]+$/;
   function detectShebang(parsed) {
     parsed.file = resolveCommand(parsed);
     const shebang = parsed.file && readShebang(parsed.file);
@@ -114666,19 +115153,32 @@ var require_parse = __commonJS(function(exports, module) {
     }
     return parsed.file;
   }
+  function isBatchFile(parsed, commandFile) {
+    if (commandFile) {
+      return isBatchFileRegExp.test(commandFile.replace(trailingDotsAndSpacesRegExp, ""));
+    }
+    const command = parsed.command.replace(trailingDotsAndSpacesRegExp, "");
+    const file = command !== parsed.command ? resolveCommand(Object.assign({}, parsed, { command })) : null;
+    return isBatchFileRegExp.test(file || command);
+  }
   function parseNonShell(parsed) {
     if (!isWin) {
       return parsed;
     }
+    parsed.command = parsed.command.replace(/"/g, "");
     const commandFile = detectShebang(parsed);
     const needsShell = !isExecutableRegExp.test(commandFile);
     if (parsed.options.forceShell || needsShell) {
-      const needsDoubleEscapeMetaChars = isCmdShimRegExp.test(commandFile);
       parsed.command = path.normalize(parsed.command);
-      parsed.command = escape.command(parsed.command);
-      parsed.args = parsed.args.map((arg) => escape.argument(arg, needsDoubleEscapeMetaChars));
+      if (isBatchFile(parsed, commandFile)) {
+        parsed.command = escape.batchCommand(commandFile ? path.normalize(commandFile) : parsed.command);
+        parsed.args = parsed.args.map((arg) => escape.batchArgument(arg));
+      } else {
+        parsed.command = escape.command(parsed.command);
+        parsed.args = parsed.args.map((arg) => escape.argument(arg));
+      }
       const shellCommand = [parsed.command].concat(parsed.args).join(" ");
-      parsed.args = ["/d", "/s", "/c", `"${shellCommand}"`];
+      parsed.args = ["/d", "/e:on", "/v:off", "/s", "/c", `"${shellCommand}"`];
       parsed.command = process.env.comspec || "cmd.exe";
       parsed.options.windowsVerbatimArguments = true;
     }
@@ -114706,7 +115206,7 @@ var require_parse = __commonJS(function(exports, module) {
   module.exports = parse;
 });
 
-// node_modules/.bun/cross-spawn@7.0.6/node_modules/cross-spawn/lib/enoent.js
+// node_modules/.bun/cross-spawn@7.1.2/node_modules/cross-spawn/lib/enoent.js
 var require_enoent = __commonJS(function(exports, module) {
   var isWin = process.platform === "win32";
   function notFoundError(original, syscall) {
@@ -114753,7 +115253,7 @@ var require_enoent = __commonJS(function(exports, module) {
   };
 });
 
-// node_modules/.bun/cross-spawn@7.0.6/node_modules/cross-spawn/index.js
+// node_modules/.bun/cross-spawn@7.1.2/node_modules/cross-spawn/index.js
 var require_cross_spawn = __commonJS(function(exports, module) {
   var cp = __require("child_process");
   var parse = require_parse();
@@ -121756,10 +122256,10 @@ var init_zod = __esm(() => {
 });
 
 // packages/omo-config-core/src/schema/reasoning-vocabulary.ts
-function isReasoningLevel(value) {
+function isReasoningLevel2(value) {
   return REASONING_LEVEL_SET2.has(value);
 }
-function normalizeReasoning(input) {
+function normalizeReasoning2(input) {
   const normalized = input.trim().toLowerCase();
   if (!normalized)
     return {};
@@ -121767,7 +122267,7 @@ function normalizeReasoning(input) {
     return { level: "off" };
   if (normalized === REASONING_AUTO2)
     return { level: REASONING_AUTO2 };
-  if (isReasoningLevel(normalized))
+  if (isReasoningLevel2(normalized))
     return { level: normalized };
   return { passthrough: normalized };
 }
@@ -121820,7 +122320,7 @@ function isRecord4(value) {
 function canonicalReasoning(value) {
   if (typeof value !== "string")
     return;
-  const normalized = normalizeReasoning(value);
+  const normalized = normalizeReasoning2(value);
   return normalized.level ?? normalized.passthrough;
 }
 function canonicalModelString(model) {
@@ -121834,7 +122334,7 @@ function canonicalModelString(model) {
   const token = (parenthesized?.[2] ?? spaced?.[2])?.trim();
   if (base === undefined || token === undefined)
     return trimmed;
-  const normalized = normalizeReasoning(token);
+  const normalized = normalizeReasoning2(token);
   return normalized.level === undefined ? trimmed : `${base}:${normalized.level}`;
 }
 function normalizeLegacyModelFields(entry) {
@@ -122059,6 +122559,22 @@ var init_github_cli_reminder = __esm(() => {
   OmoGithubCliReminderSettingsSchema = object({
     enabled: boolean2().optional()
   }).strict();
+});
+
+// packages/omo-config-core/src/schema/evidence.ts
+var OmoEvidenceSettingsSchema, POLICY_UNRELIABLE_KINDS;
+var init_evidence = __esm(() => {
+  init_zod();
+  OmoEvidenceSettingsSchema = object({
+    retention_days: number2().int().min(0).optional()
+  }).strict();
+  POLICY_UNRELIABLE_KINDS = new Set([
+    "invalid-value",
+    "parse",
+    "profile",
+    "read",
+    "validation"
+  ]);
 });
 
 // packages/omo-config-core/src/schema/harness.ts
@@ -122541,6 +123057,7 @@ var init_task = __esm(() => {
     provider_concurrency: record(string2(), number2().int().nonnegative()).optional(),
     model_concurrency: record(string2(), number2().int().nonnegative()).optional(),
     max_depth: number2().int().nonnegative().default(1),
+    allowedProviders: array(string2().trim().min(1)).optional(),
     residency_max_children: ResidencyMaxChildrenInputSchema.default(DEFAULT_RESIDENCY_MAX_CHILDREN),
     resident_idle_timeout_ms: number2().int().positive().max(Number.MAX_SAFE_INTEGER).default(900000),
     ttl_ms: number2().int().positive().default(86400000),
@@ -122591,6 +123108,7 @@ var init_task = __esm(() => {
     provider_concurrency: record(string2(), number2().int().nonnegative()).optional(),
     model_concurrency: record(string2(), number2().int().nonnegative()).optional(),
     max_depth: number2().int().nonnegative().optional(),
+    allowedProviders: array(string2().trim().min(1)).optional(),
     residency_max_children: ResidencyMaxChildrenInputSchema.optional(),
     resident_idle_timeout_ms: number2().int().positive().max(Number.MAX_SAFE_INTEGER).optional(),
     ttl_ms: number2().int().positive().optional(),
@@ -122751,6 +123269,7 @@ var init_config = __esm(() => {
   init_git_master();
   init_keyword_detector();
   init_github_cli_reminder();
+  init_evidence();
   init_memory();
   init_model_catalog();
   init_model_pad();
@@ -122791,6 +123310,7 @@ var init_config = __esm(() => {
     enabled_skills: OmoEnabledSkillsSchema.optional(),
     keyword_detector: OmoKeywordDetectorSettingsSchema.optional(),
     github_cli_reminder: OmoGithubCliReminderSettingsSchema.optional(),
+    evidence: OmoEvidenceSettingsSchema.optional(),
     exclude_models: OmoExcludedModelsSchema.optional()
   }).strict();
   OmoConfigProfileSchema = object({
@@ -122816,6 +123336,7 @@ var init_config = __esm(() => {
     enabled_skills: OmoEnabledSkillsSchema.optional(),
     keyword_detector: OmoKeywordDetectorSettingsSchema.optional(),
     github_cli_reminder: OmoGithubCliReminderSettingsSchema.optional(),
+    evidence: OmoEvidenceSettingsSchema.optional(),
     exclude_models: OmoExcludedModelsSchema.optional(),
     "[opencode]": OmoOpenCodeHarnessConfigSchema.optional(),
     "[native]": OmoTypedHarnessConfigSchema.optional(),
@@ -122846,6 +123367,7 @@ var init_config = __esm(() => {
     enabled_skills: OmoEnabledSkillsSchema.optional(),
     keyword_detector: OmoKeywordDetectorSettingsSchema.optional(),
     github_cli_reminder: OmoGithubCliReminderSettingsSchema.optional(),
+    evidence: OmoEvidenceSettingsSchema.optional(),
     exclude_models: OmoExcludedModelsSchema.optional(),
     "[opencode]": OmoOpenCodeHarnessConfigSchema.optional(),
     "[native]": OmoTypedHarnessConfigSchema.optional(),
@@ -122879,6 +123401,7 @@ var init_config = __esm(() => {
     enabled_skills: OmoEnabledSkillsSchema.optional(),
     keyword_detector: OmoKeywordDetectorSettingsSchema.optional(),
     github_cli_reminder: OmoGithubCliReminderSettingsSchema.optional(),
+    evidence: OmoEvidenceSettingsSchema.optional(),
     exclude_models: OmoExcludedModelsSchema.optional(),
     "[opencode]": OmoOpenCodeHarnessConfigSchema.optional(),
     "[native]": OmoTypedHarnessConfigSchema.optional(),
@@ -123020,6 +123543,7 @@ var init_schema = __esm(() => {
   init_harness();
   init_keyword_detector();
   init_github_cli_reminder();
+  init_evidence();
   init_legacy_category_names();
   init_legacy_harness_names();
   init_memory();
@@ -123207,6 +123731,27 @@ function scopesOf(config, harness) {
 }
 function collectExcludedModels(options) {
   return collectUnionedList("exclude_models", options);
+}
+function collectAllowedProviders(options) {
+  let allowed;
+  for (const layer of options.layers) {
+    const config = toRecord(layer.config);
+    if (config === undefined)
+      continue;
+    const profile = options.profile === undefined ? undefined : toRecord(toRecord(config["profiles"])?.[options.profile]);
+    for (const scope of [
+      ...scopesOf(config, options.harness),
+      ...profile === undefined ? [] : scopesOf(profile, options.harness)
+    ]) {
+      const task = toRecord(scope?.["task"]);
+      if (task === undefined || !("allowedProviders" in task))
+        continue;
+      const value = task["allowedProviders"];
+      const names = Array.isArray(value) && value.every((entry) => typeof entry === "string" && entry.trim() !== "") ? value.map((entry) => entry.trim()) : [];
+      allowed = allowed === undefined ? [...new Set(names)] : allowed.filter((name) => names.includes(name));
+    }
+  }
+  return allowed;
 }
 function collectUnionedList(key, options) {
   const names = new Set;
@@ -123481,16 +124026,28 @@ function toRecord2(value) {
   return record;
 }
 function validateConfigLayer(path, data) {
-  const sanitized = sanitizeUnsafeKeys(data);
+  const unsafeSanitized = sanitizeUnsafeKeys(data);
+  const allowlists = denyMalformedAllowlists(unsafeSanitized.value);
+  const sanitized = { ...unsafeSanitized, value: allowlists.value };
   const record = toRecord2(sanitized.value);
   const unsafeIssuePaths = sanitized.issues.flatMap((issue) => issue.keys.map((key) => [...issue.path, key].join(".")));
-  const unsafeDiagnostics = unsafeIssuePaths.length === 0 ? [] : [
-    {
-      kind: "unknown-keys",
-      message: `Ignored unknown keys in ${path}: ${unsafeIssuePaths.join(", ")}`,
-      path,
-      issuePaths: unsafeIssuePaths
-    }
+  const unsafeDiagnostics = [
+    ...unsafeIssuePaths.length === 0 ? [] : [
+      {
+        kind: "unknown-keys",
+        message: `Ignored unknown keys in ${path}: ${unsafeIssuePaths.join(", ")}`,
+        path,
+        issuePaths: unsafeIssuePaths
+      }
+    ],
+    ...allowlists.issuePaths.length === 0 ? [] : [
+      {
+        kind: "validation",
+        message: `Invalid omo config at ${path}: ${allowlists.issuePaths.join(", ")} must be a list of provider ids; it allows no provider until fixed`,
+        path,
+        issuePaths: allowlists.issuePaths
+      }
+    ]
   ];
   const validation = OmoConfigLayerSchema.safeParse(sanitized.value);
   if (validation.success) {
@@ -123533,10 +124090,32 @@ function validateConfigLayer(path, data) {
     value: pruned.config
   };
 }
+function denyMalformedAllowlists(value) {
+  const issuePaths = [];
+  const visit = (node, at) => {
+    if (!isRecord11(node))
+      return node;
+    const next = { ...node };
+    const task = next["task"];
+    if (isRecord11(task) && Object.hasOwn(task, "allowedProviders") && !isProviderList(task["allowedProviders"])) {
+      next["task"] = { ...task, allowedProviders: [] };
+      issuePaths.push([...at, "task", "allowedProviders"].join("."));
+    }
+    for (const [key, child] of Object.entries(next)) {
+      if (key === "profiles" && isRecord11(child)) {
+        next[key] = Object.fromEntries(Object.entries(child).map(([name, profile]) => [name, visit(profile, [...at, key, name])]));
+      } else if (key.startsWith("[") && key.endsWith("]")) {
+        next[key] = visit(child, [...at, key]);
+      }
+    }
+    return next;
+  };
+  return { value: visit(value, []), issuePaths };
+}
 var RETIRED_SECTION_DIGESTS, HARNESS_BLOCKS, validateLayerRecord = (record) => {
   const parsed = OmoConfigLayerSchema.safeParse(record);
   return parsed.success ? { success: true } : { success: false, issues: parsed.error.issues };
-};
+}, isProviderList = (value) => Array.isArray(value) && value.every((entry) => typeof entry === "string" && entry.trim() !== "");
 var init_layer_validation = __esm(() => {
   init_schema();
   init_merge();
@@ -123560,6 +124139,12 @@ function resolveHomeDir(env = process.env) {
   const homeDir = env.HOME ?? env.USERPROFILE ?? process.cwd();
   return homeDir.startsWith("/") ? posix2.resolve(homeDir) : toPosixPath(resolve4(homeDir));
 }
+function resolveOmoHomeDir(env = process.env) {
+  const configured = env["OMO_HOME"]?.trim();
+  if (!configured)
+    return join17(resolveHomeDir(env), ".omo");
+  return configured.startsWith("/") ? posix2.resolve(configured) : toPosixPath(resolve4(configured));
+}
 function resolveUserOmoConfigPath(env = process.env) {
   return join17(resolveUserOmoConfigDirectory(env), "omo.jsonc");
 }
@@ -123570,7 +124155,7 @@ function resolveUserOmoConfigDirectory(env = process.env) {
   const agentDir = explicitAgentDir(env);
   if (agentDir !== undefined && resolveAgentDirOnly({ env, agentDir }))
     return agentDir;
-  return join17(resolveHomeDir(env), ".omo");
+  return resolveOmoHomeDir(env);
 }
 function detectUserOmoJsonPath(env, fileSystem) {
   const configDir = resolveUserOmoConfigDirectory(env);
@@ -123840,7 +124425,18 @@ function loadOmoConfig(options = {}) {
     ...options.harness === undefined ? {} : { harness: options.harness },
     ...resolved.profile === undefined ? {} : { profile: resolved.profile }
   });
-  const withExcludedModels = (config) => excludeModels.length === 0 ? config : { ...config, exclude_models: [...excludeModels] };
+  const allowedProviders = collectAllowedProviders({
+    layers,
+    ...options.harness === undefined ? {} : { harness: options.harness },
+    ...resolved.profile === undefined ? {} : { profile: resolved.profile }
+  });
+  const withExcludedModels = (config) => {
+    const excluded = excludeModels.length === 0 ? config : { ...config, exclude_models: [...excludeModels] };
+    return allowedProviders === undefined ? excluded : {
+      ...excluded,
+      task: { ...excluded.task ?? resolveOmoTaskSettings({}), allowedProviders: [...allowedProviders] }
+    };
+  };
   if (finalConfig.success) {
     return {
       config: withExcludedModels(stripResolutionControlKeys(finalConfig.data)),
@@ -123868,7 +124464,7 @@ function loadOmoConfig(options = {}) {
     };
   }
   return {
-    config: stripResolutionControlKeys(OmoConfigSchema.parse(DEFAULT_RAW_CONFIG)),
+    config: withExcludedModels(stripResolutionControlKeys(OmoConfigSchema.parse(DEFAULT_RAW_CONFIG))),
     diagnostics: [
       ...diagnostics,
       ...resolved.diagnostics,
@@ -123899,10 +124495,11 @@ var init_loader2 = __esm(() => {
 
 // packages/omo-config-core/src/loader/telemetry-switch.ts
 import { userInfo as userInfo2 } from "node:os";
-import { join as join18 } from "node:path";
+import { join as join18, resolve as resolve5 } from "node:path";
 function isTelemetrySwitchedOffInUserConfig(env = process.env, fileSystem = DEFAULT_READ_FILE_SYSTEM) {
   try {
-    const directory = join18(env.HOME ?? env.USERPROFILE ?? userInfo2().homedir, ".omo");
+    const omoHome = env["OMO_HOME"]?.trim();
+    const directory = omoHome ? resolve5(omoHome) : join18(env.HOME ?? env.USERPROFILE ?? userInfo2().homedir, ".omo");
     const jsoncPath = join18(directory, "omo.jsonc");
     const path = fileSystem.existsSync(jsoncPath) ? jsoncPath : join18(directory, "omo.json");
     if (!fileSystem.existsSync(path))
@@ -124101,7 +124698,28 @@ function resolveModelReferences(view) {
 var init_model_reference_resolution = () => {};
 
 // packages/omo-config-core/src/models/models-distribution.ts
-var init_models_distribution = () => {};
+function createModelDistributor() {
+  const cursors = new Map;
+  return (target, models, distribution) => {
+    if (distribution !== "round_robin" || models.length === 0)
+      return models;
+    const seen = new Set;
+    const unique = models.filter((entry) => {
+      const model = typeof entry === "string" ? entry : entry.model;
+      const key = splitReasoningSuffix2(model, { allowMaxSuffix: true }).base.replace(/\([^()]+\)\s*$/, "").replace(/\s+[a-z][a-z0-9_-]*$/i, "").trim();
+      if (seen.has(key))
+        return false;
+      seen.add(key);
+      return true;
+    });
+    const start = (cursors.get(target) ?? 0) % unique.length;
+    cursors.set(target, (start + 1) % unique.length);
+    return [...unique.slice(start), ...unique.slice(0, start)];
+  };
+}
+var init_models_distribution = __esm(() => {
+  init_reasoning_vocabulary();
+});
 
 // packages/omo-config-core/src/models/index.ts
 var init_models = __esm(() => {
@@ -124712,7 +125330,7 @@ var init_types5 = __esm(() => {
 });
 
 // packages/omo-config-core/src/migration/commit.ts
-import { basename as basename2, dirname as dirname6, join as join20, resolve as resolve5 } from "node:path";
+import { basename as basename2, dirname as dirname6, resolve as resolve6 } from "node:path";
 function parseDocument(path, content) {
   const parsed = parseJsoncSafe2(content);
   if (parsed.errors.length > 0 || !isPlainObject5(parsed.data)) {
@@ -124775,8 +125393,7 @@ function validateTarget(targetPath, document) {
   throw new MigrationValidationError(targetPath, detail);
 }
 function writerInput(targetPath, env) {
-  const homeDir = resolveHomeDir(env);
-  const userDirectory = toPosixPath(join20(homeDir, ".omo"));
+  const userDirectory = toPosixPath(resolveOmoHomeDir(env));
   const fileName = basename2(targetPath);
   if (toPosixPath(dirname6(targetPath)) === userDirectory && (fileName === "omo.json" || fileName === "omo.jsonc")) {
     return { scope: "user" };
@@ -124787,7 +125404,7 @@ function writerInput(targetPath, env) {
   throw new MigrationTransactionError(`Migration target is not an omo config path: ${targetPath}`);
 }
 function sameResolvedPath(a, b) {
-  return toPosixPath(resolve5(a)) === toPosixPath(resolve5(b));
+  return toPosixPath(resolve6(a)) === toPosixPath(resolve6(b));
 }
 function prepareTargetWrite(input) {
   const targetCleanup = stripRetiredCodegraph(input.target);
@@ -124867,9 +125484,9 @@ var init_commit = __esm(() => {
 });
 
 // packages/omo-config-core/src/migration/journal.ts
-import { join as join21 } from "node:path";
+import { join as join20 } from "node:path";
 function migrationJournalPath(env) {
-  return toPosixPath(join21(resolveHomeDir(env), ".omo", ".migration-journal.json"));
+  return toPosixPath(join20(resolveOmoHomeDir(env), ".migration-journal.json"));
 }
 function isFileExistsError2(error) {
   return error instanceof Error && Reflect.get(error, "code") === "EEXIST";
@@ -124975,9 +125592,9 @@ var init_journal = __esm(() => {
 });
 
 // packages/omo-config-core/src/migration/lock.ts
-import { join as join22 } from "node:path";
+import { join as join21 } from "node:path";
 function migrationLockPath(env) {
-  return toPosixPath(join22(resolveHomeDir(env), ".omo", ".migration.lock"));
+  return toPosixPath(join21(resolveOmoHomeDir(env), ".migration.lock"));
 }
 function mutationGuardPath(env) {
   return `${migrationLockPath(env)}.guard`;
@@ -125054,7 +125671,7 @@ function releaseMutationGuard(input) {
 function acquireMigrationLock(input) {
   const leaseDurationMs = input.leaseDurationMs ?? DEFAULT_LEASE_DURATION_MS;
   const path = migrationLockPath(input.env);
-  input.fileSystem.mkdirSync(toPosixPath(join22(resolveHomeDir(input.env), ".omo")), { recursive: true });
+  input.fileSystem.mkdirSync(toPosixPath(resolveOmoHomeDir(input.env)), { recursive: true });
   for (let attempt = 0;attempt < 3; attempt += 1) {
     const currentContent = leaseContent(input.process, input.clock, leaseDurationMs);
     try {
@@ -125353,9 +125970,11 @@ function runMigrations(options) {
   const clock = options.clock ?? DEFAULT_MIGRATION_CLOCK;
   const home = globalThis.process.env["HOME"];
   const userProfile = globalThis.process.env["USERPROFILE"];
+  const omoHome = globalThis.process.env["OMO_HOME"];
   const env = options.env ?? {
     ...home === undefined ? {} : { HOME: home },
-    ...userProfile === undefined ? {} : { USERPROFILE: userProfile }
+    ...userProfile === undefined ? {} : { USERPROFILE: userProfile },
+    ...omoHome === undefined ? {} : { OMO_HOME: omoHome }
   };
   const fileSystem = options.fileSystem ?? DEFAULT_MIGRATION_FILE_SYSTEM;
   const process2 = {
@@ -125438,7 +126057,9 @@ var init_legacy_workspace_migration = __esm(() => {
   init_logger2();
 });
 // packages/omo-opencode/src/shared/model-string-parser.ts
-var init_model_string_parser2 = () => {};
+var init_model_string_parser2 = __esm(() => {
+  init_src2();
+});
 
 // packages/omo-opencode/src/shared/replace-tool-args.ts
 var init_replace_tool_args = () => {};
@@ -125722,7 +126343,7 @@ function parseVersion2(version) {
   }
   return parts;
 }
-function compareVersions2(a, b) {
+function compareVersions3(a, b) {
   const partsA = parseVersion2(a);
   const partsB = parseVersion2(b);
   const maxLen = Math.max(partsA.length, partsB.length);
@@ -125747,7 +126368,7 @@ function checkVersionCompatibility(currentVersion, newVersion) {
   const cleanCurrent = currentVersion.replace(/^v/, "");
   const cleanNew = newVersion.replace(/^v/, "");
   try {
-    const comparison = compareVersions2(cleanNew, cleanCurrent);
+    const comparison = compareVersions3(cleanNew, cleanCurrent);
     if (comparison < 0) {
       return {
         canUpgrade: false,
@@ -125804,10 +126425,10 @@ function extractVersionFromPluginEntry(entry) {
 
 // packages/omo-opencode/src/cli/config-manager/add-plugin-to-opencode-config.ts
 import { existsSync as existsSync18, readdirSync as readdirSync5, readFileSync as readFileSync8, writeFileSync as writeFileSync7 } from "node:fs";
-import { basename as basename3, dirname as dirname9, join as join23 } from "node:path";
+import { basename as basename3, dirname as dirname9, join as join22 } from "node:path";
 function detectConfigFormatInDir(configDir) {
-  const configJsonc = join23(configDir, "opencode.jsonc");
-  const configJson = join23(configDir, "opencode.json");
+  const configJsonc = join22(configDir, "opencode.jsonc");
+  const configJson = join22(configDir, "opencode.json");
   if (existsSync18(configJsonc)) {
     return { format: "jsonc", path: configJsonc };
   }
@@ -125823,10 +126444,10 @@ function getParentConfigDirForProfile(configDir) {
   return dirname9(parentDir);
 }
 function listProfileConfigDirs(rootConfigDir) {
-  const profilesDir = join23(rootConfigDir, "profiles");
+  const profilesDir = join22(rootConfigDir, "profiles");
   if (!existsSync18(profilesDir))
     return [];
-  return readdirSync5(profilesDir, { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => join23(profilesDir, entry.name)).filter((profileDir) => detectConfigFormatInDir(profileDir).format !== "none");
+  return readdirSync5(profilesDir, { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => join22(profilesDir, entry.name)).filter((profileDir) => detectConfigFormatInDir(profileDir).format !== "none");
 }
 function getConfigTargets() {
   const primaryConfigDir = getConfigDir();
@@ -126554,7 +127175,7 @@ function discoverOpenCodeSources(options) {
   return sources;
 }
 function discoverConfigJsoncSources(options) {
-  const configPath = options.pathOperations.join(options.homeDir, ".omo", "config.jsonc");
+  const configPath = options.pathOperations.join(omoHomeDir(process.env, options.homeDir, options.pathOperations), "config.jsonc");
   const sources = [];
   if (discoveryFileSystem(options).existsSync(configPath)) {
     sources.push({
@@ -126583,6 +127204,7 @@ function discoverLegacyConfigGroups(options) {
 }
 var OPENCODE_CONFIG_MIGRATION_ID = "2026-07-opencode-config-unification", CONFIG_JSONC_MIGRATION_ID = "2026-07-codex-config-jsonc";
 var init_discovery2 = __esm(() => {
+  init_home_directory();
   init_discovery_paths2();
   init_discovery_roots();
 });
@@ -126740,6 +127362,16 @@ var init_deep_diff = __esm(() => {
 });
 
 // packages/omo-opencode/src/config-migration/transform-opencode.ts
+function importTask(entry) {
+  if (!isPlainRecord3(entry))
+    return { imported: {}, notImported: ["task"] };
+  const notImported = Object.keys(entry).filter((key) => key !== "allowedProviders").map((key) => `task.${key}`);
+  if (!Object.hasOwn(entry, "allowedProviders"))
+    return { imported: {}, notImported };
+  const value = entry["allowedProviders"];
+  const allowedProviders = Array.isArray(value) && value.every((name) => typeof name === "string" && name.trim() !== "") ? value.map((name) => name.trim()) : [];
+  return { imported: { task: { allowedProviders } }, notImported };
+}
 function transformLegacyKeys(value) {
   const config = withoutLegacyMetadata(value);
   if (config.omo_agent !== undefined) {
@@ -126749,7 +127381,12 @@ function transformLegacyKeys(value) {
   const imported = {};
   const notImported = new Set;
   for (const [key, entry] of Object.entries(config)) {
-    if (IMPORTABLE_OPENCODE_KEYS.has(key))
+    if (key === "task") {
+      const task = importTask(entry);
+      Object.assign(imported, task.imported);
+      for (const dropped of task.notImported)
+        notImported.add(dropped);
+    } else if (IMPORTABLE_OPENCODE_KEYS.has(key))
       imported[key] = entry;
     else
       notImported.add(key);
@@ -126862,6 +127499,7 @@ var init_transform_opencode = __esm(() => {
     "sisyphus_agent",
     "skills",
     "start_work",
+    "task",
     "team_mode",
     "telemetry",
     "tmux",
@@ -127137,7 +127775,7 @@ function safeRelativePath(path, homeDir, options) {
 function descriptors(sources, options, timestamp) {
   const homeDir = canonicalPath(options.homeDir, options);
   const pathOperations = hostPathOperations(options);
-  const userBackupRoot = pathOperations.join(homeDir, ".omo", `migration-backup-${timestamp}-opencode-config`);
+  const userBackupRoot = pathOperations.join(omoHomeDir(process.env, homeDir, pathOperations), `migration-backup-${timestamp}-opencode-config`);
   return sources.map((source) => ({
     backupPath: source.projectRoot === undefined ? pathOperations.join(userBackupRoot, safeRelativePath(source.path, homeDir, options)) : pathOperations.join(source.projectRoot, ".omo", `migration-backup-${timestamp}`, pathOperations.basename(source.path)),
     path: source.path
@@ -127238,7 +127876,7 @@ function createLegacyConfigMigrationPlans(options) {
   const timestamp = backupTimestamp(options.backupTimestamp);
   const [openCodeGroup, configJsoncGroup] = discoverLegacyConfigGroups(options);
   const pathOperations = hostPathOperations(options);
-  const userTargetPath = pathOperations.join(options.homeDir, ".omo", "omo.jsonc");
+  const userTargetPath = pathOperations.join(omoHomeDir(process.env, options.homeDir, pathOperations), "omo.jsonc");
   const userSources = openCodeGroup.sources.filter((source) => source.projectRoot === undefined);
   const projectSources = new Map;
   for (const source of openCodeGroup.sources) {
@@ -127275,7 +127913,7 @@ function createLegacyConfigMigrationPlans(options) {
       return;
     reasoningTargets.set(pathKey(targetPath, options), targetPath);
   };
-  addReasoningTarget(existingOmoConfigPath(options.pathOperations.join(options.homeDir, ".omo"), options));
+  addReasoningTarget(existingOmoConfigPath(omoHomeDir(process.env, options.homeDir, options.pathOperations), options));
   for (const projectRoot of projectDirectories(options)) {
     addReasoningTarget(existingOmoConfigPath(options.pathOperations.join(projectRoot, ".omo"), options));
   }
@@ -127291,6 +127929,7 @@ function createLegacyConfigMigrationPlans(options) {
   ];
 }
 var init_migration_plans = __esm(() => {
+  init_home_directory();
   init_discovery2();
   init_discovery_paths2();
   init_record_values();
@@ -127806,9 +128445,9 @@ var init_detect_current_config = __esm(() => {
 
 // packages/omo-opencode/src/cli/config-manager/bun-install.ts
 import { existsSync as existsSync22 } from "node:fs";
-import { join as join24 } from "node:path";
+import { join as join23 } from "node:path";
 function getDefaultWorkspaceDir() {
-  return join24(getOpenCodeCacheDir(), "packages");
+  return join23(getOpenCodeCacheDir(), "packages");
 }
 function readProcessOutput(stream) {
   if (!stream) {
@@ -128294,7 +128933,7 @@ function createTelemetryClient(input) {
   const sharedProperties = getSharedProperties(input);
   return {
     enabled: true,
-    trackActive: ({ dayUTC, distinctId, reason }) => {
+    trackActive: ({ dayUTC, distinctId, reason, installHash, idScheme }) => {
       try {
         transport.capture({
           distinctId,
@@ -128303,7 +128942,9 @@ function createTelemetryClient(input) {
             ...sharedProperties,
             $process_person_profile: false,
             day_utc: dayUTC,
-            reason
+            reason,
+            ...installHash === undefined ? {} : { install_hash: installHash },
+            ...idScheme === undefined ? {} : { id_scheme: idScheme }
           }
         });
       } catch (error) {
@@ -137912,12 +138553,102 @@ var init_posthog_transport = __esm(() => {
 // packages/telemetry-core/src/events.ts
 var init_events = () => {};
 
+// packages/telemetry-core/src/device-id.ts
+import { execFileSync as execFileSync3 } from "node:child_process";
+import { createHash as createHash6 } from "node:crypto";
+import { readFileSync as readFileSync14 } from "node:fs";
+function normalizeDeviceId(value, pattern) {
+  const normalized = value.trim().toLowerCase();
+  if (!pattern.test(normalized))
+    return;
+  return /^0+$/.test(normalized.replaceAll("-", "")) ? undefined : normalized;
+}
+function parseDarwinPlatformUuid(ioregOutput) {
+  const match = /"IOPlatformUUID"\s*=\s*"([^"]+)"/.exec(ioregOutput);
+  return match === null ? undefined : normalizeDeviceId(match[1] ?? "", UUID_PATTERN);
+}
+function parseWindowsMachineGuid(regOutput) {
+  const match = /^\s*MachineGuid\s+REG_\w+\s+(\S+)\s*$/im.exec(regOutput);
+  return match === null ? undefined : normalizeDeviceId(match[1] ?? "", UUID_PATTERN);
+}
+function readRawDeviceId(deps) {
+  const platform = deps.platform ?? process.platform;
+  const readFile = deps.readFile ?? osReaders.readFile;
+  const runCommand = deps.runCommand ?? osReaders.runCommand;
+  try {
+    if (platform === "linux") {
+      for (const file of ["/etc/machine-id", "/var/lib/dbus/machine-id"]) {
+        try {
+          const value = normalizeDeviceId(readFile(file), HEX32_PATTERN);
+          if (value !== undefined)
+            return value;
+        } catch {}
+      }
+      return;
+    }
+    if (platform === "darwin")
+      return parseDarwinPlatformUuid(runCommand("/usr/sbin/ioreg", ["-rd1", "-c", "IOPlatformExpertDevice"]));
+    if (platform === "win32") {
+      return parseWindowsMachineGuid(runCommand("reg", ["query", "HKLM\\SOFTWARE\\Microsoft\\Cryptography", "/v", "MachineGuid"]));
+    }
+    return;
+  } catch {
+    return;
+  }
+}
+function readEnvOverride(env) {
+  const raw = env[TELEMETRY_DEVICE_ID_ENV]?.trim().toLowerCase() ?? "";
+  if (raw === "")
+    return { kind: "unset" };
+  if (DISABLE_VALUES.has(raw))
+    return { kind: "off" };
+  const value = normalizeDeviceId(raw, UUID_PATTERN) ?? normalizeDeviceId(raw, HEX32_PATTERN) ?? normalizeDeviceId(raw, HEX64_PATTERN);
+  return value === undefined ? { kind: "unset" } : { kind: "id", value };
+}
+function hashDeviceId(rawId) {
+  return createHash6("sha256").update(DEVICE_HASH_DOMAIN).update(rawId).digest("hex");
+}
+function getTelemetryDeviceHash(deps = {}) {
+  const override = readEnvOverride(deps.env ?? process.env);
+  if (override.kind === "off")
+    return;
+  if (override.kind === "id")
+    return hashDeviceId(override.value);
+  const injected = deps.platform !== undefined || deps.readFile !== undefined || deps.runCommand !== undefined;
+  if (injected) {
+    const raw = readRawDeviceId(deps);
+    return raw === undefined ? undefined : hashDeviceId(raw);
+  }
+  if (cachedDefault === undefined) {
+    const raw = readRawDeviceId(deps);
+    cachedDefault = { value: raw === undefined ? undefined : hashDeviceId(raw) };
+  }
+  return cachedDefault.value;
+}
+var TELEMETRY_DEVICE_ID_ENV = "OMO_TELEMETRY_DEVICE_ID", DEVICE_HASH_DOMAIN = "omo:device:v1\x00", UUID_PATTERN, HEX32_PATTERN, HEX64_PATTERN, DISABLE_VALUES, COMMAND_TIMEOUT_MS = 2000, osReaders, cachedDefault;
+var init_device_id = __esm(() => {
+  UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+  HEX32_PATTERN = /^[0-9a-f]{32}$/;
+  HEX64_PATTERN = /^[0-9a-f]{64}$/;
+  DISABLE_VALUES = new Set(["0", "false", "no", "none", "off"]);
+  osReaders = {
+    readFile: (path) => readFileSync14(path, "utf8"),
+    runCommand: (command, args) => execFileSync3(command, [...args], {
+      encoding: "utf8",
+      maxBuffer: 1024 * 1024,
+      stdio: ["ignore", "pipe", "ignore"],
+      timeout: COMMAND_TIMEOUT_MS,
+      windowsHide: true
+    })
+  };
+});
+
 // packages/telemetry-core/src/install-id.ts
-import { createHash as createHash6, randomBytes as randomBytes2 } from "node:crypto";
-import { mkdirSync as mkdirSync12, readFileSync as readFileSync14, writeFileSync as writeFileSync8 } from "node:fs";
+import { createHash as createHash7, randomBytes as randomBytes2 } from "node:crypto";
+import { mkdirSync as mkdirSync12, readFileSync as readFileSync15, writeFileSync as writeFileSync8 } from "node:fs";
 import { dirname as dirname19, join as join61 } from "node:path";
 function getTelemetryInstallDistinctId(stateDir) {
-  return createHash6("sha256").update(readOrCreateInstallId(join61(stateDir, TELEMETRY_INSTALL_ID_FILE_NAME))).digest("hex");
+  return createHash7("sha256").update(readOrCreateInstallId(join61(stateDir, TELEMETRY_INSTALL_ID_FILE_NAME))).digest("hex");
 }
 function readOrCreateInstallId(path) {
   const persisted = readInstallId(path);
@@ -137949,7 +138680,7 @@ function readOrCreateInstallId(path) {
 }
 function readInstallId(path) {
   try {
-    const value = readFileSync14(path, "utf8").trim();
+    const value = readFileSync15(path, "utf8").trim();
     return INSTALL_ID_PATTERN.test(value) ? value : undefined;
   } catch {
     return;
@@ -137959,6 +138690,17 @@ var TELEMETRY_INSTALL_ID_FILE_NAME = "install-id", INSTALL_ID_PATTERN, fallbackI
 var init_install_id = __esm(() => {
   INSTALL_ID_PATTERN = /^[0-9a-f]{64}$/;
   fallbackInstallIds = new Map;
+});
+
+// packages/telemetry-core/src/identity.ts
+function getTelemetryIdentity(stateDir, input = {}) {
+  const installHash = getTelemetryInstallDistinctId(stateDir);
+  const deviceHash = getTelemetryDeviceHash({ ...input.deviceId, env: input.env ?? process.env });
+  return deviceHash === undefined ? { distinctId: installHash, installHash, idScheme: "install" } : { distinctId: deviceHash, installHash, idScheme: "device" };
+}
+var init_identity = __esm(() => {
+  init_device_id();
+  init_install_id();
 });
 
 // packages/telemetry-core/src/posthog-client.ts
@@ -137992,6 +138734,8 @@ var init_src5 = __esm(() => {
   init_env();
   init_event_id();
   init_events();
+  init_device_id();
+  init_identity();
   init_install_id();
   init_machine_id();
   init_posthog_client();
@@ -138004,7 +138748,7 @@ var package_default2;
 var init_package2 = __esm(() => {
   package_default2 = {
     name: "@oh-my-opencode/omo-codex",
-    version: "5.1.110",
+    version: "5.1.151",
     type: "module",
     private: true,
     description: "Codex harness adapter for oh-my-openagent. Vendored Codex plugin namespace (omo) + TypeScript installer + telemetry.",
@@ -138172,9 +138916,14 @@ function createPostHogClient(source, options = {}) {
       if (!activityState.captureDaily) {
         return;
       }
+      const identity = getTelemetryIdentity(options.stateDir ?? getActivityStateDir(), {
+        env: options.env ?? process.env
+      });
       client.trackActive({
         dayUTC: activityState.dayUTC,
-        distinctId: getTelemetryInstallDistinctId(options.stateDir ?? getActivityStateDir()),
+        distinctId: identity.distinctId,
+        idScheme: identity.idScheme,
+        installHash: identity.installHash,
         reason
       });
     },
@@ -138211,15 +138960,15 @@ var init_telemetry2 = __esm(() => {
 
 // packages/senpi-task/src/agent-home.ts
 import { existsSync as existsSync29 } from "node:fs";
-import { join as join66, resolve as resolve19 } from "node:path";
+import { join as join66, resolve as resolve20 } from "node:path";
 function resolveAgentHome(options) {
   const { env, homeDir = userHomeDir(), exists = existsSync29 } = options;
   for (const name of AGENT_DIR_ENV_NAMES2) {
     const configured = env[name]?.trim();
     if (configured)
-      return resolve19(configured);
+      return resolve20(configured);
   }
-  const brandedHome = join66(homeDir, ".omo");
+  const brandedHome = omoHomeDir(env, homeDir);
   const canonical = join66(brandedHome, "agent");
   if (exists(join66(canonical, AGENT_HOME_SENTINEL)))
     return canonical;
@@ -139260,6 +140009,224 @@ var init_hook = __esm(() => {
 var init_auto_update_checker = __esm(() => {
   init_hook();
   init_cache();
+});
+
+// packages/delegate-core/src/model-selection.ts
+function modelIDForProvider(provider, model) {
+  const prefix = `${provider}/`;
+  return model.startsWith(prefix) ? model.slice(prefix.length) : model;
+}
+function isExplicitHighModel(model) {
+  return /(?:^|\/)[^/]+-high$/.test(model);
+}
+function getExplicitHighBaseModel(model) {
+  return isExplicitHighModel(model) ? model.replace(/-high$/, "") : null;
+}
+function parseUserFallbackModel(fallbackModel) {
+  const normalizedFallback = normalizeModel(fallbackModel);
+  if (!normalizedFallback) {
+    return;
+  }
+  const parsedFullModel = parseModelString(normalizedFallback);
+  if (parsedFullModel) {
+    return {
+      baseModel: `${parsedFullModel.providerID}/${parsedFullModel.modelID}`,
+      providerHint: [parsedFullModel.providerID],
+      variant: parsedFullModel.variant
+    };
+  }
+  const parsedModel = parseVariantFromModelID(normalizedFallback);
+  if (!parsedModel.modelID) {
+    return;
+  }
+  return {
+    baseModel: parsedModel.modelID,
+    variant: parsedModel.variant
+  };
+}
+function resolveModelForDelegateTask(input, deps) {
+  const userModel = normalizeModel(input.userModel);
+  if (userModel) {
+    const parsed = parseUserFallbackModel(userModel);
+    const userResult = parsed?.variant ? { model: parsed.baseModel, variant: parsed.variant } : { model: userModel };
+    const userFallbackModels = input.userFallbackModels;
+    if (input.availableModels.size > 0 && userFallbackModels && userFallbackModels.length > 0) {
+      const providerHint = parsed?.providerHint;
+      const primaryMatch = fuzzyMatchModel(userResult.model, new Set(input.availableModels), providerHint);
+      if (!primaryMatch) {
+        for (const fallbackModel of userFallbackModels) {
+          const parsedFallback = parseUserFallbackModel(fallbackModel);
+          if (!parsedFallback)
+            continue;
+          const fbMatch = fuzzyMatchModel(parsedFallback.baseModel, new Set(input.availableModels), parsedFallback.providerHint);
+          if (fbMatch) {
+            deps.log?.("[resolveModelForDelegateTask] user primary model unreachable; promoting user fallback_models entry", {
+              userPrimary: userResult.model,
+              selectedFallback: fbMatch
+            });
+            return {
+              model: fbMatch,
+              variant: parsedFallback.variant,
+              matchedFallback: true
+            };
+          }
+        }
+      }
+    }
+    return userResult;
+  }
+  const connectedProviders = input.availableModels.size === 0 ? deps.connectedProviders : null;
+  if (input.availableModels.size === 0 && connectedProviders === null && !deps.hasProviderModelsCache && !deps.hasConnectedProvidersCache) {
+    return { skipped: true };
+  }
+  const categoryDefault = normalizeModel(input.categoryDefaultModel);
+  const explicitHighBaseModel = categoryDefault ? getExplicitHighBaseModel(categoryDefault) : null;
+  const explicitHighModel = explicitHighBaseModel ? categoryDefault : undefined;
+  if (categoryDefault) {
+    if (input.isUserConfiguredCategoryModel) {
+      deps.log?.("[resolveModelForDelegateTask] using user-configured category model (bypass validation)", {
+        categoryDefaultModel: categoryDefault
+      });
+      const parsed = parseUserFallbackModel(categoryDefault);
+      if (parsed?.variant) {
+        return { model: parsed.baseModel, variant: parsed.variant };
+      }
+      return { model: categoryDefault };
+    }
+    if (input.availableModels.size === 0) {
+      const categoryProvider = categoryDefault.includes("/") ? categoryDefault.split("/")[0] : undefined;
+      if (!connectedProviders || !categoryProvider || connectedProviders.includes(categoryProvider)) {
+        return { model: categoryDefault };
+      }
+      deps.log?.("[resolveModelForDelegateTask] skipping disconnected category default on cold cache", {
+        categoryDefault,
+        connectedProviders
+      });
+    }
+    const parts = categoryDefault.split("/");
+    const providerHint = parts.length >= 2 && parts[0] ? [parts[0]] : undefined;
+    const familyMatch = providerHint ? newestFamilyModelOnProvider(categoryDefault, providerHint[0], input.availableModels) : null;
+    const match = familyMatch ?? fuzzyMatchModel(categoryDefault, new Set(input.availableModels), providerHint);
+    if (match) {
+      if (isExplicitHighModel(categoryDefault) && match !== categoryDefault) {
+        return { model: categoryDefault };
+      }
+      return { model: match };
+    }
+  }
+  const userFallbackModels = input.userFallbackModels;
+  if (userFallbackModels && userFallbackModels.length > 0) {
+    if (input.availableModels.size === 0) {
+      for (const fallbackModel of userFallbackModels) {
+        const parsedFallback = parseUserFallbackModel(fallbackModel);
+        if (!parsedFallback)
+          continue;
+        if (connectedProviders && parsedFallback.providerHint && !parsedFallback.providerHint.some((provider) => connectedProviders.includes(provider))) {
+          continue;
+        }
+        return { model: parsedFallback.baseModel, variant: parsedFallback.variant, matchedFallback: true };
+      }
+    } else {
+      for (const fallbackModel of userFallbackModels) {
+        const parsedFallback = parseUserFallbackModel(fallbackModel);
+        if (!parsedFallback)
+          continue;
+        const match = fuzzyMatchModel(parsedFallback.baseModel, new Set(input.availableModels), parsedFallback.providerHint);
+        if (match) {
+          return { model: match, variant: parsedFallback.variant, matchedFallback: true };
+        }
+      }
+    }
+  }
+  const fallbackChain = input.fallbackChain;
+  if (fallbackChain && fallbackChain.length > 0) {
+    if (input.availableModels.size === 0) {
+      if (connectedProviders) {
+        const connectedSet = new Set(connectedProviders);
+        for (const entry of fallbackChain) {
+          for (const provider of entry.providers) {
+            if (connectedSet.has(provider)) {
+              const transformedModelId = transformModelForProvider(provider, modelIDForProvider(provider, entry.model));
+              deps.log?.("[resolveModelForDelegateTask] fallback chain resolved via connected provider", {
+                provider,
+                model: entry.model
+              });
+              return {
+                model: `${provider}/${transformedModelId}`,
+                variant: entry.variant,
+                fallbackEntry: entry,
+                matchedFallback: true
+              };
+            }
+          }
+        }
+        deps.log?.("[resolveModelForDelegateTask] no connected provider found in fallback chain");
+      } else {
+        const first = fallbackChain[0];
+        const provider = first?.providers?.[0];
+        if (first && provider) {
+          const transformedModelId = transformModelForProvider(provider, first.model);
+          return {
+            model: `${provider}/${transformedModelId}`,
+            variant: first.variant,
+            fallbackEntry: first,
+            matchedFallback: true
+          };
+        }
+      }
+    } else {
+      for (const [entryIndex, entry] of fallbackChain.entries()) {
+        for (const provider of entry.providers) {
+          const entryModelId = modelIDForProvider(provider, entry.model);
+          const transformedModelId = transformModelForProvider(provider, entryModelId);
+          const candidateIds = transformedModelId === entryModelId ? [entryModelId] : [transformedModelId, entryModelId];
+          const available = new Set(input.availableModels);
+          const match = input.literalRungs === true ? candidateIds.map((modelId) => fuzzyMatchModel(`${provider}/${modelId}`, available, [provider])).find((candidate) => candidate !== null) ?? null : matchFallbackRungOnProvider(entry.model, provider, available, candidateIds);
+          if (match) {
+            if (explicitHighModel && entry.variant === "high" && match === explicitHighBaseModel) {
+              return { model: explicitHighModel, fallbackEntry: entry, matchedFallback: true };
+            }
+            return { model: match, variant: entry.variant, fallbackEntry: entry, matchedFallback: true };
+          }
+        }
+        if (input.allowUnlistedProviders !== true)
+          continue;
+        const laterRungProviders = new Set(fallbackChain.slice(entryIndex + 1).filter((candidate) => candidate.model === entry.model).flatMap((candidate) => candidate.providers));
+        const crossProviderCandidates = new Set([...input.availableModels].filter((model) => {
+          const [provider] = model.split("/");
+          return provider !== undefined && !laterRungProviders.has(provider);
+        }));
+        const crossProviderMatch = fuzzyMatchModel(entry.model, crossProviderCandidates);
+        if (crossProviderMatch) {
+          if (explicitHighModel && entry.variant === "high" && crossProviderMatch === explicitHighBaseModel) {
+            return { model: explicitHighModel, fallbackEntry: entry, matchedFallback: true };
+          }
+          return { model: crossProviderMatch, variant: entry.variant, fallbackEntry: entry, matchedFallback: true };
+        }
+      }
+    }
+  }
+  const systemDefaultModel = normalizeModel(input.systemDefaultModel);
+  if (systemDefaultModel) {
+    return { model: systemDefaultModel };
+  }
+  return;
+}
+var init_model_selection = __esm(() => {
+  init_src2();
+});
+
+// packages/delegate-core/src/retry-patterns.ts
+var init_retry_patterns = () => {};
+
+// packages/delegate-core/src/retry-guidance.ts
+var init_retry_guidance = () => {};
+
+// packages/delegate-core/src/index.ts
+var init_src6 = __esm(() => {
+  init_model_selection();
+  init_retry_guidance();
+  init_retry_patterns();
 });
 
 // node_modules/.bun/graceful-fs@4.2.11/node_modules/graceful-fs/polyfills.js
@@ -141420,14 +142387,14 @@ var init_accounts_gate = __esm(() => {
 });
 
 // packages/account-core/src/credential-owner.ts
-var identity, credentialOwnerSchema;
+var identity2, credentialOwnerSchema;
 var init_credential_owner = __esm(() => {
   init_zod();
-  identity = string2().regex(/^[A-Za-z0-9_-]{1,128}$/);
+  identity2 = string2().regex(/^[A-Za-z0-9_-]{1,128}$/);
   credentialOwnerSchema = object({
-    accountId: identity,
-    deviceId: identity,
-    familyId: identity,
+    accountId: identity2,
+    deviceId: identity2,
+    familyId: identity2,
     generation: number2().int().positive().safe(),
     ownerHandle: string2().regex(/^[\x21-\x7e]{1,4096}$/)
   });
@@ -141462,6 +142429,8 @@ function refusalGuidance(code, status) {
       return "account_deleted";
     case "machine_exists":
       return "machine_exists";
+    case "terms_not_accepted":
+      return "accept_terms";
     case "entitlement_required":
     case "forbidden":
     case "access_denied":
@@ -141497,6 +142466,8 @@ function refusalMessage(guidance) {
       return "OmO accounts refused this request for your account. Check your account and its devices, then try again.";
     case "machine_exists":
       return "This computer already has an OmO device. Use its existing sign-in, or remove or replace that device on the Devices page of your OmO account, then try again.";
+    case "accept_terms":
+      return "Your OmO account has not accepted the current Terms. Accept them on your OmO account page, then try again.";
   }
 }
 function parseReply(schema, value) {
@@ -141612,7 +142583,8 @@ var init_protocol = __esm(() => {
     "writer_floor_mismatch",
     "service_upgrade_required",
     "refresh_recovery_expired",
-    "machine_exists"
+    "machine_exists",
+    "terms_not_accepted"
   ];
   ApiRefusal = class ApiRefusal extends SignInError {
     status;
@@ -141656,13 +142628,13 @@ var init_protocol = __esm(() => {
 });
 
 // packages/account-core/src/device-name.ts
-import { execFileSync as execFileSync4 } from "node:child_process";
+import { execFileSync as execFileSync5 } from "node:child_process";
 import { hostname } from "node:os";
 function machineHost() {
   if (process.platform !== "darwin")
     return hostname();
   try {
-    const local = execFileSync4("/usr/sbin/scutil", ["--get", "LocalHostName"], {
+    const local = execFileSync5("/usr/sbin/scutil", ["--get", "LocalHostName"], {
       encoding: "utf8",
       timeout: 2000,
       killSignal: "SIGKILL",
@@ -141701,8 +142673,8 @@ var init_device_name = __esm(() => {
 });
 
 // packages/account-core/src/account-home.ts
-import { execFileSync as execFileSync5 } from "node:child_process";
-import { accessSync as accessSync5, constants as constants13, mkdirSync as mkdirSync20, readFileSync as readFileSync44, statSync as statSync7 } from "node:fs";
+import { execFileSync as execFileSync6 } from "node:child_process";
+import { accessSync as accessSync5, constants as constants13, mkdirSync as mkdirSync20, readFileSync as readFileSync45, statSync as statSync8 } from "node:fs";
 import { join as join110, posix as posix13, win32 as win3210 } from "node:path";
 function userRecordHome(facts) {
   try {
@@ -141777,16 +142749,16 @@ function accountHome() {
   chosen ??= testLockHome(process.env, typeof Bun === "undefined" ? undefined : Bun.secrets) ?? chooseLockHome(facts);
   return chosen;
 }
-var lockDirectoryIn = (home) => join110(home, ".omo", "session-locks"), systemPlatformFacts, systemAccountFacts, TEST_LOCK_HOME_ENV = "OMO_TEST_CREDENTIAL_LOCK_HOME", INJECTED_SECRETS, facts, chosen;
+var lockDirectoryIn = (home) => join110(omoHomeDir(process.env, home), "session-locks"), systemPlatformFacts, systemAccountFacts, TEST_LOCK_HOME_ENV = "OMO_TEST_CREDENTIAL_LOCK_HOME", INJECTED_SECRETS, facts, chosen;
 var init_account_home = __esm(() => {
   init_home_directory();
   systemPlatformFacts = {
     platform: process.platform,
     uid: process.getuid?.(),
     env: process.env,
-    readFile: (path) => readFileSync44(path, "utf8"),
-    isFile: (path) => statSync7(path, { throwIfNoEntry: false })?.isFile() ?? false,
-    run: (command, args) => execFileSync5(command, args, {
+    readFile: (path) => readFileSync45(path, "utf8"),
+    isFile: (path) => statSync8(path, { throwIfNoEntry: false })?.isFile() ?? false,
+    run: (command, args) => execFileSync6(command, args, {
       encoding: "utf8",
       stdio: ["ignore", "pipe", "ignore"],
       timeout: 5000,
@@ -141968,14 +142940,14 @@ function newestFirst(left, right) {
 }
 function standaloneRuntimeVersions(home) {
   try {
-    return readdirSync14(posix14.join(home, ".omo", "binary-runtime"));
+    return readdirSync14(posix14.join(omoHomeDir(process.env, home, posix14), "binary-runtime"));
   } catch {
     return [];
   }
 }
 function machineCandidates(home, arch = process.arch, runtimeVersions = standaloneRuntimeVersions(home)) {
   const runtimeArch = arch === "arm64" ? "arm64" : "x64";
-  const standalone = runtimeVersions.filter((version) => RELEASE.test(version)).sort(newestFirst).map((version) => posix14.join(home, ".omo", "binary-runtime", version, "omo-keychain"));
+  const standalone = runtimeVersions.filter((version) => RELEASE.test(version)).sort(newestFirst).map((version) => posix14.join(omoHomeDir(process.env, home, posix14), "binary-runtime", version, "omo-keychain"));
   return [
     `/Applications/OmO.app/Contents/Resources/omo-runtime/darwin-${runtimeArch}/omo-keychain`,
     posix14.join(home, "Applications", "OmO.app", "Contents", "Resources", "omo-runtime", `darwin-${runtimeArch}`, "omo-keychain"),
@@ -141996,13 +142968,14 @@ async function locateHelper(candidates, verify) {
 }
 var RELEASE;
 var init_location = __esm(() => {
+  init_home_directory();
   RELEASE = /^([0-9]+)\.([0-9]+)\.([0-9]+)(?:-([0-9A-Za-z]+(?:\.[0-9A-Za-z]+)*))?$/;
 });
 
 // packages/account-core/src/keychain-helper/pin.ts
-import { createHash as createHash10 } from "node:crypto";
+import { createHash as createHash11 } from "node:crypto";
 import { readdirSync as readdirSync15, rmSync as rmSync9 } from "node:fs";
-import { chmod as chmod2, copyFile as copyFile4, constants as constants14, mkdir as mkdir10, readFile as readFile33, rename as rename7, rm as rm16, stat as stat9 } from "node:fs/promises";
+import { chmod as chmod2, copyFile as copyFile4, constants as constants14, mkdir as mkdir10, readFile as readFile34, rename as rename7, rm as rm16, stat as stat9 } from "node:fs/promises";
 import { tmpdir as tmpdir6 } from "node:os";
 import { basename as basename16, join as join112 } from "node:path";
 function sweepDeadPinDirs(root = tmpdir6()) {
@@ -142027,7 +143000,7 @@ function sweepDeadPinDirs(root = tmpdir6()) {
   return removed;
 }
 async function sourceDigest(source) {
-  return createHash10("sha256").update(await readFile33(source)).digest("hex").slice(0, DIGEST_CHARS);
+  return createHash11("sha256").update(await readFile34(source)).digest("hex").slice(0, DIGEST_CHARS);
 }
 async function defaultPinDir() {
   sweepDeadPinDirs();
@@ -142642,6 +143615,8 @@ function lockedDarwinStore(deps, lease) {
             throw new HelperReadError("dedicated", DEDICATED_NOT_OWNED_MESSAGE);
           throw new HelperItemNotOwned(NOT_OWNED_MESSAGE, { cause: error });
         });
+      else if (removed.error === "store" && dedicatedStoreRefusal(removed) === null)
+        throw new HelperDeleteRefused(removed.status);
       else if (removed.ok !== true)
         throw failed(removed, "remove");
       await helper({ verb: "remove", account: `${deps.account}.staging` });
@@ -142652,7 +143627,7 @@ function lockedDarwinStore(deps, lease) {
     }
   };
 }
-var HelperOldSlotsFull, HelperItemNotOwned, ALL_OLD_SLOTS, OLD_SLOTS_FULL_MESSAGE = 'The macOS keychain holds 8 earlier OmO sign-ins that cannot be removed automatically. Open Keychain Access, delete the items whose account name ends in ".old" or ".old.1" to ".old.7" for OmO, then sign in again.', NOT_OWNED_MESSAGE = 'The OmO sign-in in the macOS keychain (item "omo-cli") is owned by a different program, and macOS does not let this one remove it. Open Keychain Access, delete the "omo-cli" item for OmO, then try again.', DEDICATED_NOT_OWNED_MESSAGE = `The OmO sign-in in OmO's own keychain (item "omo-cli") is owned by a different program, so omo cannot remove it. Run "omo account store disable --discard", then sign in again.`, failed = (reply, verb) => {
+var HelperOldSlotsFull, HelperItemNotOwned, HelperDeleteRefused, ALL_OLD_SLOTS, OLD_SLOTS_FULL_MESSAGE = 'The macOS keychain holds 8 earlier OmO sign-ins that cannot be removed automatically. Open Keychain Access, delete the items whose account name ends in ".old" or ".old.1" to ".old.7" for OmO, then sign in again.', NOT_OWNED_MESSAGE = 'The OmO sign-in in the macOS keychain (item "omo-cli") is owned by a different program, and macOS does not let this one remove it. Open Keychain Access, delete the "omo-cli" item for OmO, then try again.', DEDICATED_NOT_OWNED_MESSAGE = `The OmO sign-in in OmO's own keychain (item "omo-cli") is owned by a different program, so omo cannot remove it. Run "omo account store disable --discard", then sign in again.`, failed = (reply, verb) => {
   const dedicated = dedicatedStoreRefusal(reply);
   if (dedicated !== null)
     return new HelperReadError("dedicated", dedicated);
@@ -142665,6 +143640,13 @@ var init_darwin_store = __esm(() => {
   HelperOldSlotsFull = class HelperOldSlotsFull extends Error {
   };
   HelperItemNotOwned = class HelperItemNotOwned extends Error {
+  };
+  HelperDeleteRefused = class HelperDeleteRefused extends Error {
+    status;
+    constructor(status) {
+      super(`The keychain helper's delete of the sign-in was refused${status === undefined ? "" : ` (${status})`}.`);
+      this.status = status;
+    }
   };
   ALL_OLD_SLOTS = Array.from({ length: OLD_SLOT_COUNT }, (_, slot) => slot);
 });
@@ -142730,6 +143712,8 @@ async function renameWithContentionRetry(from, to, deps) {
       const code = fsErrorCode(error);
       if (delay === undefined || code === undefined || !CONTENTION_CODES.has(code))
         throw error;
+      if (deps.published !== undefined && await deps.published())
+        throw error;
       await sleep(delay);
     }
   }
@@ -142781,7 +143765,7 @@ function rename9(from, to, admit) {
     ...admit === undefined ? {} : { admit }
   });
 }
-var IDEMPOTENT_HANDLE_METHODS, promises, sync, access4, copyFile5, cp5, link, lstat18, mkdtemp2, readFile34, readdir17, readlink7, realpath2, rm17, rmdir2, stat11, statfs, unlink3, accessSync6, fsyncSync3, linkSync, lstatSync7, readFileSync45, readdirSync16, realpathSync13, renameSync10, rmSync10, statSync9, unlinkSync10, writeSync, chmod3, chmodSync7;
+var IDEMPOTENT_HANDLE_METHODS, promises, sync, access4, copyFile5, cp5, link, lstat18, mkdtemp2, readFile35, readdir17, readlink7, realpath2, rm17, rmdir2, stat11, statfs, unlink3, accessSync6, fsyncSync3, linkSync, lstatSync7, readFileSync46, readdirSync16, realpathSync14, renameSync10, rmSync10, statSync10, unlinkSync10, writeSync, chmod3, chmodSync7;
 var init_resilient = __esm(() => {
   init_rename_contention();
   init_write_all();
@@ -142796,7 +143780,7 @@ var init_resilient = __esm(() => {
     link,
     lstat: lstat18,
     mkdtemp: mkdtemp2,
-    readFile: readFile34,
+    readFile: readFile35,
     readdir: readdir17,
     readlink: readlink7,
     realpath: realpath2,
@@ -142811,12 +143795,12 @@ var init_resilient = __esm(() => {
     fsyncSync: fsyncSync3,
     linkSync,
     lstatSync: lstatSync7,
-    readFileSync: readFileSync45,
+    readFileSync: readFileSync46,
     readdirSync: readdirSync16,
-    realpathSync: realpathSync13,
+    realpathSync: realpathSync14,
     renameSync: renameSync10,
     rmSync: rmSync10,
-    statSync: statSync9,
+    statSync: statSync10,
     unlinkSync: unlinkSync10,
     writeSync
   } = sync);
@@ -142907,8 +143891,51 @@ async function readWin32ProcessCreationFiletime(pid) {
 }
 var PROC_PIDTBSDINFO = 3, PROC_BSDINFO_SIZE = 136, START_TVSEC_OFFSET = 120, procPidInfoLookup = null, PROCESS_QUERY_LIMITED_INFORMATION = 4096, kernel32Lookup = null;
 
-// packages/memory-core/src/git/win32-executable.ts
+// packages/memory-core/src/locks/win32-process-image.ts
 import { win32 as win3211 } from "node:path";
+async function loadImageApi() {
+  try {
+    const { dlopen, FFIType } = await import("bun:ffi");
+    const { ptr, i32, u32 } = FFIType;
+    return dlopen("kernel32.dll", {
+      OpenProcess: { args: [u32, i32, u32], returns: ptr },
+      QueryFullProcessImageNameW: { args: [ptr, u32, ptr, ptr], returns: i32 },
+      WaitForSingleObject: { args: [ptr, u32], returns: u32 },
+      CloseHandle: { args: [ptr], returns: i32 }
+    }).symbols;
+  } catch {
+    return null;
+  }
+}
+function liveImageName(api, pid) {
+  const handle = api.OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION2 | SYNCHRONIZE, 0, pid);
+  if (!handle)
+    return null;
+  try {
+    const path = new Uint16Array(32768);
+    const size = new Uint32Array([path.length]);
+    if (!api.QueryFullProcessImageNameW(handle, 0, path, size))
+      return null;
+    const count = size[0] ?? 0;
+    if (count === 0 || count >= path.length || api.WaitForSingleObject(handle, 0) !== WAIT_TIMEOUT)
+      return null;
+    return win3211.basename(Buffer.from(path.buffer, 0, count * 2).toString("utf16le")) || null;
+  } finally {
+    api.CloseHandle(handle);
+  }
+}
+async function readNativeImageName(pid) {
+  if (!Number.isInteger(pid) || pid <= 0 || pid > 4294967295)
+    return null;
+  imageApi ??= loadImageApi();
+  const api = await imageApi;
+  return api === null ? undefined : liveImageName(api, pid);
+}
+var PROCESS_QUERY_LIMITED_INFORMATION2 = 4096, SYNCHRONIZE = 1048576, WAIT_TIMEOUT = 258, imageApi;
+var init_win32_process_image = () => {};
+
+// packages/memory-core/src/git/win32-executable.ts
+import { win32 as win3212 } from "node:path";
 function isFullyQualifiedWin32(path) {
   return DRIVE_ABSOLUTE.test(path) || UNC.test(path);
 }
@@ -142919,7 +143946,7 @@ function systemCommand(name, environment = process.env, platform = process.platf
   const systemRoot = Object.entries(environment).find(([key]) => key.toLowerCase() === "systemroot")?.[1]?.trim();
   if (parts === undefined || systemRoot === undefined || !isFullyQualifiedWin32(systemRoot))
     return null;
-  return win3211.join(systemRoot, ...parts);
+  return win3212.join(systemRoot, ...parts);
 }
 var DRIVE_ABSOLUTE, UNC, SYSTEM_TOOLS;
 var init_win32_executable = __esm(() => {
@@ -142955,7 +143982,7 @@ async function execFileText(command, args, env) {
 }
 async function readLinuxStartIdentity(pid) {
   try {
-    const stat = await readFile34(`/proc/${pid}/stat`, "utf8");
+    const stat = await readFile35(`/proc/${pid}/stat`, "utf8");
     const commandEnd = stat.lastIndexOf(")");
     if (commandEnd < 0)
       return null;
@@ -142987,6 +144014,9 @@ function tasklistImageName(output, pid) {
   return match === null || Number(match[2]) !== pid ? null : match[1];
 }
 async function readWin32ImageName(pid) {
+  const name = await readNativeImageName(pid);
+  if (name !== undefined)
+    return name;
   return tasklistImageName(await execFileText("tasklist.exe", ["/FI", `PID eq ${pid}`, "/FO", "CSV", "/NH"]), pid);
 }
 function createProcessStartIdentityReader(read, ownPid) {
@@ -143029,7 +144059,7 @@ async function getProcessCommandName(pid) {
   let argv0;
   if (process.platform === "linux") {
     try {
-      argv0 = (await readFile34(`/proc/${pid}/cmdline`, "utf8")).split("\x00", 1)[0];
+      argv0 = (await readFile35(`/proc/${pid}/cmdline`, "utf8")).split("\x00", 1)[0];
     } catch {
       return null;
     }
@@ -143087,6 +144117,7 @@ function getPidLiveness(pid) {
 var getProcessStartIdentity, LSTART_MONTHS, LSTART_C_RENDERING, MAX_POSIX_ZONE_OFFSET_MS;
 var init_process_identity = __esm(() => {
   init_resilient();
+  init_win32_process_image();
   init_win32_executable();
   getProcessStartIdentity = createProcessStartIdentityReader(readProcessStartIdentity, process.pid);
   LSTART_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -143254,7 +144285,7 @@ var init_lock_worker_lifetime = __esm(() => {
 
 // packages/team-core/src/team-state-store/lock-record.ts
 import { randomUUID as randomUUID6 } from "node:crypto";
-import { readFile as readFile35, stat as stat12 } from "node:fs/promises";
+import { readFile as readFile36, stat as stat12 } from "node:fs/promises";
 async function buildLockRecord(ownerTag) {
   await registerLockWorker();
   const processStart = await lockProcessStartLine(process.pid);
@@ -143300,7 +144331,7 @@ function parseLockHolder(content) {
 }
 async function readLockRecord(lockPath) {
   try {
-    const content = await readFile35(lockPath, "utf8");
+    const content = await readFile36(lockPath, "utf8");
     const { mtimeMs } = await stat12(lockPath);
     return { content, modifiedAtEpochMs: mtimeMs };
   } catch (error) {
@@ -143389,7 +144420,7 @@ var init_lock_publish = __esm(() => {
 });
 
 // packages/team-core/src/team-state-store/lock-reclaim.ts
-import { createHash as createHash11 } from "node:crypto";
+import { createHash as createHash12 } from "node:crypto";
 import { unlink as unlink5 } from "node:fs/promises";
 function delay3(ms) {
   return new Promise((resolve) => {
@@ -143397,7 +144428,7 @@ function delay3(ms) {
   });
 }
 function reclaimGuardPath(lockPath, record) {
-  return `${lockPath}.reclaim-${createHash11("sha256").update(record).digest("hex").slice(0, 16)}`;
+  return `${lockPath}.reclaim-${createHash12("sha256").update(record).digest("hex").slice(0, 16)}`;
 }
 async function unlinkWithRetry(path, deps) {
   const wait = deps.delay ?? delay3;
@@ -143457,7 +144488,7 @@ var init_lock_reclaim = __esm(() => {
 
 // packages/team-core/src/team-state-store/lock-lease.ts
 import { randomUUID as randomUUID7 } from "node:crypto";
-import { open as open5, readdir as readdir18, readFile as readFile36, rename as rename10, rm as rm18 } from "node:fs/promises";
+import { open as open5, readdir as readdir18, readFile as readFile37, rename as rename10, rm as rm18 } from "node:fs/promises";
 import { basename as basename17, dirname as dirname45, join as join114 } from "node:path";
 async function replaceRecord(lockPath, content) {
   const temporary = join114(dirname45(lockPath), `${leaseTempPrefix(lockPath)}${randomUUID7()}${LEASE_TEMP_SUFFIX}`);
@@ -143491,7 +144522,7 @@ async function removeLeftoverTemps(lockPath) {
 }
 async function currentRecord(lockPath) {
   try {
-    return await readFile36(lockPath, "utf8");
+    return await readFile37(lockPath, "utf8");
   } catch (error) {
     if (error instanceof Error && "code" in error && (error.code === "ENOENT" || error.code === "ENOTDIR"))
       return null;
@@ -143770,10 +144801,10 @@ var init_darwin_backend = __esm(() => {
 });
 
 // packages/account-core/src/keychain-helper/runtime-capabilities.ts
-import { readFile as readFile37 } from "node:fs/promises";
+import { readFile as readFile38 } from "node:fs/promises";
 import { dirname as dirname47, join as join116 } from "node:path";
 async function runtimeDeclaresKeychainHandoff(runtime) {
-  const text = await readFile37(join116(dirname47(runtime), RUNTIME_CAPABILITIES_FILE), "utf8").catch(() => null);
+  const text = await readFile38(join116(dirname47(runtime), RUNTIME_CAPABILITIES_FILE), "utf8").catch(() => null);
   if (text === null)
     return false;
   try {
@@ -144064,7 +145095,7 @@ var init_secret_service_lock = __esm(() => {
 
 // packages/account-core/src/credential-lock.ts
 import { AsyncLocalStorage as AsyncLocalStorage3 } from "node:async_hooks";
-import { createHash as createHash12 } from "node:crypto";
+import { createHash as createHash13 } from "node:crypto";
 import { mkdir as mkdir12 } from "node:fs/promises";
 import { join as join118 } from "node:path";
 async function takeTurn(lock) {
@@ -144094,7 +145125,7 @@ async function takeTurn(lock) {
   return { release, queue };
 }
 function credentialLockPaths(api, home = accountHome()) {
-  const id = createHash12("sha256").update(serviceOrigin(api)).digest("hex");
+  const id = createHash13("sha256").update(serviceOrigin(api)).digest("hex");
   const directory = lockDirectoryIn(home);
   return {
     directory,
@@ -144373,8 +145404,9 @@ function createStateFileStore(input) {
     })
   };
 }
-var ACCOUNT_STATE_DIR = "account-state", O_RDONLY, O_WRONLY, O_CREAT, O_EXCL, O_NOFOLLOW, O_NONBLOCK, O_DIRECTORY, GROUP_OR_WORLD = 63, StateFileRefused, stateFileDirectory = (home) => join119(home, ".omo", ACCOUNT_STATE_DIR), errnoCode = (error) => typeof error === "object" && error !== null && ("code" in error) && typeof error.code === "string" ? error.code : undefined, dirRefusal = (stat, uid) => !stat.isDirectory() ? "dir-not-a-directory" : stat.uid !== uid ? "dir-other-owner" : (stat.mode & GROUP_OR_WORLD) !== 0 ? "dir-open" : undefined, fileRefusal = (stat, uid) => !stat.isFile() ? "not-a-file" : stat.uid !== uid ? "other-owner" : (stat.mode & GROUP_OR_WORLD) !== 0 ? "open" : undefined;
+var ACCOUNT_STATE_DIR = "account-state", O_RDONLY, O_WRONLY, O_CREAT, O_EXCL, O_NOFOLLOW, O_NONBLOCK, O_DIRECTORY, GROUP_OR_WORLD = 63, StateFileRefused, stateFileDirectory = (home) => join119(omoHomeDir(process.env, home), ACCOUNT_STATE_DIR), errnoCode = (error) => typeof error === "object" && error !== null && ("code" in error) && typeof error.code === "string" ? error.code : undefined, dirRefusal = (stat, uid) => !stat.isDirectory() ? "dir-not-a-directory" : stat.uid !== uid ? "dir-other-owner" : (stat.mode & GROUP_OR_WORLD) !== 0 ? "dir-open" : undefined, fileRefusal = (stat, uid) => !stat.isFile() ? "not-a-file" : stat.uid !== uid ? "other-owner" : (stat.mode & GROUP_OR_WORLD) !== 0 ? "open" : undefined;
 var init_state_file_store = __esm(() => {
+  init_home_directory();
   init_account_home();
   init_credential_lock();
   ({ O_RDONLY, O_WRONLY, O_CREAT, O_EXCL, O_NOFOLLOW, O_NONBLOCK, O_DIRECTORY } = constants15);
@@ -144388,10 +145420,10 @@ var init_state_file_store = __esm(() => {
 });
 
 // packages/account-core/src/keystore.ts
-import { createHash as createHash13, randomUUID as randomUUID8 } from "node:crypto";
+import { createHash as createHash14, randomUUID as randomUUID8 } from "node:crypto";
 import { basename as basename18 } from "node:path";
 function credentialId(api) {
-  return createHash13("sha256").update(serviceOrigin(api)).digest("hex");
+  return createHash14("sha256").update(serviceOrigin(api)).digest("hex");
 }
 function createCredentialStore(api, options = {}) {
   const store = createSealedStore(api, "omo-cli", credentialSchema, options.secrets, options.platform, options.lockProbe, options.notice, options.wait, (current, value) => {
@@ -144574,12 +145606,20 @@ ${key.name}`;
     const value = await rawRead(fresh);
     return value === null ? null : parseStored(value);
   };
+  const deleteRefused = (error) => {
+    const status = osStatusOf(error);
+    const code = status === undefined ? "" : ` (${platform === "darwin" ? "OSStatus" : "status"} ${status})`;
+    return new KeychainDeleteRefusedError(platform === "darwin" ? `macOS Keychain refused to remove the OmO sign-in${code}. The keychain is not locked, so unlocking it does not help: open Keychain Access, delete the "${namespace}" item for OmO, then try again.` : `${platformName} refused to remove the OmO sign-in${code}. Remove the "${namespace}" entry with your system's credential manager, then try again.`, status);
+  };
+  const clearFailure = (error) => !isLocked(error) && isRefusal(error) ? deleteRefused(error) : unavailable(error);
   const lockedFailure = (error) => {
     const mapped = asKeystoreError(error, (message) => new KeychainApprovalPendingError(message));
     if (error instanceof HelperOldSlotsFull)
       return new CredentialStoreError(error.message);
     if (error instanceof HelperItemNotOwned)
-      return isLocked(error.cause) ? unavailable(error.cause) : new KeychainItemNotOwnedError(error.message);
+      return isLocked(error.cause) ? unavailable(error.cause) : new KeychainItemNotOwnedError(error.message, osStatusOf(error.cause));
+    if (error instanceof HelperDeleteRefused)
+      return deleteRefused(error);
     if (mapped instanceof KeychainApprovalPendingError || mapped instanceof SignInError)
       return mapped;
     if (mapped instanceof Error && mapped.name === "LockLeaseLostError")
@@ -144617,7 +145657,7 @@ ${key.name}`;
       try {
         await secrets.delete(key);
       } catch (error) {
-        throw unavailable(error);
+        throw clearFailure(error);
       }
       forget(secrets);
     },
@@ -144664,13 +145704,21 @@ ${key.name}`;
     }
   });
 }
-var CredentialStoreError, KeychainLockedError, KeychainItemNotOwnedError, DedicatedStoreError, InvalidCredentialState, CredentialIdentityChanged, KeychainApprovalPendingError, SESSION_READ_WAIT, INTERACTIVE_READ_WAIT, processReads, LOCKED, UNLOCKED_REUSE_MS = 30000, fallbackNoticed = false, stderrNoticeOncePerProcess = (message) => {
+var CredentialStoreError, KeychainLockedError, KeychainDeleteRefusedError, KeychainItemNotOwnedError, DedicatedStoreError, InvalidCredentialState, CredentialIdentityChanged, KeychainApprovalPendingError, SESSION_READ_WAIT, INTERACTIVE_READ_WAIT, processReads, LOCKED, UNLOCKED_REUSE_MS = 30000, fallbackNoticed = false, stderrNoticeOncePerProcess = (message) => {
   if (fallbackNoticed)
     return;
   fallbackNoticed = true;
   process.stderr.write(`${message}
 `);
-}, isLocked = (error) => error instanceof Error && (LOCKED.test(error.message) || LOCKED.test(String(error.code ?? ""))), sameCredentialIdentity = (current, value) => current.device.id === value.device.id && current.signingPrivateKey === value.signingPrivateKey && current.sealingPrivateKey === value.sealingPrivateKey && (value.accountId === undefined || current.accountId === undefined || current.accountId === value.accountId), relateCredentials = (keyring, file) => !sameCredentialIdentity(keyring, file) || keyring.credentialGeneration !== undefined && file.credentialGeneration !== undefined && keyring.credentialGeneration !== file.credentialGeneration ? "other" : Date.parse(keyring.accessTokenExpiresAt) <= Date.parse(file.accessTokenExpiresAt) ? "older" : "newer";
+}, isLocked = (error) => error instanceof Error && (LOCKED.test(error.message) || LOCKED.test(String(error.code ?? ""))), REFUSED, osStatusOf = (error) => {
+  if (!(error instanceof Error))
+    return;
+  const status = error.status;
+  if (typeof status === "number")
+    return status;
+  const found = /\(code: (-?\d+)\)/.exec(error.message) ?? /\((-\d+)\)/.exec(error.message);
+  return found?.[1] === undefined ? undefined : Number(found[1]);
+}, isRefusal = (error) => osStatusOf(error) !== undefined || error instanceof Error && REFUSED.test(String(error.code ?? "")), sameCredentialIdentity = (current, value) => current.device.id === value.device.id && current.signingPrivateKey === value.signingPrivateKey && current.sealingPrivateKey === value.sealingPrivateKey && (value.accountId === undefined || current.accountId === undefined || current.accountId === value.accountId), relateCredentials = (keyring, file) => !sameCredentialIdentity(keyring, file) || keyring.credentialGeneration !== undefined && file.credentialGeneration !== undefined && keyring.credentialGeneration !== file.credentialGeneration ? "other" : Date.parse(keyring.accessTokenExpiresAt) <= Date.parse(file.accessTokenExpiresAt) ? "older" : "newer";
 var init_keystore = __esm(() => {
   init_accounts_gate();
   init_protocol();
@@ -144685,7 +145733,14 @@ var init_keystore = __esm(() => {
   };
   KeychainLockedError = class KeychainLockedError extends CredentialStoreError {
   };
-  KeychainItemNotOwnedError = class KeychainItemNotOwnedError extends CredentialStoreError {
+  KeychainDeleteRefusedError = class KeychainDeleteRefusedError extends CredentialStoreError {
+    osStatus;
+    constructor(message, osStatus) {
+      super(message);
+      this.osStatus = osStatus;
+    }
+  };
+  KeychainItemNotOwnedError = class KeychainItemNotOwnedError extends KeychainDeleteRefusedError {
   };
   DedicatedStoreError = class DedicatedStoreError extends CredentialStoreError {
   };
@@ -144707,6 +145762,7 @@ var init_keystore = __esm(() => {
   };
   processReads = new WeakMap;
   LOCKED = /-25308|errSecInteractionNotAllowed|interaction is not allowed|locked collection/i;
+  REFUSED = /^ERR_SECRETS_(AUTH_FAILED|USER_CANCELED|ACCESS_DENIED|INTERACTION_REQUIRED)$/;
 });
 
 // packages/device-service-core/src/local-only.ts
@@ -144859,11 +145915,184 @@ var init_protocol_request = __esm(() => {
   });
 });
 
+// packages/account-core/src/refresh-attempt.ts
+import { createHash as createHash15, randomBytes as randomBytes6 } from "node:crypto";
+function proof(origin, token, reading, key = randomBytes6(32).toString("base64url")) {
+  return {
+    origin,
+    refreshTokenHash: refreshTokenHash(token),
+    idempotencyKey: key,
+    firstSend: { ...reading },
+    deadline: reading.wallTimeMs + REFRESH_SEND_BUDGET_MS
+  };
+}
+function newLegacyAttempt(origin, current, reading) {
+  return {
+    ...proof(origin, current.refreshToken, reading),
+    deadline: reading.wallTimeMs + LOOKUP_BUDGET_MS,
+    writerProtocol: 1,
+    state: "sent_unknown",
+    deviceId: current.device.id
+  };
+}
+function eligibleLegacyAttempt(raw, origin, current, reading, operation = "lookup") {
+  const parsed = legacySchema.safeParse(raw);
+  if (!parsed.success || parsed.data.deviceId !== current.device.id)
+    return null;
+  return eligibleProof(parsed.data, origin, current.refreshToken, reading, LOOKUP_BUDGET_MS, operation === "rotate" ? REFRESH_SEND_BUDGET_MS : LOOKUP_BUDGET_MS);
+}
+function eligibleProof(attempt, origin, token, reading, budget = REFRESH_SEND_BUDGET_MS, sendBudget = budget) {
+  const clock = clockSchema.safeParse(reading);
+  if (!clock.success)
+    return null;
+  const current = clock.data;
+  if (attempt.origin !== origin || attempt.refreshTokenHash !== refreshTokenHash(token) || attempt.firstSend.bootId !== current.bootId || attempt.deadline !== attempt.firstSend.wallTimeMs + budget)
+    return null;
+  const wallElapsed = current.wallTimeMs - attempt.firstSend.wallTimeMs;
+  const continuousElapsed = current.continuousTimeMs - attempt.firstSend.continuousTimeMs;
+  if (continuousElapsed < 0)
+    return null;
+  if (Math.max(wallElapsed, continuousElapsed) >= sendBudget)
+    return null;
+  return attempt;
+}
+var REFRESH_SEND_BUDGET_MS, LOOKUP_TIMEOUT_MS = 1e4, LOOKUP_BUDGET_MS, clockSchema, proofSchema, legacySchema, refreshAttemptSchema, refreshTokenHash = (token) => createHash15("sha256").update(token).digest("hex");
+var init_refresh_attempt = __esm(() => {
+  init_zod();
+  init_credential_owner();
+  REFRESH_SEND_BUDGET_MS = 60000 - 30000 - 5000;
+  LOOKUP_BUDGET_MS = 60000 - LOOKUP_TIMEOUT_MS - 5000;
+  clockSchema = object({
+    wallTimeMs: number2().int().nonnegative().safe(),
+    continuousTimeMs: number2().finite().nonnegative(),
+    bootId: string2().min(1)
+  });
+  proofSchema = object({
+    origin: string2().url(),
+    refreshTokenHash: string2().regex(/^[a-f0-9]{64}$/),
+    idempotencyKey: string2().regex(/^[A-Za-z0-9_-]{43}$/),
+    firstSend: clockSchema,
+    deadline: number2().int().nonnegative().safe()
+  });
+  legacySchema = proofSchema.extend({
+    writerProtocol: literal(1),
+    state: literal("sent_unknown"),
+    deviceId: string2().min(1)
+  });
+  refreshAttemptSchema = proofSchema.extend({
+    writerProtocol: literal(2),
+    owner: credentialOwnerSchema,
+    state: _enum(["ready", "sent_unknown", "successor_received_uncommitted", "exhausted"])
+  });
+});
+
+// packages/account-core/src/recovery-clock.ts
+import { readFile as readFile39 } from "node:fs/promises";
+var readRecoveryClock = async () => {
+  try {
+    switch (process.platform) {
+      case "linux": {
+        const [boot, uptime] = await Promise.all([
+          readFile39("/proc/sys/kernel/random/boot_id", "utf8"),
+          readFile39("/proc/uptime", "utf8")
+        ]);
+        const continuousTimeMs = Number(uptime.trim().split(/\s+/)[0]) * 1000;
+        const bootId = boot.trim();
+        if (!/^[a-f0-9-]{36}$/i.test(bootId) || !Number.isFinite(continuousTimeMs) || continuousTimeMs < 0)
+          return null;
+        return { wallTimeMs: Date.now(), continuousTimeMs, bootId };
+      }
+      case "darwin": {
+        const { dlopen } = await loadBunFfi();
+        const library = dlopen("/usr/lib/libSystem.B.dylib", {
+          mach_continuous_time: { args: [], returns: "u64" },
+          mach_timebase_info: { args: ["buffer"], returns: "int" },
+          sysctlbyname: { args: ["buffer", "buffer", "buffer", "ptr", "u64"], returns: "int" }
+        });
+        try {
+          const timebase = new Uint32Array(2);
+          const boot = new Uint8Array(128);
+          const size = new BigUint64Array([BigInt(boot.byteLength)]);
+          if (library.symbols.mach_timebase_info(timebase) !== 0 || library.symbols.sysctlbyname(Buffer.from("kern.bootsessionuuid\x00"), boot, size, null, 0) !== 0)
+            return null;
+          const numerator = timebase[0];
+          const denominator = timebase[1];
+          if (numerator === undefined || denominator === undefined || numerator === 0 || denominator === 0)
+            return null;
+          const bootId = Buffer.from(boot).toString("utf8").split("\x00")[0] ?? "";
+          if (!/^[a-f0-9-]{36}$/i.test(bootId))
+            return null;
+          const continuousTimeMs = Number(library.symbols.mach_continuous_time()) * numerator / denominator / 1e6;
+          return { wallTimeMs: Date.now(), continuousTimeMs, bootId };
+        } finally {
+          library.close();
+        }
+      }
+      case "win32": {
+        const { dlopen } = await loadBunFfi();
+        const kernel = dlopen("kernel32.dll", { GetTickCount64: { args: [], returns: "u64" } });
+        try {
+          const ntdll = dlopen("ntdll.dll", {
+            NtQuerySystemInformation: { args: ["u32", "buffer", "u32", "buffer"], returns: "i32" }
+          });
+          try {
+            const boot = new Uint8Array(32);
+            const returned = new Uint32Array(1);
+            if (ntdll.symbols.NtQuerySystemInformation(90, boot, boot.byteLength, returned) !== 0 || (returned[0] ?? 0) < 16 || boot.subarray(0, 16).every((byte) => byte === 0))
+              return null;
+            return {
+              wallTimeMs: Date.now(),
+              continuousTimeMs: Number(kernel.symbols.GetTickCount64()),
+              bootId: Buffer.from(boot.subarray(0, 16)).toString("hex")
+            };
+          } finally {
+            ntdll.close();
+          }
+        } finally {
+          kernel.close();
+        }
+      }
+      default:
+        return null;
+    }
+  } catch {
+    return null;
+  }
+};
+var init_recovery_clock = () => {};
+
+// packages/account-core/src/owned-refresh.ts
+var RecoveryPending, terminal, revoked;
+var init_owned_refresh = __esm(() => {
+  init_keystore();
+  init_protocol();
+  init_refresh_attempt();
+  init_recovery_clock();
+  RecoveryPending = class RecoveryPending extends SignInError {
+    deadline;
+    constructor(deadline) {
+      super("The refresh outcome is unknown. Retry only before the recorded recovery deadline.", true);
+      this.deadline = deadline;
+    }
+  };
+  terminal = new Set([
+    "unauthorized",
+    "invalid_grant",
+    "account_deleted",
+    "reauth_required",
+    "device_revoked",
+    "client_upgrade_required",
+    "writer_floor_mismatch",
+    "refresh_recovery_expired"
+  ]);
+  revoked = new Set(["account_deleted", "reauth_required", "device_revoked"]);
+});
+
 // packages/account-core/src/owed-revoke.ts
-import { mkdir as mkdir14, readFile as readFile38, rename as rename12, rm as rm20, writeFile as writeFile18 } from "node:fs/promises";
+import { mkdir as mkdir14, readFile as readFile40, rename as rename12, rm as rm20, writeFile as writeFile19 } from "node:fs/promises";
 import { dirname as dirname49, join as join120 } from "node:path";
 async function readOwed(path) {
-  const text = await readFile38(path, "utf8").catch(() => null);
+  const text = await readFile40(path, "utf8").catch(() => null);
   if (text === null)
     return [];
   try {
@@ -144878,7 +146107,7 @@ async function writeOwed(path, owed) {
     return rm20(path, { force: true });
   await mkdir14(dirname49(path), { recursive: true, mode: 448 });
   const staging = `${path}.${process.pid}.tmp`;
-  await writeFile18(staging, JSON.stringify({ owed: [...owed] }), { mode: 384 });
+  await writeFile19(staging, JSON.stringify({ owed: [...owed] }), { mode: 384 });
   await rename12(staging, path);
 }
 async function oweRevoke(path, device, account) {
@@ -144944,8 +146173,9 @@ async function settleOwedRevokes(options) {
     });
   return { unsent, refused, expired };
 }
-var owedSchema, fileSchema, MAX_OWED = 20, OWED_LIFETIME_MS, listedSchema, owedRevokePath = (home, credential) => join120(home, ".omo", "account-state", `${credential}.revoke-owed.json`), accountOfCredentials = (credentials) => credentials.owner?.accountId ?? credentials.accountId, transient = (error) => !(error instanceof ApiRefusal) || error.status >= 500 || error.status === 429;
+var owedSchema, fileSchema, MAX_OWED = 20, OWED_LIFETIME_MS, listedSchema, owedRevokePath = (home, credential) => join120(omoHomeDir(process.env, home), "account-state", `${credential}.revoke-owed.json`), accountOfCredentials = (credentials) => credentials.owner?.accountId ?? credentials.accountId, transient = (error) => !(error instanceof ApiRefusal) || error.status >= 500 || error.status === 429;
 var init_owed_revoke = __esm(() => {
+  init_home_directory();
   init_zod();
   init_device_name();
   init_protocol();
@@ -144985,7 +146215,7 @@ function normalizeHardwareId(platform, raw) {
 async function readTextOrNull(path, read) {
   return read(path, "utf8").then((value) => value, () => null);
 }
-async function readHardwareId(platform = process.platform, read = readFile34) {
+async function readHardwareId(platform = process.platform, read = readFile35) {
   if (platform === "linux") {
     const primary = await readTextOrNull("/etc/machine-id", read);
     const raw = primary ?? await readTextOrNull("/var/lib/dbus/machine-id", read) ?? "";
@@ -145013,9 +146243,9 @@ var init_machine_id2 = __esm(() => {
 });
 
 // packages/account-core/src/machine-digest.ts
-import { createHash as createHash14 } from "node:crypto";
+import { createHash as createHash16 } from "node:crypto";
 function machineDigestOf(hardwareId) {
-  return createHash14("sha256").update(`omo-machine-v1${hardwareId}`, "utf8").digest("hex");
+  return createHash16("sha256").update(`omo-machine-v1${hardwareId}`, "utf8").digest("hex");
 }
 async function readMachineDigest(read = readHardwareId) {
   const id = await read();
@@ -145033,8 +146263,8 @@ var init_machine_digest = __esm(() => {
 });
 
 // packages/account-core/src/machine-reconcile.ts
-import { createHash as createHash15, createPrivateKey as createPrivateKey3, sign } from "node:crypto";
-import { mkdir as mkdir15, readFile as readFile39, rename as rename13, rm as rm21, writeFile as writeFile19 } from "node:fs/promises";
+import { createHash as createHash17, createPrivateKey as createPrivateKey3, sign } from "node:crypto";
+import { mkdir as mkdir15, readFile as readFile41, rename as rename13, rm as rm21, writeFile as writeFile20 } from "node:fs/promises";
 import { dirname as dirname50, join as join121 } from "node:path";
 function bounded(work, signal) {
   if (signal.aborted)
@@ -145046,7 +146276,7 @@ function bounded(work, signal) {
   });
 }
 async function refusedRecently(path, key, nowMs, signal) {
-  const text = await readFile39(path, { encoding: "utf8", signal }).catch(() => null);
+  const text = await readFile41(path, { encoding: "utf8", signal }).catch(() => null);
   if (text === null)
     return false;
   let value;
@@ -145061,7 +146291,7 @@ async function refusedRecently(path, key, nowMs, signal) {
 async function rememberRefusal(path, key, nowMs, signal) {
   await mkdir15(dirname50(path), { recursive: true, mode: 448 });
   const staging = `${path}.${process.pid}.tmp`;
-  await writeFile19(staging, JSON.stringify({ key, at: nowMs }), { mode: 384, signal });
+  await writeFile20(staging, JSON.stringify({ key, at: nowMs }), { mode: 384, signal });
   if (signal.aborted)
     await rm21(staging, { force: true });
   else
@@ -145157,9 +146387,10 @@ async function bindOnce(options, auth, log) {
     log(`omo: could not bind this device to this computer (${describe4(error)}); the next sign-in refresh retries.`);
   }
 }
-var MACHINE_BIND_CONTEXT = "omo-machine-bind-v1", DEVICE_FIXUP_BUDGET_MS = 5000, MACHINE_EXISTS_RETRY_MS, deviceListSchema2, ownDeviceSchema, refusalNoteSchema, thisMachine, machineRefusalPath = (home, credential) => join121(home, ".omo", "account-state", `${credential}.machine-exists.json`), describe4 = (error) => error instanceof Error ? error.message : String(error), refusalKey = (deviceId, digest) => createHash15("sha256").update(`${deviceId}
+var MACHINE_BIND_CONTEXT = "omo-machine-bind-v1", DEVICE_FIXUP_BUDGET_MS = 5000, MACHINE_EXISTS_RETRY_MS, deviceListSchema2, ownDeviceSchema, refusalNoteSchema, thisMachine, machineRefusalPath = (home, credential) => join121(omoHomeDir(process.env, home), "account-state", `${credential}.machine-exists.json`), describe4 = (error) => error instanceof Error ? error.message : String(error), refusalKey = (deviceId, digest) => createHash17("sha256").update(`${deviceId}
 ${digest}`, "utf8").digest("hex");
 var init_machine_reconcile = __esm(() => {
+  init_home_directory();
   init_zod();
   init_device_name();
   init_machine_digest();
@@ -145178,10 +146409,10 @@ var init_machine_reconcile = __esm(() => {
 });
 
 // packages/account-core/src/signed-out-marker.ts
-import { mkdir as mkdir16, readFile as readFile40, rename as rename14, rm as rm22, writeFile as writeFile20 } from "node:fs/promises";
+import { mkdir as mkdir16, readFile as readFile42, rename as rename14, rm as rm22, writeFile as writeFile21 } from "node:fs/promises";
 import { dirname as dirname51, join as join122 } from "node:path";
 async function readSignedOutMarker(path) {
-  const text = await readFile40(path, "utf8").catch(() => null);
+  const text = await readFile42(path, "utf8").catch(() => null);
   if (text === null)
     return null;
   let value;
@@ -145196,18 +146427,20 @@ async function readSignedOutMarker(path) {
 async function writeSignedOutMarker(path, device) {
   await mkdir16(dirname51(path), { recursive: true, mode: 448 });
   const staging = `${path}.${process.pid}.tmp`;
-  await writeFile20(staging, JSON.stringify({ device, at: new Date().toISOString() }), {
+  await writeFile21(staging, JSON.stringify({ device, at: new Date().toISOString() }), {
     mode: 384
   });
   await rename14(staging, path);
 }
-var markerSchema, signedOutMarkerPath = (home, credential) => join122(home, ".omo", "account-state", `${credential}.signed-out.json`), clearSignedOutMarker = (path) => rm22(path, { force: true });
+var markerSchema, signedOutMarkerPath = (home, credential) => join122(omoHomeDir(process.env, home), "account-state", `${credential}.signed-out.json`), clearSignedOutMarker = (path) => rm22(path, { force: true });
 var init_signed_out_marker = __esm(() => {
+  init_home_directory();
   init_zod();
   markerSchema = object({ device: string2().nullable(), at: string2() });
 });
 
 // packages/account-core/src/session.ts
+import { randomBytes as randomBytes7 } from "node:crypto";
 function createSession(options) {
   const api = serviceOrigin(options.api);
   const log = options.log ?? (() => {
@@ -145248,33 +146481,84 @@ function createSession(options) {
     await beforeKeysDiscarded(discardedOf(account === undefined ? current : { ...current, accountId: account }, cause));
   }
   async function refreshed(current) {
-    if (current.refreshState === "uncertain" || current.refreshAttempt !== undefined) {
-      throw new SessionEnded(`Refresh recovery can no longer be proved safe. ${signInHint("again")}`, false, "refresh_recovery_expired");
-    }
-    if (Date.parse(current.accessTokenExpiresAt) > now() + 30000)
+    const recovering = current.refreshState === "uncertain" || current.refreshAttempt !== undefined;
+    if (!recovering && Date.parse(current.accessTokenExpiresAt) > now() + 30000)
       return current;
+    const expired = () => new SessionEnded(`Refresh recovery can no longer be proved safe. ${signInHint("again")}`, false, "refresh_recovery_expired");
+    const clock = options.recoveryClock ?? readRecoveryClock;
+    const first = await clock();
+    if (first === null)
+      throw expired();
+    const attempt = recovering ? eligibleLegacyAttempt(current.refreshAttempt, api, current, first) : newLegacyAttempt(api, current, first);
+    if (attempt === null)
+      throw expired();
     refuseIfLocalOnly("service-auth/session.ts refresh");
-    await store.write({ ...current, refreshState: "uncertain" });
-    try {
-      const tokens = parseReply(tokenSchema, await request("/v1/session/refresh", jsonRequest({ refreshToken: current.refreshToken })));
-      const successor = { ...current, ...tokens };
-      await store.write(successor);
-      return successor;
-    } catch (error) {
-      if (error instanceof CredentialStoreError)
-        throw error;
-      if (error instanceof ApiRefusal && error.status < 500 && ["unauthorized", "account_deleted", "reauth_required", "invalid_grant", "device_revoked"].includes(error.code)) {
-        await discard(current, "refused");
-        await store.clear();
-        await deviceService?.forget();
-        throw new SessionEnded(error.code === "reauth_required" ? `This session was ended because its refresh token was reused. ${signInHint("again")}` : refusalMessage(refusalGuidance(error.code, error.status)), DEVICE_REVOKING_REFUSALS.has(error.code), error.code);
+    if (!recovering)
+      await store.write({ ...current, refreshState: "uncertain", refreshAttempt: attempt });
+    const init = jsonRequest({ refreshToken: current.refreshToken });
+    const headers = new Headers(init.headers);
+    headers.set("Idempotency-Key", attempt.idempotencyKey);
+    const check = async (operation = "lookup") => {
+      if (!eligibleLegacyAttempt(attempt, api, current, await clock(), operation))
+        throw expired();
+      signal?.throwIfAborted();
+    };
+    const unsupported = async () => {
+      await store.write({ ...current, refreshState: "uncertain", refreshAttempt: { ...attempt, state: "exhausted" } });
+      throw expired();
+    };
+    const lookup = async () => {
+      if (!api.startsWith("https://"))
+        return unsupported();
+      const path = "/v1/session/refresh-recovery";
+      const challenge = randomBytes7(32).toString("base64url");
+      await check();
+      try {
+        const answer = await request(path, { ...jsonRequest({ challenge }), signal: AbortSignal.timeout(3000) });
+        if (typeof answer !== "object" || answer === null || !("origin" in answer) || answer.origin !== api || !("challenge" in answer) || answer.challenge !== challenge || !("recovery" in answer) || answer.recovery !== "lookup-v1")
+          return unsupported();
+        await check();
+        return parseReply(tokenSchema, await request(path, {
+          ...jsonRequest({ predecessor: current.refreshToken }),
+          headers,
+          signal: AbortSignal.timeout(LOOKUP_TIMEOUT_MS)
+        }));
+      } catch (error) {
+        if (error instanceof SessionEnded || !(error instanceof SignInError))
+          throw error;
+        if (error instanceof ApiRefusal && error.status === 403 && error.code === "terms_not_accepted")
+          throw error;
+        if (error instanceof ApiRefusal && error.status < 500 && error.status !== 429)
+          return unsupported();
+        await check();
+        throw new RecoveryPending(attempt.deadline);
       }
-      if (error instanceof RequestFailure && error.notSent || error instanceof ApiRefusal && error.status === 429 && error.code === "rate_limited") {
-        await store.write(current);
-        throw error;
+    };
+    const rotate = async () => {
+      await check("rotate");
+      try {
+        return parseReply(tokenSchema, await request("/v1/session/refresh", { ...init, headers }));
+      } catch (error) {
+        if (!(error instanceof SignInError))
+          throw error;
+        if (error instanceof ApiRefusal && error.status < 500 && ["unauthorized", "account_deleted", "reauth_required", "invalid_grant", "device_revoked"].includes(error.code)) {
+          await discard(current, "refused");
+          await store.clear();
+          await deviceService?.forget();
+          throw new SessionEnded(error.code === "reauth_required" ? `This session was ended because its refresh token was reused. ${signInHint("again")}` : refusalMessage(refusalGuidance(error.code, error.status)), DEVICE_REVOKING_REFUSALS.has(error.code), error.code);
+        }
+        if (error instanceof RequestFailure && error.notSent || error instanceof ApiRefusal && error.status === 429 && error.code === "rate_limited" || error instanceof ApiRefusal && error.status === 403 && error.code === "terms_not_accepted") {
+          await store.write(current);
+          throw error;
+        }
+        return lookup();
       }
-      throw new SessionEnded(`The refresh outcome is unknown. Saved credentials and keys were retained. ${signInHint("again")}`, false, "refresh_recovery_expired");
-    }
+    };
+    const tokens = recovering ? await lookup() : await rotate();
+    const { refreshState: _state, refreshAttempt: _attempt, ...credential } = current;
+    const successor = { ...credential, ...tokens };
+    await store.write(successor);
+    return successor;
   }
   async function renewed(read) {
     const outcome = await locked(async (view) => {
@@ -145512,6 +146796,9 @@ var init_session = __esm(() => {
   init_keystore();
   init_protocol();
   init_protocol_request();
+  init_owned_refresh();
+  init_recovery_clock();
+  init_refresh_attempt();
   init_owed_revoke();
   init_machine_reconcile();
   init_signed_out_marker();
@@ -145634,6 +146921,8 @@ import { setTimeout as setTimeout2 } from "node:timers/promises";
 async function loginDevice(session, options) {
   await session.ready();
   const keys = generateDeviceKeys();
+  if (options.minted !== undefined)
+    return authorizeDevice(session, options, keys);
   if (options.replacing !== undefined)
     return replaceEarlierDevice(session, options, keys, options.replacing);
   try {
@@ -145657,8 +146946,20 @@ async function replaceEarlierDevice(session, options, keys, existing) {
     throw error;
   }
 }
+async function saveOrUnlink(session, credentials) {
+  try {
+    await session.save(credentials);
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error);
+    const unlinked = await session.request(`/v1/devices/${encodeURIComponent(credentials.device.id)}`, {
+      method: "DELETE",
+      headers: syncRequestHeaders(credentials.accessToken)
+    }).then(() => true, () => false);
+    throw new SignInError(unlinked ? `The sign-in could not be stored on this computer (${reason}). The new device was unlinked, so nothing is left linked; fix the credential store and run omo login again.` : `The sign-in could not be stored on this computer (${reason}), and unlinking the new device "${credentials.device.name}" failed. Remove it on the Devices page of your OmO account, then run omo login again.`);
+  }
+}
 async function authorizeDevice(session, options, keys, replace) {
-  const minted = parseReply(deviceCodeSchema, await session.request("/v1/device/code", jsonRequest({
+  const minted = options.minted ?? parseReply(deviceCodeSchema, await session.request("/v1/device/code", jsonRequest({
     client: { name: options.name, platform: options.platform },
     ...replace === undefined ? {} : { replace }
   })));
@@ -145688,7 +146989,7 @@ async function authorizeDevice(session, options, keys, replace) {
         ...keys.public,
         ...options.machineDigest === undefined ? {} : { machineDigest: options.machineDigest }
       })));
-      await session.save({ ...grant, ...keys.private });
+      await saveOrUnlink(session, { ...grant, ...keys.private });
       return replacedDeviceId === undefined ? {} : { replacedDeviceId };
     } catch (error) {
       if (!(error instanceof ApiRefusal))
@@ -145734,11 +147035,11 @@ var init_device_flow = __esm(() => {
 });
 
 // packages/account-core/src/loopback.ts
-import { createHash as createHash16, randomBytes as randomBytes6, timingSafeEqual } from "node:crypto";
+import { createHash as createHash18, randomBytes as randomBytes8, timingSafeEqual } from "node:crypto";
 import { createServer as createServer3 } from "node:http";
 async function authorize(options) {
-  const verifier = randomBytes6(32).toString("base64url");
-  const state = randomBytes6(32).toString("base64url");
+  const verifier = randomBytes8(32).toString("base64url");
+  const state = randomBytes8(32).toString("base64url");
   const answer = Promise.withResolvers();
   const abort = () => answer.reject(new SignInError("Browser sign-in cancelled or timed out."));
   let accepted = false;
@@ -145778,7 +147079,7 @@ async function authorize(options) {
     const url = new URL(serviceOrigin(options.accounts));
     url.search = new URLSearchParams({
       redirect_uri: `${origin}/callback`,
-      code_challenge: createHash16("sha256").update(verifier).digest("base64url"),
+      code_challenge: createHash18("sha256").update(verifier).digest("base64url"),
       code_challenge_method: "S256",
       state
     }).toString();
@@ -145950,8 +147251,8 @@ var init_bytes_encoding = __esm(() => {
 });
 
 // packages/device-service-core/src/local-api/proof.ts
-import { createHmac as createHmac2, randomBytes as randomBytes7, timingSafeEqual as timingSafeEqual2 } from "node:crypto";
-var NONCE_BYTES = 32, mintNonce = () => toBase64url(randomBytes7(NONCE_BYTES)), mintId = () => toBase64url(randomBytes7(16)), decodedBytes = (value, bytes, what) => {
+import { createHmac as createHmac2, randomBytes as randomBytes9, timingSafeEqual as timingSafeEqual2 } from "node:crypto";
+var NONCE_BYTES = 32, mintNonce = () => toBase64url(randomBytes9(NONCE_BYTES)), mintId = () => toBase64url(randomBytes9(16)), decodedBytes = (value, bytes, what) => {
   const violation = () => new LocalApiError("protocol_violation", `${what} is not ${bytes} base64url bytes`);
   let out;
   try {
@@ -145964,7 +147265,7 @@ var NONCE_BYTES = 32, mintNonce = () => toBase64url(randomBytes7(NONCE_BYTES)), 
   if (out.length !== bytes || toBase64url(out) !== value)
     throw violation();
   return out;
-}, proof = (token, label, nonce, endpoint) => toBase64url(createHmac2("sha256", token).update(label).update(decodedBytes(nonce, NONCE_BYTES, "a nonce")).update(endpoint).digest()), serverProof = (token, clientNonce, endpoint) => proof(token, "server", clientNonce, endpoint), clientProof = (token, serverNonce, endpoint) => proof(token, "client", serverNonce, endpoint), proofMatches = (expected, actual) => {
+}, proof2 = (token, label, nonce, endpoint) => toBase64url(createHmac2("sha256", token).update(label).update(decodedBytes(nonce, NONCE_BYTES, "a nonce")).update(endpoint).digest()), serverProof = (token, clientNonce, endpoint) => proof2(token, "server", clientNonce, endpoint), clientProof = (token, serverNonce, endpoint) => proof2(token, "client", serverNonce, endpoint), proofMatches = (expected, actual) => {
   const a = new TextEncoder().encode(expected);
   const b = new TextEncoder().encode(actual);
   return a.length === b.length && timingSafeEqual2(a, b);
@@ -146196,7 +147497,7 @@ import {
   lstatSync as lstatSync8,
   mkdirSync as mkdirSync21,
   openSync as openSync6,
-  readFileSync as readFileSync46,
+  readFileSync as readFileSync47,
   renameSync as renameSync11,
   rmSync as rmSync11,
   writeFileSync as writeFileSync17
@@ -146235,7 +147536,7 @@ var TOKEN_FILE = "token", TOKEN_BYTES = 32, SOCKET_FILE = "service.sock", insecu
 }, readToken = (stateDir) => {
   let value;
   try {
-    value = readFileSync46(join123(stateDir, TOKEN_FILE), "utf8");
+    value = readFileSync47(join123(stateDir, TOKEN_FILE), "utf8");
   } catch (error) {
     if (isMissing(error))
       return insecure("the token is missing");
@@ -146471,7 +147772,7 @@ var init_windows_dacl_ffi = __esm(() => {
 });
 
 // packages/device-service-core/src/owner-only.ts
-import { mkdtemp as mkdtemp3, rm as rm23, writeFile as writeFile21 } from "node:fs/promises";
+import { mkdtemp as mkdtemp3, rm as rm23, writeFile as writeFile22 } from "node:fs/promises";
 import { tmpdir as tmpdir7 } from "node:os";
 import { join as join124 } from "node:path";
 var chooseInProcessPass = async (load = loadWindowsSecurityApi) => {
@@ -146481,7 +147782,7 @@ var chooseInProcessPass = async (load = loadWindowsSecurityApi) => {
   const dir = await mkdtemp3(join124(tmpdir7(), "omo-owner-only-"));
   try {
     const file = join124(dir, "self-test");
-    await writeFile21(file, "");
+    await writeFile22(file, "");
     ffiOwnerOnlyPass(api, [
       { path: dir, kind: "dir" },
       { path: file, kind: "file" }
@@ -146516,81 +147817,6 @@ var init_owner_only = __esm(() => {
   windowsOwnerOnly = process.platform === "win32" ? (entries) => ownerOnlyWithFallback(inProcessChoice ??= chooseInProcessPass())(entries) : undefined;
   platformSecure = process.platform === "win32" ? async (path, kind, origin) => windowsSecureFile2(await currentUserSid())(path, kind, origin) : posixSecureFile;
 });
-
-// packages/account-core/src/recovery-clock.ts
-import { readFile as readFile41 } from "node:fs/promises";
-var readRecoveryClock = async () => {
-  try {
-    switch (process.platform) {
-      case "linux": {
-        const [boot, uptime] = await Promise.all([
-          readFile41("/proc/sys/kernel/random/boot_id", "utf8"),
-          readFile41("/proc/uptime", "utf8")
-        ]);
-        const continuousTimeMs = Number(uptime.trim().split(/\s+/)[0]) * 1000;
-        const bootId = boot.trim();
-        if (!/^[a-f0-9-]{36}$/i.test(bootId) || !Number.isFinite(continuousTimeMs) || continuousTimeMs < 0)
-          return null;
-        return { wallTimeMs: Date.now(), continuousTimeMs, bootId };
-      }
-      case "darwin": {
-        const { dlopen } = await loadBunFfi();
-        const library = dlopen("/usr/lib/libSystem.B.dylib", {
-          mach_continuous_time: { args: [], returns: "u64" },
-          mach_timebase_info: { args: ["buffer"], returns: "int" },
-          sysctlbyname: { args: ["buffer", "buffer", "buffer", "ptr", "u64"], returns: "int" }
-        });
-        try {
-          const timebase = new Uint32Array(2);
-          const boot = new Uint8Array(128);
-          const size = new BigUint64Array([BigInt(boot.byteLength)]);
-          if (library.symbols.mach_timebase_info(timebase) !== 0 || library.symbols.sysctlbyname(Buffer.from("kern.bootsessionuuid\x00"), boot, size, null, 0) !== 0)
-            return null;
-          const numerator = timebase[0];
-          const denominator = timebase[1];
-          if (numerator === undefined || denominator === undefined || numerator === 0 || denominator === 0)
-            return null;
-          const bootId = Buffer.from(boot).toString("utf8").split("\x00")[0] ?? "";
-          if (!/^[a-f0-9-]{36}$/i.test(bootId))
-            return null;
-          const continuousTimeMs = Number(library.symbols.mach_continuous_time()) * numerator / denominator / 1e6;
-          return { wallTimeMs: Date.now(), continuousTimeMs, bootId };
-        } finally {
-          library.close();
-        }
-      }
-      case "win32": {
-        const { dlopen } = await loadBunFfi();
-        const kernel = dlopen("kernel32.dll", { GetTickCount64: { args: [], returns: "u64" } });
-        try {
-          const ntdll = dlopen("ntdll.dll", {
-            NtQuerySystemInformation: { args: ["u32", "buffer", "u32", "buffer"], returns: "i32" }
-          });
-          try {
-            const boot = new Uint8Array(32);
-            const returned = new Uint32Array(1);
-            if (ntdll.symbols.NtQuerySystemInformation(90, boot, boot.byteLength, returned) !== 0 || (returned[0] ?? 0) < 16 || boot.subarray(0, 16).every((byte) => byte === 0))
-              return null;
-            return {
-              wallTimeMs: Date.now(),
-              continuousTimeMs: Number(kernel.symbols.GetTickCount64()),
-              bootId: Buffer.from(boot.subarray(0, 16)).toString("hex")
-            };
-          } finally {
-            ntdll.close();
-          }
-        } finally {
-          kernel.close();
-        }
-      }
-      default:
-        return null;
-    }
-  } catch {
-    return null;
-  }
-};
-var init_recovery_clock = () => {};
 
 // packages/account-core/src/calls/process-scope.ts
 import { readlink as readlink8 } from "node:fs/promises";
@@ -146652,7 +147878,7 @@ var init_process_scope = __esm(() => {
 
 // packages/account-core/src/calls/custody-lock.ts
 import { randomUUID as randomUUID9 } from "node:crypto";
-import { link as link2, open as open7, readFile as readFile42, stat as stat13, unlink as unlink6 } from "node:fs/promises";
+import { link as link2, open as open7, readFile as readFile43, stat as stat13, unlink as unlink6 } from "node:fs/promises";
 import { setTimeout as delay4 } from "node:timers/promises";
 function holderOf(text) {
   try {
@@ -146728,28 +147954,29 @@ async function withCustodyLock(logPath, action, wait = DEFAULT_WAIT, clock) {
   const t = clock?.now ?? Date.now;
   const started = t();
   let holder;
-  let changed = started;
+  let retried = 0;
+  let changed = 0;
   for (;; ) {
     let seen = await readHolder(lockPath);
     let moved = false;
     if (seen === undefined) {
       if (await take(lockPath))
         break;
-      seen = await readFile42(lockPath, "utf8").catch((error) => {
+      seen = await readFile43(lockPath, "utf8").catch((error) => {
         moved = error.code === "ENOENT";
         return;
       });
     }
     if (await breakIfBreakable(lockPath, seen))
       continue;
-    const now = t();
     if (moved || seen !== holder) {
       holder = seen;
-      changed = now;
+      changed = retried;
     }
-    if (now - changed >= wait.patienceMs || now - started >= wait.capMs)
+    if (retried - changed >= wait.patienceMs || t() - started >= wait.capMs)
       return;
     await (clock?.sleep ?? delay4)(RETRY_MS);
+    retried += RETRY_MS;
   }
   try {
     return await action();
@@ -146757,7 +147984,7 @@ async function withCustodyLock(logPath, action, wait = DEFAULT_WAIT, clock) {
     await drop(lockPath);
   }
 }
-var PATIENCE_MS = 2000, WAIT_CAP_MS = 6000, RETRY_MS = 5, HOLDERLESS_BREAK_AGE_MS = 5000, FOREIGN_SCOPE_BREAK_AGE_MS = 60000, DEFAULT_WAIT, NO_WAIT, readHolder = (path) => readFile42(path, "utf8").catch(() => {
+var PATIENCE_MS = 2000, WAIT_CAP_MS = 6000, RETRY_MS = 5, HOLDERLESS_BREAK_AGE_MS = 5000, FOREIGN_SCOPE_BREAK_AGE_MS = 60000, DEFAULT_WAIT, NO_WAIT, readHolder = (path) => readFile43(path, "utf8").catch(() => {
   return;
 }), drop = (path) => unlink6(path).catch(() => {
   return;
@@ -146769,7 +147996,7 @@ var init_custody_lock = __esm(() => {
 });
 
 // packages/account-core/src/calls/custody-owner-only.ts
-import { lstat as lstat20, readFile as readFile43, realpath as realpath3, rm as rm24, writeFile as writeFile22 } from "node:fs/promises";
+import { lstat as lstat20, readFile as readFile44, realpath as realpath3, rm as rm24, writeFile as writeFile23 } from "node:fs/promises";
 import { userInfo as userInfo4 } from "node:os";
 import { basename as basename19, dirname as dirname53, join as join125 } from "node:path";
 function custodyOwnerOnly(options) {
@@ -146817,7 +148044,7 @@ function custodyOwnerOnly(options) {
           account: verified.account,
           at: new Date(now()).toISOString()
         };
-        await writeFile22(join125(dir, OWNER_ONLY_MARKER), `${JSON.stringify(marker)}
+        await writeFile23(join125(dir, OWNER_ONLY_MARKER), `${JSON.stringify(marker)}
 `, { mode: 384 });
         await rm24(join125(dir, OWNER_ONLY_FAILED), { force: true }).catch(() => {
           return;
@@ -146826,7 +148053,7 @@ function custodyOwnerOnly(options) {
         const id = await identityOf(dir);
         if (id !== undefined) {
           const failure = { dir: id, sid: "", account: account(), at: new Date(now()).toISOString() };
-          await writeFile22(join125(dir, OWNER_ONLY_FAILED), `${JSON.stringify(failure)}
+          await writeFile23(join125(dir, OWNER_ONLY_FAILED), `${JSON.stringify(failure)}
 `, { mode: 384 }).catch(() => {
             return;
           });
@@ -146867,7 +148094,7 @@ var OWNER_ONLY_MARKER = ".owner-only", OWNER_ONLY_MARKER_MAX_AGE_MS, OWNER_ONLY_
   if (!await plainEntry(dir, "dir") || !await plainEntry(path, "file"))
     return;
   try {
-    const value = JSON.parse(await readFile43(path, "utf8"));
+    const value = JSON.parse(await readFile44(path, "utf8"));
     if (typeof value !== "object" || value === null)
       return;
     const { dir: id, sid, account, at } = value;
@@ -146884,7 +148111,7 @@ var init_custody_owner_only = __esm(() => {
 
 // packages/account-core/src/calls/custody-recovery.ts
 import { randomUUID as randomUUID10 } from "node:crypto";
-import { appendFile as appendFile2, readFile as readFile44, rename as rename15, writeFile as writeFile23 } from "node:fs/promises";
+import { appendFile as appendFile2, readFile as readFile45, rename as rename15, writeFile as writeFile24 } from "node:fs/promises";
 function parse6(line) {
   try {
     const value = JSON.parse(line);
@@ -146913,14 +148140,14 @@ async function interruption(record, now, own) {
   return record.starter_scope === undefined ? "starter_legacy_unverified" : undefined;
 }
 async function recoverCustodyLog(path, now) {
-  const text = await readFile44(path, "utf8").catch(() => "");
+  const text = await readFile45(path, "utf8").catch(() => "");
   const lines = text.split(`
 `).filter(Boolean);
   const closed = new Set(lines.map(parse6).filter((record) => record?.phase === "terminal").map((record) => record?.operation_id ?? ""));
   const kept = lines.filter((line) => !expired(parse6(line), now, closed));
   if (kept.length !== lines.length) {
     const staging = `${path}.${process.pid}.tmp`;
-    await writeFile23(staging, kept.map((line) => `${line}
+    await writeFile24(staging, kept.map((line) => `${line}
 `).join(""), { mode: 384 });
     await rename15(staging, path);
   }
@@ -147053,7 +148280,7 @@ async function audited(log, capability, run, valueOutcome) {
     return outcome;
   return ok({ ...outcome.value, auditUnavailable: true });
 }
-var custodyLogPath = (home) => join126(home, ".omo", "account-state", "custody.jsonl"), processCustodyLog = () => custodyLog({
+var custodyLogPath = (home) => join126(omoHomeDir(process.env, home), "account-state", "custody.jsonl"), processCustodyLog = () => custodyLog({
   home: accountHome(),
   principal: {
     kind: process.stdin.isTTY === true && process.stdout.isTTY === true ? "person" : "script",
@@ -147061,6 +148288,7 @@ var custodyLogPath = (home) => join126(home, ".omo", "account-state", "custody.j
   }
 }), AUDIT_UNAVAILABLE_NOTE = "omo: the custody log could not be written, so this change is not recorded in it.", failureCode = (error) => error instanceof KeychainLockedError ? "credential_store_locked" : error instanceof CredentialStoreError ? "credential_store_unavailable" : "internal_error";
 var init_custody_log = __esm(() => {
+  init_home_directory();
   init_owner_only();
   init_account_home();
   init_keystore();
@@ -147180,6 +148408,7 @@ async function signIn(deps, request) {
         platform,
         chooseDevice,
         replaceDevice: request.replaceDevice ?? (async () => false),
+        ...request.minted === undefined ? {} : { minted: request.minted },
         ...digest === undefined ? {} : { machineDigest: digest },
         ...deps.now === undefined ? {} : { now: deps.now },
         ...deps.sleep === undefined ? {} : { sleep: deps.sleep },
@@ -147240,16 +148469,16 @@ var init_sign_out = __esm(() => {
 });
 
 // packages/memory-core/src/identity/layout.ts
-import { join as join127, resolve as resolve33 } from "node:path";
+import { join as join127, resolve as resolve34 } from "node:path";
 function defaultMemoryRoot() {
-  return join127(userHomeDir(), ".omo", "memory");
+  return join127(omoHomeDir(), "memory");
 }
 function resolveMemoryRoot(env, cwd) {
   const override = env[MEMORY_ROOT_ENV_VAR];
   if (override === undefined || override.trim() === "") {
     return defaultMemoryRoot();
   }
-  return resolve33(cwd, override);
+  return resolve34(cwd, override);
 }
 var MEMORY_ROOT_ENV_VAR = "OMO_MEMORY_HOME";
 var init_layout3 = __esm(() => {
@@ -147262,9 +148491,9 @@ var syncPinDir = (memoryRoot) => join128(memoryRoot, "sync-device");
 var init_pin_dir = () => {};
 
 // packages/memory-core/src/sync/device-retire.ts
-import { createHash as createHash17, randomBytes as randomBytes8 } from "node:crypto";
+import { createHash as createHash19, randomBytes as randomBytes10 } from "node:crypto";
 import { join as join129 } from "node:path";
-var trustAnchorRoot = (pinDir) => join129(pinDir, "trust-anchor"), trustAnchorKey = (account) => createHash17("sha256").update(account, "utf8").digest("base64url"), trustAnchorDir = (pinDir, account) => join129(trustAnchorRoot(pinDir), trustAnchorKey(account)), hasLiveTrustAnchor = async (pinDir) => {
+var trustAnchorRoot = (pinDir) => join129(pinDir, "trust-anchor"), trustAnchorKey = (account) => createHash19("sha256").update(account, "utf8").digest("base64url"), trustAnchorDir = (pinDir, account) => join129(trustAnchorRoot(pinDir), trustAnchorKey(account)), hasLiveTrustAnchor = async (pinDir) => {
   try {
     return (await readdir17(trustAnchorRoot(pinDir))).some((name) => !name.includes(".retired-"));
   } catch (error) {
@@ -147275,7 +148504,7 @@ var trustAnchorRoot = (pinDir) => join129(pinDir, "trust-anchor"), trustAnchorKe
 }, retireSyncDevice = async (input) => {
   const dir = trustAnchorDir(input.pinDir, input.account);
   try {
-    await rename9(dir, `${dir}.retired-${Date.now()}-${randomBytes8(4).toString("hex")}`);
+    await rename9(dir, `${dir}.retired-${Date.now()}-${randomBytes10(4).toString("hex")}`);
   } catch (error) {
     if (!(error instanceof Error && ("code" in error) && error.code === "ENOENT"))
       throw error;
@@ -147339,8 +148568,8 @@ var init_spec_proto = __esm(() => {
 });
 
 // packages/device-service-core/src/local-api/limits.ts
-import { createHash as createHash18 } from "node:crypto";
-var LOCAL_INLINE_MAX = 524288, LOCAL_CHUNK_MAX = 262144, LOCAL_JSON_EXPANSION_MAX = 6, LOCAL_BLOB_MAX, MACHINE_UPLOAD_MAX_BYTES = 3840000, MACHINE_UPLOAD_PARTS_MAX, grouped = (n) => n.toLocaleString("en-US"), MACHINE_UPLOAD_LIMIT, encoder2, lineBytes = (value) => encoder2.encode(JSON.stringify(value)).length + 1, sha256Hex = (data) => createHash18("sha256").update(data).digest("hex"), chunkPayload = (data) => {
+import { createHash as createHash20 } from "node:crypto";
+var LOCAL_INLINE_MAX = 524288, LOCAL_CHUNK_MAX = 262144, LOCAL_JSON_EXPANSION_MAX = 6, LOCAL_BLOB_MAX, MACHINE_UPLOAD_MAX_BYTES = 3840000, MACHINE_UPLOAD_PARTS_MAX, grouped = (n) => n.toLocaleString("en-US"), MACHINE_UPLOAD_LIMIT, encoder2, lineBytes = (value) => encoder2.encode(JSON.stringify(value)).length + 1, sha256Hex = (data) => createHash20("sha256").update(data).digest("hex"), chunkPayload = (data) => {
   const chunks = [];
   for (let off = 0;off < data.length; off += LOCAL_CHUNK_MAX)
     chunks.push({
@@ -147541,7 +148770,8 @@ var init_vocabulary = __esm(() => {
     "method_local_only",
     "host_not_answering",
     "unsupported",
-    "unknown_delivery"
+    "unknown_delivery",
+    "device_offline"
   ];
   ALIAS_INCOMPLETE_REASONS = [
     "cache",
@@ -147581,7 +148811,7 @@ var init_vocabulary = __esm(() => {
 });
 
 // packages/device-service-core/src/local-api/validate-fields.ts
-import { posix as posix16, win32 as win3212 } from "node:path";
+import { posix as posix16, win32 as win3213 } from "node:path";
 var REQUEST_ID_MAX_CHARS = 64, LOCAL_ID_MAX_CHARS = 64, PATH_MAX_CHARS = 4096, LABEL_MAX_CHARS = 256, REASON_MAX_CHARS = 1024, ENTRY_ID_MAX_BYTES = 128, NONCE_CHARS = 43, InvalidMessage, fail = (detail) => {
   throw new InvalidMessage(detail);
 }, assertNever = (value) => {
@@ -147609,7 +148839,7 @@ var REQUEST_ID_MAX_CHARS = 64, LOCAL_ID_MAX_CHARS = 64, PATH_MAX_CHARS = 4096, L
     if (Object.hasOwn(v, name))
       out[name] = v[name];
   return out;
-}, oneOf = (list, v, what) => list.find((item) => item === v) ?? fail(what), text2 = (v, max, what, min = 1) => typeof v === "string" && v.length >= min && v.length <= max && v.isWellFormed() ? v : fail(what), bool = (v, what) => typeof v === "boolean" ? v : fail(what), uint = (v, min, max, what) => typeof v === "number" && Number.isSafeInteger(v) && v >= min && v <= max ? v : fail(what), BASE64URL, localId = (v, what) => typeof v === "string" && v.length >= 1 && v.length <= LOCAL_ID_MAX_CHARS && BASE64URL.test(v) ? v : fail(what), commandId = (v) => typeof v === "string" && v.length === COMMAND_ID_CHARS && BASE64URL.test(v) ? v : fail("command_id"), nonce = (v, what) => typeof v === "string" && v.length === NONCE_CHARS && BASE64URL.test(v) ? v : fail(what), PRINTABLE, requestId = (v) => typeof v === "string" && v.length <= REQUEST_ID_MAX_CHARS && PRINTABLE.test(v) ? v : undefined, SEMVER, semver = (v, what) => typeof v === "string" && v.length <= 64 && SEMVER.test(v) ? v : fail(what), absolutePath = (v, what) => typeof v === "string" && v.length <= PATH_MAX_CHARS && v.isWellFormed() && !v.includes("\x00") && (posix16.isAbsolute(v) || win3212.isAbsolute(v)) ? v : fail(what), entryId = (v, what) => typeof v === "string" && v.length > 0 && v.isWellFormed() && new TextEncoder().encode(v).length <= ENTRY_ID_MAX_BYTES ? v : fail(what), nullable2 = (v, check) => v === null ? null : check(v), SHA256_HEX, sha256Field = (v, what) => typeof v === "string" && SHA256_HEX.test(v) ? v : fail(what), base64Bytes = (v, max, what) => {
+}, oneOf = (list, v, what) => list.find((item) => item === v) ?? fail(what), text2 = (v, max, what, min = 1) => typeof v === "string" && v.length >= min && v.length <= max && v.isWellFormed() ? v : fail(what), bool = (v, what) => typeof v === "boolean" ? v : fail(what), uint = (v, min, max, what) => typeof v === "number" && Number.isSafeInteger(v) && v >= min && v <= max ? v : fail(what), BASE64URL, localId = (v, what) => typeof v === "string" && v.length >= 1 && v.length <= LOCAL_ID_MAX_CHARS && BASE64URL.test(v) ? v : fail(what), commandId = (v) => typeof v === "string" && v.length === COMMAND_ID_CHARS && BASE64URL.test(v) ? v : fail("command_id"), nonce = (v, what) => typeof v === "string" && v.length === NONCE_CHARS && BASE64URL.test(v) ? v : fail(what), PRINTABLE, requestId = (v) => typeof v === "string" && v.length <= REQUEST_ID_MAX_CHARS && PRINTABLE.test(v) ? v : undefined, SEMVER, semver = (v, what) => typeof v === "string" && v.length <= 64 && SEMVER.test(v) ? v : fail(what), absolutePath = (v, what) => typeof v === "string" && v.length <= PATH_MAX_CHARS && v.isWellFormed() && !v.includes("\x00") && (posix16.isAbsolute(v) || win3213.isAbsolute(v)) ? v : fail(what), entryId = (v, what) => typeof v === "string" && v.length > 0 && v.isWellFormed() && new TextEncoder().encode(v).length <= ENTRY_ID_MAX_BYTES ? v : fail(what), nullable2 = (v, check) => v === null ? null : check(v), SHA256_HEX, sha256Field = (v, what) => typeof v === "string" && SHA256_HEX.test(v) ? v : fail(what), base64Bytes = (v, max, what) => {
   if (typeof v !== "string" || v.length === 0 || v.length > 4 * Math.ceil(max / 3))
     return fail(what);
   let bytes;
@@ -147777,6 +149007,12 @@ class ListingTracker {
   watch(query_id, settle, onRevision) {
     this.#watches.set(query_id, { ...settle, onRevision, open: undefined, last: undefined });
   }
+  drop(query_id) {
+    this.#watches.delete(query_id);
+  }
+  get size() {
+    return this.#watches.size;
+  }
   failAll(error) {
     for (const watch of this.#watches.values())
       watch.reject(error);
@@ -147799,7 +149035,8 @@ class ListingTracker {
           revision: last?.revision ?? 0,
           rows: last?.rows ?? [],
           incomplete: last?.incomplete ?? [],
-          devices: event.devices
+          devices: event.devices,
+          ...event.unlisted === undefined ? {} : { unlisted: event.unlisted }
         });
       }
       case "sessions.listing_begin":
@@ -147880,10 +149117,65 @@ var init_validate_snapshot_from = __esm(() => {
   SNAPSHOT_OPTIONAL_FIELDS = ["from"];
 });
 
+// packages/device-service-core/src/local-api/validate-engine-health.ts
+var STATES, FAILURE_CODE, ENDPOINT_MAX_CHARS = 64, ENGINES_MAX = 1024, COUNT_MAX = 1e6, engineHealthRowOf = (v, at) => {
+  const m = known(v, ["endpoint", "state", "rows", "listed"], ["failure"], at);
+  const failure = m["failure"];
+  return {
+    endpoint: text2(m["endpoint"], ENDPOINT_MAX_CHARS, `${at}.endpoint`),
+    state: oneOf(STATES, m["state"], `${at}.state`),
+    rows: uint(m["rows"], 0, COUNT_MAX, `${at}.rows`),
+    listed: uint(m["listed"], 0, COUNT_MAX, `${at}.listed`),
+    ...failure === undefined ? {} : { failure: failureOf(failure, `${at}.failure`) }
+  };
+}, failureOf = (v, at) => {
+  const m = known(v, ["code", "at_ms"], [], at);
+  const code = m["code"];
+  return {
+    code: typeof code === "string" && FAILURE_CODE.test(code) ? code : fail(`${at}.code`),
+    at_ms: uint(m["at_ms"], 0, Number.MAX_SAFE_INTEGER, `${at}.at_ms`)
+  };
+}, engineHealthRowsOf = (v) => Array.isArray(v) && v.length <= ENGINES_MAX ? v.map((row, i) => engineHealthRowOf(row, `status.engines[${i}]`)) : fail("status.engines");
+var init_validate_engine_health = __esm(() => {
+  init_validate_fields();
+  STATES = ["observed", "degraded"];
+  FAILURE_CODE = /^[A-Za-z_]{1,64}$/;
+});
+
 // packages/device-service-core/src/local-api/protocol-status.ts
 var SIGN_IN_REASONS;
 var init_protocol_status = __esm(() => {
   SIGN_IN_REASONS = ["not_adopted", "device_revoked", "reauth_required"];
+});
+// packages/device-service-core/src/local-api/protocol-presenter.ts
+var PRESENTER_LOCAL_LANES, PRESENTER_LOCAL_LINE_MAX, PRESENTER_ENDED_REASONS;
+var init_protocol_presenter = __esm(() => {
+  PRESENTER_LOCAL_LANES = ["control", "delegated"];
+  PRESENTER_LOCAL_LINE_MAX = {
+    control: 16 * 1024,
+    delegated: 1024 * 1024
+  };
+  PRESENTER_ENDED_REASONS = [
+    "viewer_closed",
+    "engine_closed",
+    "no_control_endpoint",
+    "no_delegated_connection",
+    "not_granted",
+    "conn_collision",
+    "busy",
+    "idle",
+    "event_lost",
+    "too_large",
+    "malformed",
+    "rate"
+  ];
+});
+// packages/device-service-core/src/local-api/protocol.ts
+var DEVICE_PRESENCES;
+var init_protocol2 = __esm(() => {
+  init_vocabulary();
+  init_protocol_presenter();
+  DEVICE_PRESENCES = ["online", "asleep", "offline"];
 });
 
 // packages/device-service-core/src/local-api/validate-session-answer.ts
@@ -147982,8 +149274,8 @@ var CODE, ATTACH_ID_MAX = 4294967295, MILLIS_MAX, deviceId = (v, what = "device"
     ...blocker === undefined ? {} : { blocker: blockerOf(blocker) }
   };
 }, statusOf = (v) => {
-  const m = known(v, ["state", "since_ms", "device", "origin_configured", "enabled"], ["detail", "policy", "update", "exe"], "status");
-  const { detail, policy, update, exe } = m;
+  const m = known(v, ["state", "since_ms", "device", "origin_configured", "enabled"], ["detail", "policy", "update", "exe", "engines"], "status");
+  const { detail, policy, update, exe, engines } = m;
   return {
     state: oneOf(STATUS_STATES, m["state"], "status.state"),
     since_ms: millis(m["since_ms"], "status.since_ms"),
@@ -147993,7 +149285,8 @@ var CODE, ATTACH_ID_MAX = 4294967295, MILLIS_MAX, deviceId = (v, what = "device"
     enabled: bool(m["enabled"], "status.enabled"),
     ...policy === undefined ? {} : { policy: policyOf(policy) },
     ...update === undefined ? {} : { update: statusUpdateOf(update) },
-    ...exe === undefined ? {} : { exe: absolutePath(exe, "status.exe") }
+    ...exe === undefined ? {} : { exe: absolutePath(exe, "status.exe") },
+    ...engines === undefined ? {} : { engines: engineHealthRowsOf(engines) }
   };
 }, detailOf = (v) => {
   const m = known(v, ["code", "action"], ["sign_in_reason"], "status.detail");
@@ -148004,8 +149297,8 @@ var CODE, ATTACH_ID_MAX = 4294967295, MILLIS_MAX, deviceId = (v, what = "device"
     ...reason === undefined ? {} : { sign_in_reason: oneOf(SIGN_IN_REASONS, reason, "status.detail.sign_in_reason") }
   };
 }, deviceRowOf = (v) => {
-  const m = known(v, ["device", "label", "kind", "platform", "last_seen_ms", "online"], ["managed"], "device row");
-  const managed = m["managed"];
+  const m = known(v, ["device", "label", "kind", "platform", "last_seen_ms", "online"], ["managed", "presence", "current"], "device row");
+  const { managed, presence, current } = m;
   return {
     device: deviceId(m["device"]),
     label: text2(m["label"], LABEL_MAX_CHARS, "label", 0),
@@ -148013,7 +149306,9 @@ var CODE, ATTACH_ID_MAX = 4294967295, MILLIS_MAX, deviceId = (v, what = "device"
     platform: text2(m["platform"], 64, "platform", 0),
     last_seen_ms: nullable2(m["last_seen_ms"], (t) => millis(t, "last_seen_ms")),
     online: bool(m["online"], "online"),
-    ...managed === undefined ? {} : { managed: bool(managed, "managed") }
+    ...managed === undefined ? {} : { managed: bool(managed, "managed") },
+    ...presence === undefined ? {} : { presence: oneOf(DEVICE_PRESENCES, presence, "presence") },
+    ...current === undefined ? {} : { current: bool(current, "current") }
   };
 }, BODY_FIELDS, snapshotBodyOf = (m) => {
   const cursor = known(m["cursor"], ["marker_id", "last_entry_id"], [], "cursor");
@@ -148079,9 +149374,11 @@ var CODE, ATTACH_ID_MAX = 4294967295, MILLIS_MAX, deviceId = (v, what = "device"
 var init_validate_shapes = __esm(() => {
   init_spec_proto();
   init_validate_snapshot_from();
+  init_validate_engine_health();
   init_validate_fields();
   init_vocabulary();
   init_protocol_status();
+  init_protocol2();
   init_validate_session_answer();
   init_validate_update();
   CODE = /^[a-z_]{1,64}$/;
@@ -148734,30 +150031,6 @@ var init_validate_machine_events = __esm(() => {
   };
 });
 
-// packages/device-service-core/src/local-api/protocol-presenter.ts
-var PRESENTER_LOCAL_LANES, PRESENTER_LOCAL_LINE_MAX, PRESENTER_ENDED_REASONS;
-var init_protocol_presenter = __esm(() => {
-  PRESENTER_LOCAL_LANES = ["control", "delegated"];
-  PRESENTER_LOCAL_LINE_MAX = {
-    control: 16 * 1024,
-    delegated: 1024 * 1024
-  };
-  PRESENTER_ENDED_REASONS = [
-    "viewer_closed",
-    "engine_closed",
-    "no_control_endpoint",
-    "no_delegated_connection",
-    "not_granted",
-    "conn_collision",
-    "busy",
-    "idle",
-    "event_lost",
-    "too_large",
-    "malformed",
-    "rate"
-  ];
-});
-
 // packages/device-service-core/src/local-api/validate-presenter.ts
 var BASE64URL3, presenterLineText = (v, lane) => {
   const max = PRESENTER_LOCAL_LINE_MAX[lane];
@@ -149095,6 +150368,13 @@ var revisionOf = (m) => uint(m["revision"], 1, Number.MAX_SAFE_INTEGER, "revisio
   for (const [device, state] of Object.entries(v))
     out[safeKey2(deviceId(device), "round device")] = oneOf(ROUND_DEVICE_STATES, state, "round device state");
   return out;
+}, unlistedOf = (v) => {
+  if (!isRecord21(v))
+    return fail("round unlisted");
+  const out = {};
+  for (const [device, count] of Object.entries(v))
+    out[safeKey2(deviceId(device), "unlisted device")] = uint(count, 0, Number.MAX_SAFE_INTEGER, "unlisted");
+  return out;
 }, commandStateOf = (v) => {
   const m = eventFields(v, ["command_id", "state", "retryable"], ["reason", "receipt"]);
   const state = oneOf(COMMAND_STATES, m["state"], "command state");
@@ -149160,14 +150440,15 @@ var init_validate_events = __esm(() => {
       status: statusOf(eventFields(v, ["status"])["status"])
     }),
     "sessions.round": (v) => {
-      const m = eventFields(v, ["query_id", "state", "devices"]);
+      const m = eventFields(v, ["query_id", "state", "devices"], ["unlisted"]);
       const state = oneOf(ROUND_STATES, m["state"], "round state");
       return {
         type: "event",
         kind: "sessions.round",
         query_id: queryOf(m),
         state,
-        devices: devicesOf(m["devices"])
+        devices: devicesOf(m["devices"]),
+        ...m["unlisted"] === undefined ? {} : { unlisted: unlistedOf(m["unlisted"]) }
       };
     },
     "sessions.listing_begin": (v) => {
@@ -149262,6 +150543,34 @@ var init_validate_events = __esm(() => {
   EVENT_KINDS = keysOf(VALIDATORS);
 });
 
+// packages/device-service-core/src/local-api/validate-control.ts
+var attachState = (v) => {
+  const m = known(v, ["attached", "changedAt"], [], "data");
+  const changedAt = m["changedAt"];
+  return {
+    attached: bool(m["attached"], "attached"),
+    changedAt: typeof changedAt === "string" ? changedAt : fail("changedAt")
+  };
+}, remoteCommandsState = (v) => {
+  const m = known(v, ["enabled", "changedAt", "overridden"], [], "data");
+  const changedAt = m["changedAt"];
+  return {
+    enabled: bool(m["enabled"], "enabled"),
+    changedAt: typeof changedAt === "string" ? changedAt : fail("changedAt"),
+    overridden: bool(m["overridden"], "overridden")
+  };
+}, handLinkState = (v) => {
+  const m = known(v, ["allowed", "changedAt"], [], "data");
+  const changedAt = m["changedAt"];
+  return {
+    allowed: bool(m["allowed"], "allowed"),
+    changedAt: typeof changedAt === "string" ? changedAt : fail("changedAt")
+  };
+};
+var init_validate_control = __esm(() => {
+  init_validate_fields();
+});
+
 // packages/device-service-core/src/local-api/validate-session-wake.ts
 var SESSION_WAKE_VALIDATORS, storedOf = (v) => v === null || v === "unreadable" || typeof v === "boolean" ? v : fail("stored"), sessionWakeState = (v) => {
   const m = known(v, ["enabled", "stored", "changedAt", "overridden"], [], "data");
@@ -149293,19 +150602,126 @@ var init_validate_session_wake = __esm(() => {
   };
 });
 
-// packages/device-service-core/src/local-api/validate-requests.ts
-var ENVIRONMENTS_MAX2 = 1024, LISTING_ROWS, PKCS8_KEY_BYTES = 48, PKCS8_PREFIX, pkcs8 = (v, algorithm, what) => {
-  const bytes = base64Bytes(v, PKCS8_KEY_BYTES, what);
-  const prefix = toHex(bytes.subarray(0, 16));
-  const exact = bytes.length === PKCS8_KEY_BYTES && prefix === PKCS8_PREFIX[algorithm];
-  return exact && typeof v === "string" ? v : fail(what);
-}, filterOf = (v) => {
+// packages/device-service-core/src/local-api/validate-hosted-attachment.ts
+var SESSION_MAX_CHARS = 256, HOSTED_ATTACHMENT_VALIDATORS, hostedAttachmentState = (v) => ({
+  attached: bool(known(v, ["attached"], [], "data")["attached"], "attached")
+});
+var init_validate_hosted_attachment = __esm(() => {
+  init_validate_command();
+  init_validate_fields();
+  HOSTED_ATTACHMENT_VALIDATORS = {
+    "hosted.attachment": (v, id) => {
+      const m = requestFields(v, ["session", "attached"]);
+      return {
+        id,
+        type: "hosted.attachment",
+        session: text2(m["session"], SESSION_MAX_CHARS, "session"),
+        attached: bool(m["attached"], "attached")
+      };
+    }
+  };
+});
+
+// packages/device-service-core/src/local-api/validate-read.ts
+var range = (m) => {
+  const before = m["before_entry_id"];
+  const tail = m["tail"];
+  return {
+    ...before === undefined ? {} : { before_entry_id: entryId(before, "before_entry_id") },
+    ...tail === undefined ? {} : { tail: uint(tail, 1, SESSION_READ_TAIL_MAX, "tail") }
+  };
+}, RANGE, READ_REQUEST_VALIDATORS, STORED_READ_DATA;
+var init_validate_read = __esm(() => {
+  init_spec_proto();
+  init_validate_command();
+  init_validate_fields();
+  init_session_ref();
+  init_validate_shapes();
+  RANGE = ["before_entry_id", "tail"];
+  READ_REQUEST_VALIDATORS = {
+    "session.read": (v, id) => {
+      const m = requestFields(v, ["attach"], RANGE);
+      return { id, type: "session.read", attach: localId(m["attach"], "attach"), ...range(m) };
+    },
+    "session.read_stored": (v, id) => {
+      const m = requestFields(v, ["device", "session"], RANGE);
+      const session = m["session"];
+      return {
+        id,
+        type: "session.read_stored",
+        device: deviceId(m["device"], "device"),
+        session: isStreamSessionKey(session) ? session : fail("session"),
+        ...range(m)
+      };
+    }
+  };
+  STORED_READ_DATA = {
+    "session.read_stored": (v) => {
+      const m = known(v, ["entries", "next_before"], [], "data");
+      const entries = m["entries"];
+      if (!Array.isArray(entries) || entries.length > SESSION_READ_TAIL_MAX)
+        return fail("entries");
+      return {
+        entries: entries.map(readEntryOf),
+        next_before: nullable2(m["next_before"], (e) => entryId(e, "next_before"))
+      };
+    }
+  };
+});
+
+// packages/device-service-core/src/local-api/validate-listing.ts
+var LISTING_ROWS, filterOf = (v) => {
   const { device, project, state } = exactly(v, [], FILTER_KEYS, "filter");
   return {
     ...device === undefined ? {} : { device: deviceId(device, "filter.device") },
     ...project === undefined ? {} : { project: text2(project, SESSION_PROJECT_MAX_CHARS, "filter.project") },
     ...state === undefined ? {} : { state: SESSION_ROW_STATES.find((s) => s === state) ?? fail("filter.state") }
   };
+}, LISTING_REQUEST_VALIDATORS;
+var init_validate_listing = __esm(() => {
+  init_spec_proto();
+  init_validate_command();
+  init_validate_fields();
+  init_validate_shapes();
+  init_vocabulary();
+  LISTING_ROWS = [2, 3, 4, 5, 6, 7];
+  LISTING_REQUEST_VALIDATORS = {
+    "devices.list": (v, id) => {
+      const { managed, presence, own } = requestFields(v, [], ["managed", "presence", "own"]);
+      if (managed !== undefined && managed !== true)
+        return fail("managed");
+      if (presence !== undefined && presence !== true)
+        return fail("presence");
+      if (own !== undefined && own !== true)
+        return fail("own");
+      return {
+        id,
+        type: "devices.list",
+        ...managed === undefined ? {} : { managed },
+        ...presence === undefined ? {} : { presence },
+        ...own === undefined ? {} : { own }
+      };
+    },
+    "sessions.list": (v, id) => {
+      const { filter, rows, unlisted, own } = requestFields(v, [], ["filter", "rows", "unlisted", "own"]);
+      return {
+        id,
+        type: "sessions.list",
+        ...filter === undefined ? {} : { filter: filterOf(filter) },
+        ...rows === undefined ? {} : { rows: LISTING_ROWS.find((r) => r === rows) ?? fail("rows") },
+        ...unlisted === undefined ? {} : { unlisted: unlisted === true ? true : fail("unlisted") },
+        ...own === undefined ? {} : { own: own === true ? true : fail("own") }
+      };
+    }
+  };
+});
+
+// packages/device-service-core/src/local-api/validate-requests.ts
+var ENVIRONMENTS_MAX2 = 1024, PKCS8_KEY_BYTES = 48, PKCS8_PREFIX, pkcs8 = (v, algorithm, what) => {
+  const bytes = base64Bytes(v, PKCS8_KEY_BYTES, what);
+  const prefix = toHex(bytes.subarray(0, 16));
+  const exact = bytes.length === PKCS8_KEY_BYTES && prefix === PKCS8_PREFIX[algorithm];
+  return exact && typeof v === "string" ? v : fail(what);
 }, environmentsOf = (v) => {
   if (!Array.isArray(v) || v.length > ENVIRONMENTS_MAX2)
     return fail("environments");
@@ -149330,7 +150746,6 @@ var ENVIRONMENTS_MAX2 = 1024, LISTING_ROWS, PKCS8_KEY_BYTES = 48, PKCS8_PREFIX, 
 }, VALIDATORS2, REQUEST_TYPES;
 var init_validate_requests = __esm(() => {
   init_bytes_encoding();
-  init_spec_proto();
   init_validate_command();
   init_validate_fields();
   init_validate_machine();
@@ -149339,35 +150754,42 @@ var init_validate_requests = __esm(() => {
   init_validate_shapes();
   init_validate_presenter();
   init_validate_deliveries();
+  init_validate_read();
+  init_validate_listing();
   init_validate_session_wake();
+  init_validate_hosted_attachment();
   init_validate_update();
-  init_vocabulary();
-  LISTING_ROWS = [2, 3, 4, 5, 6, 7];
   PKCS8_PREFIX = {
     ed25519: "302e020100300506032b657004220420",
     x25519: "302e020100300506032b656e04220420"
   };
   VALIDATORS2 = {
     ...COMMAND_REQUEST_VALIDATORS,
+    ...LISTING_REQUEST_VALIDATORS,
     ...MACHINE_REQUEST_VALIDATORS,
     ...DELEGATED_REQUEST_VALIDATORS,
     ...PRESENTER_REQUEST_VALIDATORS,
     ...DELIVERIES_REQUEST_VALIDATORS,
+    ...READ_REQUEST_VALIDATORS,
     authenticate: (v, id) => {
       const m = requestFields(v, ["client_proof"]);
       return { id, type: "authenticate", client_proof: text2(m["client_proof"], 64, "client_proof") };
     },
     "status.get": (v, id) => {
-      const { exe, sign_in_reason: reason } = requestFields(v, [], ["exe", "sign_in_reason"]);
+      const m = requestFields(v, [], ["exe", "sign_in_reason", "engines"]);
+      const { exe, sign_in_reason: reason, engines } = m;
       if (exe !== undefined && exe !== true)
         return fail("exe");
       if (reason !== undefined && reason !== true)
         return fail("sign_in_reason");
+      if (engines !== undefined && engines !== true)
+        return fail("engines");
       return {
         id,
         type: "status.get",
         ...exe === true ? { exe } : {},
-        ...reason === true ? { sign_in_reason: reason } : {}
+        ...reason === true ? { sign_in_reason: reason } : {},
+        ...engines === true ? { engines } : {}
       };
     },
     "status.subscribe": (v, id) => {
@@ -149391,6 +150813,15 @@ var init_validate_requests = __esm(() => {
       return { id, type: "control.remote_commands.set", enabled };
     },
     ...SESSION_WAKE_VALIDATORS,
+    "control.hand_link.get": (v, id) => {
+      bare2(v);
+      return { id, type: "control.hand_link.get" };
+    },
+    "control.hand_link.set": (v, id) => {
+      const allowed = bool(requestFields(v, ["allowed"])["allowed"], "allowed");
+      return { id, type: "control.hand_link.set", allowed };
+    },
+    ...HOSTED_ATTACHMENT_VALIDATORS,
     "service.set_enabled": (v, id) => {
       const enabled = bool(requestFields(v, ["enabled"])["enabled"], "enabled");
       return { id, type: "service.set_enabled", enabled };
@@ -149429,24 +150860,9 @@ var init_validate_requests = __esm(() => {
       return { id, type: "device.info" };
     },
     ...endpointRequests,
-    "devices.list": (v, id) => {
-      const { managed } = requestFields(v, [], ["managed"]);
-      if (managed !== undefined && managed !== true)
-        return fail("managed");
-      return { id, type: "devices.list", ...managed === undefined ? {} : { managed } };
-    },
     "sessions.events.subscribe": (v, id) => {
       bare2(v);
       return { id, type: "sessions.events.subscribe" };
-    },
-    "sessions.list": (v, id) => {
-      const { filter, rows } = requestFields(v, [], ["filter", "rows"]);
-      return {
-        id,
-        type: "sessions.list",
-        ...filter === undefined ? {} : { filter: filterOf(filter) },
-        ...rows === undefined ? {} : { rows: LISTING_ROWS.find((r) => r === rows) ?? fail("rows") }
-      };
     },
     "session.attach": (v, id) => {
       const m = requestFields(v, ["device", "session_id"], ["seqs", "resume", "from"]);
@@ -149470,18 +150886,6 @@ var init_validate_requests = __esm(() => {
       type: "session.detach",
       attach: localId(requestFields(v, ["attach"])["attach"], "attach")
     }),
-    "session.read": (v, id) => {
-      const m = requestFields(v, ["attach"], ["before_entry_id", "tail"]);
-      const before = m["before_entry_id"];
-      const tail = m["tail"];
-      return {
-        id,
-        type: "session.read",
-        attach: localId(m["attach"], "attach"),
-        ...before === undefined ? {} : { before_entry_id: entryId(before, "before_entry_id") },
-        ...tail === undefined ? {} : { tail: uint(tail, 1, SESSION_READ_TAIL_MAX, "tail") }
-      };
-    },
     "enforcement.report": (v, id) => {
       const m = requestFields(v, ["generation", "data_home", "environments", "complete"]);
       return {
@@ -149547,22 +150951,7 @@ var asViolation = (check) => {
 }), empty3 = (v) => {
   known(v, [], [], "data");
   return {};
-}, one = (v, name) => known(v, [name], [], "data")[name], attachState = (v) => {
-  const m = known(v, ["attached", "changedAt"], [], "data");
-  const changedAt = m["changedAt"];
-  return {
-    attached: bool(m["attached"], "attached"),
-    changedAt: typeof changedAt === "string" ? changedAt : fail("changedAt")
-  };
-}, remoteCommandsState = (v) => {
-  const m = known(v, ["enabled", "changedAt", "overridden"], [], "data");
-  const changedAt = m["changedAt"];
-  return {
-    enabled: bool(m["enabled"], "enabled"),
-    changedAt: typeof changedAt === "string" ? changedAt : fail("changedAt"),
-    overridden: bool(m["overridden"], "overridden")
-  };
-}, DATA, validateResponse = (v, type) => asViolation(() => {
+}, one = (v, name) => known(v, [name], [], "data")[name], DATA, validateResponse = (v, type) => asViolation(() => {
   const m = known(v, ["id", "type", "ok"], ["data", "error"], "response");
   const id = requestId(m["id"]) ?? fail("response id");
   if (m["type"] !== "response")
@@ -149580,10 +150969,13 @@ var init_validate = __esm(() => {
   init_errors4();
   init_upload();
   init_validate_events();
+  init_validate_control();
   init_validate_session_wake();
+  init_validate_hosted_attachment();
   init_validate_fields();
   init_validate_machine();
   init_validate_deliveries();
+  init_validate_read();
   init_validate_session_answer();
   init_validate_delegated();
   init_validate_requests();
@@ -149627,10 +151019,14 @@ var init_validate = __esm(() => {
     "control.remote_commands.set": remoteCommandsState,
     "control.session_wake.get": sessionWakeState,
     "control.session_wake.set": sessionWakeState,
+    "control.hand_link.get": handLinkState,
+    "control.hand_link.set": handLinkState,
+    "hosted.attachment": hostedAttachmentState,
     "session.endpoints": endpointsData,
     "session.locate": (v) => refOf(v, "session.locate data"),
     ...MACHINE_DATA,
-    ...DELIVERIES_DATA
+    ...DELIVERIES_DATA,
+    ...STORED_READ_DATA
   };
 });
 
@@ -149648,6 +151044,13 @@ class EventAssembler {
   }
   watchRead(query_id, attach, settle) {
     this.#reads.set(query_id, { ...settle, attach, result: undefined, filled: new Map });
+  }
+  drop(query_id) {
+    this.#reads.delete(query_id);
+    this.#listings.drop(query_id);
+  }
+  openQueries() {
+    return { reads: this.#reads.size, listings: this.#listings.size };
   }
   failAll(error) {
     this.#listings.failAll(error);
@@ -149949,6 +151352,9 @@ class ClientConnection {
   oversizedLines() {
     return this.#oversized;
   }
+  pendingRequests() {
+    return this.#pending.size;
+  }
   get endpoint() {
     return this.#transport.endpoint;
   }
@@ -149962,15 +151368,14 @@ class ClientConnection {
     if (this.#ended)
       return Promise.reject(new LocalApiError("closed", "the connection is closed"));
     const id = String(this.#nextId);
-    this.#nextId += 1;
     const message = { id, type, ...params };
     if (lineBytes(message) > LOCAL_INLINE_MAX)
       return Promise.reject(new LocalApiError("protocol_violation", "a request line over LOCAL_INLINE_MAX"));
+    this.#nextId += 1;
     return new Promise((resolve, reject) => {
       const cancel = this.#deadline.timer(() => {
-        if (this.#pending.get(id) === undefined)
+        if (!this.#pending.delete(id))
           return;
-        this.#pending.set(id, EXPIRED);
         reject(new LocalApiError("request_timeout", `the owner did not answer ${type} in time`));
       }, this.#deadline.ms);
       this.#pending.set(id, {
@@ -150024,11 +151429,16 @@ class ClientConnection {
   }
   #settle(message) {
     const id = typeof message === "object" && message !== null ? Reflect.get(message, "id") : undefined;
-    const pending = typeof id === "string" ? this.#pending.get(id) : undefined;
-    if (typeof id !== "string" || pending === undefined)
+    if (typeof id !== "string")
       return this.#violation("a response to no pending request");
+    const pending = this.#pending.get(id);
+    if (pending === undefined)
+      return this.#sent(id) ? undefined : this.#violation("a response to no pending request");
     this.#pending.delete(id);
     pending.settle(message);
+  }
+  #sent(id) {
+    return MINTED_ID.test(id) && Number(id) < this.#nextId;
   }
   #violation(detail) {
     this.#failAll(new LocalApiError("protocol_violation", detail));
@@ -150043,13 +151453,53 @@ class ClientConnection {
     this.#pending.clear();
   }
 }
-var EXPIRED, typeOf = (message) => typeof message === "object" && message !== null ? Reflect.get(message, "type") : undefined;
+var MINTED_ID, typeOf = (message) => typeof message === "object" && message !== null ? Reflect.get(message, "type") : undefined;
 var init_client_connection = __esm(() => {
   init_errors4();
   init_framing();
   init_limits();
   init_validate();
-  EXPIRED = { settle: () => {}, fail: () => {} };
+  MINTED_ID = /^[1-9][0-9]*$/;
+});
+
+// packages/device-service-core/src/local-api/client-query.ts
+var followQuery = (signal, start, drop) => new Promise((resolve, reject) => {
+  const aborted = () => new LocalApiError("aborted", "the caller aborted the query");
+  if (signal?.aborted === true)
+    return reject(aborted());
+  let ended = false;
+  let query;
+  const end = () => {
+    if (ended)
+      return false;
+    ended = true;
+    signal?.removeEventListener("abort", onAbort);
+    return true;
+  };
+  const onAbort = () => {
+    if (!end())
+      return;
+    if (query !== undefined)
+      drop(query);
+    reject(aborted());
+  };
+  signal?.addEventListener("abort", onAbort);
+  start({
+    resolve: (value) => {
+      if (end())
+        resolve(value);
+    },
+    reject: (error) => {
+      if (end())
+        reject(error);
+    }
+  }, (query_id) => {
+    query = query_id;
+    return !ended;
+  });
+});
+var init_client_query = __esm(() => {
+  init_errors4();
 });
 
 // packages/device-service-core/src/local-api/client-open.ts
@@ -150146,19 +151596,27 @@ var HANDSHAKE_TIMEOUT_MS = 1e4, REQUEST_TIMEOUT_MS = 30000, realTimer = (expire,
     },
     command: (attach, rpc, command_id) => sendCommand(connection, { attach }, rpc, command_id),
     commandTo: (target, rpc, command_id, route, mark) => sendCommand(connection, target, rpc, command_id, route, mark),
-    list: (filter, onRevision, rows) => new Promise((resolve, reject) => {
+    list: (filter, onRevision, rows, unlisted, signal) => followQuery(signal, (settle, live) => {
       const params = {
         ...filter === undefined ? {} : { filter },
-        ...rows === undefined ? {} : { rows }
+        ...rows === undefined ? {} : { rows },
+        ...unlisted === undefined ? {} : { unlisted }
       };
-      const watch = (data) => assembler.watchListing(data.query_id, { resolve, reject }, onRevision);
-      connection.request("sessions.list", params, watch).catch(reject);
-    }),
-    read: (attach, options = {}) => new Promise((resolve, reject) => {
-      const watch = (data) => assembler.watchRead(data.query_id, attach, { resolve, reject });
-      connection.request("session.read", { attach, ...options }, watch).catch(reject);
-    }),
+      const watch = (data) => {
+        if (live(data.query_id))
+          assembler.watchListing(data.query_id, settle, onRevision);
+      };
+      connection.request("sessions.list", params, watch).catch(settle.reject);
+    }, (query_id) => assembler.drop(query_id)),
+    read: (attach, { signal, ...options } = {}) => followQuery(signal, (settle, live) => {
+      const watch = (data) => {
+        if (live(data.query_id))
+          assembler.watchRead(data.query_id, attach, settle);
+      };
+      connection.request("session.read", { attach, ...options }, watch).catch(settle.reject);
+    }, (query_id) => assembler.drop(query_id)),
     oversizedLines: () => connection.oversizedLines(),
+    openWork: () => ({ requests: connection.pendingRequests(), ...assembler.openQueries() }),
     close: () => connection.close(),
     closed: connection.closed
   };
@@ -150166,6 +151624,7 @@ var HANDSHAKE_TIMEOUT_MS = 1e4, REQUEST_TIMEOUT_MS = 30000, realTimer = (expire,
 var init_client_open = __esm(() => {
   init_client_assembly();
   init_client_connection();
+  init_client_query();
   init_errors4();
   init_limits();
   init_proof();
@@ -150176,7 +151635,7 @@ var init_client_open = __esm(() => {
 });
 
 // packages/device-service-core/src/local-api/transport.ts
-import { lstatSync as lstatSync9, readFileSync as readFileSync47, unlinkSync as unlinkSync11 } from "node:fs";
+import { lstatSync as lstatSync9, readFileSync as readFileSync48, unlinkSync as unlinkSync11 } from "node:fs";
 import { createConnection as createConnection2, createServer as createServer4 } from "node:net";
 import { join as join130 } from "node:path";
 var ENDPOINT_FILE = "endpoint.json", wrap = (socket, endpoint) => {
@@ -150211,7 +151670,7 @@ var ENDPOINT_FILE = "endpoint.json", wrap = (socket, endpoint) => {
     }
   };
 }, readEndpointPort = (stateDir) => {
-  const parsed = JSON.parse(readFileSync47(join130(stateDir, ENDPOINT_FILE), "utf8"));
+  const parsed = JSON.parse(readFileSync48(join130(stateDir, ENDPOINT_FILE), "utf8"));
   const port = typeof parsed === "object" && parsed !== null ? Reflect.get(parsed, "port") : undefined;
   if (typeof port !== "number" || !Number.isInteger(port) || port < 1 || port > 65535)
     throw new LocalApiError("insecure_state_dir", "endpoint.json holds no port");
@@ -150355,7 +151814,7 @@ var init_not_sent_error = __esm(() => {
 });
 
 // packages/device-service-core/src/delegated-channel.ts
-import { createHash as createHash19 } from "node:crypto";
+import { createHash as createHash21 } from "node:crypto";
 function followDelegatedChannel(device) {
   const replies = new Map;
   const locateds = new Map;
@@ -150431,7 +151890,7 @@ function followDelegatedChannel(device) {
           return;
         blobs.delete(event.id);
         const bytes = Buffer.concat(blob.parts);
-        if (bytes.length !== blob.ref.bytes || createHash19("sha256").update(bytes).digest("hex") !== blob.ref.sha256)
+        if (bytes.length !== blob.ref.bytes || createHash21("sha256").update(bytes).digest("hex") !== blob.ref.sha256)
           return lost("a command event blob failed its length or sha256 check");
         let parsed;
         try {
@@ -150543,7 +152002,7 @@ var init_unsettled_command = __esm(() => {
 });
 
 // packages/device-service-core/src/remote-attach.ts
-import { randomBytes as randomBytes9 } from "node:crypto";
+import { randomBytes as randomBytes11 } from "node:crypto";
 function openAttach(client, device, sessionId, timers = realTimers) {
   const early = [];
   const ATTACH_HISTORY_MAX = 512;
@@ -150655,7 +152114,7 @@ function openAttach(client, device, sessionId, timers = realTimers) {
         if (ended)
           return reject(new Error("the attach has ended"));
         const { waitMs = ATTACH_COMMAND_WAIT_MS, accepts } = options;
-        const commandId = randomBytes9(16).toString("base64url");
+        const commandId = randomBytes11(16).toString("base64url");
         let progress;
         const settle = () => {
           stopState();
@@ -150820,7 +152279,7 @@ var SEMVER2, compareIdentifier = (a, b) => {
   if (numericA !== numericB)
     return numericA ? -1 : 1;
   return a < b ? -1 : a > b ? 1 : 0;
-}, compareVersions4 = (a, b) => {
+}, compareVersions5 = (a, b) => {
   const left = SEMVER2.exec(a);
   const right = SEMVER2.exec(b);
   if (left === null || right === null)
@@ -150850,11 +152309,13 @@ var init_version2 = __esm(() => {
 });
 
 // packages/device-service-core/src/state-dir.ts
-import { readFileSync as readFileSync48, statSync as statSync10 } from "node:fs";
-import { dirname as dirname55, join as join132, posix as posix17, win32 as win3213 } from "node:path";
+import { readFileSync as readFileSync49, statSync as statSync11 } from "node:fs";
+import { dirname as dirname55, join as join132, posix as posix17, win32 as win3214 } from "node:path";
 function defaultStateDir(platform, env, home) {
+  if (nonEmpty2(env[OMO_HOME_ENV]?.trim()) !== undefined)
+    return join132(omoHomeDir(env), "device-service");
   if (platform !== "win32")
-    return home === undefined ? undefined : join132(home, ".omo", "device-service");
+    return home === undefined ? undefined : join132(omoHomeDir(env, home), "device-service");
   const given = nonEmpty2(env.LOCALAPPDATA);
   const localAppData = (given !== undefined && isAbsoluteOn(platform, given) ? given : undefined) ?? (home === undefined ? undefined : join132(home, "AppData", "Local"));
   return localAppData === undefined ? undefined : join132(localAppData, "OmO", "device-service");
@@ -150865,19 +152326,19 @@ function envHome(platform, env) {
 }
 function discoveredStateDir(platform, defaultDir) {
   try {
-    const parsed = JSON.parse(readFileSync48(join132(dirname55(defaultDir), LOCATION_FILE), "utf8"));
+    const parsed = JSON.parse(readFileSync49(join132(dirname55(defaultDir), LOCATION_FILE), "utf8"));
     if (typeof parsed !== "object" || parsed === null || !("v" in parsed) || !("state_dir" in parsed))
       return;
     const { v, state_dir: stateDir } = parsed;
     if (v !== 1 || typeof stateDir !== "string" || !isAbsoluteOn(platform, stateDir))
       return;
-    return statSync10(stateDir).isDirectory() ? stateDir : undefined;
+    return statSync11(stateDir).isDirectory() ? stateDir : undefined;
   } catch {
     return;
   }
 }
 function deviceServiceStateDir(platform = process.platform, env = process.env, home = envHome(platform, env) ?? userHomeDir()) {
-  return deviceServiceStateDirIn(platform, env, home) ?? join132(home, ".omo", "device-service");
+  return deviceServiceStateDirIn(platform, env, home) ?? join132(omoHomeDir(env, home), "device-service");
 }
 function deviceServiceStateDirIn(platform, env, home) {
   const explicit = env[DEVICE_SERVICE_STATE_DIR_ENV];
@@ -150888,14 +152349,14 @@ function deviceServiceStateDirIn(platform, env, home) {
     return;
   return discoveredStateDir(platform, defaultDir) ?? defaultDir;
 }
-var DEVICE_SERVICE_STATE_DIR_ENV = "OMO_DEVICE_SERVICE_STATE_DIR", LOCATION_FILE = "device-service.location.json", isAbsoluteOn = (platform, path) => (platform === "win32" ? win3213 : posix17).isAbsolute(path), nonEmpty2 = (value) => value === undefined || value === "" ? undefined : value;
+var DEVICE_SERVICE_STATE_DIR_ENV = "OMO_DEVICE_SERVICE_STATE_DIR", LOCATION_FILE = "device-service.location.json", isAbsoluteOn = (platform, path) => (platform === "win32" ? win3214 : posix17).isAbsolute(path), nonEmpty2 = (value) => value === undefined || value === "" ? undefined : value;
 var init_state_dir = __esm(() => {
   init_home_directory();
 });
 
 // packages/device-service-core/src/engine-endpoint.ts
 async function engineEndpointOf(client, device) {
-  const asksPrimary = compareVersions4(client.welcome.service_version, ENDPOINT_PRIMARY_MIN_SERVICE_VERSION) >= 0;
+  const asksPrimary = compareVersions5(client.welcome.service_version, ENDPOINT_PRIMARY_MIN_SERVICE_VERSION) >= 0;
   const listed = await client.request("session.endpoints", asksPrimary ? { device, primary: true } : { device });
   if (listed.primary !== undefined)
     return listed.primary;
@@ -150907,7 +152368,7 @@ async function engineEndpointOf(client, device) {
   return only;
 }
 async function engineEndpointsOf(client, device) {
-  const asksPrimary = compareVersions4(client.welcome.service_version, ENDPOINT_PRIMARY_MIN_SERVICE_VERSION) >= 0;
+  const asksPrimary = compareVersions5(client.welcome.service_version, ENDPOINT_PRIMARY_MIN_SERVICE_VERSION) >= 0;
   const listed = await client.request("session.endpoints", asksPrimary ? { device, primary: true } : { device });
   return { keys: listed.endpoints, ...listed.primary === undefined ? {} : { primary: listed.primary } };
 }
@@ -150923,15 +152384,10 @@ var init_engine_endpoint = __esm(() => {
     }
   };
 });
-// packages/device-service-core/src/local-api/protocol.ts
-var init_protocol2 = __esm(() => {
-  init_vocabulary();
-  init_protocol_presenter();
-});
 
 // packages/device-service-core/src/device-service.ts
 import { join as join133 } from "node:path";
-import { randomBytes as randomBytes10 } from "node:crypto";
+import { randomBytes as randomBytes12 } from "node:crypto";
 function sendToEndpoint(client, device, endpoint, rpc, locate, timers, waitMs) {
   return followDelegatedCommand(client, device, timers, (commandId) => {
     const send = (asked) => client.commandTo({ device, endpoint }, rpc, commandId, asked ? { locate: true } : {});
@@ -150940,7 +152396,7 @@ function sendToEndpoint(client, device, endpoint, rpc, locate, timers, waitMs) {
 }
 function followDelegatedCommand(client, device, timers, send, waitMs = ENDPOINT_COMMAND_WAIT_MS) {
   return new Promise((resolve, reject) => {
-    const commandId = randomBytes10(16).toString("base64url");
+    const commandId = randomBytes12(16).toString("base64url");
     const channel = followDelegatedChannel(device);
     let done = false;
     const settle = () => {
@@ -151091,7 +152547,7 @@ async function connectDeviceService(options) {
     }
   };
 }
-var ENDPOINT_COMMAND_WAIT_MS = 120000, LISTING_ROUND_WAIT_MS = 35000, UPDATE_IN_FLIGHT_MAX_MS, UPDATE_IN_FLIGHT, ADOPT_ACCOUNT_MIN_SERVICE_VERSION = "0.1.3", acceptsAdoptAccount = (serviceVersion) => compareVersions4(serviceVersion, ADOPT_ACCOUNT_MIN_SERVICE_VERSION) >= 0, WAKE_MARK_MIN_SERVICE_VERSION = "0.1.31", LOCATE_SINGLE_MIN_SERVICE_VERSION = "0.1.13", SIGN_IN_REASON_MIN_SERVICE_VERSION = "0.1.31", serviceAtLeast = (serviceVersion, minimum) => minimum !== null && compareVersions4(serviceVersion, minimum) >= 0;
+var ENDPOINT_COMMAND_WAIT_MS = 120000, LISTING_ROUND_WAIT_MS = 35000, UPDATE_IN_FLIGHT_MAX_MS, UPDATE_IN_FLIGHT, ADOPT_ACCOUNT_MIN_SERVICE_VERSION = "0.1.3", acceptsAdoptAccount = (serviceVersion) => compareVersions5(serviceVersion, ADOPT_ACCOUNT_MIN_SERVICE_VERSION) >= 0, WAKE_MARK_MIN_SERVICE_VERSION = "0.1.31", LOCATE_SINGLE_MIN_SERVICE_VERSION = "0.1.13", SIGN_IN_REASON_MIN_SERVICE_VERSION = "0.1.31", serviceAtLeast = (serviceVersion, minimum) => minimum !== null && compareVersions5(serviceVersion, minimum) >= 0;
 var init_device_service2 = __esm(() => {
   init_access2();
   init_client5();
@@ -151147,19 +152603,22 @@ var DEAD_ENDPOINT_CODES, connectFailure = (error) => {
   const code = error instanceof Error && "code" in error ? String(error.code) : "";
   return { cause: DEAD_ENDPOINT_CODES.has(code) ? "dead_endpoint" : "failed", detail };
 }, connectOrNotRunning = async (connect, log) => {
+  const service = await connectOrFailure(connect, log);
+  return "notHanded" in service ? "not_running" : service;
+}, connectOrFailure = async (connect, log) => {
   try {
     return await connect();
   } catch (error) {
     const { cause, detail } = connectFailure(error);
     log?.(`OmO device service: ${cause}, treated as not running (${detail}).`);
-    return "not_running";
+    return { notHanded: cause, detail };
   }
 }, adopted = (status) => status.device !== null && status.state !== "sign_in_required", handDeviceKeys = async (options) => {
   if (!existsSync66(deviceServiceEndpointPath(options.stateDir)))
     return "not_running";
-  const service = await connectOrNotRunning(options.connect, options.log);
-  if (service === "not_running")
-    return "not_running";
+  const service = await connectOrFailure(options.connect, options.log);
+  if ("notHanded" in service)
+    return service;
   try {
     if (options.when === "not_adopted" && adopted(await service.status()))
       return "already_adopted";
@@ -151213,13 +152672,12 @@ var init_pinned_host = __esm(() => {
   init_host();
 });
 
-// packages/device-service-core/src/cold-wake/session-host-unit.ts
-var init_session_host_unit = () => {};
-
 // packages/device-service-core/src/cold-wake/service-table.ts
 var SERVICE_TABLE_ENV = "OMO_RELAYD_SERVICES";
-var init_service_table = __esm(() => {
-  init_session_host_unit();
+
+// packages/device-service-core/src/cold-wake/session-host-unit.ts
+var init_session_host_unit = __esm(() => {
+  init_state_dir();
 });
 
 // packages/device-service-core/src/cold-wake/darwin.ts
@@ -151227,7 +152685,6 @@ var TABLE_KEY;
 var init_darwin = __esm(() => {
   init_host();
   init_pinned_host();
-  init_service_table();
   init_session_host_unit();
   TABLE_KEY = `EnvironmentVariables.${SERVICE_TABLE_ENV}`;
 });
@@ -151236,7 +152693,6 @@ var init_darwin = __esm(() => {
 var init_linux = __esm(() => {
   init_host();
   init_pinned_host();
-  init_service_table();
   init_session_host_unit();
 });
 
@@ -151250,8 +152706,11 @@ var init_legacy_primary_host = __esm(() => {
 var init_readback = __esm(() => {
   init_linux();
   init_pinned_host();
-  init_service_table();
-  init_session_host_unit();
+});
+
+// packages/device-service-core/src/instance-names.ts
+var init_instance_names = __esm(() => {
+  init_state_dir();
 });
 
 // packages/device-service-core/src/cold-wake/installed-unit.ts
@@ -151259,6 +152718,8 @@ var init_installed_unit = () => {};
 
 // packages/device-service-core/src/cold-wake/refresh.ts
 var init_refresh = __esm(() => {
+  init_instance_names();
+  init_state_dir();
   init_darwin();
   init_host();
   init_installed_unit();
@@ -151388,13 +152849,14 @@ var init_registrant = __esm(() => {
 });
 
 // packages/device-service-core/src/index.ts
-var init_src6 = __esm(() => {
+var init_src7 = __esm(() => {
   init_delivery_consumer();
   init_account_state();
   init_bootstrap();
   init_hand_device_keys();
   init_cold_wake();
   init_install();
+  init_instance_names();
   init_registrant();
   init_timers();
   init_acquire();
@@ -151406,7 +152868,7 @@ var package_default4;
 var init_package3 = __esm(() => {
   package_default4 = {
     name: "omo-ai",
-    version: "5.1.110",
+    version: "5.1.151",
     type: "module",
     description: "OmO Native - the standalone omo command with the OMO extension built in: bun add -g omo-ai",
     bin: {
@@ -151442,7 +152904,7 @@ var init_package3 = __esm(() => {
       postinstall: "node bin/senpi-patch.mjs"
     },
     dependencies: {
-      "@code-yeongyu/senpi": "2026.12.13"
+      "@code-yeongyu/senpi": "2026.12.18-11"
     },
     repository: {
       type: "git",
@@ -151473,17 +152935,18 @@ function cliDeviceServiceHandoff(options) {
   const report = (what) => (error) => {
     options.log(`OmO device service: ${what} did not complete (${error instanceof Error ? error.message : String(error)}).`);
   };
+  let notHanded;
   return {
     adopt: async (credentials) => {
+      notHanded = undefined;
       if (!existsSync68(deviceServiceEndpointPath(stateDir)))
         return;
       try {
         const account = await accountOf(options.api, credentials, doFetch);
-        await handDeviceKeys({
+        const outcome = await handDeviceKeys({
           stateDir,
           connect,
           when: "always",
-          log: options.log,
           credential: {
             device: { id: credentials.device.id, name: credentials.device.name },
             signingPrivateKey: credentials.signingPrivateKey,
@@ -151491,10 +152954,15 @@ function cliDeviceServiceHandoff(options) {
             account
           }
         });
+        if (typeof outcome === "object")
+          notHanded = notHandedLine(`${NOT_HANDED[outcome.notHanded]} (${outcome.notHanded}: ${outcome.detail})`);
       } catch (error) {
-        report("handing this sign-in to it")(error);
+        notHanded = notHandedLine(error instanceof Error ? error.message : String(error));
       }
+      if (notHanded !== undefined)
+        options.log(notHanded);
     },
+    notHanded: () => notHanded,
     machineDevice: async () => {
       if (!existsSync68(deviceServiceEndpointPath(stateDir)))
         return { kind: "absent" };
@@ -151527,12 +152995,19 @@ function cliDeviceServiceHandoff(options) {
     }
   };
 }
-var isRecord22 = (value) => typeof value === "object" && value !== null;
+var NOT_HANDED, notHandedLine = (reason) => `OmO device service: this sign-in did not reach it, so remote sessions stay signed out on this device: ${reason}. Run \`omo remote enable\`, then start omo once to hand the sign-in over.`, isRecord22 = (value) => typeof value === "object" && value !== null;
 var init_device_service_handoff = __esm(() => {
-  init_src6();
+  init_src7();
   init_hand_device_keys();
   init_local_only();
   init_package3();
+  NOT_HANDED = {
+    dead_endpoint: "the device service is not running",
+    refused: "the device service refused this client",
+    unreadable: "the device service's state files are missing or not readable as you",
+    timed_out: "the device service did not answer in time",
+    failed: "the device service could not be reached"
+  };
 });
 
 // packages/device-service-core/src/wire.ts
@@ -151583,7 +153058,7 @@ var init_errors5 = __esm(() => {
     "unsupported",
     "overloaded",
     "transport_closed",
-    "host_unavailable",
+    "device_unavailable",
     "internal_error",
     "model_not_found",
     "model_ambiguous",
@@ -151678,9 +153153,10 @@ var init_result = __esm(() => {
 });
 
 // packages/omo-senpi/src/components/thread/refusal-texts.ts
-var PROVENANCE;
+var GUIDED, PROVENANCE;
 var init_refusal_texts = __esm(() => {
   init_errors5();
+  GUIDED = new WeakMap;
   PROVENANCE = new WeakMap;
 });
 
@@ -151843,7 +153319,7 @@ var REMOTE_NOT_SET_UP, UNREACHED;
 var init_address_book = __esm(() => {
   init_ports();
   REMOTE_NOT_SET_UP = new Set(["not_configured", "disabled", "signed_out", "sign_in_required"]);
-  UNREACHED = new Set(["host_unavailable", "device_service_unavailable", "signed_out"]);
+  UNREACHED = new Set(["device_unavailable", "device_service_unavailable", "signed_out"]);
 });
 
 // packages/omo-senpi/src/components/thread/address/account.ts
@@ -151882,10377 +153358,24 @@ var init_follow = __esm(() => {
 });
 
 // packages/omo-native/bin/lib/thread-read-cursor.js
-var THREAD_TAIL_MAX_ITEMS = 200, RETIRED_CURSOR_VERSIONS;
+var RETIRED_CURSOR_VERSIONS;
 var init_thread_read_cursor = __esm(() => {
   RETIRED_CURSOR_VERSIONS = new Set(["t2"]);
 });
 
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/system/memory/metrics.mjs
-var Metrics;
-var init_metrics2 = __esm(() => {
-  Metrics = {
-    assign: 0,
-    create: 0,
-    clone: 0,
-    discard: 0,
-    update: 0
-  };
-});
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/guard/unicode/unicode.mjs
-function CodePointCount(value) {
-  let result = 0, index = 0, prev = 0;
-  while (index < value.length) {
-    const next = value.charCodeAt(index++) >> 10;
-    result += +((prev << 8 | next) !== 13879);
-    prev = next;
-  }
-  return result;
-}
-function IsMaxLength(value, maxLength) {
-  return value.length <= maxLength || value.length <= maxLength << 1 && CodePointCount(value) <= maxLength;
-}
-function IsMinLength(value, minLength) {
-  return value.length >= minLength << 1 || value.length >= minLength && CodePointCount(value) >= minLength;
-}
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/guard/guard.mjs
-function IsArray(value) {
-  return Array.isArray(value);
-}
-function IsBigInt(value) {
-  return IsEqual(typeof value, "bigint");
-}
-function IsBoolean(value) {
-  return IsEqual(typeof value, "boolean");
-}
-function IsConstructor(value) {
-  if (IsUndefined(value) || !IsFunction(value))
-    return false;
-  const result = Function.prototype.toString.call(value);
-  if (/^class\s/.test(result))
-    return true;
-  if (/\[native code\]/.test(result))
-    return true;
-  return false;
-}
-function IsFunction(value) {
-  return IsEqual(typeof value, "function");
-}
-function IsInteger(value) {
-  return Number.isInteger(value);
-}
-function IsNull(value) {
-  return IsEqual(value, null);
-}
-function IsNumber(value) {
-  return Number.isFinite(value);
-}
-function IsObjectNotArray(value) {
-  return IsObject(value) && !IsArray(value);
-}
-function IsObject(value) {
-  return IsEqual(typeof value, "object") && !IsNull(value);
-}
-function IsString(value) {
-  return IsEqual(typeof value, "string");
-}
-function IsSymbol(value) {
-  return IsEqual(typeof value, "symbol");
-}
-function IsUndefined(value) {
-  return IsEqual(value, undefined);
-}
-function IsEqual(left, right) {
-  return left === right;
-}
-function IsGreaterThan(left, right) {
-  return left > right;
-}
-function IsLessThan(left, right) {
-  return left < right;
-}
-function IsLessEqualThan(left, right) {
-  return left <= right;
-}
-function IsGreaterEqualThan(left, right) {
-  return left >= right;
-}
-function IsMultipleOf(dividend, divisor) {
-  if (IsBigInt(dividend) || IsBigInt(divisor)) {
-    return BigInt(dividend) % BigInt(divisor) === 0n;
-  }
-  const tolerance = 0.0000000001;
-  if (!IsNumber(dividend))
-    return true;
-  if (IsInteger(dividend) && 1 / divisor % 1 === 0)
-    return true;
-  const mod = dividend % divisor;
-  return Math.min(Math.abs(mod), Math.abs(mod - divisor), Math.abs(mod + divisor)) < tolerance;
-}
-function IsClassInstance(value) {
-  if (!IsObject(value))
-    return false;
-  const proto = globalThis.Object.getPrototypeOf(value);
-  if (IsNull(proto))
-    return false;
-  return IsEqual(typeof proto.constructor, "function") && !(IsEqual(proto.constructor, globalThis.Object) || IsEqual(proto.constructor.name, "Object"));
-}
-function IsValueLike(value) {
-  return IsBigInt(value) || IsBoolean(value) || IsNull(value) || IsNumber(value) || IsString(value) || IsUndefined(value);
-}
-function IsMaxLength2(value, maxLength) {
-  return IsMaxLength(value, maxLength);
-}
-function IsMinLength2(value, minLength) {
-  return IsMinLength(value, minLength);
-}
-function Every(value, offset, callback) {
-  return value.every((item, index) => index < offset || callback(item, index));
-}
-function EveryAll(value, offset, callback) {
-  let result = true;
-  value.forEach((item, index) => {
-    if (index >= offset && !callback(item, index))
-      result = false;
-  });
-  return result;
-}
-function Some(value, callback) {
-  return value.some((value, index) => callback(value, index));
-}
-function SomeAll(value, callback) {
-  let result = false;
-  value.forEach((item, index) => {
-    if (callback(item, index))
-      result = true;
-  });
-  return result;
-}
-function Counted(value, callback) {
-  return value.reduce((result, value, index) => callback(value, index) ? ++result : result, 0);
-}
-function ShiftLeft(array, true_, false_) {
-  return IsEqual(array.length, 0) ? false_() : true_(array[0], array.slice(1));
-}
-function IsUnsafePropertyKey(key) {
-  return IsEqual(key, "__proto__") || IsEqual(key, "constructor") || IsEqual(key, "prototype");
-}
-function HasPropertyKey(value, key) {
-  return IsUnsafePropertyKey(key) ? Object.prototype.hasOwnProperty.call(value, key) : (key in value);
-}
-function EntriesRegExp(value) {
-  return Keys(value).map((key) => [new RegExp(`^${key}$`), value[key]]);
-}
-function Entries(value) {
-  return Object.entries(value);
-}
-function Keys(value) {
-  return Object.getOwnPropertyNames(value);
-}
-function Symbols(value) {
-  return Object.getOwnPropertySymbols(value);
-}
-function Values(value) {
-  return Object.values(value);
-}
-function DeepEqualObject(left, right) {
-  if (!IsObject(right))
-    return false;
-  const keys = Keys(left);
-  return IsEqual(keys.length, Keys(right).length) && keys.every((key) => IsDeepEqual(left[key], right[key]));
-}
-function DeepEqualArray(left, right) {
-  return IsArray(right) && IsEqual(left.length, right.length) && left.every((_, index) => IsDeepEqual(left[index], right[index]));
-}
-function IsDeepEqual(left, right) {
-  return IsArray(left) ? DeepEqualArray(left, right) : IsObject(left) ? DeepEqualObject(left, right) : IsEqual(left, right);
-}
-var init_guard = () => {};
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/guard/emit.mjs
-var init_emit = __esm(() => {
-  init_guard();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/guard/globals.mjs
-function IsBoolean2(value) {
-  return value instanceof Boolean;
-}
-function IsNumber2(value) {
-  return value instanceof Number;
-}
-function IsString2(value) {
-  return value instanceof String;
-}
-function IsTypeArray(value) {
-  return globalThis.ArrayBuffer.isView(value);
-}
-function IsRegExp(value) {
-  return value instanceof globalThis.RegExp;
-}
-function IsDate(value) {
-  return value instanceof globalThis.Date;
-}
-function IsSet(value) {
-  return value instanceof globalThis.Set;
-}
-function IsMap(value) {
-  return value instanceof globalThis.Map;
-}
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/guard/native.mjs
-var init_native = __esm(() => {
-  init_guard();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/guard/index.mjs
-var init_guard2 = __esm(() => {
-  init_emit();
-  init_native();
-  init_guard();
-  init_guard();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/system/settings/settings.mjs
-function Get() {
-  return settings2;
-}
-var settings2;
-var init_settings = __esm(() => {
-  init_guard2();
-  settings2 = {
-    immutableTypes: false,
-    maxErrors: 8,
-    maxParseErrors: 1,
-    maxInstantiationCount: 128,
-    useAcceleration: true,
-    exactOptionalPropertyTypes: false,
-    enumerableKind: false,
-    correctiveParse: false,
-    unionPrioritySort: true
-  };
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/system/settings/index.mjs
-var init_settings2 = __esm(() => {
-  init_settings();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/system/memory/freeze.mjs
-function Freeze(value) {
-  return Get().immutableTypes ? Object.freeze(value) : value;
-}
-var init_freeze = __esm(() => {
-  init_settings2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/system/memory/assign.mjs
-function Assign(left, right) {
-  Metrics.assign += 1;
-  return Freeze({ ...left, ...right });
-}
-var init_assign = __esm(() => {
-  init_metrics2();
-  init_freeze();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/system/memory/clone.mjs
-function FromClassInstance(value) {
-  return value;
-}
-function IsSchemaObject(value) {
-  return HasPropertyKey(value, "~kind") || HasPropertyKey(value, "~unsafe");
-}
-function FromSchemaObject(value) {
-  const result = {};
-  for (const key of Keys(value)) {
-    if (IsUnsafePropertyKey(key))
-      continue;
-    const descriptor = Object.getOwnPropertyDescriptor(value, key);
-    descriptor.value = FromValue(descriptor.value);
-    if (IsEqual(descriptor.enumerable, true)) {
-      result[key] = descriptor.value;
-    } else {
-      Object.defineProperty(result, key, descriptor);
-    }
-  }
-  return result;
-}
-function FromPlainObject(value) {
-  const result = {};
-  for (const key of Keys(value)) {
-    if (IsUnsafePropertyKey(key))
-      continue;
-    result[key] = FromValue(value[key]);
-  }
-  for (const key of Symbols(value)) {
-    result[key] = FromValue(value[key]);
-  }
-  return result;
-}
-function FromObject(value) {
-  return IsClassInstance(value) ? FromClassInstance(value) : IsSchemaObject(value) ? FromSchemaObject(value) : FromPlainObject(value);
-}
-function FromArray(value) {
-  return value.map((element) => FromValue(element));
-}
-function FromTypedArray(value) {
-  return value.slice();
-}
-function FromRegExp(value) {
-  return new RegExp(value.source, value.flags);
-}
-function FromMap(value) {
-  return new Map(FromValue([...value.entries()]));
-}
-function FromSet(value) {
-  return new Set(FromValue([...value.values()]));
-}
-function FromValue(value) {
-  return IsTypeArray(value) ? FromTypedArray(value) : IsRegExp(value) ? FromRegExp(value) : IsMap(value) ? FromMap(value) : IsSet(value) ? FromSet(value) : IsArray(value) ? FromArray(value) : IsObject(value) ? FromObject(value) : value;
-}
-function Clone(value) {
-  Metrics.clone += 1;
-  return FromValue(value);
-}
-var init_clone = __esm(() => {
-  init_guard2();
-  init_metrics2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/system/memory/create.mjs
-function MergeHidden(left, right) {
-  for (const key of Object.keys(right)) {
-    Object.defineProperty(left, key, {
-      configurable: true,
-      writable: true,
-      enumerable: false,
-      value: right[key]
-    });
-  }
-  return left;
-}
-function Merge(left, right) {
-  return { ...left, ...right };
-}
-function Create(hidden, enumerable, options = {}) {
-  Metrics.create += 1;
-  const withOptions = Merge(enumerable, options);
-  const withHidden = Get().enumerableKind ? Merge(withOptions, hidden) : MergeHidden(withOptions, hidden);
-  return Freeze(withHidden);
-}
-var init_create = __esm(() => {
-  init_settings2();
-  init_metrics2();
-  init_freeze();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/system/memory/discard.mjs
-function Discard(value, propertyKeys) {
-  Metrics.discard += 1;
-  const result = {};
-  for (const key of Keys(value)) {
-    if (propertyKeys.includes(key))
-      continue;
-    const descriptor = Object.getOwnPropertyDescriptor(value, key);
-    descriptor.value = Clone(descriptor.value);
-    Object.defineProperty(result, key, descriptor);
-  }
-  return Freeze(result);
-}
-var init_discard = __esm(() => {
-  init_guard2();
-  init_metrics2();
-  init_freeze();
-  init_clone();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/system/memory/update.mjs
-function Update(current, hidden, enumerable) {
-  Metrics.update += 1;
-  const settings = Get();
-  const result = Clone(current);
-  for (const key of Object.keys(hidden)) {
-    Object.defineProperty(result, key, {
-      configurable: true,
-      writable: true,
-      enumerable: settings.enumerableKind,
-      value: hidden[key]
-    });
-  }
-  for (const key of Object.keys(enumerable)) {
-    Object.defineProperty(result, key, {
-      configurable: true,
-      enumerable: true,
-      writable: true,
-      value: enumerable[key]
-    });
-  }
-  return Freeze(result);
-}
-var init_update = __esm(() => {
-  init_settings2();
-  init_metrics2();
-  init_freeze();
-  init_clone();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/system/memory/memory.mjs
-var init_memory2 = __esm(() => {
-  init_assign();
-  init_clone();
-  init_create();
-  init_discard();
-  init_metrics2();
-  init_update();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/system/memory/index.mjs
-var init_memory3 = __esm(() => {
-  init_memory2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/types/schema.mjs
-function IsKind(value, kind) {
-  return IsObject(value) && HasPropertyKey(value, "~kind") && IsEqual(value["~kind"], kind);
-}
-function IsSchema(value) {
-  return IsObject(value);
-}
-var init_schema2 = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/types/deferred.mjs
-function Deferred(action, parameters, options) {
-  return Create({ "~kind": "Deferred" }, { type: "deferred", action, parameters, options }, {});
-}
-function IsDeferred(value) {
-  return IsKind(value, "Deferred");
-}
-var init_deferred = __esm(() => {
-  init_memory3();
-  init_schema2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/readonly/instantiate_add.mjs
-function AddReadonlyOperation(type) {
-  return Update(type, { "~readonly": true }, {});
-}
-function AddReadonlyAction(type, options) {
-  const result = Update(AddReadonlyOperation(type), {}, options);
-  return result;
-}
-function AddReadonlyInstantiate(context, state, type, options) {
-  const instantiatedType = InstantiateType(context, state, type);
-  return AddReadonlyAction(instantiatedType, options);
-}
-var init_instantiate_add = __esm(() => {
-  init_memory3();
-  init_instantiate27();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/optional/instantiate_add.mjs
-function AddOptionalOperation(type) {
-  return Update(type, { "~optional": true }, {});
-}
-function AddOptionalAction(type, options) {
-  const result = Update(AddOptionalOperation(type), {}, options);
-  return result;
-}
-function AddOptionalInstantiate(context, state, type, options) {
-  const instantiatedType = InstantiateType(context, state, type);
-  return AddOptionalAction(instantiatedType, options);
-}
-var init_instantiate_add2 = __esm(() => {
-  init_memory3();
-  init_instantiate27();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/types/array.mjs
-function _Array_(items, options) {
-  return Create({ "~kind": "Array" }, { type: "array", items }, options);
-}
-function IsArray2(value) {
-  return IsKind(value, "Array");
-}
-function ArrayOptions(type) {
-  return Discard(type, ["~kind", "type", "items"]);
-}
-var init_array = __esm(() => {
-  init_memory3();
-  init_schema2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/types/constructor.mjs
-function Constructor(parameters, instanceType, options = {}) {
-  return Create({ "~kind": "Constructor" }, { type: "constructor", parameters, instanceType }, options);
-}
-function IsConstructor2(value) {
-  return IsKind(value, "Constructor");
-}
-function ConstructorOptions(type) {
-  return Discard(type, ["~kind", "type", "parameters", "instanceType"]);
-}
-var init_constructor = __esm(() => {
-  init_memory3();
-  init_schema2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/types/function.mjs
-function _Function_(parameters, returnType, options = {}) {
-  return Create({ ["~kind"]: "Function" }, { type: "function", parameters, returnType }, options);
-}
-function IsFunction2(value) {
-  return IsKind(value, "Function");
-}
-function FunctionOptions(type) {
-  return Discard(type, ["~kind", "type", "parameters", "returnType"]);
-}
-var init_function = __esm(() => {
-  init_memory3();
-  init_schema2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/types/ref.mjs
-function Ref(ref, options) {
-  return Create({ ["~kind"]: "Ref" }, { $ref: ref }, options);
-}
-function IsRef(value) {
-  return IsKind(value, "Ref");
-}
-var init_ref = __esm(() => {
-  init_memory3();
-  init_schema2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/types/generic.mjs
-function Generic(parameters, expression) {
-  return Create({ "~kind": "Generic" }, { type: "generic", parameters, expression });
-}
-function IsGeneric(value) {
-  return IsKind(value, "Generic");
-}
-var init_generic = __esm(() => {
-  init_memory3();
-  init_schema2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/types/any.mjs
-function Any(options) {
-  return Create({ ["~kind"]: "Any" }, {}, options);
-}
-function IsAny(value) {
-  return IsKind(value, "Any");
-}
-var init_any = __esm(() => {
-  init_memory3();
-  init_schema2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/types/never.mjs
-function Never(options) {
-  return Create({ "~kind": "Never" }, { not: {} }, options);
-}
-function IsNever(value) {
-  return IsKind(value, "Never");
-}
-var NeverPattern = "(?!)";
-var init_never = __esm(() => {
-  init_memory3();
-  init_schema2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/action/_add_optional.mjs
-function AddOptional(type, options = {}) {
-  return AddOptionalAction(type, options);
-}
-var init__add_optional = __esm(() => {
-  init_deferred();
-  init_instantiate_add2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/types/_optional.mjs
-function Optional(type) {
-  return AddOptional(type);
-}
-function IsOptional(value) {
-  return IsSchema(value) && HasPropertyKey(value, "~optional");
-}
-var init__optional = __esm(() => {
-  init_guard2();
-  init_schema2();
-  init__add_optional();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/types/properties.mjs
-function RequiredArray(properties) {
-  return Keys(properties).filter((key) => !IsOptional(properties[key]));
-}
-function PropertyKeys(properties) {
-  return Keys(properties);
-}
-function PropertyValues(properties) {
-  return Values(properties);
-}
-var init_properties = __esm(() => {
-  init_guard2();
-  init__optional();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/types/object.mjs
-function _Object_(properties, options = {}) {
-  const requiredKeys = RequiredArray(properties);
-  const required = requiredKeys.length > 0 ? { required: requiredKeys } : {};
-  return Create({ "~kind": "Object" }, { type: "object", ...required, properties }, options);
-}
-function IsObject2(value) {
-  return IsKind(value, "Object");
-}
-function ObjectOptions(type) {
-  return Discard(type, ["~kind", "type", "properties", "required"]);
-}
-var init_object = __esm(() => {
-  init_memory3();
-  init_schema2();
-  init_properties();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/types/unknown.mjs
-function Unknown(options) {
-  return Create({ ["~kind"]: "Unknown" }, {}, options);
-}
-function IsUnknown(value) {
-  return IsKind(value, "Unknown");
-}
-var init_unknown = __esm(() => {
-  init_memory3();
-  init_schema2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/types/cyclic.mjs
-function Cyclic($defs, $ref, options) {
-  const defs = Keys($defs).reduce((result, key) => {
-    return { ...result, [key]: Update($defs[key], {}, { $id: key }) };
-  }, {});
-  return Create({ ["~kind"]: "Cyclic" }, { $defs: defs, $ref }, options);
-}
-function IsCyclic(value) {
-  return IsKind(value, "Cyclic");
-}
-var init_cyclic = __esm(() => {
-  init_guard2();
-  init_memory3();
-  init_schema2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/types/unsafe.mjs
-function IsUnsafe(value) {
-  return IsObjectNotArray(value) && HasPropertyKey(value, "~unsafe") && IsNull(value["~unsafe"]);
-}
-var init_unsafe = __esm(() => {
-  init_guard2();
-  init_memory3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/system/arguments/arguments.mjs
-function Match(args, match) {
-  return match[args.length]?.(...args) ?? (() => {
-    throw Error("Invalid Arguments");
-  })();
-}
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/system/arguments/index.mjs
-var init_arguments = () => {};
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/types/infer.mjs
-function IsInfer(value) {
-  return IsKind(value, "Infer");
-}
-var init_infer = __esm(() => {
-  init_arguments();
-  init_memory3();
-  init_schema2();
-  init_unknown();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/types/dependent.mjs
-function Dependent(if_, then_, else_, options = {}) {
-  return Create({ "~kind": "Dependent" }, { if: if_, then: then_, else: else_ }, options);
-}
-function IsDependent(value) {
-  return IsKind(value, "Dependent");
-}
-function DependentOptions(type) {
-  return Discard(type, ["~kind", "if", "then", "else"]);
-}
-var init_dependent = __esm(() => {
-  init_memory3();
-  init_schema2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/enum/typescript_enum_to_enum_values.mjs
-var init_typescript_enum_to_enum_values = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/types/enum.mjs
-function IsEnum(value) {
-  return IsKind(value, "Enum");
-}
-var init_enum = __esm(() => {
-  init_guard2();
-  init_memory3();
-  init_schema2();
-  init_typescript_enum_to_enum_values();
-  init_typescript_enum_to_enum_values();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/types/intersect.mjs
-function Intersect(types, options = {}) {
-  return Create({ "~kind": "Intersect" }, { allOf: types }, options);
-}
-function IsIntersect(value) {
-  return IsKind(value, "Intersect");
-}
-function IntersectOptions(type) {
-  return Discard(type, ["~kind", "allOf"]);
-}
-var init_intersect = __esm(() => {
-  init_memory3();
-  init_schema2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/system/environment/evaluate.mjs
-var init_evaluate = __esm(() => {
-  init_settings2();
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/system/environment/environment.mjs
-var init_environment3 = __esm(() => {
-  init_evaluate();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/system/environment/index.mjs
-var init_environment4 = __esm(() => {
-  init_environment3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/system/unreachable/unreachable.mjs
-function Unreachable() {
-  throw new Error("Unreachable");
-}
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/system/unreachable/index.mjs
-var init_unreachable = () => {};
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/system/hashing/hash.mjs
-function InstanceKeys(value) {
-  const propertyKeys = new Set;
-  let current = value;
-  while (current && current !== Object.prototype) {
-    for (const key of Reflect.ownKeys(current)) {
-      if (key !== "constructor" && typeof key !== "symbol")
-        propertyKeys.add(key);
-    }
-    current = Object.getPrototypeOf(current);
-  }
-  return [...propertyKeys];
-}
-function IsIEEE754(value) {
-  return typeof value === "number";
-}
-function FNV1A64_OP(byte) {
-  Accumulator = Accumulator ^ Bytes[byte];
-  Accumulator = Accumulator * Prime % Size;
-}
-function FromArray2(value) {
-  FNV1A64_OP(ByteMarker.Array);
-  for (const item of value) {
-    FromValue2(item);
-  }
-}
-function FromBigInt(value) {
-  FNV1A64_OP(ByteMarker.BigInt);
-  F64In.setBigInt64(0, value);
-  for (const byte of F64Out) {
-    FNV1A64_OP(byte);
-  }
-}
-function FromBoolean(value) {
-  FNV1A64_OP(ByteMarker.Boolean);
-  FNV1A64_OP(value ? 1 : 0);
-}
-function FromConstructor(value) {
-  FNV1A64_OP(ByteMarker.Constructor);
-  FromValue2(value.toString());
-}
-function FromDate(value) {
-  FNV1A64_OP(ByteMarker.Date);
-  FromValue2(value.getTime());
-}
-function FromFunction(value) {
-  FNV1A64_OP(ByteMarker.Function);
-  FromValue2(value.toString());
-}
-function FromNull(_value) {
-  FNV1A64_OP(ByteMarker.Null);
-}
-function FromNumber(value) {
-  FNV1A64_OP(ByteMarker.Number);
-  F64In.setFloat64(0, value, true);
-  for (const byte of F64Out) {
-    FNV1A64_OP(byte);
-  }
-}
-function FromObject2(value) {
-  FNV1A64_OP(ByteMarker.Object);
-  for (const key of InstanceKeys(value).sort()) {
-    FromValue2(key);
-    FromValue2(value[key]);
-  }
-}
-function FromRegExp2(value) {
-  FNV1A64_OP(ByteMarker.RegExp);
-  FromString(value.toString());
-}
-function FromString(value) {
-  FNV1A64_OP(ByteMarker.String);
-  for (const byte of encoder4.encode(value)) {
-    FNV1A64_OP(byte);
-  }
-}
-function FromSymbol(value) {
-  FNV1A64_OP(ByteMarker.Symbol);
-  FromValue2(value.toString());
-}
-function FromTypeArray(value) {
-  FNV1A64_OP(ByteMarker.TypeArray);
-  const buffer = new Uint8Array(value.buffer);
-  for (let i = 0;i < buffer.length; i++) {
-    FNV1A64_OP(buffer[i]);
-  }
-}
-function FromUndefined(_value) {
-  return FNV1A64_OP(ByteMarker.Undefined);
-}
-function FromValue2(value) {
-  return IsTypeArray(value) ? FromTypeArray(value) : IsDate(value) ? FromDate(value) : IsRegExp(value) ? FromRegExp2(value) : IsBoolean2(value) ? FromBoolean(value.valueOf()) : IsString2(value) ? FromString(value.valueOf()) : IsNumber2(value) ? FromNumber(value.valueOf()) : IsIEEE754(value) ? FromNumber(value) : IsArray(value) ? FromArray2(value) : IsBoolean(value) ? FromBoolean(value) : IsBigInt(value) ? FromBigInt(value) : IsConstructor(value) ? FromConstructor(value) : IsNull(value) ? FromNull(value) : IsObject(value) ? FromObject2(value) : IsString(value) ? FromString(value) : IsSymbol(value) ? FromSymbol(value) : IsUndefined(value) ? FromUndefined(value) : IsFunction(value) ? FromFunction(value) : Unreachable();
-}
-function HashCode(value) {
-  Accumulator = BigInt("14695981039346656037");
-  FromValue2(value);
-  return Accumulator;
-}
-function Hash(value) {
-  return HashCode(value).toString(16).padStart(16, "0");
-}
-var ByteMarker, Accumulator, Prime, Size, Bytes, F64, F64In, F64Out, encoder4;
-var init_hash = __esm(() => {
-  init_unreachable();
-  init_guard2();
-  (function(ByteMarker) {
-    ByteMarker[ByteMarker["Array"] = 0] = "Array";
-    ByteMarker[ByteMarker["BigInt"] = 1] = "BigInt";
-    ByteMarker[ByteMarker["Boolean"] = 2] = "Boolean";
-    ByteMarker[ByteMarker["Date"] = 3] = "Date";
-    ByteMarker[ByteMarker["Constructor"] = 4] = "Constructor";
-    ByteMarker[ByteMarker["Function"] = 5] = "Function";
-    ByteMarker[ByteMarker["Null"] = 6] = "Null";
-    ByteMarker[ByteMarker["Number"] = 7] = "Number";
-    ByteMarker[ByteMarker["Object"] = 8] = "Object";
-    ByteMarker[ByteMarker["RegExp"] = 9] = "RegExp";
-    ByteMarker[ByteMarker["String"] = 10] = "String";
-    ByteMarker[ByteMarker["Symbol"] = 11] = "Symbol";
-    ByteMarker[ByteMarker["TypeArray"] = 12] = "TypeArray";
-    ByteMarker[ByteMarker["Undefined"] = 13] = "Undefined";
-  })(ByteMarker || (ByteMarker = {}));
-  Accumulator = BigInt("14695981039346656037");
-  [Prime, Size] = [BigInt("1099511628211"), BigInt("18446744073709551616")];
-  Bytes = Array.from({ length: 256 }).map((_, i) => BigInt(i));
-  F64 = new Float64Array(1);
-  F64In = new DataView(F64.buffer);
-  F64Out = new Uint8Array(F64.buffer);
-  encoder4 = new TextEncoder;
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/system/hashing/index.mjs
-var init_hashing = __esm(() => {
-  init_hash();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/system/locale/en_US.mjs
-function en_US(error) {
-  switch (error.keyword) {
-    case "additionalProperties":
-      return "must not have additional properties";
-    case "anyOf":
-      return "must match a schema in anyOf";
-    case "boolean":
-      return "schema is false";
-    case "const":
-      return "must be equal to constant";
-    case "contains":
-      return "must contain at least 1 valid item";
-    case "dependencies":
-      return `must have properties ${error.params.dependencies.join(", ")} when property ${error.params.property} is present`;
-    case "dependentRequired":
-      return `must have properties ${error.params.dependencies.join(", ")} when property ${error.params.property} is present`;
-    case "enum":
-      return "must be equal to one of the allowed values";
-    case "exclusiveMaximum":
-      return `must be ${error.params.comparison} ${error.params.limit}`;
-    case "exclusiveMinimum":
-      return `must be ${error.params.comparison} ${error.params.limit}`;
-    case "format":
-      return `must match format "${error.params.format}"`;
-    case "if":
-      return `must match "${error.params.failingKeyword}" schema`;
-    case "maxItems":
-      return `must not have more than ${error.params.limit} items`;
-    case "maxLength":
-      return `must not have more than ${error.params.limit} characters`;
-    case "maxProperties":
-      return `must not have more than ${error.params.limit} properties`;
-    case "maximum":
-      return `must be ${error.params.comparison} ${error.params.limit}`;
-    case "minItems":
-      return `must not have fewer than ${error.params.limit} items`;
-    case "minLength":
-      return `must not have fewer than ${error.params.limit} characters`;
-    case "minProperties":
-      return `must not have fewer than ${error.params.limit} properties`;
-    case "minimum":
-      return `must be ${error.params.comparison} ${error.params.limit}`;
-    case "multipleOf":
-      return `must be multiple of ${error.params.multipleOf}`;
-    case "not":
-      return "must not be valid";
-    case "oneOf":
-      return "must match exactly one schema in oneOf";
-    case "pattern":
-      return `must match pattern "${error.params.pattern}"`;
-    case "propertyNames":
-      return `property names ${error.params.propertyNames.join(", ")} are invalid`;
-    case "required":
-      return `must have required properties ${error.params.requiredProperties.join(", ")}`;
-    case "type":
-      return typeof error.params.type === "string" ? `must be ${error.params.type}` : `must be either ${error.params.type.join(" or ")}`;
-    case "unevaluatedItems":
-      return "must not have unevaluated items";
-    case "unevaluatedProperties":
-      return "must not have unevaluated properties";
-    case "uniqueItems":
-      return `must not have duplicate items`;
-    case "~refine":
-      return error.params.message;
-    default:
-      return "an unknown validation error occurred";
-  }
-}
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/system/locale/_config.mjs
-function Get2() {
-  return locale;
-}
-var locale;
-var init__config = __esm(() => {
-  locale = en_US;
-});
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/system/locale/_locale.mjs
-var init__locale = __esm(() => {
-  init__config();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/system/locale/index.mjs
-var init_locale = __esm(() => {
-  init__locale();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/system/system.mjs
-var init_system = __esm(() => {
-  init_arguments();
-  init_environment4();
-  init_hashing();
-  init_locale();
-  init_memory3();
-  init_settings2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/system/index.mjs
-var init_system2 = __esm(() => {
-  init_system();
-  init_system();
-  init_system();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/types/_codec.mjs
-function IsCodec(value) {
-  return IsSchema(value) && HasPropertyKey(value, "~codec") && IsObject(value["~codec"]) && HasPropertyKey(value["~codec"], "encode") && HasPropertyKey(value["~codec"], "decode");
-}
-var init__codec = __esm(() => {
-  init_system2();
-  init_guard2();
-  init_schema2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/types/_immutable.mjs
-function IsImmutable(value) {
-  return IsSchema(value) && HasPropertyKey(value, "~immutable");
-}
-var init__immutable = __esm(() => {
-  init_guard2();
-  init_schema2();
-  init__add_immutable();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/action/_add_readonly.mjs
-function AddReadonly(type, options = {}) {
-  return AddReadonlyAction(type, options);
-}
-var init__add_readonly = __esm(() => {
-  init_deferred();
-  init_instantiate_add();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/types/_readonly.mjs
-function IsReadonly(value) {
-  return IsSchema(value) && HasPropertyKey(value, "~readonly");
-}
-var init__readonly = __esm(() => {
-  init_guard2();
-  init_schema2();
-  init__add_readonly();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/types/_refine.mjs
-var init__refine = __esm(() => {
-  init_arguments();
-  init_memory3();
-  init_guard2();
-  init_schema2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/types/bigint.mjs
-function BigInt2(options) {
-  return Create({ "~kind": "BigInt" }, { type: "bigint" }, options);
-}
-function IsBigInt2(value) {
-  return IsKind(value, "BigInt");
-}
-var BigIntPattern = "-?(?:0|[1-9][0-9]*)n";
-var init_bigint = __esm(() => {
-  init_memory3();
-  init_schema2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/types/boolean.mjs
-function Boolean2(options) {
-  return Create({ "~kind": "Boolean" }, { type: "boolean" }, options);
-}
-function IsBoolean3(value) {
-  return IsKind(value, "Boolean");
-}
-var init_boolean = __esm(() => {
-  init_memory3();
-  init_schema2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/types/identifier.mjs
-var init_identifier = __esm(() => {
-  init_memory3();
-  init_schema2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/types/integer.mjs
-function Integer(options) {
-  return Create({ "~kind": "Integer" }, { type: "integer" }, options);
-}
-function IsInteger2(value) {
-  return IsKind(value, "Integer");
-}
-var IntegerPattern = "-?(?:0|[1-9][0-9]*)";
-var init_integer = __esm(() => {
-  init_memory3();
-  init_schema2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/types/literal.mjs
-function LiteralTypeName(value) {
-  return IsBigInt(value) ? "bigint" : IsBoolean(value) ? "boolean" : IsNumber(value) ? "number" : IsString(value) ? "string" : (() => {
-    throw new InvalidLiteralValue(value);
-  })();
-}
-function Literal(value, options) {
-  return Create({ "~kind": "Literal" }, { type: LiteralTypeName(value), const: value }, options);
-}
-function IsLiteralValue(value) {
-  return IsBigInt(value) || IsBoolean(value) || IsNumber(value) || IsString(value);
-}
-function IsLiteralBigInt(value) {
-  return IsLiteral(value) && IsBigInt(value.const);
-}
-function IsLiteralBoolean(value) {
-  return IsLiteral(value) && IsBoolean(value.const);
-}
-function IsLiteralNumber(value) {
-  return IsLiteral(value) && IsNumber(value.const);
-}
-function IsLiteralString(value) {
-  return IsLiteral(value) && IsString(value.const);
-}
-function IsLiteral(value) {
-  return IsKind(value, "Literal");
-}
-var InvalidLiteralValue;
-var init_literal = __esm(() => {
-  init_memory3();
-  init_guard2();
-  init_schema2();
-  InvalidLiteralValue = class InvalidLiteralValue extends Error {
-    constructor(value) {
-      super(`Invalid Literal value`);
-      Object.defineProperty(this, "cause", {
-        value: { value },
-        writable: false,
-        configurable: false,
-        enumerable: false
-      });
-    }
-  };
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/types/null.mjs
-function Null(options) {
-  return Create({ "~kind": "Null" }, { type: "null" }, options);
-}
-function IsNull2(value) {
-  return IsKind(value, "Null");
-}
-var init_null = __esm(() => {
-  init_memory3();
-  init_schema2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/types/number.mjs
-function Number2(options) {
-  return Create({ "~kind": "Number" }, { type: "number" }, options);
-}
-function IsNumber3(value) {
-  return IsKind(value, "Number");
-}
-var NumberPattern = "-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?";
-var init_number = __esm(() => {
-  init_memory3();
-  init_schema2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/types/symbol.mjs
-function Symbol2(options) {
-  return Create({ "~kind": "Symbol" }, { type: "symbol" }, options);
-}
-function IsSymbol2(value) {
-  return IsKind(value, "Symbol");
-}
-var init_symbol = __esm(() => {
-  init_memory3();
-  init_schema2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/types/parameter.mjs
-var init_parameter = __esm(() => {
-  init_arguments();
-  init_memory3();
-  init_schema2();
-  init_unknown();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/types/string.mjs
-function String2(options) {
-  return Create({ "~kind": "String" }, { type: "string" }, options);
-}
-function IsString3(value) {
-  return IsKind(value, "String");
-}
-var StringPattern = ".*";
-var init_string = __esm(() => {
-  init_memory3();
-  init_schema2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/types/union.mjs
-function Union(anyOf, options = {}) {
-  return Create({ "~kind": "Union" }, { anyOf }, options);
-}
-function IsUnion(value) {
-  return IsKind(value, "Union");
-}
-function UnionOptions(type) {
-  return Discard(type, ["~kind", "anyOf"]);
-}
-var init_union = __esm(() => {
-  init_memory3();
-  init_schema2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/patterns/pattern.mjs
-function ParsePatternIntoTypes(pattern) {
-  const parsed = Pattern(pattern);
-  const result = IsEqual(parsed.length, 2) ? parsed[0] : [];
-  return result;
-}
-var init_pattern = __esm(() => {
-  init_guard2();
-  init_parser2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/template_literal/is_finite.mjs
-function FromLiteral(_value) {
-  return true;
-}
-function FromTypesReduce(types) {
-  return ShiftLeft(types, (left, right) => FromType(left) ? FromTypesReduce(right) : false, () => true);
-}
-function FromTypes(types) {
-  const result = IsEqual(types.length, 0) ? false : FromTypesReduce(types);
-  return result;
-}
-function FromType(type) {
-  return IsUnion(type) ? FromTypes(type.anyOf) : IsLiteral(type) ? FromLiteral(type.const) : false;
-}
-function IsTemplateLiteralFinite(types) {
-  const result = FromTypes(types);
-  return result;
-}
-var init_is_finite = __esm(() => {
-  init_guard2();
-  init_literal();
-  init_union();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/template_literal/create.mjs
-function TemplateLiteralCreate(pattern) {
-  return Create({ ["~kind"]: "TemplateLiteral" }, { type: "string", pattern }, {});
-}
-var init_create2 = __esm(() => {
-  init_memory3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/template_literal/decode.mjs
-function FromLiteralPush(variants, value, result = []) {
-  return ShiftLeft(variants, (left, right) => FromLiteralPush(right, value, [...result, `${left}${value}`]), () => result);
-}
-function FromLiteral2(variants, value) {
-  return IsEqual(variants.length, 0) ? [`${value}`] : FromLiteralPush(variants, value);
-}
-function FromUnion(variants, types, result = []) {
-  return ShiftLeft(types, (left, right) => FromUnion(variants, right, [...result, ...FromType2(variants, left)]), () => result);
-}
-function FromType2(variants, type) {
-  const result = IsUnion(type) ? FromUnion(variants, type.anyOf) : IsLiteral(type) ? FromLiteral2(variants, type.const) : Unreachable();
-  return result;
-}
-function DecodeFromSpan(variants, types) {
-  return ShiftLeft(types, (left, right) => DecodeFromSpan(FromType2(variants, left), right), () => variants);
-}
-function VariantsToLiterals(variants) {
-  return variants.map((variant) => Literal(variant));
-}
-function DecodeTypesAsUnion(types) {
-  const variants = DecodeFromSpan([], types);
-  const literals = VariantsToLiterals(variants);
-  const result = Union(literals);
-  return result;
-}
-function DecodeTypes(types) {
-  return IsEqual(types.length, 0) ? Unreachable() : IsEqual(types.length, 1) && IsLiteral(types[0]) ? types[0] : DecodeTypesAsUnion(types);
-}
-function TemplateLiteralDecodeUnsafe(pattern) {
-  const types = ParsePatternIntoTypes(pattern);
-  const result = IsEqual(types.length, 0) ? String2() : IsTemplateLiteralFinite(types) ? DecodeTypes(types) : TemplateLiteralCreate(pattern);
-  return result;
-}
-function TemplateLiteralDecode(pattern) {
-  const decoded = TemplateLiteralDecodeUnsafe(pattern);
-  const result = IsTemplateLiteral(decoded) ? String2() : decoded;
-  return result;
-}
-var init_decode = __esm(() => {
-  init_guard2();
-  init_unreachable();
-  init_literal();
-  init_string();
-  init_template_literal();
-  init_union();
-  init_pattern();
-  init_is_finite();
-  init_create2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/record/record_create.mjs
-function CreateRecord(key, value) {
-  const type = "object";
-  const patternProperties = { [key]: value };
-  return Create({ ["~kind"]: "Record" }, { type, patternProperties });
-}
-var init_record_create = __esm(() => {
-  init_memory3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/record/from_key_any.mjs
-function FromAnyKey(value) {
-  return CreateRecord(StringKey, value);
-}
-var init_from_key_any = __esm(() => {
-  init_record();
-  init_record_create();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/record/from_key_boolean.mjs
-function FromBooleanKey(value) {
-  return _Object_({ true: value, false: value });
-}
-var init_from_key_boolean = __esm(() => {
-  init_object();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/types/tuple.mjs
-function Tuple(types, options = {}) {
-  const [items, minItems, additionalItems] = [types, types.length, false];
-  return Create({ ["~kind"]: "Tuple" }, { type: "array", additionalItems, items, minItems }, options);
-}
-function IsTuple(value) {
-  return IsKind(value, "Tuple");
-}
-function TupleOptions(type) {
-  return Discard(type, ["~kind", "type", "items", "minItems", "additionalItems"]);
-}
-var init_tuple = __esm(() => {
-  init_memory3();
-  init_schema2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/readonly/instantiate_remove.mjs
-function RemoveReadonlyOperation(type) {
-  return Discard(type, ["~readonly"]);
-}
-function RemoveReadonlyAction(type, options) {
-  const result = Update(RemoveReadonlyOperation(type), {}, options);
-  return result;
-}
-function RemoveReadonlyInstantiate(context, state, type, options) {
-  const instantiatedType = InstantiateType(context, state, type);
-  return RemoveReadonlyAction(instantiatedType, options);
-}
-var init_instantiate_remove = __esm(() => {
-  init_memory3();
-  init_instantiate27();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/action/_remove_readonly.mjs
-function RemoveReadonly(type, options = {}) {
-  return RemoveReadonlyAction(type, options);
-}
-var init__remove_readonly = __esm(() => {
-  init_deferred();
-  init_instantiate_remove();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/optional/instantiate_remove.mjs
-function RemoveOptionalOperation(type) {
-  return Discard(type, ["~optional"]);
-}
-function RemoveOptionalAction(type, options) {
-  const result = Update(RemoveOptionalOperation(type), {}, options);
-  return result;
-}
-function RemoveOptionalInstantiate(context, state, type, options) {
-  const instantiatedType = InstantiateType(context, state, type);
-  return RemoveOptionalAction(instantiatedType, options);
-}
-var init_instantiate_remove2 = __esm(() => {
-  init_memory3();
-  init_instantiate27();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/action/_remove_optional.mjs
-function RemoveOptional(type, options = {}) {
-  return RemoveOptionalAction(type, options);
-}
-var init__remove_optional = __esm(() => {
-  init_deferred();
-  init_instantiate_remove2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/tuple/to_object.mjs
-function TupleElementsToProperties(types) {
-  const result = types.reduceRight((result, right, index) => {
-    return { [index]: right, ...result };
-  }, {});
-  return result;
-}
-function TupleToObject(type) {
-  const properties = TupleElementsToProperties(type.items);
-  const result = _Object_(properties);
-  return result;
-}
-var init_to_object = __esm(() => {
-  init_object();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/evaluate/composite.mjs
-function CanComposite(type) {
-  return IsObject2(type) || IsTuple(type);
-}
-function IsReadonlyProperty(left, right) {
-  return IsReadonly(left) ? IsReadonly(right) ? true : false : false;
-}
-function IsOptionalProperty(left, right) {
-  return IsOptional(left) ? IsOptional(right) ? true : false : false;
-}
-function CompositeProperty(left, right) {
-  const isReadonly = IsReadonlyProperty(left, right);
-  const isOptional = IsOptionalProperty(left, right);
-  const evaluated = EvaluateIntersect([left, right]);
-  const property = RemoveReadonly(RemoveOptional(evaluated));
-  return isReadonly && isOptional ? AddReadonly(AddOptional(property)) : isReadonly && !isOptional ? AddReadonly(property) : !isReadonly && isOptional ? AddOptional(property) : property;
-}
-function CompositePropertyKey(left, right, key) {
-  return key in left ? key in right ? CompositeProperty(left[key], right[key]) : left[key] : (key in right) ? right[key] : Never();
-}
-function CompositeProperties(left, right) {
-  const keys = new Set([...Keys(left), ...Keys(right)]);
-  const result = [...keys].reduce((result, key) => {
-    return { ...result, [key]: CompositePropertyKey(left, right, key) };
-  }, {});
-  return result;
-}
-function GetProperties(type) {
-  const result = IsObject2(type) ? type.properties : IsTuple(type) ? TupleElementsToProperties(type.items) : {};
-  return result;
-}
-function Composite(left, right) {
-  const leftProperties = GetProperties(left);
-  const rightProperties = GetProperties(right);
-  const properties = CompositeProperties(leftProperties, rightProperties);
-  const result = _Object_(properties);
-  return result;
-}
-var init_composite = __esm(() => {
-  init_guard2();
-  init__readonly();
-  init__optional();
-  init_object();
-  init_never();
-  init_tuple();
-  init__add_readonly();
-  init__add_optional();
-  init__remove_readonly();
-  init__remove_optional();
-  init_to_object();
-  init_evaluate2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/evaluate/narrow.mjs
-function NarrowCompareRule(left, right) {
-  const result = Compare(left, right);
-  return IsEqual(result, CompareResultLeftInside) ? left : IsEqual(result, CompareResultRightInside) ? right : IsEqual(result, CompareResultEqual) ? right : Never();
-}
-function NarrowCompositeRule(left, right) {
-  const canCompositeLeft = CanComposite(left);
-  const canCompositeRight = CanComposite(right);
-  return canCompositeLeft && canCompositeRight ? Composite(left, right) : canCompositeLeft && !canCompositeRight ? left : !canCompositeLeft && canCompositeRight ? right : NarrowCompareRule(left, right);
-}
-function Narrow(left, right) {
-  return IsNever(left) ? left : IsAny(left) ? left : IsUnknown(left) ? right : IsNever(right) ? right : IsAny(right) ? right : IsUnknown(right) ? left : NarrowCompositeRule(left, right);
-}
-var init_narrow = __esm(() => {
-  init_guard2();
-  init_any();
-  init_never();
-  init_unknown();
-  init_compare();
-  init_composite();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/evaluate/distribute.mjs
-function ShouldEvaluate(left, right) {
-  const result = IsUnion(left) || IsUnion(right);
-  return result;
-}
-function DistributeOperation(left, right) {
-  const evaluatedLeft = EvaluateType(left);
-  const evaluatedRight = EvaluateType(right);
-  const shouldEvaluate = ShouldEvaluate(evaluatedLeft, evaluatedRight);
-  const result = shouldEvaluate ? EvaluateIntersect([evaluatedLeft, evaluatedRight]) : Narrow(evaluatedLeft, evaluatedRight);
-  return result;
-}
-function DistributeType(type, types, result = []) {
-  return ShiftLeft(types, (left, right) => DistributeType(type, right, [...result, DistributeOperation(left, type)]), () => IsEqual(result.length, 0) ? [type] : result);
-}
-function DistributeUnion(types, distribution, result = []) {
-  return ShiftLeft(types, (left, right) => DistributeUnion(right, distribution, [...result, ...Distribute([left], distribution)]), () => result);
-}
-function Distribute(types, result = []) {
-  return ShiftLeft(types, (left, right) => IsUnion(left) ? Distribute(right, DistributeUnion(left.anyOf, result)) : Distribute(right, DistributeType(left, result)), () => result);
-}
-var init_distribute = __esm(() => {
-  init_guard2();
-  init_union();
-  init_narrow();
-  init_evaluate2();
-  init_evaluate2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/exclude/operation.mjs
-function ExcludeType(left, right) {
-  const check = Extends({}, left, right);
-  const result = IsExtendsTrueLike(check) ? [] : [left];
-  return result;
-}
-function ExcludeUnion(left, right, result = []) {
-  return ShiftLeft(left, (head, tail) => ExcludeUnion(tail, right, [...result, ...ExcludeType(head, right)]), () => result);
-}
-function ExcludeOperation(left, right) {
-  const evaluated = EvaluateType(left);
-  const canonical = IsUnion(evaluated) ? evaluated.anyOf : [evaluated];
-  const remaining = ExcludeUnion(canonical, right);
-  const result = EvaluateUnion(remaining);
-  return result;
-}
-var init_operation = __esm(() => {
-  init_guard2();
-  init_union();
-  init_extends3();
-  init_evaluate2();
-  init_evaluate2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/evaluate/evaluate.mjs
-function EvaluateDependent(if_, then_, else_) {
-  const intersected = EvaluateIntersect([if_, then_]);
-  const excluded = ExcludeOperation(else_, if_);
-  const result = EvaluateUnion([intersected, excluded]);
-  return result;
-}
-function EvaluateEnum(values, result = []) {
-  return ShiftLeft(values, (left, right) => EvaluateEnum(right, [...result, Literal(left)]), () => EvaluateUnion(result));
-}
-function EvaluateIntersect(types) {
-  const distribution = Distribute(types);
-  const broadend = Broaden(distribution);
-  const result = EvaluateUnion(broadend);
-  return result;
-}
-function EvaluateTemplateLiteral(pattern) {
-  const evaluated = TemplateLiteralDecode(pattern);
-  const result = EvaluateType(evaluated);
-  return result;
-}
-function EvaluateUnion(types) {
-  const broadend = Broaden(types);
-  const result = EvaluateUnionFast(broadend);
-  return result;
-}
-function EvaluateType(type) {
-  const result = IsDependent(type) ? EvaluateDependent(type.if, type.then, type.else) : IsEnum(type) ? EvaluateEnum(type.enum) : IsIntersect(type) ? EvaluateIntersect(type.allOf) : IsTemplateLiteral(type) ? EvaluateTemplateLiteral(type.pattern) : IsUnion(type) ? EvaluateUnion(type.anyOf) : type;
-  return result;
-}
-function EvaluateUnionFast(types) {
-  const result = IsEqual(types.length, 1) ? types[0] : IsEqual(types.length, 0) ? Never() : Union(types);
-  return result;
-}
-var init_evaluate2 = __esm(() => {
-  init_guard2();
-  init_dependent();
-  init_enum();
-  init_intersect();
-  init_literal();
-  init_never();
-  init_template_literal();
-  init_union();
-  init_distribute();
-  init_broaden();
-  init_operation();
-  init_decode();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/record/from_key_enum.mjs
-function FromEnumKey(values, value) {
-  const unionKey = EvaluateEnum(values);
-  const result = FromKey(unionKey, value);
-  return result;
-}
-var init_from_key_enum = __esm(() => {
-  init_from_key();
-  init_evaluate2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/record/from_key_integer.mjs
-function FromIntegerKey(_key, value) {
-  const result = CreateRecord(IntegerKey, value);
-  return result;
-}
-var init_from_key_integer = __esm(() => {
-  init_record();
-  init_record_create();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/record/from_key_intersect.mjs
-function FromIntersectKey(types, value) {
-  const evaluatedKey = EvaluateIntersect(types);
-  const result = FromKey(evaluatedKey, value);
-  return result;
-}
-var init_from_key_intersect = __esm(() => {
-  init_evaluate2();
-  init_from_key();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/record/from_key_literal.mjs
-function FromLiteralKey(key, value) {
-  return IsString(key) || IsNumber(key) ? _Object_({ [key]: value }) : IsEqual(key, false) ? _Object_({ false: value }) : IsEqual(key, true) ? _Object_({ true: value }) : _Object_({});
-}
-var init_from_key_literal = __esm(() => {
-  init_guard2();
-  init_object();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/record/from_key_number.mjs
-function FromNumberKey(_key, value) {
-  const result = CreateRecord(NumberKey, value);
-  return result;
-}
-var init_from_key_number = __esm(() => {
-  init_record();
-  init_record_create();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/record/from_key_string.mjs
-function FromStringKey(key, value) {
-  return HasPropertyKey(key, "pattern") && (IsString(key.pattern) || key.pattern instanceof RegExp) ? CreateRecord(key.pattern.toString(), value) : CreateRecord(StringKey, value);
-}
-var init_from_key_string = __esm(() => {
-  init_guard2();
-  init_record();
-  init_record_create();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/record/from_key_template_literal.mjs
-function FromTemplateKey(pattern, value) {
-  const types = ParsePatternIntoTypes(pattern);
-  const finite = IsTemplateLiteralFinite(types);
-  const result = finite ? FromKey(EvaluateTemplateLiteral(pattern), value) : CreateRecord(pattern, value);
-  return result;
-}
-var init_from_key_template_literal = __esm(() => {
-  init_from_key();
-  init_pattern();
-  init_is_finite();
-  init_evaluate2();
-  init_record_create();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/evaluate/flatten.mjs
-function FlattenType(type) {
-  const result = IsUnion(type) ? Flatten(type.anyOf) : [type];
-  return result;
-}
-function Flatten(types, result = []) {
-  return ShiftLeft(types, (left, right) => Flatten(right, [...result, ...FlattenType(left)]), () => result);
-}
-var init_flatten = __esm(() => {
-  init_guard2();
-  init_union();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/record/from_key_union.mjs
-function StringOrNumberCheck(types) {
-  return types.some((type) => IsString3(type) || IsNumber3(type) || IsInteger2(type));
-}
-function TryBuildRecord(types, value) {
-  return IsEqual(StringOrNumberCheck(types), true) ? CreateRecord(StringKey, value) : undefined;
-}
-function CreateProperties(types, value) {
-  return types.reduce((result, left) => {
-    return IsLiteral(left) && (IsString(left.const) || IsNumber(left.const)) ? { ...result, [left.const]: value } : result;
-  }, {});
-}
-function CreateObject(types, value) {
-  const properties = CreateProperties(types, value);
-  const result = _Object_(properties);
-  return result;
-}
-function FromUnionKey(types, value) {
-  const flattened = Flatten(types);
-  const record = TryBuildRecord(flattened, value);
-  return IsSchema(record) ? record : CreateObject(flattened, value);
-}
-var init_from_key_union = __esm(() => {
-  init_guard2();
-  init_schema2();
-  init_literal();
-  init_number();
-  init_integer();
-  init_object();
-  init_string();
-  init_record();
-  init_flatten();
-  init_record_create();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/record/from_key.mjs
-function FromKey(key, value) {
-  const result = IsAny(key) ? FromAnyKey(value) : IsBoolean3(key) ? FromBooleanKey(value) : IsEnum(key) ? FromEnumKey(key.enum, value) : IsInteger2(key) ? FromIntegerKey(key, value) : IsIntersect(key) ? FromIntersectKey(key.allOf, value) : IsLiteral(key) ? FromLiteralKey(key.const, value) : IsNumber3(key) ? FromNumberKey(key, value) : IsUnion(key) ? FromUnionKey(key.anyOf, value) : IsString3(key) ? FromStringKey(key, value) : IsTemplateLiteral(key) ? FromTemplateKey(key.pattern, value) : _Object_({});
-  return result;
-}
-var init_from_key = __esm(() => {
-  init_any();
-  init_boolean();
-  init_enum();
-  init_intersect();
-  init_integer();
-  init_literal();
-  init_number();
-  init_object();
-  init_string();
-  init_template_literal();
-  init_union();
-  init_from_key_any();
-  init_from_key_boolean();
-  init_from_key_enum();
-  init_from_key_integer();
-  init_from_key_intersect();
-  init_from_key_literal();
-  init_from_key_number();
-  init_from_key_string();
-  init_from_key_template_literal();
-  init_from_key_union();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/record/instantiate.mjs
-function RecordAction(key, value, options) {
-  const result = CanInstantiate([key]) ? Update(FromKey(key, value), {}, options) : RecordDeferred(key, value, options);
-  return result;
-}
-function RecordInstantiate(context, state, key, value, options) {
-  const instantiatedKey = InstantiateType(context, state, key);
-  const instantiatedValue = InstantiateType(context, state, value);
-  return RecordAction(instantiatedKey, instantiatedValue, options);
-}
-var init_instantiate = __esm(() => {
-  init_memory3();
-  init_record();
-  init_from_key();
-  init_instantiate27();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/types/record.mjs
-function RecordDeferred(key, value, options = {}) {
-  return Deferred("Record", [key, value], options);
-}
-function Record(key, value, options = {}) {
-  return RecordAction(key, value, options);
-}
-function RecordFromPattern(pattern, value) {
-  return CreateRecord(pattern, value);
-}
-function RecordPatternToType(pattern) {
-  const result = IsEqual(pattern, StringKey) ? String2() : IsEqual(pattern, IntegerKey) ? Integer() : IsEqual(pattern, NumberKey) ? Number2() : TemplateLiteralDecodeUnsafe(pattern);
-  return result;
-}
-function RecordPattern(type) {
-  return Keys(type.patternProperties)[0];
-}
-function RecordKey(type) {
-  const pattern = RecordPattern(type);
-  const result = RecordPatternToType(pattern);
-  return result;
-}
-function RecordValue(type) {
-  return type.patternProperties[RecordPattern(type)];
-}
-function IsRecord(value) {
-  return IsKind(value, "Record");
-}
-var IntegerKey, NumberKey, StringKey;
-var init_record = __esm(() => {
-  init_memory3();
-  init_guard2();
-  init_schema2();
-  init_integer();
-  init_number();
-  init_string();
-  init_deferred();
-  init_decode();
-  init_record_create();
-  init_instantiate();
-  IntegerKey = `^${IntegerPattern}$`;
-  NumberKey = `^${NumberPattern}$`;
-  StringKey = `^${StringPattern}$`;
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/types/rest.mjs
-function Rest(type) {
-  return Create({ "~kind": "Rest" }, { type: "rest", items: type }, {});
-}
-function IsRest(value) {
-  return IsKind(value, "Rest");
-}
-var init_rest = __esm(() => {
-  init_memory3();
-  init_schema2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/types/static.mjs
-var init_static = () => {};
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/types/this.mjs
-function IsThis(value) {
-  return IsKind(value, "This");
-}
-var init_this = __esm(() => {
-  init_memory3();
-  init_schema2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/types/undefined.mjs
-function Undefined(options) {
-  return Create({ "~kind": "Undefined" }, { type: "undefined" }, options);
-}
-function IsUndefined2(value) {
-  return IsKind(value, "Undefined");
-}
-var init_undefined = __esm(() => {
-  init_memory3();
-  init_schema2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/types/void.mjs
-function IsVoid(value) {
-  return IsKind(value, "Void");
-}
-var init_void = __esm(() => {
-  init_memory3();
-  init_schema2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/types/index.mjs
-var init_types10 = __esm(() => {
-  init__codec();
-  init__immutable();
-  init__optional();
-  init__readonly();
-  init__refine();
-  init_any();
-  init_array();
-  init_bigint();
-  init_boolean();
-  init_call();
-  init_constructor();
-  init_cyclic();
-  init_deferred();
-  init_enum();
-  init_function();
-  init_generic();
-  init_identifier();
-  init_dependent();
-  init_infer();
-  init_integer();
-  init_intersect();
-  init_literal();
-  init_never();
-  init_null();
-  init_number();
-  init_unknown();
-  init_symbol();
-  init_object();
-  init_parameter();
-  init_properties();
-  init_record();
-  init_ref();
-  init_rest();
-  init_schema2();
-  init_static();
-  init_string();
-  init_symbol();
-  init_template_literal();
-  init_this();
-  init_tuple();
-  init_undefined();
-  init_union();
-  init_unknown();
-  init_unsafe();
-  init_void();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/script/mapping.mjs
-function PatternBigIntMapping(input) {
-  return BigInt2();
-}
-function PatternStringMapping(input) {
-  return String2();
-}
-function PatternNumberMapping(input) {
-  return Number2();
-}
-function PatternIntegerMapping(input) {
-  return Integer();
-}
-function PatternNeverMapping(input) {
-  return Never();
-}
-function PatternTextMapping(input) {
-  return Literal(input);
-}
-function PatternBaseMapping(input) {
-  return input;
-}
-function PatternGroupMapping(input) {
-  return Union(input[1]);
-}
-function PatternUnionMapping(input) {
-  return input.length === 3 ? [...input[0], ...input[2]] : input.length === 1 ? [...input[0]] : [];
-}
-function PatternTermMapping(input) {
-  return [input[0], ...input[1]];
-}
-function PatternBodyMapping(input) {
-  return input;
-}
-function PatternMapping(input) {
-  return input[1];
-}
-var init_mapping = __esm(() => {
-  init_memory3();
-  init_guard2();
-  init_types10();
-  init_action();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/script/token/internal/guard.mjs
-var init_guard3 = __esm(() => {
-  init_guard();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/script/token/internal/match.mjs
-function IsMatch(value) {
-  return IsEqual(value.length, 2);
-}
-function Match2(input, ok, fail) {
-  return IsMatch(input) ? ok(input[0], input[1]) : fail();
-}
-var init_match = __esm(() => {
-  init_guard3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/script/token/internal/take.mjs
-function TakeVariant(variant, input) {
-  return IsEqual(input.indexOf(variant), 0) ? [variant, input.slice(variant.length)] : [];
-}
-function Take(variants, input) {
-  for (let i = 0;i < variants.length; i++) {
-    const result = TakeVariant(variants[i], input);
-    if (IsMatch(result))
-      return result;
-  }
-  return [];
-}
-var init_take = __esm(() => {
-  init_match();
-  init_guard3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/script/token/internal/char.mjs
-function Range(start, end) {
-  return Array.from({ length: end - start + 1 }, (_, i) => String.fromCharCode(start + i));
-}
-var Alpha, Zero = "0", NonZero, Digit, WhiteSpace = " ", NewLine = `
-`, UnderScore = "_", DollarSign = "$";
-var init_char = __esm(() => {
-  Alpha = [
-    ...Range(97, 122),
-    ...Range(65, 90)
-  ];
-  NonZero = Range(49, 57);
-  Digit = [Zero, ...NonZero];
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/script/token/internal/trim.mjs
-function DiscardMultilineComment(input) {
-  const index = input.indexOf(CloseComment);
-  const result = IsEqual(index, -1) ? "" : input.slice(index + 2);
-  return result;
-}
-function DiscardLineComment(input) {
-  const index = input.indexOf(NewLine);
-  const result = IsEqual(index, -1) ? "" : input.slice(index);
-  return result;
-}
-function TrimStartUntilNewline(input) {
-  return input.replace(/^[ \t\r\f\v]+/, "");
-}
-function TrimWhitespace(input) {
-  const trimmed = TrimStartUntilNewline(input);
-  return trimmed.startsWith(OpenComment) ? TrimWhitespace(DiscardMultilineComment(trimmed.slice(2))) : trimmed.startsWith(LineComment) ? TrimWhitespace(DiscardLineComment(trimmed.slice(2))) : trimmed;
-}
-function Trim(input) {
-  const trimmed = input.trimStart();
-  return trimmed.startsWith(OpenComment) ? Trim(DiscardMultilineComment(trimmed.slice(2))) : trimmed.startsWith(LineComment) ? Trim(DiscardLineComment(trimmed.slice(2))) : trimmed;
-}
-var LineComment = "//", OpenComment = "/*", CloseComment = "*/";
-var init_trim = __esm(() => {
-  init_guard3();
-  init_char();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/script/token/internal/optional.mjs
-var init_optional = __esm(() => {
-  init_match();
-  init_take();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/script/token/internal/many.mjs
-var init_many = __esm(() => {
-  init_match();
-  init_take();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/script/token/unsigned_integer.mjs
-var AllowedDigits;
-var init_unsigned_integer = __esm(() => {
-  init_match();
-  init_trim();
-  init_take();
-  init_many();
-  init_char();
-  init_char();
-  init_char();
-  init_char();
-  AllowedDigits = [...Digit, UnderScore];
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/script/token/integer.mjs
-var init_integer2 = __esm(() => {
-  init_match();
-  init_trim();
-  init_optional();
-  init_char();
-  init_unsigned_integer();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/script/token/bigint.mjs
-var init_bigint2 = __esm(() => {
-  init_match();
-  init_take();
-  init_integer2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/script/token/const.mjs
-function TakeConst(const_, input) {
-  return Take([const_], input);
-}
-function Const(const_, input) {
-  return IsEqual(const_, "") ? ["", input] : const_.startsWith(NewLine) ? TakeConst(const_, TrimWhitespace(input)) : const_.startsWith(WhiteSpace) ? TakeConst(const_, input) : TakeConst(const_, Trim(input));
-}
-var init_const = __esm(() => {
-  init_guard3();
-  init_trim();
-  init_trim();
-  init_take();
-  init_char();
-  init_char();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/script/token/ident.mjs
-var Initial, Remaining;
-var init_ident = __esm(() => {
-  init_match();
-  init_trim();
-  init_take();
-  init_char();
-  init_char();
-  init_char();
-  init_char();
-  Initial = [...Alpha, UnderScore, DollarSign];
-  Remaining = [...Initial, ...Digit];
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/script/token/unsigned_number.mjs
-var AllowedDigits2;
-var init_unsigned_number = __esm(() => {
-  init_guard3();
-  init_match();
-  init_trim();
-  init_take();
-  init_many();
-  init_char();
-  init_char();
-  init_unsigned_integer();
-  AllowedDigits2 = [...Digit, UnderScore];
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/script/token/number.mjs
-var init_number2 = __esm(() => {
-  init_match();
-  init_trim();
-  init_optional();
-  init_char();
-  init_unsigned_number();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/script/token/rest.mjs
-var init_rest2 = __esm(() => {
-  init_guard3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/script/token/until.mjs
-function TakeOne(input) {
-  const result = IsEqual(input, "") ? [] : [input.slice(0, 1), input.slice(1)];
-  return result;
-}
-function IsInputMatchSentinal(end, input) {
-  return ShiftLeft(end, (left, right) => input.startsWith(left) ? true : IsInputMatchSentinal(right, input), () => false);
-}
-function Until(end, input, result = "") {
-  return Match2(TakeOne(input), (One, Rest) => IsInputMatchSentinal(end, input) ? [result, input] : Until(end, Rest, `${result}${One}`), () => []);
-}
-var init_until = __esm(() => {
-  init_match();
-  init_guard3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/script/token/span.mjs
-var init_span2 = __esm(() => {
-  init_match();
-  init_trim();
-  init_char();
-  init_take();
-  init_until();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/script/token/string.mjs
-var init_string2 = __esm(() => {
-  init_match();
-  init_take();
-  init_trim();
-  init_span2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/script/token/until_1.mjs
-function Until_1(end, input) {
-  return Match2(Until(end, input), (Until, UntilRest) => IsEqual(Until, "") ? [] : [Until, UntilRest], () => []);
-}
-var init_until_1 = __esm(() => {
-  init_guard3();
-  init_match();
-  init_until();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/script/token/index.mjs
-var init_token = __esm(() => {
-  init_bigint2();
-  init_const();
-  init_ident();
-  init_integer2();
-  init_number2();
-  init_rest2();
-  init_span2();
-  init_string2();
-  init_unsigned_integer();
-  init_unsigned_number();
-  init_until_1();
-  init_until();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/script/parser.mjs
-var If = (result, left, right = () => []) => result.length === 2 ? left(result) : right(), PatternBigInt = (input) => If(Const("-?(?:0|[1-9][0-9]*)n", input), ([_0, input]) => [PatternBigIntMapping(_0), input]), PatternString = (input) => If(Const(".*", input), ([_0, input]) => [PatternStringMapping(_0), input]), PatternNumber = (input) => If(Const("-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?", input), ([_0, input]) => [PatternNumberMapping(_0), input]), PatternInteger = (input) => If(Const("-?(?:0|[1-9][0-9]*)", input), ([_0, input]) => [PatternIntegerMapping(_0), input]), PatternNever = (input) => If(Const("(?!)", input), ([_0, input]) => [PatternNeverMapping(_0), input]), PatternText = (input) => If(Until_1(["-?(?:0|[1-9][0-9]*)n", ".*", "-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?", "-?(?:0|[1-9][0-9]*)", "(?!)", "(", ")", "$", "|"], input), ([_0, input]) => [PatternTextMapping(_0), input]), PatternBase = (input) => If(If(PatternBigInt(input), ([_0, input]) => [_0, input], () => If(PatternString(input), ([_0, input]) => [_0, input], () => If(PatternNumber(input), ([_0, input]) => [_0, input], () => If(PatternInteger(input), ([_0, input]) => [_0, input], () => If(PatternNever(input), ([_0, input]) => [_0, input], () => If(PatternGroup(input), ([_0, input]) => [_0, input], () => If(PatternText(input), ([_0, input]) => [_0, input], () => []))))))), ([_0, input]) => [PatternBaseMapping(_0), input]), PatternGroup = (input) => If(If(Const("(", input), ([_0, input]) => If(PatternBody(input), ([_1, input]) => If(Const(")", input), ([_2, input]) => [[_0, _1, _2], input]))), ([_0, input]) => [PatternGroupMapping(_0), input]), PatternUnion = (input) => If(If(If(PatternTerm(input), ([_0, input]) => If(Const("|", input), ([_1, input]) => If(PatternUnion(input), ([_2, input]) => [[_0, _1, _2], input]))), ([_0, input]) => [_0, input], () => If(If(PatternTerm(input), ([_0, input]) => [[_0], input]), ([_0, input]) => [_0, input], () => If([[], input], ([_0, input]) => [_0, input], () => []))), ([_0, input]) => [PatternUnionMapping(_0), input]), PatternTerm = (input) => If(If(PatternBase(input), ([_0, input]) => If(PatternBody(input), ([_1, input]) => [[_0, _1], input])), ([_0, input]) => [PatternTermMapping(_0), input]), PatternBody = (input) => If(If(PatternUnion(input), ([_0, input]) => [_0, input], () => If(PatternTerm(input), ([_0, input]) => [_0, input], () => [])), ([_0, input]) => [PatternBodyMapping(_0), input]), Pattern = (input) => If(If(Const("^", input), ([_0, input]) => If(PatternBody(input), ([_1, input]) => If(Const("$", input), ([_2, input]) => [[_0, _1, _2], input]))), ([_0, input]) => [PatternMapping(_0), input]);
-var init_parser2 = __esm(() => {
-  init_mapping();
-  init_token();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/patterns/template.mjs
-var init_template = __esm(() => {
-  init_unreachable();
-  init_guard2();
-  init_parser2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/template_literal/encode.mjs
-function JoinString(input) {
-  return input.join("|");
-}
-function UnwrapTemplateLiteralPattern(pattern) {
-  return pattern.slice(1, pattern.length - 1);
-}
-function EncodeLiteral(value, right, pattern) {
-  return EncodeTypes(right, `${pattern}${value}`);
-}
-function EncodeBigInt(right, pattern) {
-  return EncodeTypes(right, `${pattern}${BigIntPattern}`);
-}
-function EncodeInteger(right, pattern) {
-  return EncodeTypes(right, `${pattern}${IntegerPattern}`);
-}
-function EncodeNumber(right, pattern) {
-  return EncodeTypes(right, `${pattern}${NumberPattern}`);
-}
-function EncodeBoolean(right, pattern) {
-  return EncodeType(Union([Literal("false"), Literal("true")]), right, pattern);
-}
-function EncodeString(right, pattern) {
-  return EncodeTypes(right, `${pattern}${StringPattern}`);
-}
-function EncodeTemplateLiteral(templatePattern, right, pattern) {
-  return EncodeTypes(right, `${pattern}${UnwrapTemplateLiteralPattern(templatePattern)}`);
-}
-function EncodeTemplateLiteralDeferred(types, right, pattern) {
-  const templateLiteral = TemplateLiteralAction(types, {});
-  const result = EncodeType(templateLiteral, right, pattern);
-  return result;
-}
-function EncodeEnum(values, right, pattern) {
-  const evaluated = EvaluateEnum(values);
-  return EncodeType(evaluated, right, pattern);
-}
-function EncodeUnion(types, right, pattern, result = []) {
-  return ShiftLeft(types, (head, tail) => EncodeUnion(tail, right, pattern, [...result, EncodeType(head, [], "")]), () => EncodeTypes(right, `${pattern}(${JoinString(result)})`));
-}
-function EncodeType(type, right, pattern) {
-  return IsEnum(type) ? EncodeEnum(type.enum, right, pattern) : IsInteger2(type) ? EncodeInteger(right, pattern) : IsLiteral(type) ? EncodeLiteral(type.const, right, pattern) : IsBigInt2(type) ? EncodeBigInt(right, pattern) : IsBoolean3(type) ? EncodeBoolean(right, pattern) : IsNumber3(type) ? EncodeNumber(right, pattern) : IsString3(type) ? EncodeString(right, pattern) : IsTemplateLiteral(type) ? EncodeTemplateLiteral(type.pattern, right, pattern) : IsTemplateLiteralDeferred(type) ? EncodeTemplateLiteralDeferred(type.parameters[0], right, pattern) : IsUnion(type) ? EncodeUnion(type.anyOf, right, pattern) : NeverPattern;
-}
-function EncodeTypes(types, pattern) {
-  return ShiftLeft(types, (left, right) => EncodeType(left, right, pattern), () => pattern);
-}
-function EncodePattern(types) {
-  const encoded = EncodeTypes(types, "");
-  const result = `^${encoded}$`;
-  return result;
-}
-function TemplateLiteralEncode(types) {
-  const pattern = EncodePattern(types);
-  const result = TemplateLiteralCreate(pattern);
-  return result;
-}
-var init_encode = __esm(() => {
-  init_guard2();
-  init_enum();
-  init_literal();
-  init_union();
-  init_template_literal();
-  init_bigint();
-  init_string();
-  init_number();
-  init_integer();
-  init_boolean();
-  init_never();
-  init_create2();
-  init_evaluate2();
-  init_instantiate2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/template_literal/instantiate.mjs
-function TemplateLiteralAction(types, options) {
-  const result = CanInstantiate(types) ? Update(TemplateLiteralEncode(types), {}, options) : TemplateLiteralDeferred(types, options);
-  return result;
-}
-function TemplateLiteralInstantiate(context, state, types, options) {
-  const instantiatedTypes = InstantiateTypes(context, state, types);
-  return TemplateLiteralAction(instantiatedTypes, options);
-}
-var init_instantiate2 = __esm(() => {
-  init_memory3();
-  init_template_literal();
-  init_encode();
-  init_instantiate27();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/types/template_literal.mjs
-function TemplateLiteralDeferred(types, options = {}) {
-  return Deferred("TemplateLiteral", [types], options);
-}
-function IsTemplateLiteralDeferred(value) {
-  return IsSchema(value) && HasPropertyKey(value, "action") && IsEqual(value.action, "TemplateLiteral");
-}
-function IsTemplateLiteral(value) {
-  return IsKind(value, "TemplateLiteral");
-}
-var init_template_literal = __esm(() => {
-  init_system();
-  init_guard2();
-  init_schema2();
-  init_deferred();
-  init_template();
-  init_instantiate2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/extends/result.mjs
-function ExtendsUnion(inferred) {
-  return Create({ ["~kind"]: "ExtendsUnion" }, { inferred });
-}
-function IsExtendsUnion(value) {
-  return IsObject(value) && HasPropertyKey(value, "~kind") && HasPropertyKey(value, "inferred") && IsEqual(value["~kind"], "ExtendsUnion") && IsObject(value.inferred);
-}
-function ExtendsTrue(inferred) {
-  return Create({ ["~kind"]: "ExtendsTrue" }, { inferred });
-}
-function IsExtendsTrue(value) {
-  return IsObject(value) && HasPropertyKey(value, "~kind") && HasPropertyKey(value, "inferred") && IsEqual(value["~kind"], "ExtendsTrue") && IsObject(value.inferred);
-}
-function ExtendsFalse() {
-  return Create({ ["~kind"]: "ExtendsFalse" }, {});
-}
-function IsExtendsFalse(value) {
-  return IsObject(value) && HasPropertyKey(value, "~kind") && IsEqual(value["~kind"], "ExtendsFalse");
-}
-function IsExtendsTrueLike(value) {
-  return IsExtendsUnion(value) || IsExtendsTrue(value);
-}
-function Match3(result, true_, false_) {
-  return IsExtendsTrueLike(result) ? true_(result.inferred) : false_();
-}
-var init_result2 = __esm(() => {
-  init_guard2();
-  init_memory3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/extends/extends_right.mjs
-function ExtendsRightInfer(inferred, name, left, right) {
-  return Match3(ExtendsLeft(inferred, left, right), (checkInferred) => ExtendsTrue(Assign(Assign(inferred, checkInferred), { [name]: left })), () => ExtendsFalse());
-}
-function ExtendsRightAny(inferred, _left) {
-  return ExtendsTrue(inferred);
-}
-function ExtendsRightDependent(inferred, left, if_, then_, else_) {
-  return Match3(ExtendsLeft(inferred, left, if_), (inferred) => Match3(ExtendsLeft(inferred, left, then_), (inferred) => ExtendsTrue(inferred), () => ExtendsFalse()), () => Match3(ExtendsLeft(inferred, left, else_), (inferred) => ExtendsTrue(inferred), () => ExtendsFalse()));
-}
-function ExtendsRightEnum(inferred, left, right) {
-  const evaluated = EvaluateEnum(right);
-  return ExtendsLeft(inferred, left, evaluated);
-}
-function ExtendsRightIntersect(inferred, left, right) {
-  return ShiftLeft(right, (head, tail) => Match3(ExtendsLeft(inferred, left, head), (inferred) => ExtendsRightIntersect(inferred, left, tail), () => ExtendsFalse()), () => ExtendsTrue(inferred));
-}
-function ExtendsRightTemplateLiteral(inferred, left, right) {
-  const evaluated = EvaluateTemplateLiteral(right);
-  return ExtendsLeft(inferred, left, evaluated);
-}
-function ExtendsRightUnion(inferred, left, right) {
-  return ShiftLeft(right, (head, tail) => Match3(ExtendsLeft(inferred, left, head), (inferred) => ExtendsTrue(inferred), () => ExtendsRightUnion(inferred, left, tail)), () => ExtendsFalse());
-}
-function ExtendsRight(inferred, left, right) {
-  return IsAny(right) ? ExtendsRightAny(inferred, left) : IsDependent(right) ? ExtendsRightDependent(inferred, left, right.if, right.then, right.else) : IsEnum(right) ? ExtendsRightEnum(inferred, left, right.enum) : IsInfer(right) ? ExtendsRightInfer(inferred, right.name, left, right.extends) : IsIntersect(right) ? ExtendsRightIntersect(inferred, left, right.allOf) : IsTemplateLiteral(right) ? ExtendsRightTemplateLiteral(inferred, left, right.pattern) : IsUnion(right) ? ExtendsRightUnion(inferred, left, right.anyOf) : IsUnknown(right) ? ExtendsTrue(inferred) : ExtendsFalse();
-}
-var init_extends_right = __esm(() => {
-  init_guard2();
-  init_memory3();
-  init_any();
-  init_dependent();
-  init_enum();
-  init_infer();
-  init_intersect();
-  init_template_literal();
-  init_union();
-  init_unknown();
-  init_extends_left();
-  init_result2();
-  init_evaluate2();
-  init_evaluate2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/extends/any.mjs
-function ExtendsAny(inferred, left, right) {
-  return IsInfer(right) ? ExtendsRight(inferred, left, right) : IsAny(right) ? ExtendsTrue(inferred) : IsUnknown(right) ? ExtendsTrue(inferred) : ExtendsUnion(inferred);
-}
-var init_any2 = __esm(() => {
-  init_infer();
-  init_any();
-  init_unknown();
-  init_extends_right();
-  init_result2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/extends/array.mjs
-function ExtendsImmutable(left, right) {
-  const isImmutableLeft = IsImmutable(left);
-  const isImmutableRight = IsImmutable(right);
-  return isImmutableLeft && isImmutableRight ? true : !isImmutableLeft && isImmutableRight ? true : isImmutableLeft && !isImmutableRight ? false : true;
-}
-function ExtendsArray(inferred, arrayLeft, left, right) {
-  return IsArray2(right) ? ExtendsImmutable(arrayLeft, right) ? ExtendsLeft(inferred, left, right.items) : ExtendsFalse() : ExtendsRight(inferred, arrayLeft, right);
-}
-var init_array2 = __esm(() => {
-  init_array();
-  init__immutable();
-  init_extends_right();
-  init_extends_left();
-  init_result2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/extends/bigint.mjs
-function ExtendsBigInt(inferred, left, right) {
-  return IsBigInt2(right) ? ExtendsTrue(inferred) : ExtendsRight(inferred, left, right);
-}
-var init_bigint3 = __esm(() => {
-  init_bigint();
-  init_extends_right();
-  init_result2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/extends/boolean.mjs
-function ExtendsBoolean(inferred, left, right) {
-  return IsBoolean3(right) ? ExtendsTrue(inferred) : ExtendsRight(inferred, left, right);
-}
-var init_boolean2 = __esm(() => {
-  init_boolean();
-  init_extends_right();
-  init_result2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/extends/parameters.mjs
-function ParameterCompare(inferred, left, leftRest, right, rightRest) {
-  const checkLeft = IsInfer(right) ? left : right;
-  const checkRight = IsInfer(right) ? right : left;
-  const isLeftOptional = IsOptional(left);
-  const isRightOptional = IsOptional(right);
-  return !isLeftOptional && isRightOptional ? ExtendsFalse() : Match3(ExtendsLeft(inferred, checkLeft, checkRight), (inferred) => ExtendsParameters(inferred, leftRest, rightRest), () => ExtendsFalse());
-}
-function ParameterRight(inferred, left, leftRest, rightRest) {
-  return ShiftLeft(rightRest, (head, tail) => ParameterCompare(inferred, left, leftRest, head, tail), () => IsOptional(left) ? ExtendsTrue(inferred) : ExtendsFalse());
-}
-function ParametersLeft(inferred, left, rightRest) {
-  return ShiftLeft(left, (head, tail) => ParameterRight(inferred, head, tail, rightRest), () => ExtendsTrue(inferred));
-}
-function ExtendsParameters(inferred, left, right) {
-  return ParametersLeft(inferred, left, right);
-}
-var init_parameters = __esm(() => {
-  init_guard2();
-  init_infer();
-  init__optional();
-  init_extends_left();
-  init_result2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/extends/return_type.mjs
-function ExtendsReturnType(inferred, left, right) {
-  return IsVoid(right) ? ExtendsTrue(inferred) : ExtendsLeft(inferred, left, right);
-}
-var init_return_type = __esm(() => {
-  init_void();
-  init_extends_left();
-  init_result2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/extends/constructor.mjs
-function ExtendsConstructor(inferred, parameters, returnType, right) {
-  return IsAny(right) ? ExtendsTrue(inferred) : IsUnknown(right) ? ExtendsTrue(inferred) : IsConstructor2(right) ? Match3(ExtendsParameters(inferred, parameters, right["parameters"]), (inferred) => ExtendsReturnType(inferred, returnType, right["instanceType"]), () => ExtendsFalse()) : ExtendsFalse();
-}
-var init_constructor2 = __esm(() => {
-  init_any();
-  init_constructor();
-  init_unknown();
-  init_result2();
-  init_parameters();
-  init_return_type();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/extends/dependent.mjs
-function ExtendsDependent(inferred, if_, then_, else_, right) {
-  return Match3(ExtendsLeft(inferred, if_, right), () => ExtendsLeft(inferred, then_, right), () => ExtendsLeft(inferred, else_, right));
-}
-var init_dependent2 = __esm(() => {
-  init_extends_left();
-  init_result2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/extends/enum.mjs
-function ExtendsEnum(inferred, left, right) {
-  const evaluated = EvaluateEnum(left);
-  return ExtendsLeft(inferred, evaluated, right);
-}
-var init_enum2 = __esm(() => {
-  init_extends_left();
-  init_evaluate2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/extends/function.mjs
-function ExtendsFunction(inferred, parameters, returnType, right) {
-  return IsAny(right) ? ExtendsTrue(inferred) : IsUnknown(right) ? ExtendsTrue(inferred) : IsFunction2(right) ? Match3(ExtendsParameters(inferred, parameters, right["parameters"]), (inferred) => ExtendsReturnType(inferred, returnType, right["returnType"]), () => ExtendsFalse()) : ExtendsFalse();
-}
-var init_function2 = __esm(() => {
-  init_any();
-  init_function();
-  init_unknown();
-  init_result2();
-  init_parameters();
-  init_return_type();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/extends/integer.mjs
-function ExtendsInteger(inferred, left, right) {
-  return IsInteger2(right) ? ExtendsTrue(inferred) : IsNumber3(right) ? ExtendsTrue(inferred) : ExtendsRight(inferred, left, right);
-}
-var init_integer3 = __esm(() => {
-  init_integer();
-  init_number();
-  init_extends_right();
-  init_result2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/extends/intersect.mjs
-function ExtendsIntersect(inferred, left, right) {
-  const evaluated = EvaluateIntersect(left);
-  return ExtendsLeft(inferred, evaluated, right);
-}
-var init_intersect2 = __esm(() => {
-  init_extends_left();
-  init_evaluate3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/extends/literal.mjs
-function ExtendsLiteralValue(inferred, left, right) {
-  return left === right ? ExtendsTrue(inferred) : ExtendsFalse();
-}
-function ExtendsLiteralBigInt(inferred, left, right) {
-  return IsLiteral(right) ? ExtendsLiteralValue(inferred, left, right.const) : IsBigInt2(right) ? ExtendsTrue(inferred) : ExtendsRight(inferred, Literal(left), right);
-}
-function ExtendsLiteralBoolean(inferred, left, right) {
-  return IsLiteral(right) ? ExtendsLiteralValue(inferred, left, right.const) : IsBoolean3(right) ? ExtendsTrue(inferred) : ExtendsRight(inferred, Literal(left), right);
-}
-function ExtendsLiteralNumber(inferred, left, right) {
-  return IsLiteral(right) ? ExtendsLiteralValue(inferred, left, right.const) : IsNumber3(right) ? ExtendsTrue(inferred) : ExtendsRight(inferred, Literal(left), right);
-}
-function ExtendsLiteralString(inferred, left, right) {
-  return IsLiteral(right) ? ExtendsLiteralValue(inferred, left, right.const) : IsString3(right) ? ExtendsTrue(inferred) : ExtendsRight(inferred, Literal(left), right);
-}
-function ExtendsLiteral(inferred, left, right) {
-  return IsBigInt(left.const) ? ExtendsLiteralBigInt(inferred, left.const, right) : IsBoolean(left.const) ? ExtendsLiteralBoolean(inferred, left.const, right) : IsNumber(left.const) ? ExtendsLiteralNumber(inferred, left.const, right) : IsString(left.const) ? ExtendsLiteralString(inferred, left.const, right) : Unreachable();
-}
-var init_literal2 = __esm(() => {
-  init_guard2();
-  init_literal();
-  init_bigint();
-  init_boolean();
-  init_number();
-  init_string();
-  init_extends_right();
-  init_result2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/extends/never.mjs
-function ExtendsNever(inferred, left, right) {
-  return IsInfer(right) ? ExtendsRight(inferred, left, right) : ExtendsTrue(inferred);
-}
-var init_never2 = __esm(() => {
-  init_infer();
-  init_extends_right();
-  init_result2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/extends/null.mjs
-function ExtendsNull(inferred, left, right) {
-  return IsNull2(right) ? ExtendsTrue(inferred) : ExtendsRight(inferred, left, right);
-}
-var init_null2 = __esm(() => {
-  init_null();
-  init_extends_right();
-  init_result2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/extends/number.mjs
-function ExtendsNumber(inferred, left, right) {
-  return IsNumber3(right) ? ExtendsTrue(inferred) : ExtendsRight(inferred, left, right);
-}
-var init_number3 = __esm(() => {
-  init_number();
-  init_extends_right();
-  init_result2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/extends/object.mjs
-function ExtendsPropertyOptional(inferred, left, right) {
-  return IsOptional(left) ? IsOptional(right) ? ExtendsTrue(inferred) : ExtendsFalse() : ExtendsTrue(inferred);
-}
-function ExtendsProperty(inferred, left, right) {
-  return IsInfer(right) && IsNever(right.extends) ? ExtendsFalse() : Match3(ExtendsLeft(inferred, left, right), (inferred) => ExtendsPropertyOptional(inferred, left, right), () => ExtendsFalse());
-}
-function ExtractInferredProperties(keys, properties) {
-  return keys.reduce((result, key) => {
-    return key in properties ? IsExtendsTrueLike(properties[key]) ? { ...result, ...properties[key].inferred } : Unreachable() : Unreachable();
-  }, {});
-}
-function ExtendsPropertiesComparer(inferred, left, right) {
-  const properties = {};
-  for (const rightKey of Keys(right)) {
-    properties[rightKey] = rightKey in left ? ExtendsProperty({}, left[rightKey], right[rightKey]) : IsOptional(right[rightKey]) ? IsInfer(right[rightKey]) ? ExtendsTrue(Assign(inferred, { [right[rightKey].name]: right[rightKey].extends })) : ExtendsTrue(inferred) : ExtendsFalse();
-  }
-  const checked = Values(properties).every((result) => IsExtendsTrueLike(result));
-  const extracted = checked ? ExtractInferredProperties(Keys(properties), properties) : {};
-  return checked ? ExtendsTrue(extracted) : ExtendsFalse();
-}
-function ExtendsProperties(inferred, left, right) {
-  const compared = ExtendsPropertiesComparer(inferred, left, right);
-  return IsExtendsTrueLike(compared) ? ExtendsTrue(Assign(inferred, compared.inferred)) : ExtendsFalse();
-}
-function ExtendsObjectToObject(inferred, left, right) {
-  return ExtendsProperties(inferred, left, right);
-}
-function RecordMergeInferred(left, right) {
-  return Keys(right).reduce((result, key) => {
-    return {
-      ...result,
-      [key]: HasPropertyKey(left, key) ? IsUnion(result[key]) ? Union([...result[key].anyOf, right[key]]) : Union([left[key], right[key]]) : right[key]
-    };
-  }, left);
-}
-function ExtendsRecordComparer(properties, keys, type, result) {
-  return ShiftLeft(keys, (left, right) => Match3(ExtendsLeft({}, properties[left], type), (inferred) => ExtendsRecordComparer(properties, right, type, RecordMergeInferred(result, inferred)), () => ExtendsFalse()), () => ExtendsTrue(result));
-}
-function ExtendsObjectToRecord(inferred, properties, _pattern, value) {
-  const keys = Keys(properties);
-  const result = ExtendsRecordComparer(properties, keys, value, inferred);
-  return result;
-}
-function ExtendsObject(inferred, left, right) {
-  return IsRecord(right) ? ExtendsObjectToRecord(inferred, left, RecordPattern(right), RecordValue(right)) : IsObject2(right) ? ExtendsObjectToObject(inferred, left, right.properties) : ExtendsRight(inferred, _Object_(left), right);
-}
-var init_object2 = __esm(() => {
-  init_unreachable();
-  init_memory3();
-  init_guard2();
-  init__optional();
-  init_infer();
-  init_never();
-  init_object();
-  init_record();
-  init_union();
-  init_extends_left();
-  init_extends_right();
-  init_result2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/extends/record.mjs
-function FromObject3(inferred, properties) {
-  return IsEqual(Keys(properties).length, 0) ? ExtendsTrue(inferred) : ExtendsFalse();
-}
-function FromRecord(inferred, _leftKey, leftValue, _rightKey, rightValue) {
-  return ExtendsLeft(inferred, leftValue, rightValue);
-}
-function ExtendsRecord(inferred, leftPattern, leftValue, right) {
-  return IsRecord(right) ? FromRecord(inferred, RecordPatternToType(leftPattern), leftValue, RecordPatternToType(RecordPattern(right)), RecordValue(right)) : IsObject2(right) ? FromObject3(inferred, right.properties) : IsAny(right) ? ExtendsTrue(inferred) : IsUnknown(right) ? ExtendsTrue(inferred) : ExtendsFalse();
-}
-var init_record2 = __esm(() => {
-  init_guard2();
-  init_any();
-  init_unknown();
-  init_object();
-  init_record();
-  init_extends_left();
-  init_result2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/extends/string.mjs
-function ExtendsString(inferred, left, right) {
-  return IsString3(right) ? ExtendsTrue(inferred) : ExtendsRight(inferred, left, right);
-}
-var init_string3 = __esm(() => {
-  init_string();
-  init_extends_right();
-  init_result2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/extends/symbol.mjs
-function ExtendsSymbol(inferred, left, right) {
-  return IsSymbol2(right) ? ExtendsTrue(inferred) : ExtendsRight(inferred, left, right);
-}
-var init_symbol2 = __esm(() => {
-  init_symbol();
-  init_extends_right();
-  init_result2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/extends/template_literal.mjs
-function ExtendsTemplateLiteral(inferred, left, right) {
-  const evaluated = EvaluateTemplateLiteral(left);
-  return ExtendsLeft(inferred, evaluated, right);
-}
-var init_template_literal2 = __esm(() => {
-  init_extends_left();
-  init_evaluate2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/extends/inference.mjs
-function Inferrable(name, type) {
-  return Create({ "~kind": "Inferrable" }, { name, type }, {});
-}
-function IsInferable(value) {
-  return IsObject(value) && HasPropertyKey(value, "~kind") && HasPropertyKey(value, "name") && HasPropertyKey(value, "type") && IsEqual(value["~kind"], "Inferrable") && IsString(value.name) && IsObject(value.type);
-}
-function TryRestInferable(type) {
-  return IsRest(type) ? IsInfer(type.items) ? IsArray2(type.items.extends) ? Inferrable(type.items.name, type.items.extends.items) : IsUnknown(type.items.extends) ? Inferrable(type.items.name, type.items.extends) : undefined : Unreachable() : undefined;
-}
-function TryInferable(type) {
-  return IsInfer(type) ? Inferrable(type.name, type.extends) : undefined;
-}
-function TryInferResults(rest, right) {
-  const result = [];
-  for (const head of rest) {
-    if (!IsExtendsTrueLike(ExtendsLeft({}, head, right)))
-      return;
-    result.push(head);
-  }
-  return result;
-}
-function InferTupleResult(inferred, name, left, right) {
-  const results = TryInferResults(left, right);
-  return IsArray(results) ? ExtendsTrue(Assign(inferred, { [name]: Tuple(results) })) : ExtendsFalse();
-}
-function InferUnionResult(inferred, name, left, right) {
-  const results = TryInferResults(left, right);
-  return IsArray(results) ? ExtendsTrue(Assign(inferred, { [name]: Union(results) })) : ExtendsFalse();
-}
-var init_inference = __esm(() => {
-  init_unreachable();
-  init_memory3();
-  init_guard2();
-  init_array();
-  init_unknown();
-  init_tuple();
-  init_extends_left();
-  init_union();
-  init_infer();
-  init_rest();
-  init_result2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/extends/tuple.mjs
-function Reverse(types) {
-  return [...types].reverse();
-}
-function ApplyReverse(types, reversed) {
-  return reversed ? Reverse(types) : types;
-}
-function Reversed(types) {
-  const first = types.length > 0 ? types[0] : undefined;
-  const inferrable = IsSchema(first) ? TryRestInferable(first) : undefined;
-  return IsSchema(inferrable);
-}
-function ElementsCompare(inferred, reversed, left, leftRest, right, rightRest) {
-  return Match3(ExtendsLeft(inferred, left, right), (checkInferred) => Elements(checkInferred, reversed, leftRest, rightRest), () => ExtendsFalse());
-}
-function ElementsLeft(inferred, reversed, leftRest, right, rightRest) {
-  const inferable = TryRestInferable(right);
-  return IsInferable(inferable) ? InferTupleResult(inferred, inferable["name"], ApplyReverse(leftRest, reversed), inferable["type"]) : ShiftLeft(leftRest, (head, tail) => ElementsCompare(inferred, reversed, head, tail, right, rightRest), () => ExtendsFalse());
-}
-function ElementsRight(inferred, reversed, leftRest, rightRest) {
-  return ShiftLeft(rightRest, (head, tail) => ElementsLeft(inferred, reversed, leftRest, head, tail), () => IsEqual(leftRest.length, 0) ? ExtendsTrue(inferred) : ExtendsFalse());
-}
-function Elements(inferred, reversed, leftRest, rightRest) {
-  return ElementsRight(inferred, reversed, leftRest, rightRest);
-}
-function ExtendsTupleToTuple(inferred, left, right) {
-  const instantiatedRight = InstantiateElements(inferred, State([], []), right);
-  const reversed = Reversed(instantiatedRight);
-  return Elements(inferred, reversed, ApplyReverse(left, reversed), ApplyReverse(instantiatedRight, reversed));
-}
-function ExtendsTupleToArrayReduce(inferred, left, right) {
-  for (const head of left) {
-    const result = ExtendsLeft(inferred, head, right);
-    if (!IsExtendsTrueLike(result))
-      return result;
-    inferred = result.inferred;
-  }
-  return ExtendsTrue(inferred);
-}
-function ExtendsTupleToArray(inferred, left, right) {
-  const inferrable = TryInferable(right);
-  return IsInferable(inferrable) ? InferUnionResult(inferred, inferrable["name"], left, inferrable["type"]) : ExtendsTupleToArrayReduce(inferred, left, right);
-}
-function ExtendsTuple(inferred, left, right) {
-  const instantiatedLeft = InstantiateElements(inferred, State([], []), left);
-  return IsTuple(right) ? ExtendsTupleToTuple(inferred, instantiatedLeft, right.items) : IsArray2(right) ? ExtendsTupleToArray(inferred, instantiatedLeft, right.items) : ExtendsRight(inferred, Tuple(instantiatedLeft), right);
-}
-var init_tuple2 = __esm(() => {
-  init_guard2();
-  init_schema2();
-  init_array();
-  init_tuple();
-  init_extends_left();
-  init_extends_right();
-  init_result2();
-  init_instantiate27();
-  init_instantiate27();
-  init_inference();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/extends/undefined.mjs
-function ExtendsUndefined(inferred, left, right) {
-  return IsVoid(right) ? ExtendsTrue(inferred) : IsUndefined2(right) ? ExtendsTrue(inferred) : ExtendsRight(inferred, left, right);
-}
-var init_undefined2 = __esm(() => {
-  init_undefined();
-  init_void();
-  init_extends_right();
-  init_result2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/extends/union.mjs
-function ExtendsUnionSome(inferred, type, unionTypes) {
-  return ShiftLeft(unionTypes, (head, tail) => Match3(ExtendsLeft(inferred, type, head), (inferred) => ExtendsTrue(inferred), () => ExtendsUnionSome(inferred, type, tail)), () => ExtendsFalse());
-}
-function ExtendsUnionLeft(inferred, left, right) {
-  return ShiftLeft(left, (head, tail) => Match3(ExtendsUnionSome(inferred, head, right), (inferred) => ExtendsUnionLeft(inferred, tail, right), () => ExtendsFalse()), () => ExtendsTrue(inferred));
-}
-function ExtendsUnion2(inferred, left, right) {
-  const inferrable = TryInferable(right);
-  return IsInferable(inferrable) ? InferUnionResult(inferred, inferrable.name, left, inferrable.type) : IsUnion(right) ? ExtendsUnionLeft(inferred, left, right.anyOf) : ExtendsUnionLeft(inferred, left, [right]);
-}
-var init_union2 = __esm(() => {
-  init_guard2();
-  init_union();
-  init_extends_left();
-  init_result2();
-  init_inference();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/extends/unknown.mjs
-function ExtendsUnknown(inferred, left, right) {
-  return IsInfer(right) ? ExtendsRight(inferred, left, right) : IsAny(right) ? ExtendsTrue(inferred) : IsUnknown(right) ? ExtendsTrue(inferred) : ExtendsFalse();
-}
-var init_unknown2 = __esm(() => {
-  init_any();
-  init_unknown();
-  init_infer();
-  init_extends_right();
-  init_result2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/extends/void.mjs
-function ExtendsVoid(inferred, left, right) {
-  return IsVoid(right) ? ExtendsTrue(inferred) : ExtendsRight(inferred, left, right);
-}
-var init_void2 = __esm(() => {
-  init_void();
-  init_extends_right();
-  init_result2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/extends/extends_left.mjs
-function ExtendsLeft(inferred, left, right) {
-  return IsAny(left) ? ExtendsAny(inferred, left, right) : IsArray2(left) ? ExtendsArray(inferred, left, left.items, right) : IsBigInt2(left) ? ExtendsBigInt(inferred, left, right) : IsBoolean3(left) ? ExtendsBoolean(inferred, left, right) : IsConstructor2(left) ? ExtendsConstructor(inferred, left.parameters, left.instanceType, right) : IsDependent(left) ? ExtendsDependent(inferred, left.if, left.then, left.else, right) : IsEnum(left) ? ExtendsEnum(inferred, left.enum, right) : IsFunction2(left) ? ExtendsFunction(inferred, left.parameters, left.returnType, right) : IsInteger2(left) ? ExtendsInteger(inferred, left, right) : IsIntersect(left) ? ExtendsIntersect(inferred, left.allOf, right) : IsLiteral(left) ? ExtendsLiteral(inferred, left, right) : IsNever(left) ? ExtendsNever(inferred, left, right) : IsNull2(left) ? ExtendsNull(inferred, left, right) : IsNumber3(left) ? ExtendsNumber(inferred, left, right) : IsObject2(left) ? ExtendsObject(inferred, left.properties, right) : IsRecord(left) ? ExtendsRecord(inferred, RecordPattern(left), RecordValue(left), right) : IsString3(left) ? ExtendsString(inferred, left, right) : IsSymbol2(left) ? ExtendsSymbol(inferred, left, right) : IsTemplateLiteral(left) ? ExtendsTemplateLiteral(inferred, left.pattern, right) : IsTuple(left) ? ExtendsTuple(inferred, left.items, right) : IsUndefined2(left) ? ExtendsUndefined(inferred, left, right) : IsUnion(left) ? ExtendsUnion2(inferred, left.anyOf, right) : IsUnknown(left) ? ExtendsUnknown(inferred, left, right) : IsVoid(left) ? ExtendsVoid(inferred, left, right) : ExtendsFalse();
-}
-var init_extends_left = __esm(() => {
-  init_any2();
-  init_array2();
-  init_bigint3();
-  init_boolean2();
-  init_constructor2();
-  init_dependent2();
-  init_enum2();
-  init_function2();
-  init_integer3();
-  init_intersect2();
-  init_literal2();
-  init_never2();
-  init_null2();
-  init_number3();
-  init_object2();
-  init_record2();
-  init_string3();
-  init_symbol2();
-  init_template_literal2();
-  init_tuple2();
-  init_undefined2();
-  init_union2();
-  init_unknown2();
-  init_void2();
-  init_any();
-  init_array();
-  init_bigint();
-  init_boolean();
-  init_constructor();
-  init_dependent();
-  init_enum();
-  init_function();
-  init_integer();
-  init_intersect();
-  init_literal();
-  init_never();
-  init_null();
-  init_number();
-  init_object();
-  init_record();
-  init_string();
-  init_symbol();
-  init_template_literal();
-  init_tuple();
-  init_undefined();
-  init_unknown();
-  init_union();
-  init_void();
-  init_result2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/interface/instantiate.mjs
-function InterfaceOperation(heritage, properties) {
-  const result = EvaluateIntersect([...heritage, _Object_(properties)]);
-  return result;
-}
-function InterfaceAction(heritage, properties, options) {
-  const result = CanInstantiate(heritage) ? Update(InterfaceOperation(heritage, properties), {}, options) : InterfaceDeferred(heritage, properties, options);
-  return result;
-}
-function InterfaceInstantiate(context, state, heritage, properties, options) {
-  const instantiatedHeritage = InstantiateTypes(context, state, heritage);
-  const instantiatedProperties = InstantiateProperties(context, state, properties);
-  return InterfaceAction(instantiatedHeritage, instantiatedProperties, options);
-}
-var init_instantiate3 = __esm(() => {
-  init_memory3();
-  init_object();
-  init_evaluate2();
-  init_action();
-  init_instantiate27();
-  init_instantiate27();
-  init_instantiate27();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/action/interface.mjs
-function InterfaceDeferred(heritage, properties, options = {}) {
-  return Deferred("Interface", [heritage, properties], options);
-}
-function IsInterfaceDeferred(value) {
-  return IsSchema(value) && HasPropertyKey(value, "action") && IsEqual(value.action, "Interface");
-}
-var init_interface = __esm(() => {
-  init_guard2();
-  init_schema2();
-  init_deferred();
-  init_instantiate3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/cyclic/check.mjs
-function FromRef(stack, context, ref) {
-  return stack.includes(ref) ? true : FromType3([...stack, ref], context, context[ref]);
-}
-function FromProperties(stack, context, properties) {
-  const types = PropertyValues(properties);
-  return FromTypes2(stack, context, types);
-}
-function FromTypes2(stack, context, types) {
-  return ShiftLeft(types, (left, right) => FromType3(stack, context, left) ? true : FromTypes2(stack, context, right), () => false);
-}
-function FromType3(stack, context, type) {
-  return IsRef(type) ? FromRef(stack, context, type.$ref) : IsArray2(type) ? FromType3(stack, context, type.items) : IsConstructor2(type) ? FromTypes2(stack, context, [...type.parameters, type.instanceType]) : IsFunction2(type) ? FromTypes2(stack, context, [...type.parameters, type.returnType]) : IsInterfaceDeferred(type) ? FromProperties(stack, context, type.parameters[1]) : IsIntersect(type) ? FromTypes2(stack, context, type.allOf) : IsObject2(type) ? FromProperties(stack, context, type.properties) : IsUnion(type) ? FromTypes2(stack, context, type.anyOf) : IsTuple(type) ? FromTypes2(stack, context, type.items) : IsRecord(type) ? FromType3(stack, context, RecordValue(type)) : false;
-}
-function CyclicCheck(stack, context, type) {
-  const result = FromType3(stack, context, type);
-  return result;
-}
-var init_check = __esm(() => {
-  init_guard2();
-  init_array();
-  init_constructor();
-  init_function();
-  init_intersect();
-  init_object();
-  init_properties();
-  init_record();
-  init_tuple();
-  init_union();
-  init_ref();
-  init_interface();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/cyclic/candidates.mjs
-function ResolveCandidateKeys(context, keys) {
-  return keys.reduce((result, left) => {
-    return CyclicCheck([left], context, context[left]) ? [...result, left] : result;
-  }, []);
-}
-function CyclicCandidates(context) {
-  const keys = PropertyKeys(context);
-  const result = ResolveCandidateKeys(context, keys);
-  return result;
-}
-var init_candidates = __esm(() => {
-  init_properties();
-  init_check();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/cyclic/dependencies.mjs
-function FromRef2(context, ref, result) {
-  return result.includes(ref) ? result : (ref in context) ? FromType4(context, context[ref], [...result, ref]) : Unreachable();
-}
-function FromProperties2(context, properties, result) {
-  const types = PropertyValues(properties);
-  return FromTypes3(context, types, result);
-}
-function FromTypes3(context, types, result) {
-  return types.reduce((result, left) => {
-    return FromType4(context, left, result);
-  }, result);
-}
-function FromType4(context, type, result) {
-  return IsRef(type) ? FromRef2(context, type.$ref, result) : IsArray2(type) ? FromType4(context, type.items, result) : IsConstructor2(type) ? FromTypes3(context, [...type.parameters, type.instanceType], result) : IsFunction2(type) ? FromTypes3(context, [...type.parameters, type.returnType], result) : IsInterfaceDeferred(type) ? FromProperties2(context, type.parameters[1], result) : IsIntersect(type) ? FromTypes3(context, type.allOf, result) : IsObject2(type) ? FromProperties2(context, type.properties, result) : IsUnion(type) ? FromTypes3(context, type.anyOf, result) : IsTuple(type) ? FromTypes3(context, type.items, result) : IsRecord(type) ? FromType4(context, RecordValue(type), result) : result;
-}
-function CyclicDependencies(context, key, type) {
-  const result = FromType4(context, type, [key]);
-  return result;
-}
-var init_dependencies = __esm(() => {
-  init_unreachable();
-  init_array();
-  init_constructor();
-  init_function();
-  init_intersect();
-  init_object();
-  init_properties();
-  init_record();
-  init_tuple();
-  init_union();
-  init_ref();
-  init_interface();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/cyclic/extends.mjs
-function FromRef3(_ref) {
-  return Any();
-}
-function FromProperties3(properties) {
-  return Keys(properties).reduce((result, key) => {
-    return { ...result, [key]: FromType5(properties[key]) };
-  }, {});
-}
-function FromTypes4(types) {
-  return types.reduce((result, left) => {
-    return [...result, FromType5(left)];
-  }, []);
-}
-function FromType5(type) {
-  return IsRef(type) ? FromRef3(type.$ref) : IsArray2(type) ? _Array_(FromType5(type.items), ArrayOptions(type)) : IsConstructor2(type) ? Constructor(FromTypes4(type.parameters), FromType5(type.instanceType)) : IsFunction2(type) ? _Function_(FromTypes4(type.parameters), FromType5(type.returnType)) : IsIntersect(type) ? Intersect(FromTypes4(type.allOf)) : IsObject2(type) ? _Object_(FromProperties3(type.properties)) : IsRecord(type) ? Record(RecordKey(type), FromType5(RecordValue(type))) : IsUnion(type) ? Union(FromTypes4(type.anyOf)) : IsTuple(type) ? Tuple(FromTypes4(type.items)) : type;
-}
-function CyclicAnyFromParameters(defs, ref) {
-  return ref in defs ? FromType5(defs[ref]) : Unknown();
-}
-function CyclicExtends(type) {
-  return CyclicAnyFromParameters(type.$defs, type.$ref);
-}
-var init_extends = __esm(() => {
-  init_guard2();
-  init_any();
-  init_array();
-  init_constructor();
-  init_function();
-  init_intersect();
-  init_object();
-  init_record();
-  init_ref();
-  init_tuple();
-  init_union();
-  init_unknown();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/cyclic/instantiate.mjs
-function CyclicInterface(context, heritage, properties) {
-  const instantiatedHeritage = InstantiateTypes(context, State([], []), heritage);
-  const instantiatedProperties = InstantiateProperties({}, State([], []), properties);
-  const evaluatedInterface = EvaluateIntersect([...instantiatedHeritage, _Object_(instantiatedProperties)]);
-  return evaluatedInterface;
-}
-function CyclicDefinitions(context, dependencies) {
-  const keys = Keys(context).filter((key) => dependencies.includes(key));
-  return keys.reduce((result, key) => {
-    const type = context[key];
-    const instantiatedType = IsInterfaceDeferred(type) ? CyclicInterface(context, type.parameters[0], type.parameters[1]) : type;
-    return { ...result, [key]: instantiatedType };
-  }, {});
-}
-function InstantiateCyclic(context, ref, type) {
-  const dependencies = CyclicDependencies(context, ref, type);
-  const definitions = CyclicDefinitions(context, dependencies);
-  const result = Cyclic(definitions, ref);
-  return result;
-}
-var init_instantiate4 = __esm(() => {
-  init_guard2();
-  init_cyclic();
-  init_object();
-  init_dependencies();
-  init_action();
-  init_instantiate27();
-  init_instantiate27();
-  init_instantiate27();
-  init_evaluate2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/cyclic/target.mjs
-function Resolve(defs, ref) {
-  return ref in defs ? IsRef(defs[ref]) ? Resolve(defs, defs[ref].$ref) : defs[ref] : Never();
-}
-function CyclicTarget(defs, ref) {
-  const result = Resolve(defs, ref);
-  return result;
-}
-var init_target = __esm(() => {
-  init_never();
-  init_ref();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/cyclic/index.mjs
-var init_cyclic2 = __esm(() => {
-  init_candidates();
-  init_check();
-  init_dependencies();
-  init_extends();
-  init_instantiate4();
-  init_target();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/extends/extends.mjs
-function Canonical(type) {
-  return IsCyclic(type) ? CyclicExtends(type) : IsUnsafe(type) ? Unknown() : type;
-}
-function Extends(inferred, left, right) {
-  const canonicalLeft = Canonical(left);
-  const canonicalRight = Canonical(right);
-  return ExtendsLeft(inferred, canonicalLeft, canonicalRight);
-}
-var init_extends2 = __esm(() => {
-  init_cyclic();
-  init_unknown();
-  init_unsafe();
-  init_extends_left();
-  init_cyclic2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/extends/index.mjs
-var init_extends3 = __esm(() => {
-  init_extends2();
-  init_result2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/evaluate/compare.mjs
-function Compare(left, right) {
-  const extendsCheck = [Extends({}, left, right), Extends({}, right, left)];
-  return IsExtendsTrueLike(extendsCheck[0]) && IsExtendsTrueLike(extendsCheck[1]) ? CompareResultEqual : IsExtendsTrueLike(extendsCheck[0]) && IsExtendsFalse(extendsCheck[1]) ? CompareResultLeftInside : IsExtendsFalse(extendsCheck[0]) && IsExtendsTrueLike(extendsCheck[1]) ? CompareResultRightInside : CompareResultDisjoint;
-}
-var CompareResultEqual = 0, CompareResultDisjoint = 1, CompareResultLeftInside = 2, CompareResultRightInside = 3;
-var init_compare = __esm(() => {
-  init_extends3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/evaluate/broaden.mjs
-function BroadenFilter(type, types, result = [], all = types) {
-  return ShiftLeft(types, (left, right) => {
-    const compare = Compare(type, left);
-    return IsEqual(compare, CompareResultLeftInside) || IsEqual(compare, CompareResultEqual) ? all : IsEqual(compare, CompareResultDisjoint) ? BroadenFilter(type, right, [...result, left], all) : BroadenFilter(type, right, result, all);
-  }, () => [...result, type]);
-}
-function BroadenType(type, types, result) {
-  const evaluated = EvaluateType(type);
-  return IsAny(evaluated) ? [evaluated] : IsUnknown(evaluated) ? [evaluated] : IsNever(evaluated) ? BroadenTypes(types, result) : IsObject2(evaluated) ? BroadenTypes(types, [...result, evaluated]) : BroadenTypes(types, BroadenFilter(evaluated, result));
-}
-function BroadenTypes(types, result = []) {
-  return ShiftLeft(types, (left, right) => BroadenType(left, right, result), () => result);
-}
-function Broaden(types) {
-  const broadened = BroadenTypes(types);
-  const flattened = Flatten(broadened);
-  return flattened;
-}
-var init_broaden = __esm(() => {
-  init_guard2();
-  init_any();
-  init_never();
-  init_object();
-  init_unknown();
-  init_compare();
-  init_flatten();
-  init_evaluate2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/evaluate/instantiate.mjs
-function EvaluateAction(type, options) {
-  const result = Update(EvaluateType(type), {}, options);
-  return result;
-}
-function EvaluateInstantiate(context, state, type, options) {
-  const instantiatedType = InstantiateType(context, state, type);
-  return EvaluateAction(instantiatedType, options);
-}
-var init_instantiate5 = __esm(() => {
-  init_memory3();
-  init_instantiate27();
-  init_evaluate2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/evaluate/index.mjs
-var init_evaluate3 = __esm(() => {
-  init_broaden();
-  init_compare();
-  init_composite();
-  init_distribute();
-  init_evaluate2();
-  init_flatten();
-  init_instantiate5();
-  init_narrow();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/call/distribute_arguments.mjs
-function CollectDistributionNames(expression, result = []) {
-  return IsDeferred(expression) && IsEqual(expression.action, "Conditional") ? IsRef(expression.parameters[0]) ? CollectDistributionNames(expression.parameters[2], CollectDistributionNames(expression.parameters[3], [...result, expression.parameters[0]["$ref"]])) : CollectDistributionNames(expression.parameters[2], CollectDistributionNames(expression.parameters[3], result)) : IsDeferred(expression) && IsEqual(expression.action, "Mapped") ? IsDeferred(expression.parameters[1]) && IsEqual(expression.parameters[1].action, "KeyOf") && IsRef(expression.parameters[1].parameters[0]) ? [...result, expression.parameters[1].parameters[0]["$ref"]] : result : result;
-}
-function BuildDistributionArray(parameters, names) {
-  return parameters.reduce((result, left) => [...result, names.includes(left.name)], []);
-}
-function ZipDistributionArray(arguments_, distributionArray, result = []) {
-  return ShiftLeft(arguments_, (argumentLeft, argumentRight) => ShiftLeft(distributionArray, (booleanLeft, booleanRight) => ZipDistributionArray(argumentRight, booleanRight, [...result, [booleanLeft, argumentLeft]]), () => result), () => result);
-}
-function CanonicalArgument(type) {
-  return IsTemplateLiteral(type) ? EvaluateTemplateLiteral(type.pattern) : IsEnum(type) ? EvaluateEnum(type.enum) : type;
-}
-function Expand(type) {
-  const canonicalArgument = CanonicalArgument(type);
-  return IsUnion(canonicalArgument) ? [...canonicalArgument.anyOf] : [canonicalArgument];
-}
-function Append(current, type) {
-  return current.reduce((result, left) => [...result, [...left, type]], []);
-}
-function Cross(current, variants) {
-  return variants.reduce((result, left) => {
-    return [...result, ...Append(current, left)];
-  }, []);
-}
-function Distribute2(zipped) {
-  return zipped.reduce((result, left) => {
-    return IsEqual(left[0], true) ? Cross(result, Expand(left[1])) : Cross(result, [left[1]]);
-  }, [[]]);
-}
-function DistributeArguments(parameters, arguments_, expression) {
-  const distributionNames = CollectDistributionNames(expression);
-  const distributionArray = BuildDistributionArray(parameters, distributionNames);
-  const zippedArguments = ZipDistributionArray(arguments_, distributionArray);
-  return IsDeferred(expression) && IsEqual(expression.action, "Conditional") ? Distribute2(zippedArguments) : IsDeferred(expression) && IsEqual(expression.action, "Mapped") ? Distribute2(zippedArguments) : [arguments_];
-}
-var init_distribute_arguments = __esm(() => {
-  init_guard2();
-  init_union();
-  init_deferred();
-  init_enum();
-  init_template_literal();
-  init_ref();
-  init_evaluate2();
-  init_evaluate2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/call/resolve_target.mjs
-function FromNotResolvable() {
-  return ["(not-resolvable)", Never()];
-}
-function FromNotGeneric() {
-  return ["(not-generic)", Never()];
-}
-function FromGeneric(name, parameters, expression) {
-  return [name, Generic(parameters, expression)];
-}
-function FromRef4(context, ref, arguments_) {
-  return ref in context ? FromType6(context, ref, context[ref], arguments_) : FromNotResolvable();
-}
-function FromType6(context, name, target, arguments_) {
-  return IsGeneric(target) ? FromGeneric(name, target.parameters, target.expression) : IsRef(target) ? FromRef4(context, target.$ref, arguments_) : FromNotGeneric();
-}
-function ResolveTarget(context, target, arguments_) {
-  return FromType6(context, "(anonymous)", target, arguments_);
-}
-var init_resolve_target = __esm(() => {
-  init_generic();
-  init_ref();
-  init_never();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/call/resolve_arguments.mjs
-function AssertArgumentExtends(name, type, extends_) {
-  if (IsInfer(type) || IsCall(type) || IsExtendsTrueLike(Extends({}, type, extends_)))
-    return;
-  const cause = { parameter: name, expect: extends_, actual: type };
-  throw new Error(`Argument for parameter ${name} does not satisfy constraint`, { cause });
-}
-function BindArgument(context, state, name, extends_, type) {
-  const instantiatedArgument = InstantiateType(context, state, type);
-  AssertArgumentExtends(name, instantiatedArgument, extends_);
-  return Assign(context, { [name]: instantiatedArgument });
-}
-function BindArguments(context, state, parameterLeft, parameterRight, arguments_) {
-  const instantiatedExtends = InstantiateType(context, state, parameterLeft.extends);
-  const instantiatedEquals = InstantiateType(context, state, parameterLeft.equals);
-  return ShiftLeft(arguments_, (left, right) => BindParameters(BindArgument(context, state, parameterLeft["name"], instantiatedExtends, left), state, parameterRight, right), () => BindParameters(BindArgument(context, state, parameterLeft["name"], instantiatedExtends, instantiatedEquals), state, parameterRight, []));
-}
-function BindParameters(context, state, parameters, arguments_) {
-  return ShiftLeft(parameters, (left, right) => BindArguments(context, state, left, right, arguments_), () => context);
-}
-function ResolveArgumentsContext(context, state, parameters, arguments_) {
-  return BindParameters(context, state, parameters, arguments_);
-}
-var init_resolve_arguments = __esm(() => {
-  init_guard2();
-  init_memory3();
-  init_instantiate27();
-  init_extends3();
-  init_infer();
-  init_call();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/call/instantiate.mjs
-function InstantiationAssert() {
-  if (IsLessThan(instantiationCount, Get().maxInstantiationCount))
-    return;
-  throw Error("Type instantiation is excessively deep and possibly infinite");
-}
-function InstantiationIncrement() {
-  InstantiationAssert();
-  instantiationCount++;
-  instantiationDepth++;
-}
-function InstantiationDecrement() {
-  instantiationDepth--;
-  if (IsEqual(instantiationDepth, 0))
-    instantiationCount = 0;
-}
-function Peek(state) {
-  const result = IsGreaterThan(state.callstack.length, 0) ? state.callstack[state.callstack.length - 1] : "";
-  return result;
-}
-function IsTailCall(state, name) {
-  const result = IsEqual(Peek(state), name);
-  return result;
-}
-function CallDispatch(context, state, target, parameters, expression, arguments_) {
-  InstantiationIncrement();
-  try {
-    const argumentsContext = ResolveArgumentsContext(context, state, parameters, arguments_);
-    const returnType = InstantiateType(argumentsContext, State([...state["callstack"], target["$ref"]], state["visited"]), expression);
-    return InstantiateType(argumentsContext, State([], []), returnType);
-  } finally {
-    InstantiationDecrement();
-  }
-}
-function CallDistributed(context, state, target, parameters, expression, distributedArguments) {
-  return distributedArguments.reduce((result, arguments_) => {
-    const returnType = CallDispatch(context, state, target, parameters, expression, arguments_);
-    return [...result, returnType];
-  }, []);
-}
-function CallImmediate(context, state, target, parameters, expression, arguments_) {
-  const distributedArguments = DistributeArguments(parameters, arguments_, expression);
-  const returnTypes = CallDistributed(context, state, target, parameters, expression, distributedArguments);
-  const result = IsEqual(returnTypes.length, 1) ? returnTypes[0] : EvaluateUnion(returnTypes);
-  return result;
-}
-function CallInstantiate(context, state, target, arguments_) {
-  const instantiatedArguments = InstantiateTypes(context, state, arguments_);
-  const resolved = ResolveTarget(context, target, arguments_);
-  const name = resolved[0];
-  const type = resolved[1];
-  const result = IsGeneric(type) ? IsTailCall(state, name) ? CallConstruct(Ref(name), instantiatedArguments) : CallImmediate(context, state, Ref(name), type.parameters, type.expression, instantiatedArguments) : CallConstruct(target, instantiatedArguments);
-  return result;
-}
-var instantiationDepth = 0, instantiationCount = 0;
-var init_instantiate6 = __esm(() => {
-  init_settings2();
-  init_guard2();
-  init_call();
-  init_ref();
-  init_generic();
-  init_evaluate3();
-  init_instantiate27();
-  init_instantiate27();
-  init_instantiate27();
-  init_distribute_arguments();
-  init_resolve_target();
-  init_resolve_arguments();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/types/call.mjs
-function CallConstruct(target, arguments_) {
-  return Create({ ["~kind"]: "Call" }, { type: "call", target, arguments: arguments_ }, {});
-}
-function IsCall(value) {
-  return IsKind(value, "Call");
-}
-var init_call = __esm(() => {
-  init_memory3();
-  init_schema2();
-  init_instantiate6();
-  init_instantiate27();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/immutable/instantiate_remove.mjs
-function RemoveImmutableOperation(type) {
-  return Discard(type, ["~immutable"]);
-}
-function RemoveImmutableAction(type, options) {
-  const result = Update(RemoveImmutableOperation(type), {}, options);
-  return result;
-}
-function RemoveImmutableInstantiate(context, state, type, options) {
-  const instantiatedType = InstantiateType(context, state, type);
-  return RemoveImmutableAction(instantiatedType, options);
-}
-var init_instantiate_remove3 = __esm(() => {
-  init_memory3();
-  init_instantiate27();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/intrinsics/mapping.mjs
-function ApplyMapping(mapping, value) {
-  return mapping(value);
-}
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/intrinsics/from_literal.mjs
-function FromLiteral3(mapping, value) {
-  return IsString(value) ? Literal(ApplyMapping(mapping, value)) : Literal(value);
-}
-var init_from_literal = __esm(() => {
-  init_guard2();
-  init_literal();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/intrinsics/from_template_literal.mjs
-function FromTemplateLiteral(mapping, pattern) {
-  const evaluated = EvaluateTemplateLiteral(pattern);
-  const result = FromType7(mapping, evaluated);
-  return result;
-}
-var init_from_template_literal = __esm(() => {
-  init_from_type();
-  init_evaluate3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/intrinsics/from_union.mjs
-function FromUnion2(mapping, types) {
-  const result = types.map((type) => FromType7(mapping, type));
-  return Union(result);
-}
-var init_from_union = __esm(() => {
-  init_union();
-  init_from_type();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/intrinsics/from_type.mjs
-function FromType7(mapping, type) {
-  return IsLiteral(type) ? FromLiteral3(mapping, type.const) : IsTemplateLiteral(type) ? FromTemplateLiteral(mapping, type.pattern) : IsUnion(type) ? FromUnion2(mapping, type.anyOf) : type;
-}
-var init_from_type = __esm(() => {
-  init_literal();
-  init_template_literal();
-  init_union();
-  init_from_literal();
-  init_from_template_literal();
-  init_from_union();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/action/capitalize.mjs
-function CapitalizeDeferred(type, options = {}) {
-  return Deferred("Capitalize", [type], options);
-}
-var init_capitalize = __esm(() => {
-  init_deferred();
-  init_instantiate7();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/action/lowercase.mjs
-function LowercaseDeferred(type, options = {}) {
-  return Deferred("Lowercase", [type], options);
-}
-var init_lowercase = __esm(() => {
-  init_deferred();
-  init_instantiate7();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/action/uncapitalize.mjs
-function UncapitalizeDeferred(type, options = {}) {
-  return Deferred("Uncapitalize", [type], options);
-}
-var init_uncapitalize = __esm(() => {
-  init_deferred();
-  init_instantiate7();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/action/uppercase.mjs
-function UppercaseDeferred(type, options = {}) {
-  return Deferred("Uppercase", [type], options);
-}
-var init_uppercase = __esm(() => {
-  init_deferred();
-  init_instantiate7();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/intrinsics/instantiate.mjs
-function CapitalizeAction(type, options) {
-  const result = CanInstantiate([type]) ? Update(FromType7(CapitalizeMapping, type), {}, options) : CapitalizeDeferred(type, options);
-  return result;
-}
-function LowercaseAction(type, options) {
-  const result = CanInstantiate([type]) ? Update(FromType7(LowercaseMapping, type), {}, options) : LowercaseDeferred(type, options);
-  return result;
-}
-function UncapitalizeAction(type, options) {
-  const result = CanInstantiate([type]) ? Update(FromType7(UncapitalizeMapping, type), {}, options) : UncapitalizeDeferred(type, options);
-  return result;
-}
-function UppercaseAction(type, options) {
-  const result = CanInstantiate([type]) ? Update(FromType7(UppercaseMapping, type), {}, options) : UppercaseDeferred(type, options);
-  return result;
-}
-function CapitalizeInstantiate(context, state, type, options) {
-  const instantiatedType = InstantiateType(context, state, type);
-  return CapitalizeAction(instantiatedType, options);
-}
-function LowercaseInstantiate(context, state, type, options) {
-  const instantiatedType = InstantiateType(context, state, type);
-  return LowercaseAction(instantiatedType, options);
-}
-function UncapitalizeInstantiate(context, state, type, options) {
-  const instantiatedType = InstantiateType(context, state, type);
-  return UncapitalizeAction(instantiatedType, options);
-}
-function UppercaseInstantiate(context, state, type, options) {
-  const instantiatedType = InstantiateType(context, state, type);
-  return UppercaseAction(instantiatedType, options);
-}
-var CapitalizeMapping = (input) => input[0].toUpperCase() + input.slice(1), LowercaseMapping = (input) => input.toLowerCase(), UncapitalizeMapping = (input) => input[0].toLowerCase() + input.slice(1), UppercaseMapping = (input) => input.toUpperCase();
-var init_instantiate7 = __esm(() => {
-  init_memory3();
-  init_from_type();
-  init_instantiate27();
-  init_capitalize();
-  init_lowercase();
-  init_uncapitalize();
-  init_uppercase();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/action/conditional.mjs
-function ConditionalDeferred(left, right, true_, false_, options = {}) {
-  return Deferred("Conditional", [left, right, true_, false_], options);
-}
-var init_conditional = __esm(() => {
-  init_deferred();
-  init_instantiate8();
-  init_instantiate27();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/conditional/instantiate.mjs
-function ConditionalOperation(context, state, left, right, true_, false_) {
-  const extendsResult = Extends(context, left, right);
-  return IsExtendsUnion(extendsResult) ? Union([InstantiateType(extendsResult.inferred, state, true_), InstantiateType(context, state, false_)]) : IsExtendsTrue(extendsResult) ? InstantiateType(extendsResult.inferred, state, true_) : InstantiateType(context, state, false_);
-}
-function ConditionalAction(context, state, left, right, true_, false_, options) {
-  const result = CanInstantiate([left, right]) ? Update(ConditionalOperation(context, state, left, right, true_, false_), {}, options) : ConditionalDeferred(left, right, true_, false_, options);
-  return result;
-}
-function ConditionalInstantiate(context, state, left, right, true_, false_, options) {
-  const instantiatedLeft = InstantiateType(context, state, left);
-  const instantiatedRight = InstantiateType(context, state, right);
-  return ConditionalAction(context, state, instantiatedLeft, instantiatedRight, true_, false_, options);
-}
-var init_instantiate8 = __esm(() => {
-  init_memory3();
-  init_union();
-  init_extends3();
-  init_instantiate27();
-  init_conditional();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/conditional/index.mjs
-var init_conditional2 = __esm(() => {
-  init_instantiate8();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/action/constructor_parameters.mjs
-function ConstructorParametersDeferred(type, options = {}) {
-  return Deferred("ConstructorParameters", [type], options);
-}
-var init_constructor_parameters = __esm(() => {
-  init_deferred();
-  init_instantiate9();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/constructor_parameters/instantiate.mjs
-function ConstructorParametersOperation(type) {
-  const parameters = IsConstructor2(type) ? type["parameters"] : [];
-  const instantiatedParameters = InstantiateElements({}, State([], []), parameters);
-  const result = Tuple(instantiatedParameters);
-  return result;
-}
-function ConstructorParametersAction(type, options) {
-  const result = CanInstantiate([type]) ? Update(ConstructorParametersOperation(type), {}, options) : ConstructorParametersDeferred(type, options);
-  return result;
-}
-function ConstructorParametersInstantiate(context, state, type, options) {
-  const instantiatedType = InstantiateType(context, state, type);
-  return ConstructorParametersAction(instantiatedType, options);
-}
-var init_instantiate9 = __esm(() => {
-  init_memory3();
-  init_constructor();
-  init_tuple();
-  init_constructor_parameters();
-  init_instantiate27();
-  init_instantiate27();
-  init_instantiate27();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/action/exclude.mjs
-function ExcludeDeferred(left, right, options = {}) {
-  return Deferred("Exclude", [left, right], options);
-}
-var init_exclude = __esm(() => {
-  init_deferred();
-  init_instantiate10();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/exclude/instantiate.mjs
-function ExcludeAction(left, right, options) {
-  const result = CanInstantiate([left, right]) ? Update(ExcludeOperation(left, right), {}, options) : ExcludeDeferred(left, right, options);
-  return result;
-}
-function ExcludeInstantiate(context, state, left, right, options) {
-  const instantiatedLeft = InstantiateType(context, state, left);
-  const instantiatedRight = InstantiateType(context, state, right);
-  return ExcludeAction(instantiatedLeft, instantiatedRight, options);
-}
-var init_instantiate10 = __esm(() => {
-  init_memory3();
-  init_instantiate27();
-  init_exclude();
-  init_operation();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/action/extract.mjs
-function ExtractDeferred(left, right, options = {}) {
-  return Deferred("Extract", [left, right], options);
-}
-var init_extract = __esm(() => {
-  init_deferred();
-  init_instantiate11();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/extract/operation.mjs
-function ExtractType(left, right) {
-  const check = Extends({}, left, right);
-  const result = IsExtendsTrueLike(check) ? [left] : [];
-  return result;
-}
-function ExtractUnion(left, right, result = []) {
-  return ShiftLeft(left, (head, tail) => ExtractUnion(tail, right, [...result, ...ExtractType(head, right)]), () => result);
-}
-function ExtractOperation(left, right) {
-  const evaluated = EvaluateType(left);
-  const canonical = IsUnion(evaluated) ? evaluated.anyOf : [evaluated];
-  const remaining = ExtractUnion(canonical, right);
-  const result = EvaluateUnion(remaining);
-  return result;
-}
-var init_operation2 = __esm(() => {
-  init_guard2();
-  init_union();
-  init_extends3();
-  init_evaluate2();
-  init_evaluate2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/extract/instantiate.mjs
-function ExtractAction(left, right, options) {
-  const result = CanInstantiate([left, right]) ? Update(ExtractOperation(left, right), {}, options) : ExtractDeferred(left, right, options);
-  return result;
-}
-function ExtractInstantiate(context, state, left, right, options) {
-  const instantiatedLeft = InstantiateType(context, state, left);
-  const instantiatedRight = InstantiateType(context, state, right);
-  return ExtractAction(instantiatedLeft, instantiatedRight, options);
-}
-var init_instantiate11 = __esm(() => {
-  init_memory3();
-  init_instantiate27();
-  init_extract();
-  init_operation2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/helpers/keys_to_indexer.mjs
-var init_keys_to_indexer = __esm(() => {
-  init_literal();
-  init_union();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/action/indexed.mjs
-function IndexDeferred(type, indexer, options = {}) {
-  return Deferred("Index", [type, indexer], options);
-}
-var init_indexed = __esm(() => {
-  init_guard2();
-  init_deferred();
-  init_keys_to_indexer();
-  init_instantiate12();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/object/from_cyclic.mjs
-function FromCyclic(defs, ref) {
-  const target = CyclicTarget(defs, ref);
-  const result = FromType8(target);
-  return result;
-}
-var init_from_cyclic = __esm(() => {
-  init_from_type2();
-  init_target();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/object/from_dependent.mjs
-function FromDependent(if_, then_, else_) {
-  const evaluated = EvaluateDependent(if_, then_, else_);
-  const result = FromType8(evaluated);
-  return result;
-}
-var init_from_dependent = __esm(() => {
-  init_from_type2();
-  init_evaluate2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/object/from_intersect.mjs
-function CollapseIntersectProperties(left, right) {
-  const leftKeys = Keys(left).filter((key) => !HasPropertyKey(right, key));
-  const rightKeys = Keys(right).filter((key) => !HasPropertyKey(left, key));
-  const sharedKeys = Keys(left).filter((key) => HasPropertyKey(right, key));
-  const leftProperties = leftKeys.reduce((result, key) => ({ ...result, [key]: left[key] }), {});
-  const rightProperties = rightKeys.reduce((result, key) => ({ ...result, [key]: right[key] }), {});
-  const sharedProperties = sharedKeys.reduce((result, key) => ({ ...result, [key]: EvaluateIntersect([left[key], right[key]]) }), {});
-  const unique = Assign(leftProperties, rightProperties);
-  const shared = Assign(unique, sharedProperties);
-  return shared;
-}
-function FromIntersect(types) {
-  return types.reduce((result, left) => {
-    return CollapseIntersectProperties(result, FromType8(left));
-  }, {});
-}
-var init_from_intersect = __esm(() => {
-  init_memory3();
-  init_guard2();
-  init_from_type2();
-  init_evaluate2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/object/from_object.mjs
-function FromObject4(properties) {
-  return properties;
-}
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/object/from_tuple.mjs
-function FromTuple(types) {
-  const object = TupleToObject(Tuple(types));
-  const result = FromType8(object);
-  return result;
-}
-var init_from_tuple = __esm(() => {
-  init_tuple();
-  init_to_object();
-  init_from_type2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/object/from_union.mjs
-function CollapseUnionProperties(left, right) {
-  const sharedKeys = Keys(left).filter((key) => (key in right));
-  const result = sharedKeys.reduce((result, key) => {
-    return { ...result, [key]: EvaluateUnion([left[key], right[key]]) };
-  }, {});
-  return result;
-}
-function ReduceVariants(types, result) {
-  return ShiftLeft(types, (left, right) => ReduceVariants(right, CollapseUnionProperties(result, FromType8(left))), () => result);
-}
-function FromUnion3(types) {
-  return ShiftLeft(types, (left, right) => ReduceVariants(right, FromType8(left)), () => Unreachable());
-}
-var init_from_union2 = __esm(() => {
-  init_guard2();
-  init_unreachable();
-  init_evaluate2();
-  init_from_type2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/object/from_type.mjs
-function FromType8(type) {
-  return IsCyclic(type) ? FromCyclic(type.$defs, type.$ref) : IsDependent(type) ? FromDependent(type.if, type.then, type.else) : IsIntersect(type) ? FromIntersect(type.allOf) : IsUnion(type) ? FromUnion3(type.anyOf) : IsTuple(type) ? FromTuple(type.items) : IsObject2(type) ? FromObject4(type.properties) : {};
-}
-var init_from_type2 = __esm(() => {
-  init_cyclic();
-  init_dependent();
-  init_intersect();
-  init_object();
-  init_tuple();
-  init_union();
-  init_from_cyclic();
-  init_from_dependent();
-  init_from_intersect();
-  init_from_tuple();
-  init_from_union2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/object/collapse.mjs
-function CollapseToObject(type) {
-  const properties = FromType8(type);
-  const result = _Object_(properties);
-  return result;
-}
-var init_collapse = __esm(() => {
-  init_object();
-  init_from_type2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/object/index.mjs
-var init_object3 = __esm(() => {
-  init_collapse();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/helpers/keys.mjs
-function ConvertToIntegerKey(value) {
-  const normal = `${value}`;
-  return integerKeyPattern.test(normal) ? parseInt(normal) : value;
-}
-var integerKeyPattern;
-var init_keys = __esm(() => {
-  integerKeyPattern = new RegExp("^(?:0|[1-9][0-9]*)$");
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/indexed/from_array.mjs
-function NormalizeLiteral(value) {
-  return Literal(ConvertToIntegerKey(value));
-}
-function NormalizeIndexerTypes(types) {
-  return types.map((type) => NormalizeIndexer(type));
-}
-function NormalizeIndexer(type) {
-  return IsIntersect(type) ? Intersect(NormalizeIndexerTypes(type.allOf)) : IsUnion(type) ? Union(NormalizeIndexerTypes(type.anyOf)) : IsLiteral(type) ? NormalizeLiteral(type.const) : type;
-}
-function FromArray3(type, indexer) {
-  const normalizedIndexer = NormalizeIndexer(indexer);
-  const check = Extends({}, normalizedIndexer, Number2());
-  const result = IsExtendsTrueLike(check) ? type : IsLiteral(indexer) && IsEqual(indexer.const, "length") ? Number2() : Never();
-  return result;
-}
-var init_from_array = __esm(() => {
-  init_guard2();
-  init_intersect();
-  init_union();
-  init_literal();
-  init_number();
-  init_never();
-  init_extends3();
-  init_keys();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/indexable/from_cyclic.mjs
-function FromCyclic2(defs, ref) {
-  const target = CyclicTarget(defs, ref);
-  const result = FromType9(target);
-  return result;
-}
-var init_from_cyclic2 = __esm(() => {
-  init_from_type3();
-  init_target();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/indexable/from_dependent.mjs
-function FromDependent2(if_, then_, else_) {
-  const evaluated = EvaluateDependent(if_, then_, else_);
-  const result = FromType9(evaluated);
-  return result;
-}
-var init_from_dependent2 = __esm(() => {
-  init_from_type3();
-  init_evaluate2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/indexable/from_enum.mjs
-function FromEnum(values) {
-  const evaluated = EvaluateEnum(values);
-  const result = FromType9(evaluated);
-  return result;
-}
-var init_from_enum = __esm(() => {
-  init_from_type3();
-  init_evaluate2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/indexable/from_intersect.mjs
-function FromIntersect2(types) {
-  const evaluated = EvaluateIntersect(types);
-  const result = FromType9(evaluated);
-  return result;
-}
-var init_from_intersect2 = __esm(() => {
-  init_evaluate2();
-  init_from_type3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/indexable/from_literal.mjs
-function FromLiteral4(value) {
-  const result = [`${value}`];
-  return result;
-}
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/indexable/from_template_literal.mjs
-function FromTemplateLiteral2(pattern) {
-  const evaluated = EvaluateTemplateLiteral(pattern);
-  const result = FromType9(evaluated);
-  return result;
-}
-var init_from_template_literal2 = __esm(() => {
-  init_from_type3();
-  init_evaluate2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/indexable/from_union.mjs
-function FromUnion4(types) {
-  return types.reduce((result, left) => {
-    return [...result, ...FromType9(left)];
-  }, []);
-}
-var init_from_union3 = __esm(() => {
-  init_from_type3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/indexable/from_type.mjs
-function FromType9(type) {
-  return IsCyclic(type) ? FromCyclic2(type.$defs, type.$ref) : IsDependent(type) ? FromDependent2(type.if, type.then, type.else) : IsEnum(type) ? FromEnum(type.enum) : IsIntersect(type) ? FromIntersect2(type.allOf) : IsLiteral(type) ? FromLiteral4(type.const) : IsTemplateLiteral(type) ? FromTemplateLiteral2(type.pattern) : IsUnion(type) ? FromUnion4(type.anyOf) : [];
-}
-var init_from_type3 = __esm(() => {
-  init_cyclic();
-  init_dependent();
-  init_enum();
-  init_intersect();
-  init_literal();
-  init_template_literal();
-  init_union();
-  init_from_cyclic2();
-  init_from_dependent2();
-  init_from_enum();
-  init_from_intersect2();
-  init_from_template_literal2();
-  init_from_union3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/indexable/to_indexable_keys.mjs
-function ToIndexableKeys(type) {
-  const result = FromType9(type);
-  return result;
-}
-var init_to_indexable_keys = __esm(() => {
-  init_from_type3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/this/expand_this.mjs
-function FromTypes5(properties, types) {
-  return types.map((type) => FromType10(properties, type));
-}
-function FromType10(properties, type) {
-  return IsArray2(type) ? _Array_(FromType10(properties, type.items)) : IsConstructor2(type) ? Constructor(FromTypes5(properties, type.parameters), FromType10(properties, type.instanceType)) : IsFunction2(type) ? _Function_(FromTypes5(properties, type.parameters), FromType10(properties, type.returnType)) : IsTuple(type) ? Tuple(FromTypes5(properties, type.items)) : IsUnion(type) ? Union(FromTypes5(properties, type.anyOf)) : IsIntersect(type) ? Intersect(FromTypes5(properties, type.allOf)) : IsThis(type) ? _Object_(properties) : type;
-}
-function ExpandThis(properties, type) {
-  const result = FromType10(properties, type);
-  return result;
-}
-var init_expand_this = __esm(() => {
-  init_array();
-  init_constructor();
-  init_function();
-  init_intersect();
-  init_object();
-  init_tuple();
-  init_this();
-  init_union();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/indexed/from_object.mjs
-function IndexProperty(properties, key) {
-  const selectedType = key in properties ? properties[key] : Never();
-  const result = ExpandThis(properties, selectedType);
-  return result;
-}
-function IndexProperties(properties, keys) {
-  return keys.reduce((result, left) => {
-    return [...result, IndexProperty(properties, left)];
-  }, []);
-}
-function FromIndexer(properties, indexer) {
-  const keys = ToIndexableKeys(indexer);
-  const variants = IndexProperties(properties, keys);
-  const result = EvaluateUnion(variants);
-  return result;
-}
-function NumericKeys(keys) {
-  const result = keys.filter((key) => NumericKeyPattern.test(key));
-  return result;
-}
-function FromIndexerNumber(properties) {
-  const keys = PropertyKeys(properties);
-  const numericKeys = NumericKeys(keys);
-  const variants = IndexProperties(properties, numericKeys);
-  const result = EvaluateUnion(variants);
-  return result;
-}
-function FromObject5(properties, indexer) {
-  const result = IsNumber3(indexer) ? FromIndexerNumber(properties) : FromIndexer(properties, indexer);
-  return result;
-}
-var NumericKeyPattern;
-var init_from_object = __esm(() => {
-  init_number();
-  init_never();
-  init_properties();
-  init_evaluate2();
-  init_to_indexable_keys();
-  init_record();
-  init_expand_this();
-  NumericKeyPattern = new RegExp(IntegerKey);
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/indexed/array_indexer.mjs
-function ConvertLiteral(value) {
-  return Literal(ConvertToIntegerKey(value));
-}
-function ArrayIndexerTypes(types) {
-  return types.map((type) => FormatArrayIndexer(type));
-}
-function FormatArrayIndexer(type) {
-  return IsIntersect(type) ? Intersect(ArrayIndexerTypes(type.allOf)) : IsUnion(type) ? Union(ArrayIndexerTypes(type.anyOf)) : IsLiteral(type) ? ConvertLiteral(type.const) : type;
-}
-var init_array_indexer = __esm(() => {
-  init_union();
-  init_intersect();
-  init_literal();
-  init_keys();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/indexed/from_tuple.mjs
-function IndexElementsWithIndexer(types, indexer) {
-  return types.reduceRight((result, right, index) => {
-    const check = Extends({}, Literal(index), indexer);
-    return IsExtendsTrueLike(check) ? [right, ...result] : result;
-  }, []);
-}
-function FromTupleWithIndexer(types, indexer) {
-  const formattedArrayIndexer = FormatArrayIndexer(indexer);
-  const elements = IndexElementsWithIndexer(types, formattedArrayIndexer);
-  return EvaluateUnionFast(elements);
-}
-function FromTupleWithoutIndexer(types) {
-  return EvaluateUnionFast(types);
-}
-function FromTuple2(types, indexer) {
-  return IsLiteral(indexer) && IsEqual(indexer.const, "length") ? Literal(types.length) : IsNumber3(indexer) || IsInteger2(indexer) ? FromTupleWithoutIndexer(types) : FromTupleWithIndexer(types, indexer);
-}
-var init_from_tuple2 = __esm(() => {
-  init_guard2();
-  init_literal();
-  init_number();
-  init_integer();
-  init_evaluate2();
-  init_extends3();
-  init_array_indexer();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/indexed/from_type.mjs
-function FromType11(type, indexer) {
-  return IsArray2(type) ? FromArray3(type.items, indexer) : IsObject2(type) ? FromObject5(type.properties, indexer) : IsTuple(type) ? FromTuple2(type.items, indexer) : Never();
-}
-var init_from_type4 = __esm(() => {
-  init_array();
-  init_never();
-  init_object();
-  init_tuple();
-  init_from_array();
-  init_from_object();
-  init_from_tuple2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/indexed/instantiate.mjs
-function NormalizeType(type) {
-  const result = IsCyclic(type) || IsDependent(type) || IsIntersect(type) || IsUnion(type) ? CollapseToObject(type) : type;
-  return result;
-}
-function IndexAction(type, indexer, options) {
-  const result = CanInstantiate([type, indexer]) ? Update(FromType11(NormalizeType(type), indexer), {}, options) : IndexDeferred(type, indexer, options);
-  return result;
-}
-function IndexInstantiate(context, state, type, indexer, options) {
-  const instantiatedType = InstantiateType(context, state, type);
-  const instantiatedIndexer = InstantiateType(context, state, indexer);
-  return IndexAction(instantiatedType, instantiatedIndexer, options);
-}
-var init_instantiate12 = __esm(() => {
-  init_memory3();
-  init_cyclic();
-  init_dependent();
-  init_intersect();
-  init_union();
-  init_instantiate27();
-  init_indexed();
-  init_object3();
-  init_from_type4();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/action/instance_type.mjs
-function InstanceTypeDeferred(type, options = {}) {
-  return Deferred("InstanceType", [type], options);
-}
-var init_instance_type = __esm(() => {
-  init_deferred();
-  init_instantiate13();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/instance_type/instantiate.mjs
-function InstanceTypeOperation(type) {
-  return IsConstructor2(type) ? type["instanceType"] : Never();
-}
-function InstanceTypeAction(type, options) {
-  const result = CanInstantiate([type]) ? Update(InstanceTypeOperation(type), {}, options) : InstanceTypeDeferred(type, options);
-  return result;
-}
-function InstanceTypeInstantiate(context, state, type, options = {}) {
-  const instantiatedType = InstantiateType(context, state, type);
-  return InstanceTypeAction(instantiatedType, options);
-}
-var init_instantiate13 = __esm(() => {
-  init_memory3();
-  init_constructor();
-  init_never();
-  init_instance_type();
-  init_instantiate27();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/action/keyof.mjs
-function KeyOfDeferred(type, options = {}) {
-  return Deferred("KeyOf", [type], options);
-}
-var init_keyof = __esm(() => {
-  init_deferred();
-  init_instantiate14();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/keyof/from_any.mjs
-function FromAny() {
-  return Union([Number2(), String2(), Symbol2()]);
-}
-var init_from_any = __esm(() => {
-  init_number();
-  init_string();
-  init_symbol();
-  init_union();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/keyof/from_array.mjs
-function FromArray4(_type) {
-  return Number2();
-}
-var init_from_array2 = __esm(() => {
-  init_number();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/keyof/from_object.mjs
-function FromPropertyKeys(keys) {
-  const result = keys.reduce((result, left) => {
-    return IsLiteralValue(left) ? [...result, Literal(ConvertToIntegerKey(left))] : Unreachable();
-  }, []);
-  return result;
-}
-function FromObject6(properties) {
-  const propertyKeys = Keys(properties);
-  const variants = FromPropertyKeys(propertyKeys);
-  const result = EvaluateUnionFast(variants);
-  return result;
-}
-var init_from_object2 = __esm(() => {
-  init_unreachable();
-  init_guard2();
-  init_literal();
-  init_keys();
-  init_evaluate2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/keyof/from_record.mjs
-function FromRecord2(type) {
-  return RecordKey(type);
-}
-var init_from_record = __esm(() => {
-  init_record();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/keyof/from_tuple.mjs
-function FromTuple3(types) {
-  const result = types.map((_, index) => Literal(index));
-  return EvaluateUnionFast(result);
-}
-var init_from_tuple3 = __esm(() => {
-  init_literal();
-  init_evaluate2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/keyof/from_type.mjs
-function FromType12(type) {
-  return IsAny(type) ? FromAny() : IsArray2(type) ? FromArray4(type.items) : IsObject2(type) ? FromObject6(type.properties) : IsRecord(type) ? FromRecord2(type) : IsTuple(type) ? FromTuple3(type.items) : Never();
-}
-var init_from_type5 = __esm(() => {
-  init_any();
-  init_array();
-  init_never();
-  init_object();
-  init_record();
-  init_tuple();
-  init_from_any();
-  init_from_array2();
-  init_from_object2();
-  init_from_record();
-  init_from_tuple3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/keyof/instantiate.mjs
-function NormalizeType2(type) {
-  const result = IsCyclic(type) || IsDependent(type) || IsIntersect(type) || IsUnion(type) ? CollapseToObject(type) : type;
-  return result;
-}
-function KeyOfAction(type, options) {
-  return CanInstantiate([type]) ? Update(FromType12(NormalizeType2(type)), {}, options) : KeyOfDeferred(type, options);
-}
-function KeyOfInstantiate(context, state, type, options) {
-  const instantiatedType = InstantiateType(context, state, type);
-  return KeyOfAction(instantiatedType, options);
-}
-var init_instantiate14 = __esm(() => {
-  init_memory3();
-  init_cyclic();
-  init_dependent();
-  init_intersect();
-  init_union();
-  init_keyof();
-  init_instantiate27();
-  init_object3();
-  init_from_type5();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/action/mapped.mjs
-function MappedDeferred(identifier, type, as, property, options = {}) {
-  return Deferred("Mapped", [identifier, type, as, property], options);
-}
-var init_mapped = __esm(() => {
-  init_deferred();
-  init_instantiate15();
-  init_instantiate27();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/mapped/mapped_variants.mjs
-function FromTemplateLiteral3(pattern) {
-  const evaluated = EvaluateTemplateLiteral(pattern);
-  const result = FromType13(evaluated);
-  return result;
-}
-function FromUnion5(types) {
-  return types.reduce((result, left) => {
-    return [...result, ...FromType13(left)];
-  }, []);
-}
-function FromEnum2(values) {
-  const evaluated = EvaluateEnum(values);
-  const result = FromType13(evaluated);
-  return result;
-}
-function FromLiteral5(value) {
-  const result = IsNumber(value) ? [Literal(`${value}`)] : [Literal(value)];
-  return result;
-}
-function FromType13(type) {
-  const result = IsEnum(type) ? FromEnum2(type.enum) : IsLiteral(type) ? FromLiteral5(type.const) : IsTemplateLiteral(type) ? FromTemplateLiteral3(type.pattern) : IsUnion(type) ? FromUnion5(type.anyOf) : [type];
-  return result;
-}
-function MappedVariants(type) {
-  const result = FromType13(type);
-  return result;
-}
-var init_mapped_variants = __esm(() => {
-  init_guard2();
-  init_literal();
-  init_enum();
-  init_template_literal();
-  init_union();
-  init_evaluate2();
-  init_evaluate2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/mapped/mapped_operation.mjs
-function CanonicalAs(instantiatedAs) {
-  const result = IsTemplateLiteral(instantiatedAs) ? EvaluateTemplateLiteral(instantiatedAs.pattern) : instantiatedAs;
-  return result;
-}
-function MappedVariant(context, state, identifier, variant, as, property) {
-  const variantContext = Assign(context, { [identifier["name"]]: variant });
-  const instantiatedAs = InstantiateType(variantContext, state, as);
-  const canonicalAs = CanonicalAs(instantiatedAs);
-  const instantiatedProperty = InstantiateType(variantContext, state, property);
-  return IsLiteralNumber(canonicalAs) || IsLiteralString(canonicalAs) ? { [canonicalAs.const]: instantiatedProperty } : {};
-}
-function MappedProperties(context, state, identifier, variants, as, property) {
-  return variants.reduce((result, left) => {
-    return [...result, MappedVariant(context, state, identifier, left, as, property)];
-  }, []);
-}
-function MappedObjects(properties) {
-  return properties.reduce((result, left) => {
-    return [...result, _Object_(left)];
-  }, []);
-}
-function MappedOperation(context, state, identifier, type, as, property) {
-  const variants = MappedVariants(type);
-  const mappedProperties = MappedProperties(context, state, identifier, variants, as, property);
-  const mappedObjects = MappedObjects(mappedProperties);
-  const result = EvaluateIntersect(mappedObjects);
-  return result;
-}
-var init_mapped_operation = __esm(() => {
-  init_memory3();
-  init_literal();
-  init_object();
-  init_template_literal();
-  init_instantiate27();
-  init_evaluate2();
-  init_evaluate2();
-  init_mapped_variants();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/mapped/instantiate.mjs
-function MappedAction(context, state, identifier, type, as, property, options) {
-  const result = CanInstantiate([type]) ? Update(MappedOperation(context, state, identifier, type, as, property), {}, options) : MappedDeferred(identifier, type, as, property, options);
-  return result;
-}
-function MappedInstantiate(context, state, identifier, type, as, property, options) {
-  const instantiatedType = InstantiateType(context, state, type);
-  return MappedAction(context, state, identifier, instantiatedType, as, property, options);
-}
-var init_instantiate15 = __esm(() => {
-  init_memory3();
-  init_mapped();
-  init_instantiate27();
-  init_mapped_operation();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/module/instantiate.mjs
-function InstantiateCyclics(context, declarations, cyclicKeys) {
-  const declarationContext = Assign(context, declarations);
-  const declarationKeys = Keys(declarations).filter((key) => cyclicKeys.includes(key));
-  return declarationKeys.reduce((result, key) => {
-    return { ...result, [key]: InstantiateCyclic(declarationContext, key, declarations[key]) };
-  }, {});
-}
-function InstantiateNonCyclics(context, declarations, cyclicKeys) {
-  const declarationContext = Assign(context, declarations);
-  const declarationKeys = Keys(declarations).filter((key) => !cyclicKeys.includes(key));
-  return declarationKeys.reduce((result, key) => {
-    return { ...result, [key]: InstantiateType(declarationContext, State([], []), declarations[key]) };
-  }, {});
-}
-function InstantiateModule(context, declarations, options) {
-  const cyclicCandidates = CyclicCandidates(declarations);
-  const instantiatedCyclics = InstantiateCyclics(context, declarations, cyclicCandidates);
-  const instantiatedNonCyclics = InstantiateNonCyclics(context, declarations, cyclicCandidates);
-  const instantiatedModule = { ...instantiatedCyclics, ...instantiatedNonCyclics };
-  return Update(instantiatedModule, {}, options);
-}
-function ModuleInstantiate(context, _state, declarations, options) {
-  const instantiatedModule = InstantiateModule(context, declarations, options);
-  return instantiatedModule;
-}
-var init_instantiate16 = __esm(() => {
-  init_guard2();
-  init_memory3();
-  init_instantiate27();
-  init_candidates();
-  init_instantiate4();
-  init_instantiate27();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/action/non_nullable.mjs
-function NonNullableDeferred(type, options = {}) {
-  return Deferred("NonNullable", [type], options);
-}
-var init_non_nullable = __esm(() => {
-  init_deferred();
-  init_instantiate17();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/non_nullable/instantiate.mjs
-function NonNullableOperation(type) {
-  const excluded = Union([Null(), Undefined()]);
-  return ExcludeAction(type, excluded, {});
-}
-function NonNullableAction(type, options) {
-  const result = CanInstantiate([type]) ? Update(NonNullableOperation(type), {}, options) : NonNullableDeferred(type, options);
-  return result;
-}
-function NonNullableInstantiate(context, state, type, options) {
-  const instantiatedType = InstantiateType(context, state, type);
-  return NonNullableAction(instantiatedType, options);
-}
-var init_instantiate17 = __esm(() => {
-  init_memory3();
-  init_null();
-  init_undefined();
-  init_union();
-  init_instantiate10();
-  init_non_nullable();
-  init_instantiate27();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/action/omit.mjs
-function OmitDeferred(type, indexer, options = {}) {
-  return Deferred("Omit", [type, indexer], options);
-}
-var init_omit = __esm(() => {
-  init_guard2();
-  init_deferred();
-  init_keys_to_indexer();
-  init_instantiate18();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/indexable/to_indexable.mjs
-function ToIndexable(type) {
-  const collapsed = CollapseToObject(type);
-  const result = IsObject2(collapsed) ? collapsed.properties : Unreachable();
-  return result;
-}
-var init_to_indexable = __esm(() => {
-  init_unreachable();
-  init_object();
-  init_object3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/omit/from_type.mjs
-function FromKeys(properties, keys) {
-  const result = Keys(properties).reduce((result, key) => {
-    return keys.includes(key) ? result : { ...result, [key]: properties[key] };
-  }, {});
-  return result;
-}
-function FromType14(type, indexer) {
-  const indexable = ToIndexable(type);
-  const indexableKeys = ToIndexableKeys(indexer);
-  const omitted = FromKeys(indexable, indexableKeys);
-  const result = _Object_(omitted);
-  return result;
-}
-var init_from_type6 = __esm(() => {
-  init_guard2();
-  init_object();
-  init_to_indexable_keys();
-  init_to_indexable();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/omit/instantiate.mjs
-function OmitAction(type, indexer, options) {
-  const result = CanInstantiate([type, indexer]) ? Update(FromType14(type, indexer), {}, options) : OmitDeferred(type, indexer, options);
-  return result;
-}
-function OmitInstantiate(context, state, type, indexer, options) {
-  const instantiatedType = InstantiateType(context, state, type);
-  const instantiatedIndexer = InstantiateType(context, state, indexer);
-  return OmitAction(instantiatedType, instantiatedIndexer, options);
-}
-var init_instantiate18 = __esm(() => {
-  init_memory3();
-  init_omit();
-  init_instantiate27();
-  init_from_type6();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/action/parameters.mjs
-function ParametersDeferred(type, options = {}) {
-  return Deferred("Parameters", [type], options);
-}
-var init_parameters2 = __esm(() => {
-  init_deferred();
-  init_instantiate19();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/parameters/instantiate.mjs
-function ParametersOperation(type) {
-  const parameters = IsFunction2(type) ? type["parameters"] : [];
-  const instantiatedParameters = InstantiateElements({}, State([], []), parameters);
-  const result = Tuple(instantiatedParameters);
-  return result;
-}
-function ParametersAction(type, options) {
-  const result = CanInstantiate([type]) ? Update(ParametersOperation(type), {}, options) : ParametersDeferred(type, options);
-  return result;
-}
-function ParametersInstantiate(context, state, type, options) {
-  const instantiatedType = InstantiateType(context, state, type);
-  return ParametersAction(instantiatedType, options);
-}
-var init_instantiate19 = __esm(() => {
-  init_memory3();
-  init_function();
-  init_tuple();
-  init_parameters2();
-  init_instantiate27();
-  init_instantiate27();
-  init_instantiate27();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/action/partial.mjs
-function PartialDeferred(type, options = {}) {
-  return Deferred("Partial", [type], options);
-}
-var init_partial = __esm(() => {
-  init_deferred();
-  init_instantiate20();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/partial/from_cyclic.mjs
-function FromCyclic3(defs, ref) {
-  const target = CyclicTarget(defs, ref);
-  const partial = FromType15(target);
-  const result = Cyclic(Assign(defs, { [ref]: partial }), ref);
-  return result;
-}
-var init_from_cyclic3 = __esm(() => {
-  init_memory3();
-  init_cyclic();
-  init_from_type7();
-  init_target();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/partial/from_dependent.mjs
-function FromDependent3(if_, then_, else_) {
-  const evaluated = EvaluateDependent(if_, then_, else_);
-  const result = FromType15(evaluated);
-  return result;
-}
-var init_from_dependent3 = __esm(() => {
-  init_from_type7();
-  init_evaluate2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/partial/from_intersect.mjs
-function FromIntersect3(types) {
-  const evaluated = EvaluateIntersect(types);
-  const result = FromType15(evaluated);
-  return result;
-}
-var init_from_intersect3 = __esm(() => {
-  init_from_type7();
-  init_evaluate2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/partial/from_union.mjs
-function FromUnion6(types) {
-  const result = types.map((type) => FromType15(type));
-  return Union(result);
-}
-var init_from_union4 = __esm(() => {
-  init_union();
-  init_from_type7();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/partial/from_object.mjs
-function FromObject7(properties) {
-  const mapped = Keys(properties).reduce((result, left) => {
-    return { ...result, [left]: AddOptional(properties[left]) };
-  }, {});
-  const result = _Object_(mapped);
-  return result;
-}
-var init_from_object3 = __esm(() => {
-  init_guard2();
-  init_object();
-  init__add_optional();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/partial/from_type.mjs
-function FromType15(type) {
-  return IsCyclic(type) ? FromCyclic3(type.$defs, type.$ref) : IsDependent(type) ? FromDependent3(type.if, type.then, type.else) : IsIntersect(type) ? FromIntersect3(type.allOf) : IsUnion(type) ? FromUnion6(type.anyOf) : IsObject2(type) ? FromObject7(type.properties) : _Object_({});
-}
-var init_from_type7 = __esm(() => {
-  init_cyclic();
-  init_dependent();
-  init_intersect();
-  init_object();
-  init_union();
-  init_from_cyclic3();
-  init_from_dependent3();
-  init_from_intersect3();
-  init_from_union4();
-  init_from_object3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/partial/instantiate.mjs
-function PartialAction(type, options) {
-  const result = CanInstantiate([type]) ? Update(FromType15(type), {}, options) : PartialDeferred(type, options);
-  return result;
-}
-function PartialInstantiate(context, state, type, options) {
-  const instantiatedType = InstantiateType(context, state, type);
-  return PartialAction(instantiatedType, options);
-}
-var init_instantiate20 = __esm(() => {
-  init_memory3();
-  init_partial();
-  init_from_type7();
-  init_instantiate27();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/action/pick.mjs
-function PickDeferred(type, indexer, options = {}) {
-  return Deferred("Pick", [type, indexer], options);
-}
-var init_pick = __esm(() => {
-  init_guard2();
-  init_deferred();
-  init_keys_to_indexer();
-  init_instantiate21();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/pick/from_type.mjs
-function FromKeys2(properties, keys) {
-  const result = Keys(properties).reduce((result, key) => {
-    return keys.includes(key) ? Assign(result, { [key]: properties[key] }) : result;
-  }, {});
-  return result;
-}
-function FromType16(type, indexer) {
-  const indexable = ToIndexable(type);
-  const keys = ToIndexableKeys(indexer);
-  const applied = FromKeys2(indexable, keys);
-  const result = _Object_(applied);
-  return result;
-}
-var init_from_type8 = __esm(() => {
-  init_memory3();
-  init_guard2();
-  init_object();
-  init_to_indexable_keys();
-  init_to_indexable();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/pick/instantiate.mjs
-function PickAction(type, indexer, options) {
-  const result = CanInstantiate([type, indexer]) ? Update(FromType16(type, indexer), {}, options) : PickDeferred(type, indexer, options);
-  return result;
-}
-function PickInstantiate(context, state, type, indexer, options) {
-  const instantiatedType = InstantiateType(context, state, type);
-  const instantiatedIndexer = InstantiateType(context, state, indexer);
-  return PickAction(instantiatedType, instantiatedIndexer, options);
-}
-var init_instantiate21 = __esm(() => {
-  init_memory3();
-  init_pick();
-  init_instantiate27();
-  init_from_type8();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/action/readonly_object.mjs
-function ReadonlyObjectDeferred(type, options = {}) {
-  return Deferred("ReadonlyObject", [type], options);
-}
-var init_readonly_object = __esm(() => {
-  init_deferred();
-  init_instantiate22();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/readonly_object/from_array.mjs
-function FromArray5(type) {
-  const result = AddImmutable(_Array_(type));
-  return result;
-}
-var init_from_array3 = __esm(() => {
-  init_array();
-  init__add_immutable();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/readonly_object/from_cyclic.mjs
-function FromCyclic4(defs, ref) {
-  const target = CyclicTarget(defs, ref);
-  const partial = FromType17(target);
-  const result = Cyclic(Assign(defs, { [ref]: partial }), ref);
-  return result;
-}
-var init_from_cyclic4 = __esm(() => {
-  init_memory3();
-  init_cyclic();
-  init_from_type9();
-  init_target();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/readonly_object/from_dependent.mjs
-function FromDependent4(if_, then_, else_) {
-  const evaluated = EvaluateDependent(if_, then_, else_);
-  const result = FromType17(evaluated);
-  return result;
-}
-var init_from_dependent4 = __esm(() => {
-  init_from_type9();
-  init_evaluate2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/readonly_object/from_intersect.mjs
-function FromIntersect4(types) {
-  const evaluated = EvaluateIntersect(types);
-  const result = FromType17(evaluated);
-  return result;
-}
-var init_from_intersect4 = __esm(() => {
-  init_from_type9();
-  init_evaluate2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/readonly_object/from_object.mjs
-function FromObject8(properties) {
-  const mapped = Keys(properties).reduce((result, left) => {
-    return { ...result, [left]: AddReadonly(properties[left]) };
-  }, {});
-  const result = _Object_(mapped);
-  return result;
-}
-var init_from_object4 = __esm(() => {
-  init_guard2();
-  init_object();
-  init__add_readonly();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/readonly_object/from_tuple.mjs
-function FromTuple4(types) {
-  const result = AddImmutable(Tuple(types));
-  return result;
-}
-var init_from_tuple4 = __esm(() => {
-  init_tuple();
-  init__add_immutable();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/readonly_object/from_union.mjs
-function FromUnion7(types) {
-  const result = types.map((type) => FromType17(type));
-  return Union(result);
-}
-var init_from_union5 = __esm(() => {
-  init_union();
-  init_from_type9();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/readonly_object/from_type.mjs
-function FromType17(type) {
-  return IsArray2(type) ? FromArray5(type.items) : IsCyclic(type) ? FromCyclic4(type.$defs, type.$ref) : IsDependent(type) ? FromDependent4(type.if, type.then, type.else) : IsIntersect(type) ? FromIntersect4(type.allOf) : IsObject2(type) ? FromObject8(type.properties) : IsTuple(type) ? FromTuple4(type.items) : IsUnion(type) ? FromUnion7(type.anyOf) : type;
-}
-var init_from_type9 = __esm(() => {
-  init_array();
-  init_cyclic();
-  init_dependent();
-  init_intersect();
-  init_object();
-  init_tuple();
-  init_union();
-  init_from_array3();
-  init_from_cyclic4();
-  init_from_dependent4();
-  init_from_intersect4();
-  init_from_object4();
-  init_from_tuple4();
-  init_from_union5();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/readonly_object/instantiate.mjs
-function ReadonlyObjectAction(type, options) {
-  const result = CanInstantiate([type]) ? Update(FromType17(type), {}, options) : ReadonlyObjectDeferred(type);
-  return result;
-}
-function ReadonlyObjectInstantiate(context, state, type, options) {
-  const instantiatedType = InstantiateType(context, state, type);
-  return ReadonlyObjectAction(instantiatedType, options);
-}
-var init_instantiate22 = __esm(() => {
-  init_memory3();
-  init_readonly_object();
-  init_from_type9();
-  init_instantiate27();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/ref/instantiate.mjs
-function RefInstantiate(context, state, type, ref) {
-  return state.visited.includes(ref) ? type : (ref in context) ? InstantiateType(context, State(state["callstack"], [...state["visited"], ref]), context[ref]) : type;
-}
-var init_instantiate23 = __esm(() => {
-  init_instantiate27();
-  init_instantiate27();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/required/from_cyclic.mjs
-function FromCyclic5(defs, ref) {
-  const target = CyclicTarget(defs, ref);
-  const partial = FromType18(target);
-  const result = Cyclic(Assign(defs, { [ref]: partial }), ref);
-  return result;
-}
-var init_from_cyclic5 = __esm(() => {
-  init_memory3();
-  init_cyclic();
-  init_from_type10();
-  init_target();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/required/from_dependent.mjs
-function FromDependent5(if_, then_, else_) {
-  const evaluated = EvaluateDependent(if_, then_, else_);
-  const result = FromType18(evaluated);
-  return result;
-}
-var init_from_dependent5 = __esm(() => {
-  init_from_type10();
-  init_evaluate2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/required/from_intersect.mjs
-function FromIntersect5(types) {
-  const evaluated = EvaluateIntersect(types);
-  const result = FromType18(evaluated);
-  return result;
-}
-var init_from_intersect5 = __esm(() => {
-  init_from_type10();
-  init_evaluate2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/required/from_union.mjs
-function FromUnion8(types) {
-  const result = types.map((type) => FromType18(type));
-  return Union(result);
-}
-var init_from_union6 = __esm(() => {
-  init_union();
-  init_from_type10();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/required/from_object.mjs
-function FromObject9(properties) {
-  const mapped = Keys(properties).reduce((result, left) => {
-    return { ...result, [left]: RemoveOptional(properties[left]) };
-  }, {});
-  const result = _Object_(mapped);
-  return result;
-}
-var init_from_object5 = __esm(() => {
-  init_guard2();
-  init_object();
-  init__remove_optional();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/required/from_type.mjs
-function FromType18(type) {
-  return IsCyclic(type) ? FromCyclic5(type.$defs, type.$ref) : IsDependent(type) ? FromDependent5(type.if, type.then, type.else) : IsIntersect(type) ? FromIntersect5(type.allOf) : IsUnion(type) ? FromUnion8(type.anyOf) : IsObject2(type) ? FromObject9(type.properties) : _Object_({});
-}
-var init_from_type10 = __esm(() => {
-  init_cyclic();
-  init_dependent();
-  init_intersect();
-  init_object();
-  init_union();
-  init_from_cyclic5();
-  init_from_dependent5();
-  init_from_intersect5();
-  init_from_union6();
-  init_from_object5();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/action/required.mjs
-function RequiredDeferred(type, options = {}) {
-  return Deferred("Required", [type], options);
-}
-var init_required = __esm(() => {
-  init_deferred();
-  init_instantiate24();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/required/instantiate.mjs
-function RequiredAction(type, options) {
-  const result = CanInstantiate([type]) ? Update(FromType18(type), {}, options) : RequiredDeferred(type, options);
-  return result;
-}
-function RequiredInstantiate(context, state, type, options) {
-  const instaniatedType = InstantiateType(context, state, type);
-  return RequiredAction(instaniatedType, options);
-}
-var init_instantiate24 = __esm(() => {
-  init_memory3();
-  init_from_type10();
-  init_required();
-  init_instantiate27();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/action/return_type.mjs
-function ReturnTypeDeferred(type, options = {}) {
-  return Deferred("ReturnType", [type], options);
-}
-var init_return_type2 = __esm(() => {
-  init_deferred();
-  init_instantiate25();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/return_type/instantiate.mjs
-function ReturnTypeOperation(type) {
-  return IsFunction2(type) ? type["returnType"] : Never();
-}
-function ReturnTypeAction(type, options) {
-  const result = CanInstantiate([type]) ? Update(ReturnTypeOperation(type), {}, options) : ReturnTypeDeferred(type, options);
-  return result;
-}
-function ReturnTypeInstantiate(context, state, type, options = {}) {
-  const instantiatedType = InstantiateType(context, state, type);
-  return ReturnTypeAction(instantiatedType, options);
-}
-var init_instantiate25 = __esm(() => {
-  init_memory3();
-  init_function();
-  init_never();
-  init_return_type2();
-  init_instantiate27();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/action/with.mjs
-function WithDeferred(type, options) {
-  return Deferred("With", [type, options], {});
-}
-function With(type, options) {
-  return WithAction(type, options);
-}
-var init_with = __esm(() => {
-  init_deferred();
-  init_instantiate26();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/with/instantiate.mjs
-function WithAction(type, options) {
-  const result = CanInstantiate([type]) ? Update(type, {}, options) : WithDeferred(type, options);
-  return result;
-}
-function WithInstantiate(context, state, type, options) {
-  const instaniatedType = InstantiateType(context, state, type);
-  return WithAction(instaniatedType, options);
-}
-var init_instantiate26 = __esm(() => {
-  init_memory3();
-  init_instantiate27();
-  init_with();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/rest/spread.mjs
-function SpreadElement(type) {
-  const result = IsRest(type) ? IsTuple(type.items) ? RestSpread(type.items.items) : IsInfer(type.items) ? [type] : IsRef(type.items) ? [type] : [Never()] : [type];
-  return result;
-}
-function RestSpread(types) {
-  const result = types.reduce((result, left) => {
-    return [...result, ...SpreadElement(left)];
-  }, []);
-  return result;
-}
-var init_spread = __esm(() => {
-  init_infer();
-  init_never();
-  init_rest();
-  init_ref();
-  init_tuple();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/rest/index.mjs
-var init_rest3 = __esm(() => {
-  init_spread();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/instantiate.mjs
-function State(callstack, visited) {
-  return { callstack, visited };
-}
-function CanInstantiate(types) {
-  return ShiftLeft(types, (left, right) => IsRef(left) ? false : CanInstantiate(right), () => true);
-}
-function InstantiateProperties(context, state, properties) {
-  return Keys(properties).reduce((result, key) => {
-    return { ...result, [key]: InstantiateType(context, state, properties[key]) };
-  }, {});
-}
-function InstantiateElements(context, state, types) {
-  const elements = InstantiateTypes(context, state, types);
-  const result = RestSpread(elements);
-  return result;
-}
-function InstantiateTypes(context, state, types) {
-  return types.map((type) => InstantiateType(context, state, type));
-}
-function WithModifiers(type, instantiatedType) {
-  const withOptional = IsOptional(type) ? AddOptionalAction(instantiatedType, {}) : instantiatedType;
-  const withReadonly = IsReadonly(type) ? AddReadonlyAction(withOptional, {}) : withOptional;
-  const withImmutable = IsImmutable(type) ? AddImmutableAction(withReadonly, {}) : withReadonly;
-  return withImmutable;
-}
-function InstantiateDeferred(context, state, action, parameters, options) {
-  return IsEqual(action, "AddImmutable") ? AddImmutableInstantiate(context, state, parameters[0], options) : IsEqual(action, "RemoveImmutable") ? RemoveImmutableInstantiate(context, state, parameters[0], options) : IsEqual(action, "AddReadonly") ? AddReadonlyInstantiate(context, state, parameters[0], options) : IsEqual(action, "RemoveReadonly") ? RemoveReadonlyInstantiate(context, state, parameters[0], options) : IsEqual(action, "AddOptional") ? AddOptionalInstantiate(context, state, parameters[0], options) : IsEqual(action, "RemoveOptional") ? RemoveOptionalInstantiate(context, state, parameters[0], options) : IsEqual(action, "Capitalize") ? CapitalizeInstantiate(context, state, parameters[0], options) : IsEqual(action, "Conditional") ? ConditionalInstantiate(context, state, parameters[0], parameters[1], parameters[2], parameters[3], options) : IsEqual(action, "ConstructorParameters") ? ConstructorParametersInstantiate(context, state, parameters[0], options) : IsEqual(action, "Evaluate") ? EvaluateInstantiate(context, state, parameters[0], options) : IsEqual(action, "Exclude") ? ExcludeInstantiate(context, state, parameters[0], parameters[1], options) : IsEqual(action, "Extract") ? ExtractInstantiate(context, state, parameters[0], parameters[1], options) : IsEqual(action, "Index") ? IndexInstantiate(context, state, parameters[0], parameters[1], options) : IsEqual(action, "InstanceType") ? InstanceTypeInstantiate(context, state, parameters[0], options) : IsEqual(action, "Interface") ? InterfaceInstantiate(context, state, parameters[0], parameters[1], options) : IsEqual(action, "KeyOf") ? KeyOfInstantiate(context, state, parameters[0], options) : IsEqual(action, "Lowercase") ? LowercaseInstantiate(context, state, parameters[0], options) : IsEqual(action, "Mapped") ? MappedInstantiate(context, state, parameters[0], parameters[1], parameters[2], parameters[3], options) : IsEqual(action, "Module") ? ModuleInstantiate(context, state, parameters[0], options) : IsEqual(action, "NonNullable") ? NonNullableInstantiate(context, state, parameters[0], options) : IsEqual(action, "Pick") ? PickInstantiate(context, state, parameters[0], parameters[1], options) : IsEqual(action, "Parameters") ? ParametersInstantiate(context, state, parameters[0], options) : IsEqual(action, "Partial") ? PartialInstantiate(context, state, parameters[0], options) : IsEqual(action, "Omit") ? OmitInstantiate(context, state, parameters[0], parameters[1], options) : IsEqual(action, "ReadonlyObject") ? ReadonlyObjectInstantiate(context, state, parameters[0], options) : IsEqual(action, "Record") ? RecordInstantiate(context, state, parameters[0], parameters[1], options) : IsEqual(action, "Required") ? RequiredInstantiate(context, state, parameters[0], options) : IsEqual(action, "ReturnType") ? ReturnTypeInstantiate(context, state, parameters[0], options) : IsEqual(action, "TemplateLiteral") ? TemplateLiteralInstantiate(context, state, parameters[0], options) : IsEqual(action, "Uncapitalize") ? UncapitalizeInstantiate(context, state, parameters[0], options) : IsEqual(action, "Uppercase") ? UppercaseInstantiate(context, state, parameters[0], options) : IsEqual(action, "With") ? WithInstantiate(context, state, parameters[0], parameters[1]) : Deferred(action, parameters, options);
-}
-function InstantiateImmediate(context, state, type) {
-  const instantiatedType = IsRef(type) ? RefInstantiate(context, state, type, type.$ref) : IsArray2(type) ? _Array_(InstantiateType(context, state, type.items), ArrayOptions(type)) : IsCall(type) ? CallInstantiate(context, state, type.target, type.arguments) : IsConstructor2(type) ? Constructor(InstantiateTypes(context, state, type.parameters), InstantiateType(context, state, type.instanceType), ConstructorOptions(type)) : IsFunction2(type) ? _Function_(InstantiateTypes(context, state, type.parameters), InstantiateType(context, state, type.returnType), FunctionOptions(type)) : IsDependent(type) ? Dependent(InstantiateType(context, state, type.if), InstantiateType(context, state, type.then), InstantiateType(context, state, type.else), DependentOptions(type)) : IsIntersect(type) ? Intersect(InstantiateTypes(context, state, type.allOf), IntersectOptions(type)) : IsObject2(type) ? _Object_(InstantiateProperties(context, state, type.properties), ObjectOptions(type)) : IsRecord(type) ? RecordFromPattern(RecordPattern(type), InstantiateType(context, state, RecordValue(type))) : IsRest(type) ? Rest(InstantiateType(context, state, type.items)) : IsTuple(type) ? Tuple(InstantiateElements(context, state, type.items), TupleOptions(type)) : IsUnion(type) ? Union(InstantiateTypes(context, state, type.anyOf), UnionOptions(type)) : type;
-  const withModifiers = WithModifiers(type, instantiatedType);
-  return withModifiers;
-}
-function InstantiateType(context, state, type) {
-  const result = IsDeferred(type) ? InstantiateDeferred(context, state, type.action, type.parameters, type.options) : InstantiateImmediate(context, state, type);
-  return result;
-}
-function Instantiate(context, type) {
-  return InstantiateType(context, State([], []), type);
-}
-var init_instantiate27 = __esm(() => {
-  init_guard2();
-  init_instantiate_add3();
-  init_instantiate_add();
-  init_instantiate_add2();
-  init_array();
-  init_constructor();
-  init_deferred();
-  init_function();
-  init_call();
-  init_dependent();
-  init_intersect();
-  init_object();
-  init_record();
-  init_tuple();
-  init_union();
-  init_ref();
-  init_rest();
-  init_instantiate_add3();
-  init_instantiate_remove3();
-  init_instantiate_add();
-  init_instantiate_remove();
-  init_instantiate_add2();
-  init_instantiate_remove2();
-  init__optional();
-  init__immutable();
-  init__readonly();
-  init_instantiate6();
-  init_instantiate7();
-  init_conditional2();
-  init_instantiate9();
-  init_instantiate5();
-  init_instantiate10();
-  init_instantiate11();
-  init_instantiate12();
-  init_instantiate13();
-  init_instantiate3();
-  init_instantiate14();
-  init_instantiate7();
-  init_instantiate15();
-  init_instantiate16();
-  init_instantiate17();
-  init_instantiate18();
-  init_instantiate19();
-  init_instantiate20();
-  init_instantiate21();
-  init_instantiate22();
-  init_instantiate();
-  init_instantiate23();
-  init_instantiate24();
-  init_instantiate25();
-  init_instantiate2();
-  init_instantiate7();
-  init_instantiate7();
-  init_instantiate26();
-  init_rest3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/immutable/instantiate_add.mjs
-function AddImmutableOperation(type) {
-  return Update(type, { "~immutable": true }, {});
-}
-function AddImmutableAction(type, options) {
-  const result = Update(AddImmutableOperation(type), {}, options);
-  return result;
-}
-function AddImmutableInstantiate(context, state, type, options) {
-  const instantiatedType = InstantiateType(context, state, type);
-  return AddImmutableAction(instantiatedType, options);
-}
-var init_instantiate_add3 = __esm(() => {
-  init_memory3();
-  init_instantiate27();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/action/_add_immutable.mjs
-function AddImmutable(type, options = {}) {
-  return AddImmutableAction(type, options);
-}
-var init__add_immutable = __esm(() => {
-  init_deferred();
-  init_instantiate_add3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/action/_remove_immutable.mjs
-var init__remove_immutable = __esm(() => {
-  init_deferred();
-  init_instantiate_remove3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/action/evaluate.mjs
-function Evaluate(type, options = {}) {
-  return EvaluateAction(type, options);
-}
-var init_evaluate4 = __esm(() => {
-  init_deferred();
-  init_instantiate5();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/action/module.mjs
-var init_module = __esm(() => {
-  init_deferred();
-  init_instantiate27();
-  init_instantiate16();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/action/index.mjs
-var init_action = __esm(() => {
-  init__add_immutable();
-  init__add_readonly();
-  init__add_optional();
-  init__remove_immutable();
-  init__remove_readonly();
-  init__remove_optional();
-  init_capitalize();
-  init_conditional();
-  init_constructor_parameters();
-  init_evaluate4();
-  init_exclude();
-  init_extract();
-  init_indexed();
-  init_instance_type();
-  init_interface();
-  init_keyof();
-  init_lowercase();
-  init_mapped();
-  init_module();
-  init_non_nullable();
-  init_omit();
-  init_parameters2();
-  init_partial();
-  init_pick();
-  init_readonly_object();
-  init_required();
-  init_return_type2();
-  init_uncapitalize();
-  init_uppercase();
-  init_with();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/constructor_parameters/index.mjs
-var init_constructor_parameters2 = __esm(() => {
-  init_instantiate9();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/enum/index.mjs
-var init_enum3 = __esm(() => {
-  init_typescript_enum_to_enum_values();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/exclude/index.mjs
-var init_exclude2 = __esm(() => {
-  init_instantiate10();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/extract/index.mjs
-var init_extract2 = __esm(() => {
-  init_instantiate11();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/helpers/union.mjs
-var init_union3 = () => {};
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/helpers/index.mjs
-var init_helpers = __esm(() => {
-  init_keys_to_indexer();
-  init_keys();
-  init_union3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/indexed/index.mjs
-var init_indexed2 = __esm(() => {
-  init_instantiate12();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/instance_type/index.mjs
-var init_instance_type2 = __esm(() => {
-  init_instantiate13();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/interface/index.mjs
-var init_interface2 = __esm(() => {
-  init_instantiate3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/intrinsics/index.mjs
-var init_intrinsics = __esm(() => {
-  init_instantiate7();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/keyof/index.mjs
-var init_keyof2 = __esm(() => {
-  init_instantiate14();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/mapped/index.mjs
-var init_mapped2 = __esm(() => {
-  init_instantiate15();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/module/index.mjs
-var init_module2 = __esm(() => {
-  init_instantiate16();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/non_nullable/index.mjs
-var init_non_nullable2 = __esm(() => {
-  init_instantiate17();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/omit/index.mjs
-var init_omit2 = __esm(() => {
-  init_instantiate18();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/parameters/index.mjs
-var init_parameters3 = __esm(() => {
-  init_instantiate19();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/patterns/index.mjs
-var init_patterns = __esm(() => {
-  init_pattern();
-  init_template();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/partial/index.mjs
-var init_partial2 = __esm(() => {
-  init_instantiate20();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/pick/index.mjs
-var init_pick2 = __esm(() => {
-  init_instantiate21();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/priority/priority.mjs
-function Comparer(left, right) {
-  const compareResult = Compare(left, right);
-  return IsEqual(compareResult, CompareResultRightInside) ? 1 : IsEqual(compareResult, CompareResultDisjoint) ? 1 : 0;
-}
-function Insert(type, types, result = []) {
-  return ShiftLeft(types, (left, right) => IsEqual(Comparer(type, left), 1) ? Insert(type, right, [...result, left]) : [...result, type, ...types], () => [...result, type]);
-}
-function Sort(types, result = []) {
-  return ShiftLeft(types, (left, right) => Sort(right, Insert(left, result)), () => result);
-}
-function Priority(types) {
-  const result = Sort(types);
-  return result;
-}
-var init_priority = __esm(() => {
-  init_guard2();
-  init_compare();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/priority/index.mjs
-var init_priority2 = __esm(() => {
-  init_priority();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/readonly_object/index.mjs
-var init_readonly_object2 = __esm(() => {
-  init_instantiate22();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/record/index.mjs
-var init_record3 = __esm(() => {
-  init_instantiate();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/ref/index.mjs
-var init_ref2 = __esm(() => {
-  init_instantiate23();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/required/index.mjs
-var init_required2 = __esm(() => {
-  init_instantiate24();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/return_type/index.mjs
-var init_return_type3 = __esm(() => {
-  init_instantiate25();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/template_literal/static.mjs
-var init_static2 = () => {};
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/template_literal/is_pattern.mjs
-var init_is_pattern = __esm(() => {
-  init_guard2();
-  init_pattern();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/template_literal/index.mjs
-var init_template_literal3 = __esm(() => {
-  init_create2();
-  init_decode();
-  init_encode();
-  init_static2();
-  init_is_finite();
-  init_is_pattern();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/with/index.mjs
-var init_with2 = __esm(() => {
-  init_instantiate26();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/engine/index.mjs
-var init_engine2 = __esm(() => {
-  init_instantiate27();
-  init_conditional2();
-  init_constructor_parameters2();
-  init_cyclic2();
-  init_enum3();
-  init_evaluate3();
-  init_exclude2();
-  init_extract2();
-  init_helpers();
-  init_indexed2();
-  init_instance_type2();
-  init_interface2();
-  init_intrinsics();
-  init_keyof2();
-  init_mapped2();
-  init_module2();
-  init_non_nullable2();
-  init_object3();
-  init_omit2();
-  init_parameters3();
-  init_patterns();
-  init_partial2();
-  init_pick2();
-  init_priority2();
-  init_readonly_object2();
-  init_record3();
-  init_ref2();
-  init_required2();
-  init_return_type3();
-  init_template_literal3();
-  init_with2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/script/script.mjs
-var init_script = __esm(() => {
-  init_arguments();
-  init_memory3();
-  init_guard2();
-  init_types10();
-  init_instantiate27();
-  init_instantiate27();
-  init_parser2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/script/index.mjs
-var init_script2 = __esm(() => {
-  init_script();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/typebox.mjs
-var init_typebox = __esm(() => {
-  init_instantiate27();
-  init_extends3();
-  init_script2();
-  init_capitalize();
-  init_conditional();
-  init_constructor_parameters();
-  init_evaluate4();
-  init_exclude();
-  init_extract();
-  init_action();
-  init_instance_type();
-  init_interface();
-  init_keyof();
-  init_lowercase();
-  init_mapped();
-  init_module();
-  init_non_nullable();
-  init_omit();
-  init_parameters2();
-  init_partial();
-  init_pick();
-  init_readonly_object();
-  init_required();
-  init_return_type2();
-  init_uncapitalize();
-  init_uppercase();
-  init_with();
-  init__codec();
-  init__immutable();
-  init__optional();
-  init__readonly();
-  init__refine();
-  init_any();
-  init_array();
-  init_bigint();
-  init_boolean();
-  init_call();
-  init_constructor();
-  init_cyclic();
-  init_enum();
-  init_function();
-  init_generic();
-  init_identifier();
-  init_dependent();
-  init_infer();
-  init_integer();
-  init_intersect();
-  init_literal();
-  init_never();
-  init_null();
-  init_number();
-  init_object();
-  init_parameter();
-  init_record();
-  init_ref();
-  init_rest();
-  init_schema2();
-  init_string();
-  init_symbol();
-  init_template_literal();
-  init_this();
-  init_tuple();
-  init_undefined();
-  init_union();
-  init_unknown();
-  init_unsafe();
-  init_void();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/index.mjs
-var init_build = __esm(() => {
-  init_typebox();
-  init_typebox();
-  init_action();
-  init_engine2();
-  init_extends3();
-  init_script2();
-  init_types10();
-});
-
-// packages/omo-senpi/src/components/thread/contracts/fields.ts
-var THREAD_MESSAGE_MAX_BYTES = 32768, THREAD_SUMMARY_MAX_LENGTH = 200, THREAD_READ_DEFAULT_BYTES = 131072, THREAD_READ_MAX_BYTES = 1048576, THREAD_TAIL_DEFAULT_ITEMS = 60, ThreadAddress, DeadlineMs, AllScope, IdempotencyKey, CollapseKey, ExpectedTurnId, Summary, Message2, thinkingLevel = (description) => Union([
-  Literal("off"),
-  Literal("minimal"),
-  Literal("low"),
-  Literal("medium"),
-  Literal("high"),
-  Literal("xhigh"),
-  Literal("max")
-], { description }), DEFAULT_THREAD_DELIVERY = "auto", ThreadDeliveryMode, ThreadSetReasoningParams;
-var init_fields = __esm(() => {
-  init_build();
+// packages/omo-senpi/src/components/thread/contracts/constants.ts
+var init_constants6 = __esm(() => {
   init_thread_read_cursor();
-  ThreadAddress = String2({
-    description: "Recipient thread: the thread value of a thread_list row (tool.thread_list() in an eval cell) or of any thread tool result, an alias, or a unique name. A name shared by several threads returns ambiguous_target with candidates. self addresses the caller's own session."
-  });
-  DeadlineMs = Optional(Integer({ minimum: 1, maximum: 2147483647, description: "Milliseconds before the call times out." }));
-  AllScope = Optional(Boolean2({
-    description: "Address threads in every workspace on this machine instead of only the caller's workspace; left unset, an exact id from another workspace returns scope_denied."
-  }));
-  IdempotencyKey = Optional(String2({
-    description: "Caller-chosen key that makes a retried call return the earlier result instead of repeating the side effect; reusing the key with different arguments returns idempotency_conflict."
-  }));
-  CollapseKey = Optional(String2({
-    minLength: 1,
-    maxLength: 200,
-    description: "Caller-chosen key for a repeating message (an alert re-sent each minute): a send replaces this sender's earlier message with the same key that the target has not taken yet, and is answered deduplicated and collapsed: true with the earlier delivery_id when the target already holds that one (this text is then not delivered), so one key never leaves more than one undelivered message. Reaches sessions on this device only."
-  }));
-  ExpectedTurnId = Optional(String2({
-    description: "Turn id the steer applies to; required with delivery steer, and a changed active turn returns turn_conflict with the message held undelivered."
-  }));
-  Summary = Optional(String2({
-    maxLength: THREAD_SUMMARY_MAX_LENGTH,
-    description: "One-line preview shown to the caller when the completion notice arrives."
-  }));
-  Message2 = String2({
-    maxLength: THREAD_MESSAGE_MAX_BYTES,
-    description: `Instruction to deliver to the target thread; longer than ${THREAD_MESSAGE_MAX_BYTES} UTF-8 bytes returns message_too_large.`
-  });
-  ThreadDeliveryMode = Union([Literal("auto"), Literal("steer"), Literal("follow_up")], {
-    default: DEFAULT_THREAD_DELIVERY,
-    description: "Omitted: auto. auto steers the running turn when one is active and starts a new turn otherwise; steer requires expected_turn_id and becomes turn_conflict when the active turn changed; follow_up queues the message behind the running turn (pass it only when the message must wait for that turn to end). Also accepted as mode."
-  });
-  ThreadSetReasoningParams = _Object_({
-    thread: ThreadAddress,
-    reasoning: thinkingLevel("Thinking level to apply; a level the thread's active model cannot run returns thinking_level_unsupported with the supported list and leaves the thread unchanged."),
-    scope: Optional(Union([Literal("session"), Literal("turn")], {
-      description: "session (default) or turn; either changes only this thread's level and never the level the device remembers for the model."
-    })),
-    all_scope: AllScope,
-    idempotency_key: IdempotencyKey
-  });
-});
-// packages/omo-senpi/src/components/thread/contracts/create-params.ts
-var ThreadCreateParams;
-var init_create_params = __esm(() => {
-  init_build();
-  init_fields();
-  ThreadCreateParams = _Object_({
-    deadline_ms: DeadlineMs,
-    resume: Optional(Literal(true, { description: "Resume an existing interrupted run. Never releases a person's Stop." })),
-    all_scope: Optional(Boolean2({
-      description: "A resume resolves its target across workspaces. A new thread already finds an existing one in every workspace and on every device, so true changes nothing there and false is refused."
-    })),
-    thread: Optional(String2({
-      minLength: 1,
-      description: "Id or alias of an EXISTING thread to open, on whichever of the account's devices holds it; leave unset to create a new thread. Never combined with device."
-    })),
-    device: Optional(String2({
-      minLength: 1,
-      description: "Account device to create the new thread on (from thread_list with all_scope, which is tool.thread_list({ all_scope: true }) in an eval cell); leave unset to create it on this device. Only for a new thread."
-    })),
-    alias: Optional(String2({
-      minLength: 1,
-      maxLength: 64,
-      description: `Account-wide alias for the new thread, usable instead of its id in every thread tool; an alias another thread holds returns alias_taken naming the holder. With no signed-in account it becomes the thread's local name instead (unless name is set) and the result carries alias_scope "local".`
-    })),
-    name: Optional(String2({
-      description: "Display label for the new thread; an existing thread with the same normalized name returns name_conflict, and later renames change only the label while the thread value stays the address. Also accepted as title."
-    })),
-    cwd: Optional(String2({
-      description: "Working directory the new thread runs in; leaving it unset keeps the thread inside the caller's workspace. A relative path resolves against the caller's folder on this device; on another device pass an absolute path of that device (thread_list with all_scope, which is tool.thread_list({ all_scope: true }) in an eval cell, shows its threads' folders). A folder that does not exist refuses the create with invalid_arguments."
-    })),
-    worktree: Optional(_Object_({
-      branch: Optional(String2({
-        minLength: 1,
-        maxLength: 200,
-        description: "New branch the worktree checks out; must not exist yet. Default: omo/thread-<time>."
-      })),
-      base: Optional(String2({
-        minLength: 1,
-        maxLength: 200,
-        description: "Commit, branch or tag the new branch starts at. Default: the repository's HEAD."
-      }))
-    }, {
-      additionalProperties: false,
-      description: "Create a new git worktree for the new thread and start the thread in it, on the device the thread is created on: from the repository at cwd (the caller's folder when cwd is unset; required with device), on a new branch, in OmO's worktrees folder on that device. The result's thread.worktree names its path, branch and base commit. A folder that is not a git repository, a branch that exists, a path that exists, no disk space or no permission each refuse the create with a typed code and details.reason; nothing is opened then. Only for a new thread."
-    })),
-    metadata: Optional(Unknown({
-      description: "One JSON value stored with the new thread and shown by thread_read (tool.thread_read() in an eval cell); omo never reads it. At most 4096 bytes as JSON; a larger value is refused metadata_too_large and nothing is created. Only for a new thread."
-    })),
-    fork_from: Optional(String2({
-      description: "Durable id of an existing thread to fork. The engine does not fork on open yet (#13031), so this is refused with unsupported (details.reason fork_unsupported) and nothing is created; create a thread and hand it the context with thread_send (tool.thread_send() in an eval cell) instead."
-    })),
-    skills: Optional(_Array_(String2({ minLength: 1, maxLength: 64 }), {
-      minItems: 1,
-      maxItems: 16,
-      description: "Names of installed skills the new thread follows from its first turn, as if each were loaded with /skill. A path or text that is not a skill name refuses the create. The new session applies each name its own skill registry holds and logs any it does not; the result's thread.requested_skills echoes the names passed."
-    })),
-    model: Optional(String2({
-      minLength: 3,
-      description: "Model the new thread runs on, as an exact provider/id of the device it is created on (listed by thread_set_model, which is tool.thread_set_model() in an eval cell); the session is created on it, and a model that device cannot run refuses the create with model_not_found and opens nothing. Default: that device's own default. Only for a new thread."
-    })),
-    reasoning: Optional(thinkingLevel("Thinking level the new thread starts with. Default: that device's own default. Only for a new thread. Also accepted as thinking or thinking_level.")),
-    permission_preset: Optional(Union([
-      Literal("full-access"),
-      Literal("workspace"),
-      Literal("accept-edits"),
-      Literal("auto"),
-      Literal("read-only"),
-      Literal("ask")
-    ], {
-      description: "Approval mode the new thread runs in: this session's own mode or one that allows less (full-access > workspace > accept-edits > read-only > ask; auto sits between full-access and ask only). A wider mode refuses the create with scope_denied. Default: full-access when this session's mode allows it, else the first of auto, accept-edits, read-only it allows, else this session's own mode. Only for a new thread."
-    })),
-    prompt: Optional(String2({
-      minLength: 1,
-      maxLength: THREAD_MESSAGE_MAX_BYTES,
-      description: `First message for the new thread, delivered as thread_send (tool.thread_send() in an eval cell) delivers it once the thread exists (delivery picks its mode); the result's prompt field names that delivery, or its failure while the thread stays created. Covered by the same idempotency_key as the create. Also sent when thread opens an existing thread: it goes to that thread (#14335). Longer than ${THREAD_MESSAGE_MAX_BYTES} UTF-8 bytes returns message_too_large. Also accepted as message.`
-    })),
-    delivery: Optional(ThreadDeliveryMode),
-    idempotency_key: IdempotencyKey
-  });
-});
-
-// packages/omo-senpi/src/components/thread/contracts/list-params.ts
-var ThreadListParams;
-var init_list_params = __esm(() => {
-  init_build();
-  init_fields();
-  ThreadListParams = _Object_({
-    all_scope: Optional(Boolean2({
-      description: "List this machine's threads from every workspace; the default returns only the caller's workspace here. The account's other devices' threads are always listed."
-    })),
-    state: Optional(_Array_(Union([
-      Literal("opening"),
-      Literal("running"),
-      Literal("idle"),
-      Literal("held"),
-      Literal("unknown"),
-      Literal("inactive"),
-      Literal("archived")
-    ]), {
-      minItems: 1,
-      description: "Thread states to list: opening (not yet ready for controls), running, idle, inactive (no engine holds it) or archived; the default lists every state but archived."
-    })),
-    children_of: Optional(String2({
-      minLength: 1,
-      description: "List only the threads this thread opened (a row's created_by.thread). Each listed row names its opener as created_by."
-    })),
-    query: Optional(String2({
-      minLength: 1,
-      description: "List only the threads whose thread value, name, alias or folder (cwd) contains this text, ignoring case. Also accepted as search."
-    })),
-    limit: Optional(Integer({
-      minimum: 1,
-      description: "List at most this many threads, in listing order; rows_omitted counts the rest."
-    })),
-    idempotency_key: IdempotencyKey
-  });
-});
-
-// packages/omo-senpi/src/components/thread/contracts/params.ts
-var THREAD_READ_WAIT_MAX_MS = 600000, ThreadReadParams, ThreadSendParams, ThreadRetractParams, ThreadInterruptParams, SelfOrThread, ThreadCloseParams, ThreadHandoffParams, ThreadRenameParams, ThreadSetModelParams, HarnessesParams, DevicesParams, ThreadArchiveParams, threadToolParamSchemas;
-var init_params = __esm(() => {
-  init_build();
-  init_fields();
-  init_create_params();
-  init_list_params();
-  init_fields();
-  ThreadReadParams = _Object_({
-    deadline_ms: DeadlineMs,
-    thread: ThreadAddress,
-    delivery_id: Optional(String2({
-      minLength: 1,
-      maxLength: 128,
-      description: "Query only the outcome of your original delivery to this exact thread ID. Reads no conversation, sends no message and wakes no session; after evidence expires answers outcome_unavailable."
-    })),
-    cursor: Optional(String2({
-      description: "Omit for the newest messages (or the first ones with from_start); pass next_cursor for another page. After message_too_large on a file tail, pass error.details.next_cursor to scan from the beginning, at most 1 MiB per call. Recovery skips records larger than the scan window or max_bytes; follow next_cursor even on empty pages. A changed transcript returns cursor_stale."
-    })),
-    max_bytes: Optional(Integer({
-      minimum: 1,
-      maximum: THREAD_READ_MAX_BYTES,
-      description: `Byte budget for the returned transcript slice, default ${THREAD_READ_DEFAULT_BYTES} and capped at ${THREAD_READ_MAX_BYTES}; a longer transcript returns truncated with next_cursor. Also accepted as limit_bytes or bytes.`
-    })),
-    limit: Optional(Integer({
-      minimum: 1,
-      description: `How many of the newest messages the read's window holds, default ${THREAD_TAIL_DEFAULT_ITEMS}; more than ${THREAD_TAIL_MAX_ITEMS} reads ${THREAD_TAIL_MAX_ITEMS} and answers reduced.limit. next_cursor pages within the window. Not with cursor, from_start or delivery_id. Also accepted as tail, lines, count or last.`
-    })),
-    from_start: Optional(Boolean2({
-      description: "Read from the transcript's first message forward; follow next_cursor to its last. Not with cursor or limit."
-    })),
-    wait_ms: Optional(Integer({
-      minimum: 0,
-      maximum: THREAD_READ_WAIT_MAX_MS,
-      description: "Wait up to this many ms for the thread's turn to end, then read; see result.wait. 0 reads at once."
-    })),
-    all_scope: AllScope,
-    idempotency_key: IdempotencyKey
-  });
-  ThreadSendParams = _Object_({
-    deadline_ms: DeadlineMs,
-    thread: ThreadAddress,
-    message: Message2,
-    delivery: Optional(ThreadDeliveryMode),
-    expected_turn_id: ExpectedTurnId,
-    summary: Summary,
-    idempotency_key: IdempotencyKey,
-    collapse_key: CollapseKey,
-    all_scope: AllScope
-  });
-  ThreadRetractParams = _Object_({
-    thread: ThreadAddress,
-    turn_id: String2({
-      description: "The queued follow-up's turn id, as delivery.turn_id or tool.thread_read() lists it."
-    }),
-    all_scope: AllScope,
-    idempotency_key: IdempotencyKey
-  });
-  ThreadInterruptParams = _Object_({
-    thread: ThreadAddress,
-    turn_id: Optional(String2({
-      description: "Running turn to stop, defaulting to the newest running turn; interrupting an idle thread returns success with interrupted false."
-    })),
-    all_scope: AllScope,
-    idempotency_key: IdempotencyKey
-  });
-  SelfOrThread = Optional(String2({
-    minLength: 1,
-    description: "Thread to act on. Omit or pass self for this session. Accepts the thread value of a thread_list row (tool.thread_list() in an eval cell), an alias, or a unique name. A miss names the thread value to pass."
-  }));
-  ThreadCloseParams = _Object_({
-    thread: SelfOrThread,
-    idempotency_key: IdempotencyKey,
-    all_scope: AllScope,
-    role: Optional(String2({
-      minLength: 1,
-      maxLength: 200,
-      description: "The role or seat the thread held, when a takeover retires it; a send to the retired thread is refused naming it."
-    })),
-    successor: Optional(String2({
-      minLength: 1,
-      maxLength: 200,
-      description: "The thread that holds the role now; a send to the retired thread is refused pointing at it."
-    })),
-    mine: Optional(Boolean2({
-      description: "Close only a thread this session opened (its created_by); any other is refused not_creator and nothing is closed."
-    })),
-    force: Optional(Boolean2({
-      description: "Close even when the thread has messages it has not read yet; they are dropped and listed in dropped_deliveries."
-    })),
-    graceful: Optional(Boolean2({
-      description: "Let the running turn end instead of stopping it; new messages are refused and unread ones go back to their senders. Monitors, loops and the goal stop cleanly. Also closes a terminal's thread, which then exits."
-    })),
-    wait_ms: Optional(Integer({
-      minimum: 1,
-      maximum: 600000,
-      description: "How long a graceful close waits for the turn (default 30000, cut to what the call has left)."
-    }))
-  });
-  ThreadHandoffParams = _Object_({
-    deadline_ms: DeadlineMs,
-    thread: String2({
-      description: "Thread id or name to reopen after a pause; the fuzzy resolver also accepts partial names and workspace basenames, and a close runner-up returns ambiguous_target with candidates."
-    }),
-    match: Optional(Union([Literal("exact"), Literal("fuzzy")], {
-      description: "exact resolves a thread id or a unique name; fuzzy additionally ranks partial names and workspace basenames and returns the top match only when it clearly leads its runner-up."
-    })),
-    message: Message2,
-    delivery: Optional(ThreadDeliveryMode),
-    expected_turn_id: ExpectedTurnId,
-    summary: Summary,
-    idempotency_key: IdempotencyKey,
-    all_scope: AllScope
-  });
-  ThreadRenameParams = _Object_({
-    thread: SelfOrThread,
-    name: Optional(String2({
-      minLength: 1,
-      maxLength: 200,
-      description: "New display label for the thread; the thread keeps its id as its address, and a label already used by another visible thread returns name_conflict. Also accepted as title."
-    })),
-    alias: Optional(String2({
-      minLength: 1,
-      maxLength: 64,
-      description: `New account-wide alias for the thread; an alias another thread holds returns alias_taken naming the holder, and the old alias is freed. With no signed-in account it becomes the thread's local name instead (unless name is set) and the result carries alias_scope "local".`
-    })),
-    all_scope: AllScope,
-    idempotency_key: IdempotencyKey
-  });
-  ThreadSetModelParams = _Object_({
-    thread: ThreadAddress,
-    model: String2({
-      minLength: 1,
-      description: "Model to switch the thread to, as provider/id, an exact model id, or a case-insensitive fragment of the id or display name, resolved against the target's catalog. Append a thinking level such as :max to apply it after switching. A target that holds the switch until its next compaction answers model_switch after_compaction and does not take the level yet (pending.thinking_level_sent false): once thread_list (tool.thread_list() in an eval cell) shows the thread on the asked model, set the level with thread_set_reasoning (tool.thread_set_reasoning() in an eval cell). No match returns model_not_found with the available list; an absent provider adds details.reason = provider_not_configured and lists the target's available providers. Several matches return model_ambiguous with candidates."
-    }),
-    provider: Optional(String2({
-      description: "Restricts resolution to one provider when the fragment alone would match models from several providers."
-    })),
-    reasoning: Optional(thinkingLevel("Thinking level to apply after switching, the same as appending :<level> to model; a model that already ends in a different level is refused.")),
-    all_scope: AllScope,
-    idempotency_key: IdempotencyKey
-  });
-  HarnessesParams = _Object_({
-    account: Optional(Boolean2({
-      description: "Add each harness's sign-in state where it can be read without a turn; the omo harness cannot tell, so its row carries none."
-    }))
-  });
-  DevicesParams = _Object_({}, { description: "Takes no fields: it lists every device of this session's account, this machine first." });
-  ThreadArchiveParams = _Object_({
-    thread: ThreadAddress,
-    archived: Optional(Boolean2({
-      description: "true (the default) archives the thread, so thread_list (tool.thread_list() in an eval cell) hides it unless state includes archived; false unarchives it."
-    })),
-    all_scope: AllScope,
-    idempotency_key: IdempotencyKey
-  });
-  threadToolParamSchemas = {
-    thread_create: ThreadCreateParams,
-    thread_list: ThreadListParams,
-    thread_read: ThreadReadParams,
-    thread_send: ThreadSendParams,
-    thread_interrupt: ThreadInterruptParams,
-    thread_retract: ThreadRetractParams,
-    thread_close: ThreadCloseParams,
-    thread_handoff: ThreadHandoffParams,
-    thread_rename: ThreadRenameParams,
-    thread_set_model: ThreadSetModelParams,
-    thread_set_reasoning: ThreadSetReasoningParams,
-    thread_archive: ThreadArchiveParams,
-    harnesses: HarnessesParams,
-    devices: DevicesParams
-  };
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/_refine.mjs
-function IsRefine2(value) {
-  return HasPropertyKey(value, "~refine") && IsArray(value["~refine"]) && Every(value["~refine"], 0, (value) => IsObject(value) && HasPropertyKey(value, "check") && HasPropertyKey(value, "error") && IsFunction(value.check) && IsFunction(value.error));
-}
-var init__refine2 = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/schema.mjs
-function IsSchemaObject2(value) {
-  return IsObject(value) && !IsArray(value);
-}
-function IsSchemaBoolean(value) {
-  return IsBoolean(value);
-}
-function IsSchema2(value) {
-  return IsSchemaObject2(value) || IsSchemaBoolean(value);
-}
-var init_schema3 = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/additionalItems.mjs
-function IsAdditionalItems(schema) {
-  return HasPropertyKey(schema, "additionalItems") && IsSchema2(schema.additionalItems);
-}
-var init_additionalItems = __esm(() => {
-  init_guard2();
-  init_schema3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/additionalProperties.mjs
-function IsAdditionalProperties(schema) {
-  return HasPropertyKey(schema, "additionalProperties") && IsSchema2(schema.additionalProperties);
-}
-var init_additionalProperties = __esm(() => {
-  init_guard2();
-  init_schema3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/allOf.mjs
-function IsAllOf(schema) {
-  return HasPropertyKey(schema, "allOf") && IsArray(schema.allOf) && schema.allOf.every((value) => IsSchema2(value));
-}
-var init_allOf = __esm(() => {
-  init_guard2();
-  init_schema3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/anchor.mjs
-function IsAnchor(schema) {
-  return HasPropertyKey(schema, "$anchor") && IsString(schema.$anchor);
-}
-var init_anchor = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/anyOf.mjs
-function IsAnyOf(schema) {
-  return HasPropertyKey(schema, "anyOf") && IsArray(schema.anyOf) && schema.anyOf.every((value) => IsSchema2(value));
-}
-var init_anyOf = __esm(() => {
-  init_guard2();
-  init_schema3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/const.mjs
-function IsConst(value) {
-  return HasPropertyKey(value, "const");
-}
-var init_const2 = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/contains.mjs
-function IsContains(schema) {
-  return HasPropertyKey(schema, "contains") && IsSchema2(schema.contains);
-}
-var init_contains = __esm(() => {
-  init_guard2();
-  init_schema3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/default.mjs
-function IsDefault(schema) {
-  return HasPropertyKey(schema, "default");
-}
-var init_default = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/defs.mjs
-var init_defs = __esm(() => {
-  init_guard2();
-  init_schema3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/dependencies.mjs
-function IsDependencies(schema) {
-  return HasPropertyKey(schema, "dependencies") && IsObject(schema.dependencies) && Object.values(schema.dependencies).every((value) => IsSchema2(value) || IsArray(value) && value.every((value) => IsString(value)));
-}
-var init_dependencies2 = __esm(() => {
-  init_guard2();
-  init_schema3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/dependentRequired.mjs
-function IsDependentRequired(schema) {
-  return HasPropertyKey(schema, "dependentRequired") && IsObject(schema.dependentRequired) && Object.values(schema.dependentRequired).every((value) => IsArray(value) && value.every((value) => IsString(value)));
-}
-var init_dependentRequired = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/dependentSchemas.mjs
-function IsDependentSchemas(schema) {
-  return HasPropertyKey(schema, "dependentSchemas") && IsObject(schema.dependentSchemas) && Object.values(schema.dependentSchemas).every((value) => IsSchema2(value));
-}
-var init_dependentSchemas = __esm(() => {
-  init_guard2();
-  init_schema3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/dynamicAnchor.mjs
-function IsDynamicAnchor(schema) {
-  return HasPropertyKey(schema, "$dynamicAnchor") && IsString(schema.$dynamicAnchor);
-}
-var init_dynamicAnchor = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/dynamicRef.mjs
-function IsDynamicRef(schema) {
-  return HasPropertyKey(schema, "$dynamicRef") && IsString(schema.$dynamicRef);
-}
-var init_dynamicRef = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/else.mjs
-function IsElse(schema) {
-  return HasPropertyKey(schema, "else") && IsSchema2(schema.else);
-}
-var init_else = __esm(() => {
-  init_guard2();
-  init_schema3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/enum.mjs
-function IsEnum2(schema) {
-  return HasPropertyKey(schema, "enum") && IsArray(schema.enum);
-}
-var init_enum4 = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/exclusiveMaximum.mjs
-function IsExclusiveMaximum(schema) {
-  return HasPropertyKey(schema, "exclusiveMaximum") && (IsNumber(schema.exclusiveMaximum) || IsBigInt(schema.exclusiveMaximum));
-}
-var init_exclusiveMaximum = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/exclusiveMinimum.mjs
-function IsExclusiveMinimum(schema) {
-  return HasPropertyKey(schema, "exclusiveMinimum") && (IsNumber(schema.exclusiveMinimum) || IsBigInt(schema.exclusiveMinimum));
-}
-var init_exclusiveMinimum = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/format.mjs
-function IsFormat(schema) {
-  return HasPropertyKey(schema, "format") && IsString(schema.format);
-}
-var init_format2 = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/id.mjs
-function IsId(schema) {
-  return HasPropertyKey(schema, "$id") && IsString(schema.$id);
-}
-var init_id = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/if.mjs
-function IsIf(schema) {
-  return HasPropertyKey(schema, "if") && IsSchema2(schema.if);
-}
-var init_if = __esm(() => {
-  init_guard2();
-  init_schema3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/items.mjs
-function IsItems(schema) {
-  return HasPropertyKey(schema, "items") && (IsSchema2(schema.items) || IsArray(schema.items) && schema.items.every((value) => {
-    return IsSchema2(value);
-  }));
-}
-function IsItemsSized(schema) {
-  return IsItems(schema) && IsArray(schema.items);
-}
-var init_items = __esm(() => {
-  init_guard2();
-  init_schema3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/maximum.mjs
-function IsMaximum(schema) {
-  return HasPropertyKey(schema, "maximum") && (IsNumber(schema.maximum) || IsBigInt(schema.maximum));
-}
-var init_maximum = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/maxContains.mjs
-function IsMaxContains(schema) {
-  return HasPropertyKey(schema, "maxContains") && IsNumber(schema.maxContains);
-}
-var init_maxContains = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/maxItems.mjs
-function IsMaxItems(schema) {
-  return HasPropertyKey(schema, "maxItems") && IsNumber(schema.maxItems);
-}
-var init_maxItems = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/maxLength.mjs
-function IsMaxLength3(schema) {
-  return HasPropertyKey(schema, "maxLength") && IsNumber(schema.maxLength);
-}
-var init_maxLength = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/maxProperties.mjs
-function IsMaxProperties(schema) {
-  return HasPropertyKey(schema, "maxProperties") && IsNumber(schema.maxProperties);
-}
-var init_maxProperties = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/minimum.mjs
-function IsMinimum(schema) {
-  return HasPropertyKey(schema, "minimum") && (IsNumber(schema.minimum) || IsBigInt(schema.minimum));
-}
-var init_minimum = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/minContains.mjs
-function IsMinContains(schema) {
-  return HasPropertyKey(schema, "minContains") && IsNumber(schema.minContains);
-}
-var init_minContains = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/minItems.mjs
-function IsMinItems(schema) {
-  return HasPropertyKey(schema, "minItems") && IsNumber(schema.minItems);
-}
-var init_minItems = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/minLength.mjs
-function IsMinLength3(schema) {
-  return HasPropertyKey(schema, "minLength") && IsNumber(schema.minLength);
-}
-var init_minLength = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/minProperties.mjs
-function IsMinProperties(schema) {
-  return HasPropertyKey(schema, "minProperties") && IsNumber(schema.minProperties);
-}
-var init_minProperties = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/multipleOf.mjs
-function IsMultipleOf2(schema) {
-  return HasPropertyKey(schema, "multipleOf") && (IsNumber(schema.multipleOf) || IsBigInt(schema.multipleOf));
-}
-var init_multipleOf = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/not.mjs
-function IsNot(schema) {
-  return HasPropertyKey(schema, "not") && IsSchema2(schema.not);
-}
-var init_not = __esm(() => {
-  init_guard2();
-  init_schema3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/oneOf.mjs
-function IsOneOf(schema) {
-  return HasPropertyKey(schema, "oneOf") && IsArray(schema.oneOf) && schema.oneOf.every((value) => IsSchema2(value));
-}
-var init_oneOf = __esm(() => {
-  init_guard2();
-  init_schema3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/pattern.mjs
-function IsPattern(schema) {
-  return HasPropertyKey(schema, "pattern") && (IsString(schema.pattern) || schema.pattern instanceof RegExp);
-}
-var init_pattern2 = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/patternProperties.mjs
-function IsPatternProperties(schema) {
-  return HasPropertyKey(schema, "patternProperties") && IsObject(schema.patternProperties) && Object.values(schema.patternProperties).every((value) => IsSchema2(value));
-}
-var init_patternProperties = __esm(() => {
-  init_guard2();
-  init_schema3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/prefixItems.mjs
-function IsPrefixItems(schema) {
-  return HasPropertyKey(schema, "prefixItems") && IsArray(schema.prefixItems) && schema.prefixItems.every((schema) => IsSchema2(schema));
-}
-var init_prefixItems = __esm(() => {
-  init_guard2();
-  init_schema3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/properties.mjs
-function IsProperties(schema) {
-  return HasPropertyKey(schema, "properties") && IsObject(schema.properties) && Object.values(schema.properties).every((value) => IsSchema2(value));
-}
-var init_properties2 = __esm(() => {
-  init_guard2();
-  init_schema3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/propertyNames.mjs
-function IsPropertyNames(schema) {
-  return HasPropertyKey(schema, "propertyNames") && (IsObject(schema.propertyNames) || IsSchema2(schema.propertyNames));
-}
-var init_propertyNames = __esm(() => {
-  init_guard2();
-  init_schema3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/recursiveAnchor.mjs
-function IsRecursiveAnchor(schema) {
-  return HasPropertyKey(schema, "$recursiveAnchor") && IsBoolean(schema.$recursiveAnchor);
-}
-function IsRecursiveAnchorTrue(schema) {
-  return IsRecursiveAnchor(schema) && IsEqual(schema.$recursiveAnchor, true);
-}
-var init_recursiveAnchor = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/recursiveRef.mjs
-function IsRecursiveRef(schema) {
-  return HasPropertyKey(schema, "$recursiveRef") && IsString(schema.$recursiveRef);
-}
-var init_recursiveRef = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/ref.mjs
-function IsRef2(schema) {
-  return HasPropertyKey(schema, "$ref") && IsString(schema.$ref);
-}
-var init_ref3 = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/required.mjs
-function IsRequired(schema) {
-  return HasPropertyKey(schema, "required") && IsArray(schema.required) && schema.required.every((value) => IsString(value));
-}
-var init_required3 = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/then.mjs
-function IsThen(schema) {
-  return HasPropertyKey(schema, "then") && IsSchema2(schema.then);
-}
-var init_then = __esm(() => {
-  init_guard2();
-  init_schema3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/type.mjs
-function IsType(schema) {
-  return HasPropertyKey(schema, "type") && (IsString(schema.type) || IsArray(schema.type) && schema.type.every((value) => IsString(value)));
-}
-var init_type = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/uniqueItems.mjs
-function IsUniqueItems(schema) {
-  return HasPropertyKey(schema, "uniqueItems") && IsBoolean(schema.uniqueItems);
-}
-var init_uniqueItems = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/unevaluatedItems.mjs
-function IsUnevaluatedItems(schema) {
-  return HasPropertyKey(schema, "unevaluatedItems") && IsSchema2(schema.unevaluatedItems);
-}
-var init_unevaluatedItems = __esm(() => {
-  init_guard2();
-  init_schema3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/unevaluatedProperties.mjs
-function IsUnevaluatedProperties(schema) {
-  return HasPropertyKey(schema, "unevaluatedProperties") && IsSchema2(schema.unevaluatedProperties);
-}
-var init_unevaluatedProperties = __esm(() => {
-  init_guard2();
-  init_schema3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/types/index.mjs
-var init_types11 = __esm(() => {
-  init__refine2();
-  init_additionalItems();
-  init_additionalProperties();
-  init_allOf();
-  init_anchor();
-  init_anyOf();
-  init_const2();
-  init_contains();
-  init_default();
-  init_defs();
-  init_dependencies2();
-  init_dependentRequired();
-  init_dependentSchemas();
-  init_dynamicAnchor();
-  init_dynamicRef();
-  init_else();
-  init_enum4();
-  init_exclusiveMaximum();
-  init_exclusiveMinimum();
-  init_format2();
-  init_id();
-  init_if();
-  init_items();
-  init_maximum();
-  init_maxContains();
-  init_maxItems();
-  init_maxLength();
-  init_maxProperties();
-  init_minimum();
-  init_minContains();
-  init_minItems();
-  init_minLength();
-  init_minProperties();
-  init_multipleOf();
-  init_not();
-  init_oneOf();
-  init_pattern2();
-  init_patternProperties();
-  init_prefixItems();
-  init_properties2();
-  init_propertyNames();
-  init_recursiveAnchor();
-  init_recursiveRef();
-  init_ref3();
-  init_required3();
-  init_schema3();
-  init_then();
-  init_type();
-  init_uniqueItems();
-  init_unevaluatedItems();
-  init_unevaluatedProperties();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/_context.mjs
-class CheckContext {
-  constructor() {
-    const indices = new Set;
-    const keys = new Set;
-    this.stack = [{ indices, keys }];
-  }
-  Push() {
-    const indices = new Set;
-    const keys = new Set;
-    this.stack.push({ indices, keys });
-    return true;
-  }
-  Pop() {
-    this.stack.pop();
-    return true;
-  }
-  AddIndex(index) {
-    this.GetIndices().add(index);
-    return true;
-  }
-  AddKey(key) {
-    this.GetKeys().add(key);
-    return true;
-  }
-  GetIndices() {
-    const top = this.stack[this.stack.length - 1];
-    return top.indices;
-  }
-  GetKeys() {
-    const top = this.stack[this.stack.length - 1];
-    return top.keys;
-  }
-  Merge(results) {
-    for (const context of results) {
-      context.GetIndices().forEach((value) => this.GetIndices().add(value));
-      context.GetKeys().forEach((value) => this.GetKeys().add(value));
-    }
-    return true;
-  }
-}
-var ErrorContext;
-var init__context = __esm(() => {
-  init_settings2();
-  init_types11();
-  init_guard2();
-  ErrorContext = class ErrorContext extends CheckContext {
-    constructor() {
-      super();
-      this.errors = [];
-    }
-    AtCapacity() {
-      return this.errors.length >= Get().maxErrors;
-    }
-    AddError(keyword, schemaPath, instancePath, params) {
-      return this.AddErrorObject({ keyword, schemaPath, instancePath, params });
-    }
-    AddErrors(error) {
-      error.forEach((error) => this.AddErrorObject(error));
-      return false;
-    }
-    GetErrors() {
-      return this.errors;
-    }
-    AddErrorObject(error) {
-      if (!this.AtCapacity())
-        this.errors.push(error);
-      return false;
-    }
-  };
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/_externals.mjs
-var init__externals = () => {};
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/_refine.mjs
-function CheckRefine(_stack, _context, schema, value) {
-  return Every(schema["~refine"], 0, (refinement, _) => refinement.check(value));
-}
-function ErrorRefine(_stack, context, schemaPath, instancePath, schema, value) {
-  return EveryAll(schema["~refine"], 0, (refinement, index) => {
-    return refinement.check(value) || context.AddError("~refine", schemaPath, instancePath, { index, message: refinement.error(value) });
-  });
-}
-var init__refine3 = __esm(() => {
-  init__externals();
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/_stack.mjs
-function NextUri(ref, base) {
-  return URL.canParse(ref, base) ? new URL(ref, base) : IsEqual(base, DefaultUri) ? new URL(`${base}:${ref}`) : new URL(`${base.slice(0, base.lastIndexOf(":"))}:${ref}`);
-}
-function Stack(context, schema) {
-  const base = IsSchemaObject2(schema) && IsId(schema) ? NextUri(schema.$id, DefaultUri).href : DefaultUri;
-  return {
-    context,
-    schema,
-    lexicalSchema: schema,
-    lexicalBase: base,
-    resourceBase: base,
-    referenceBase: base,
-    ids: [],
-    useResourceBaseForReference: true,
-    recursiveAnchor: undefined,
-    dynamicAnchors: [],
-    resourceEntries: new Map,
-    pendingResource: true,
-    enteredResource: false
-  };
-}
-function RegisterResourceAnchors(anchors, schema, isRoot = true) {
-  if (IsSchemaBoolean(schema))
-    return anchors;
-  if (Array.isArray(schema))
-    return schema.reduce((result, item) => RegisterResourceAnchors(result, item, false), anchors);
-  if (!IsSchemaObject2(schema))
-    return anchors;
-  if (!isRoot && IsId(schema))
-    return anchors;
-  const next = !isRoot && IsDynamicAnchor(schema) ? [...anchors, schema] : anchors;
-  return Object.keys(schema).reduce((result, key) => RegisterResourceAnchors(result, schema[key], false), next);
-}
-function ResourceEntry(stack, schema) {
-  return stack.resourceEntries.get(schema);
-}
-function NextEnteredResource(stack, schema) {
-  return stack.enteredResource || ResourceEntry(stack, schema) !== undefined;
-}
-function IsRelativeId(schema) {
-  return !/^[A-Za-z][A-Za-z0-9+.-]*:/.test(schema.$id);
-}
-function NextIds(stack, schema) {
-  return IsId(schema) ? [...stack.ids, schema] : stack.ids;
-}
-function NextRecursiveAnchor(stack, schema) {
-  return stack.recursiveAnchor ?? (IsRecursiveAnchorTrue(schema) ? schema : undefined);
-}
-function NextDynamicAnchors(stack, schema) {
-  const registered = IsId(schema) ? RegisterResourceAnchors(stack.dynamicAnchors, schema) : stack.dynamicAnchors;
-  return IsDynamicAnchor(schema) ? [...registered, schema] : registered;
-}
-function NextPendingResource(stack, schema) {
-  return IsId(schema) ? false : stack.pendingResource;
-}
-function NextLexicalBase(stack, schema) {
-  const entry = ResourceEntry(stack, schema);
-  if (entry)
-    return entry.base;
-  return IsId(schema) ? NextUri(schema.$id, stack.lexicalBase).href : stack.lexicalBase;
-}
-function NextResourceBase(stack, schema) {
-  const entry = ResourceEntry(stack, schema);
-  if (entry)
-    return entry.base;
-  return IsId(schema) && stack.pendingResource ? NextUri(schema.$id, stack.resourceBase).href : stack.resourceBase;
-}
-function NextUseResourceBaseForReference(stack, schema) {
-  return IsId(schema) ? !IsRelativeId(schema) : stack.useResourceBaseForReference;
-}
-function NextReferenceBase(stack, schema) {
-  const isRetrieved = NextEnteredResource(stack, schema);
-  const useResourceBaseForReference = NextUseResourceBaseForReference(stack, schema);
-  return isRetrieved || useResourceBaseForReference ? NextResourceBase(stack, schema) : NextLexicalBase(stack, schema);
-}
-function NextLexicalSchema(stack, schema) {
-  const entry = ResourceEntry(stack, schema);
-  if (entry)
-    return entry.root;
-  return IsId(schema) ? schema : stack.lexicalSchema;
-}
-function HasStackKeywords(stack, schema) {
-  return IsSchemaObject2(schema) && (IsId(schema) || IsDynamicAnchor(schema) || IsUndefined(stack.recursiveAnchor) && IsRecursiveAnchorTrue(schema) || !IsUndefined(ResourceEntry(stack, schema)));
-}
-function NextStack(stack, schema) {
-  return HasStackKeywords(stack, schema) ? {
-    ...stack,
-    ids: NextIds(stack, schema),
-    dynamicAnchors: NextDynamicAnchors(stack, schema),
-    recursiveAnchor: NextRecursiveAnchor(stack, schema),
-    pendingResource: NextPendingResource(stack, schema),
-    lexicalBase: NextLexicalBase(stack, schema),
-    resourceBase: NextResourceBase(stack, schema),
-    useResourceBaseForReference: NextUseResourceBaseForReference(stack, schema),
-    referenceBase: NextReferenceBase(stack, schema),
-    lexicalSchema: NextLexicalSchema(stack, schema),
-    enteredResource: NextEnteredResource(stack, schema)
-  } : stack;
-}
-var DefaultUri = "urn:typebox:root";
-var init__stack = __esm(() => {
-  init_guard2();
-  init_types11();
-});
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/additionalItems.mjs
-function IsValid(schema) {
-  return IsItems(schema) && IsArray(schema.items);
-}
-function CheckAdditionalItems(stack, context, schema, value) {
-  if (!IsValid(schema))
-    return true;
-  const isAdditionalItems = Every(value, 0, (item, index) => {
-    return IsLessThan(index, schema.items.length) || CheckSchemaPushStack(stack, context, schema.additionalItems, item) && context.AddIndex(index);
-  });
-  return isAdditionalItems;
-}
-function ErrorAdditionalItems(stack, context, schemaPath, instancePath, schema, value) {
-  if (!IsValid(schema))
-    return true;
-  const isAdditionalItems = Every(value, 0, (item, index) => {
-    const nextSchemaPath = `${schemaPath}/additionalItems`;
-    const nextInstancePath = `${instancePath}/${index}`;
-    return IsLessThan(index, schema.items.length) || ErrorSchemaPushStack(stack, context, nextSchemaPath, nextInstancePath, schema.additionalItems, item) && context.AddIndex(index);
-  });
-  return isAdditionalItems;
-}
-var init_additionalItems2 = __esm(() => {
-  init_types11();
-  init_guard2();
-  init_schema4();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/_pathing.mjs
-function EncodeFragment(fragment) {
-  return fragment.replace(/~/g, "~0").replace(/\//g, "~1");
-}
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/_regexp.mjs
-function UnicodeRegExp(pattern) {
-  return new RegExp(pattern, "u");
-}
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/additionalProperties.mjs
-function GetPropertyKeyAsPattern(key) {
-  const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  return `^${escaped}$`;
-}
-function GetPropertiesPattern(schema) {
-  const patterns = [];
-  if (IsPatternProperties(schema))
-    patterns.push(...Keys(schema.patternProperties));
-  if (IsProperties(schema))
-    patterns.push(...Keys(schema.properties).map(GetPropertyKeyAsPattern));
-  return IsEqual(patterns.length, 0) ? "(?!)" : `(${patterns.join("|")})`;
-}
-function CheckAdditionalProperties(stack, context, schema, value) {
-  const regexp = UnicodeRegExp(GetPropertiesPattern(schema));
-  const isAdditionalProperties = Every(Keys(value), 0, (key, _index) => {
-    return regexp.test(key) || CheckSchemaPushStack(stack, context, schema.additionalProperties, value[key]) && context.AddKey(key);
-  });
-  return isAdditionalProperties;
-}
-function ErrorAdditionalProperties(stack, context, schemaPath, instancePath, schema, value) {
-  const regexp = UnicodeRegExp(GetPropertiesPattern(schema));
-  const additionalProperties = [];
-  const isAdditionalProperties = EveryAll(Keys(value), 0, (key, _index) => {
-    const nextSchemaPath = `${schemaPath}/additionalProperties`;
-    const nextInstancePath = `${instancePath}/${EncodeFragment(key)}`;
-    const isAdditionalProperty = regexp.test(key) || ErrorSchemaPushStack(stack, context, nextSchemaPath, nextInstancePath, schema.additionalProperties, value[key]) && context.AddKey(key);
-    if (!isAdditionalProperty)
-      additionalProperties.push(key);
-    return isAdditionalProperty;
-  });
-  return isAdditionalProperties || context.AddError("additionalProperties", schemaPath, instancePath, { additionalProperties });
-}
-var init_additionalProperties2 = __esm(() => {
-  init_types11();
-  init__externals();
-  init_guard2();
-  init_schema4();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/_reducer.mjs
-var init__reducer = __esm(() => {
-  init_guard2();
-  init_schema4();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/allOf.mjs
-function CheckAllOf(stack, context, schema, value) {
-  const results = schema.allOf.reduce((result, schema) => {
-    const nextContext = new CheckContext;
-    return CheckSchema(stack, nextContext, schema, value) ? [...result, nextContext] : result;
-  }, []);
-  return IsEqual(results.length, schema.allOf.length) && context.Merge(results);
-}
-function ErrorAllOf(stack, context, schemaPath, instancePath, schema, value) {
-  const failedContexts = [];
-  const results = schema.allOf.reduce((result, schema, index) => {
-    const nextSchemaPath = `${schemaPath}/allOf/${index}`;
-    const nextContext = new ErrorContext;
-    const isSchema = ErrorSchema(stack, nextContext, nextSchemaPath, instancePath, schema, value);
-    if (!isSchema)
-      failedContexts.push(nextContext);
-    return isSchema ? [...result, nextContext] : result;
-  }, []);
-  const isAllOf = IsEqual(results.length, schema.allOf.length) && context.Merge(results);
-  if (!isAllOf)
-    failedContexts.forEach((failed) => context.AddErrors(failed.GetErrors()));
-  return isAllOf;
-}
-var init_allOf2 = __esm(() => {
-  init__context();
-  init__reducer();
-  init_guard2();
-  init_schema4();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/anyOf.mjs
-function CheckAnyOf(stack, context, schema, value) {
-  const results = schema.anyOf.reduce((result, schema) => {
-    const nextContext = new CheckContext;
-    return CheckSchema(stack, nextContext, schema, value) ? [...result, nextContext] : result;
-  }, []);
-  return IsGreaterThan(results.length, 0) && context.Merge(results);
-}
-function ErrorAnyOf(stack, context, schemaPath, instancePath, schema, value) {
-  const failedContexts = [];
-  const results = schema.anyOf.reduce((result, schema, index) => {
-    const nextContext = new ErrorContext;
-    const nextSchemaPath = `${schemaPath}/anyOf/${index}`;
-    const isSchema = ErrorSchema(stack, nextContext, nextSchemaPath, instancePath, schema, value);
-    if (!isSchema)
-      failedContexts.push(nextContext);
-    return isSchema ? [...result, nextContext] : result;
-  }, []);
-  const isAnyOf = IsGreaterThan(results.length, 0) && context.Merge(results);
-  if (!isAnyOf)
-    failedContexts.forEach((failed) => context.AddErrors(failed.GetErrors()));
-  return isAnyOf || context.AddError("anyOf", schemaPath, instancePath, {});
-}
-var init_anyOf2 = __esm(() => {
-  init__reducer();
-  init__context();
-  init_schema4();
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/boolean.mjs
-function CheckSchemaBoolean(_stack, _context, schema, _value) {
-  return schema;
-}
-function ErrorSchemaBoolean(stack, context, schemaPath, instancePath, schema, value) {
-  return CheckSchemaBoolean(stack, context, schema, value) || context.AddError("boolean", schemaPath, instancePath, {});
-}
-var init_boolean3 = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/const.mjs
-function CheckConst(_stack, _context, schema, value) {
-  return IsValueLike(schema.const) ? IsEqual(value, schema.const) : IsDeepEqual(value, schema.const);
-}
-function ErrorConst(stack, context, schemaPath, instancePath, schema, value) {
-  return CheckConst(stack, context, schema, value) || context.AddError("const", schemaPath, instancePath, { allowedValue: schema.const });
-}
-var init_const3 = __esm(() => {
-  init__externals();
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/contains.mjs
-function IsValid2(schema) {
-  return !(IsMinContains(schema) && IsEqual(schema.minContains, 0));
-}
-function CheckContains(stack, context, schema, value) {
-  if (!IsValid2(schema))
-    return true;
-  return !IsEqual(value.length, 0) && SomeAll(value, (item, index) => {
-    return CheckSchema(stack, context, schema.contains, item) && context.AddIndex(index);
-  });
-}
-function ErrorContains(stack, context, schemaPath, instancePath, schema, value) {
-  return CheckContains(stack, context, schema, value) || context.AddError("contains", schemaPath, instancePath, { minContains: 1 });
-}
-var init_contains2 = __esm(() => {
-  init_types11();
-  init_guard2();
-  init_schema4();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/dependencies.mjs
-function CheckDependencies(stack, context, schema, value) {
-  const isLength = IsEqual(Keys(value).length, 0);
-  const isEvery = Every(Entries(schema.dependencies), 0, ([key, schema]) => {
-    return !HasPropertyKey(value, key) || (IsArray(schema) ? schema.every((key) => HasPropertyKey(value, key)) : CheckSchema(stack, context, schema, value));
-  });
-  return isLength || isEvery;
-}
-function ErrorDependencies(stack, context, schemaPath, instancePath, schema, value) {
-  const isLength = IsEqual(Keys(value).length, 0);
-  const isEvery = EveryAll(Entries(schema.dependencies), 0, ([key, schema]) => {
-    const nextSchemaPath = `${schemaPath}/dependencies/${EncodeFragment(key)}`;
-    return !HasPropertyKey(value, key) || (IsArray(schema) ? schema.every((dependency) => HasPropertyKey(value, dependency) || context.AddError("dependencies", schemaPath, instancePath, { property: key, dependencies: schema })) : ErrorSchema(stack, context, nextSchemaPath, instancePath, schema, value));
-  });
-  return isLength || isEvery;
-}
-var init_dependencies3 = __esm(() => {
-  init_guard2();
-  init_schema4();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/dependentRequired.mjs
-function CheckDependentRequired(_stack, _context, schema, value) {
-  const isLength = IsEqual(Keys(value).length, 0);
-  const isEvery = Every(Entries(schema.dependentRequired), 0, ([key, keys]) => {
-    return !HasPropertyKey(value, key) || keys.every((key) => HasPropertyKey(value, key));
-  });
-  return isLength || isEvery;
-}
-function ErrorDependentRequired(_stack, context, schemaPath, instancePath, schema, value) {
-  const isLength = IsEqual(Keys(value).length, 0);
-  const isEveryEntry = EveryAll(Entries(schema.dependentRequired), 0, ([key, keys]) => {
-    return !HasPropertyKey(value, key) || EveryAll(keys, 0, (dependency) => HasPropertyKey(value, dependency) || context.AddError("dependentRequired", schemaPath, instancePath, { property: key, dependencies: keys }));
-  });
-  return isLength || isEveryEntry;
-}
-var init_dependentRequired2 = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/dependentSchemas.mjs
-function CheckDependentSchemas(stack, context, schema, value) {
-  const isLength = IsEqual(Keys(value).length, 0);
-  const isEvery = Every(Entries(schema.dependentSchemas), 0, ([key, schema]) => {
-    return !HasPropertyKey(value, key) || CheckSchema(stack, context, schema, value);
-  });
-  return isLength || isEvery;
-}
-function ErrorDependentSchemas(stack, context, schemaPath, instancePath, schema, value) {
-  const isLength = IsEqual(Keys(value).length, 0);
-  const isEvery = EveryAll(Entries(schema.dependentSchemas), 0, ([key, schema]) => {
-    const nextSchemaPath = `${schemaPath}/dependentSchemas/${EncodeFragment(key)}`;
-    return !HasPropertyKey(value, key) || ErrorSchema(stack, context, nextSchemaPath, instancePath, schema, value);
-  });
-  return isLength || isEvery;
-}
-var init_dependentSchemas2 = __esm(() => {
-  init_guard2();
-  init_schema4();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/pointer/pointer_get.mjs
-var init_pointer_get = () => {};
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/pointer/pointer.mjs
-function Indices(pointer) {
-  const indices = pointer.split("/").map((index) => index.replace(/~1/g, "/").replace(/~0/g, "~"));
-  return indices[0] === "" ? indices.slice(1) : indices;
-}
-function Get3(value, pointer) {
-  let current = value;
-  for (const index of Indices(pointer)) {
-    if (!IsObject(current) || IsUnsafePropertyKey(index))
-      return;
-    current = current[index];
-  }
-  return current;
-}
-var init_pointer = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/pointer/index.mjs
-var init_pointer2 = __esm(() => {
-  init_pointer();
-  init_pointer_get();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/resolve/resolve.mjs
-function RelativeBase(schema, base) {
-  return IsSchemaObject2(schema) && IsId(schema) ? NextUri(schema.$id, base.href) : base;
-}
-function AbsoluteBase(base) {
-  return NextUri(base, DefaultUri);
-}
-function CanonicalHref(url) {
-  return url.href.split("#")[0];
-}
-function Base(schema, base, target) {
-  return SearchBase(schema, AbsoluteBase(base), target);
-}
-function RefRoot(stack, ref) {
-  return ref.$ref.startsWith("#") || stack.enteredResource ? stack.lexicalSchema : stack.schema;
-}
-function IsPointerFragment(fragment) {
-  return fragment.startsWith("#/");
-}
-function SearchDynamicAnchor(schema, name) {
-  if (IsObject(schema) && IsDynamicAnchor(schema) && IsEqual(schema.$dynamicAnchor, name)) {
-    return schema;
-  }
-  if (IsObject(schema)) {
-    for (const key of Keys(schema)) {
-      const result = SearchDynamicAnchor(schema[key], name);
-      if (result)
-        return result;
-    }
-  }
-  return;
-}
-function SearchBase(schema, base, target) {
-  if (IsEqual(schema, target))
-    return base.href;
-  const nextBase = RelativeBase(schema, base);
-  if (IsArray(schema)) {
-    for (const item of schema) {
-      const result = SearchBase(item, nextBase, target);
-      if (!IsUndefined(result))
-        return result;
-    }
-  } else if (IsObject(schema)) {
-    for (const key of Keys(schema)) {
-      const result = SearchBase(schema[key], nextBase, target);
-      if (!IsUndefined(result))
-        return result;
-    }
-  }
-  return;
-}
-function MatchWithHash(schema, ref) {
-  if (ref.href.endsWith("#"))
-    return schema;
-  if (!ref.hash.startsWith("#"))
-    return;
-  const fragment = decodeURIComponent(ref.hash.slice(1));
-  if (!fragment.startsWith("/"))
-    return;
-  return Get3(schema, fragment);
-}
-function MatchWithId(schema, base, ref) {
-  if (!IsId(schema))
-    return;
-  if (IsEqual(schema.$id, ref.hash))
-    return schema;
-  const absoluteRef = new URL(ref.href, base.href);
-  if (IsEqual(base.pathname, absoluteRef.pathname))
-    return ref.hash.startsWith("#") ? MatchWithHash(schema, ref) : schema;
-  return;
-}
-function MatchWithAnchor(schema, base, ref) {
-  if (!IsAnchor(schema))
-    return;
-  const absoluteAnchor = new URL(`#${schema.$anchor}`, base.href);
-  const absoluteRef = new URL(ref.href, base.href);
-  return IsEqual(absoluteAnchor.href, absoluteRef.href) ? schema : undefined;
-}
-function MatchWithDynamicAnchor(schema, base, ref) {
-  if (!IsDynamicAnchor(schema))
-    return;
-  const absoluteAnchor = new URL(`#${schema.$dynamicAnchor}`, base.href);
-  const absoluteRef = new URL(ref.href, base.href);
-  const isMatch = IsEqual(absoluteAnchor.href, absoluteRef.href);
-  return isMatch ? schema : undefined;
-}
-function MatchSchemaObject(schema, base, ref) {
-  if (!IsSchemaObject2(schema))
-    return;
-  return MatchWithId(schema, base, ref) ?? MatchWithAnchor(schema, base, ref) ?? MatchWithDynamicAnchor(schema, base, ref) ?? MatchWithHash(schema, ref);
-}
-function MatchFromArray(schema, base, ref) {
-  if (!IsArray(schema))
-    return;
-  return schema.reduce((result, item) => {
-    const match = Match4(item, base, ref);
-    return !IsUndefined(match) ? match : result;
-  }, undefined);
-}
-function MatchFromObject(schema, base, ref) {
-  if (!IsObject(schema))
-    return;
-  return Keys(schema).reduce((result, key) => {
-    if (IsEqual(key, "const") || IsEqual(key, "enum"))
-      return result;
-    const match = Match4(schema[key], base, ref);
-    return !IsUndefined(match) ? match : result;
-  }, undefined);
-}
-function Match4(schema, base, ref) {
-  const relativeBase = RelativeBase(schema, base);
-  return MatchSchemaObject(schema, relativeBase, ref) ?? MatchFromArray(schema, relativeBase, ref) ?? MatchFromObject(schema, relativeBase, ref);
-}
-function Resource(context, schema, base, ref) {
-  const result = RefInternal(context, schema, base, ref);
-  return IsSchemaObject2(result) && IsId(result) ? result : undefined;
-}
-function FindDeferredResourceLegacy(stack, ref, schema) {
-  if (!ref.$ref.startsWith("#"))
-    return;
-  if (!IsSchemaObject2(stack.schema) || HasPropertyKey(stack.schema, "$schema"))
-    return;
-  const targetBase = Base(stack.lexicalSchema, stack.referenceBase, schema);
-  if (IsUndefined(targetBase) || IsEqual(targetBase, stack.referenceBase))
-    return;
-  return { target: schema, base: targetBase, root: stack.lexicalSchema };
-}
-function FindDeferredResourceModern(stack, canonical, schema) {
-  const remoteRoot = stack.context[canonical];
-  if (!IsSchemaObject2(remoteRoot))
-    return;
-  return { target: schema, base: canonical, root: remoteRoot };
-}
-function FindDeferredResource(stack, ref, schema, canonical, isRemote) {
-  const remote = isRemote ? FindDeferredResourceModern(stack, canonical, schema) : undefined;
-  return IsUndefined(remote) ? FindDeferredResourceLegacy(stack, ref, schema) : remote;
-}
-function FindResolvedResource(stack, canonical, schema) {
-  if (IsId(schema))
-    return;
-  const resource = Resource(stack.context, stack.schema, stack.referenceBase, canonical);
-  if (!resource || stack.ids.includes(resource))
-    return;
-  return { resource };
-}
-function RefInternalWithContext(context, ref) {
-  return HasPropertyKey(context, ref) ? context[ref] : undefined;
-}
-function RefInternalWithLocal(schema, base, ref) {
-  return Match4(schema, base, ref);
-}
-function RefInternalWithRemote(context, base, ref) {
-  const canonicalHref = CanonicalHref(ref);
-  if (!HasPropertyKey(context, canonicalHref) || IsEqual(canonicalHref, CanonicalHref(base)))
-    return;
-  const remoteSchema = context[canonicalHref];
-  const remoteBase = RelativeBase(remoteSchema, new URL(canonicalHref));
-  return IsEqual(ref.hash, "") ? remoteSchema : Match4(remoteSchema, remoteBase, ref);
-}
-function RefInternal(context, schema, base, ref) {
-  const absoluteBase = AbsoluteBase(base);
-  const target = NextUri(ref, absoluteBase.href);
-  return RefInternalWithContext(context, ref) ?? RefInternalWithLocal(schema, absoluteBase, target) ?? RefInternalWithRemote(context, absoluteBase, target);
-}
-function RefNextStackDeferred(stack, deferredResource) {
-  if (!deferredResource)
-    return stack;
-  const resourceEntries = new Map(stack.resourceEntries);
-  resourceEntries.set(deferredResource.target, { base: deferredResource.base, root: deferredResource.root });
-  return { ...stack, resourceEntries };
-}
-function RefNextStackResolved(stack, resolvedResource) {
-  return resolvedResource ? NextStack(stack, resolvedResource.resource) : stack;
-}
-function RefNextStack(stack, pendingResource, deferredResource, resolvedResource) {
-  const withDeferred = RefNextStackDeferred({ ...stack, pendingResource }, deferredResource);
-  const withResolved = RefNextStackResolved(withDeferred, resolvedResource);
-  return withResolved;
-}
-function RefResultFound(stack, ref, schema) {
-  const canonical = CanonicalHref(NextUri(ref.$ref, stack.referenceBase));
-  const isRemote = !IsEqual(canonical, stack.resourceBase);
-  const deferredResource = FindDeferredResource(stack, ref, schema, canonical, isRemote);
-  const resolvedResource = isRemote ? FindResolvedResource(stack, canonical, schema) : undefined;
-  return { schema, stack: RefNextStack(stack, true, deferredResource, resolvedResource) };
-}
-function RefResultNotFound(stack, schema) {
-  return { schema, stack: RefNextStack(stack, !IsUndefined(schema)) };
-}
-function Ref2(stack, ref) {
-  const schema = RefInternal(stack.context, RefRoot(stack, ref), stack.referenceBase, ref.$ref);
-  return IsSchemaObject2(schema) ? RefResultFound(stack, ref, schema) : RefResultNotFound(stack, schema);
-}
-function IsRecursiveAnchorInScope(stack) {
-  return IsSchemaObject2(stack.lexicalSchema) && IsRecursiveAnchorTrue(stack.lexicalSchema);
-}
-function RecursiveRef(stack, recursiveRef) {
-  const schema = IsRecursiveAnchorInScope(stack) ? stack.recursiveAnchor : stack.lexicalSchema;
-  return RefInternal(stack.context, schema, stack.lexicalBase, recursiveRef.$recursiveRef);
-}
-function DynamicRefFragment(stack, dynamicRef) {
-  return NextUri(dynamicRef.$dynamicRef, AbsoluteBase(stack.lexicalBase).href).hash;
-}
-function FindScopedDynamicAnchor(stack, name) {
-  return stack.dynamicAnchors.find((anchor) => IsEqual(anchor.$dynamicAnchor, name)) ?? SearchDynamicAnchor(stack.schema, name);
-}
-function DynamicRefWhenFound(stack, dynamicRef, fragmentTarget) {
-  if (!IsSchemaObject2(fragmentTarget) || !IsDynamicAnchor(fragmentTarget))
-    return fragmentTarget;
-  const fragment = DynamicRefFragment(stack, dynamicRef);
-  return IsPointerFragment(fragment) ? fragmentTarget : FindScopedDynamicAnchor(stack, fragmentTarget.$dynamicAnchor);
-}
-function DynamicRefWhenNotFound(stack, dynamicRef) {
-  const fragment = DynamicRefFragment(stack, dynamicRef);
-  return FindScopedDynamicAnchor(stack, decodeURIComponent(fragment.slice(1)));
-}
-function DynamicRef(stack, dynamicRef) {
-  const fragmentRoot = dynamicRef.$dynamicRef.startsWith("#") ? stack.lexicalSchema : stack.schema;
-  const fragmentTarget = RefInternal(stack.context, fragmentRoot, stack.lexicalBase, dynamicRef.$dynamicRef);
-  return IsUndefined(fragmentTarget) ? DynamicRefWhenNotFound(stack, dynamicRef) : DynamicRefWhenFound(stack, dynamicRef, fragmentTarget);
-}
-var init_resolve2 = __esm(() => {
-  init_guard2();
-  init_pointer2();
-  init_types11();
-  init__stack();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/resolve/index.mjs
-var init_resolve3 = __esm(() => {
-  init_resolve2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/dynamicRef.mjs
-function CheckDynamicRef(stack, context, schema, value) {
-  const target = DynamicRef(stack, schema) ?? false;
-  const nextStack = target ? { ...stack, pendingResource: true } : stack;
-  return IsSchema2(target) && CheckSchema(nextStack, context, target, value);
-}
-function ErrorDynamicRef(stack, context, schemaPath, instancePath, schema, value) {
-  const target = DynamicRef(stack, schema) ?? false;
-  const nextStack = target ? { ...stack, pendingResource: true } : stack;
-  return IsSchema2(target) && ErrorSchema(nextStack, context, schemaPath, instancePath, target, value);
-}
-var init_dynamicRef2 = __esm(() => {
-  init_types11();
-  init__functions();
-  init_resolve3();
-  init_schema4();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/enum.mjs
-function CheckEnum(_stack, _context, schema, value) {
-  return Some(schema.enum, (option) => IsValueLike(option) ? IsEqual(value, option) : IsDeepEqual(value, option));
-}
-function ErrorEnum(stack, context, schemaPath, instancePath, schema, value) {
-  return CheckEnum(stack, context, schema, value) || context.AddError("enum", schemaPath, instancePath, { allowedValues: schema.enum });
-}
-var init_enum5 = __esm(() => {
-  init__externals();
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/exclusiveMaximum.mjs
-function CheckExclusiveMaximum(_stack, _context, schema, value) {
-  return IsLessThan(value, schema.exclusiveMaximum);
-}
-function ErrorExclusiveMaximum(stack, context, schemaPath, instancePath, schema, value) {
-  return CheckExclusiveMaximum(stack, context, schema, value) || context.AddError("exclusiveMaximum", schemaPath, instancePath, { comparison: "<", limit: schema.exclusiveMaximum });
-}
-var init_exclusiveMaximum2 = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/exclusiveMinimum.mjs
-function CheckExclusiveMinimum(_stack, _context, schema, value) {
-  return IsGreaterThan(value, schema.exclusiveMinimum);
-}
-function ErrorExclusiveMinimum(stack, context, schemaPath, instancePath, schema, value) {
-  return CheckExclusiveMinimum(stack, context, schema, value) || context.AddError("exclusiveMinimum", schemaPath, instancePath, { comparison: ">", limit: schema.exclusiveMinimum });
-}
-var init_exclusiveMinimum2 = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/format/date.mjs
-function IsLeapYear(year) {
-  return year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
-}
-function IsDate2(value) {
-  const matches = DATE.exec(value);
-  if (!matches)
-    return false;
-  const year = +matches[1];
-  const month = +matches[2];
-  const day = +matches[3];
-  return month >= 1 && month <= 12 && day >= 1 && day <= (month === 2 && IsLeapYear(year) ? 29 : DAYS[month]);
-}
-var DAYS, DATE;
-var init_date = __esm(() => {
-  DAYS = [0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-  DATE = /^(\d\d\d\d)-(\d\d)-(\d\d)$/;
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/format/time.mjs
-function IsTime(value, strictTimeZone = true) {
-  const matches = TIME.exec(value);
-  if (!matches)
-    return false;
-  if (strictTimeZone && !matches[4] && !matches[5])
-    return false;
-  const hr = +matches[1];
-  const min = +matches[2];
-  const sec = +matches[3];
-  if (hr > 23 || min > 59 || sec > 60)
-    return false;
-  if (matches[5]) {
-    const tzH = +matches[6];
-    const tzM = +matches[7];
-    if (tzH > 23 || tzM > 59)
-      return false;
-  }
-  if (sec < 60)
-    return true;
-  const tzSign = matches[5] === "-" ? -1 : 1;
-  const tzH = +(matches[6] || 0);
-  const tzM = +(matches[7] || 0);
-  const totalUtcMin = hr * 60 + min - tzSign * (tzH * 60 + tzM);
-  return (totalUtcMin % 1440 + 1440) % 1440 === 1439;
-}
-var TIME;
-var init_time = __esm(() => {
-  TIME = /^(\d\d):(\d\d):(\d\d)(?:\.\d+)?(?:([Zz])|([+-])(\d\d):(\d\d))?$/;
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/format/date_time.mjs
-function IsDateTime(value) {
-  const dateTime = value.split(/T/i);
-  return dateTime.length === 2 && IsDate2(dateTime[0]) && IsTime(dateTime[1]);
-}
-var init_date_time = __esm(() => {
-  init_date();
-  init_time();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/format/duration.mjs
-function IsDuration(value) {
-  return Duration.test(value);
-}
-var Duration;
-var init_duration = __esm(() => {
-  Duration = /^P((\d+Y(\d+M(\d+D)?)?|\d+M(\d+D)?|\d+D)(T(\d+H(\d+M(\d+S)?)?|\d+M(\d+S)?|\d+S))?|T(\d+H(\d+M(\d+S)?)?|\d+M(\d+S)?|\d+S)|\d+W)$/;
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/format/email.mjs
-function IsEmail(value) {
-  return Email.test(value);
-}
-var Email;
-var init_email = __esm(() => {
-  Email = /^(?:[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*|"(?:[^"\\]|\\[\x20-\x7e])*")@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*|\[(?:IPv6:[a-f0-9:]+|(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])(?:\.(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])){3})\])$/i;
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/format/idna/pattern/pattern.mjs
-var RE_RULE_HYPHEN_PLACEMENT, RE_RULE_NOT_RESERVED_ACE, RE_ASCII_LDH, RE_NON_ASCII, RE_ASCII_DIGIT, RE_ARABIC_INDIC_DIGIT, RE_EXT_ARABIC_INDIC_DIGIT, RE_COMMON_SEPARATOR, RE_EUROPEAN_SEPARATOR, RE_MARK_NONSPACING, RE_MARK_SPACING_COMBINING, RE_COMBINING_MARK, RE_LETTER, RE_NUMBER_DECIMAL, RE_SCRIPT_GREEK, RE_SCRIPT_HEBREW, RE_SCRIPT_JAPANESE, RE_SCRIPT_ARABIC_LETTER, RE_VIRAMA, RE_RFC5892_DISALLOWED, RE_CONTEXTO_EXCEPTIONS, RE_PVALID_EXCEPTIONS, RE_EUROPEAN_NUMBER, RE_PERMITTED_CATEGORY;
-var init_pattern3 = __esm(() => {
-  RE_RULE_HYPHEN_PLACEMENT = /^(?!-).*(?<!-)$/;
-  RE_RULE_NOT_RESERVED_ACE = /^(?!..--)/;
-  RE_ASCII_LDH = /^[a-zA-Z0-9-]*$/;
-  RE_NON_ASCII = /[^\p{ASCII}]/u;
-  RE_ASCII_DIGIT = /[0-9]/;
-  RE_ARABIC_INDIC_DIGIT = /[\u{0660}-\u{0669}]/u;
-  RE_EXT_ARABIC_INDIC_DIGIT = /[\u{06f0}-\u{06f9}]/u;
-  RE_COMMON_SEPARATOR = /[\u{002e}\u{002c}\u{003a}\u{002f}]/u;
-  RE_EUROPEAN_SEPARATOR = /[\u{002d}\u{002b}]/u;
-  RE_MARK_NONSPACING = /\p{Mn}/u;
-  RE_MARK_SPACING_COMBINING = /\p{Mc}/u;
-  RE_COMBINING_MARK = /[\p{Mn}\p{Mc}\p{Me}]/u;
-  RE_LETTER = /\p{L}/u;
-  RE_NUMBER_DECIMAL = /\p{Nd}/u;
-  RE_SCRIPT_GREEK = /\p{Script=Greek}/u;
-  RE_SCRIPT_HEBREW = /\p{Script=Hebrew}/u;
-  RE_SCRIPT_JAPANESE = /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u;
-  RE_SCRIPT_ARABIC_LETTER = /[\p{Script=Arabic}\p{Script=Syriac}\p{Script=Thaana}\p{Script=Mandaic}]/u;
-  RE_VIRAMA = /[\u{094d}\u{09cd}\u{0a4d}\u{0acd}\u{0b4d}\u{0bcd}\u{0c4d}\u{0ccd}\u{0d3b}\u{0d3c}\u{0d4d}\u{0dca}\u{1b44}\u{1baa}\u{1bab}\u{a9c0}\u{11046}\u{1107f}\u{110b9}\u{11133}\u{11134}\u{111c0}\u{11235}\u{1134d}\u{11442}\u{114c2}\u{115bf}\u{1163f}\u{116b6}\u{11c3f}\u{11d44}\u{11d45}]/u;
-  RE_RFC5892_DISALLOWED = /[\u{0640}\u{07fa}\u{302e}\u{302f}\u{3031}\u{3032}\u{3033}\u{3034}\u{3035}\u{303b}]/u;
-  RE_CONTEXTO_EXCEPTIONS = /[\u{00b7}\u{0375}\u{05f3}\u{05f4}\u{200c}\u{200d}\u{30fb}]/u;
-  RE_PVALID_EXCEPTIONS = /[\u{00df}\u{03c2}\u{06fd}\u{06fe}\u{0f0b}\u{3007}]/u;
-  RE_EUROPEAN_NUMBER = new RegExp([
-    RE_ASCII_DIGIT,
-    RE_EXT_ARABIC_INDIC_DIGIT
-  ].map((regexp) => regexp.source).join("|"), "u");
-  RE_PERMITTED_CATEGORY = new RegExp([
-    RE_LETTER,
-    RE_EUROPEAN_SEPARATOR,
-    RE_COMMON_SEPARATOR,
-    RE_NUMBER_DECIMAL,
-    RE_MARK_NONSPACING,
-    RE_MARK_SPACING_COMBINING,
-    RE_CONTEXTO_EXCEPTIONS,
-    RE_PVALID_EXCEPTIONS
-  ].map((regexp) => regexp.source).join("|"), "u");
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/format/idna/label/ascii.mjs
-function IsAsciiLabel(value) {
-  return RE_RULE_HYPHEN_PLACEMENT.test(value) && RE_RULE_NOT_RESERVED_ACE.test(value) && RE_ASCII_LDH.test(value);
-}
-var init_ascii = __esm(() => {
-  init_pattern3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/format/idna/format/puny.mjs
-function ThrowDontCare() {
-  throw null;
-}
-function IsAcePrefixed(value) {
-  return value.toLowerCase().startsWith("xn--");
-}
-function Adapt(delta, numPoints, firstTime) {
-  delta = firstTime ? Math.floor(delta / PUNYCODE_DAMP) : delta >> 1;
-  delta += Math.floor(delta / numPoints);
-  let k = 0;
-  while (delta > (PUNYCODE_BASE - PUNYCODE_TMIN) * PUNYCODE_TMAX >> 1) {
-    delta = Math.floor(delta / (PUNYCODE_BASE - PUNYCODE_TMIN));
-    k += PUNYCODE_BASE;
-  }
-  return k + Math.floor((PUNYCODE_BASE - PUNYCODE_TMIN + 1) * delta / (delta + PUNYCODE_SKEW));
-}
-function Decode2(value) {
-  const output = [];
-  let n = PUNYCODE_INITIAL_N;
-  let i = 0;
-  let bias = PUNYCODE_INITIAL_BIAS;
-  const delimIdx = value.lastIndexOf("-");
-  if (delimIdx > 0) {
-    for (let j = 0;j < delimIdx; j++) {
-      const cp = value.charCodeAt(j);
-      if (cp >= 128)
-        ThrowDontCare();
-      output.push(cp);
-    }
-  }
-  let inIdx = delimIdx < 0 ? 0 : delimIdx + 1;
-  while (inIdx < value.length) {
-    const oldi = i;
-    let w = 1;
-    let k = PUNYCODE_BASE;
-    while (true) {
-      if (inIdx >= value.length)
-        ThrowDontCare();
-      const ch = value.charCodeAt(inIdx++);
-      let digit;
-      if (ch >= 97 && ch <= 122)
-        digit = ch - 97;
-      else if (ch >= 48 && ch <= 57)
-        digit = ch - 48 + 26;
-      else
-        ThrowDontCare();
-      i += digit * w;
-      const t = k <= bias ? PUNYCODE_TMIN : k >= bias + PUNYCODE_TMAX ? PUNYCODE_TMAX : k - bias;
-      if (digit < t)
-        break;
-      w *= PUNYCODE_BASE - t;
-      k += PUNYCODE_BASE;
-    }
-    const outLen = output.length + 1;
-    bias = Adapt(i - oldi, outLen, oldi === 0);
-    n += Math.floor(i / outLen);
-    i %= outLen;
-    output.splice(i, 0, n);
-    i++;
-  }
-  return String.fromCodePoint(...output);
-}
-function DigitToChar(digit) {
-  return digit < 26 ? String.fromCharCode(digit + 97) : String.fromCharCode(digit - 26 + 48);
-}
-function Encode2(input) {
-  const basic = input.replace(RE_REPLACE_NON_ASCII, "");
-  const basicLength = basic.length;
-  const result = basicLength > 0 ? [basic, "-"] : [];
-  const codePoints = Array.from(input, (char) => char.codePointAt(0));
-  let n = PUNYCODE_INITIAL_N;
-  let delta = 0;
-  let bias = PUNYCODE_INITIAL_BIAS;
-  let handledCPCount = basicLength;
-  while (handledCPCount < codePoints.length) {
-    let m = Infinity;
-    for (const cp of codePoints) {
-      if (cp >= n && cp < m)
-        m = cp;
-    }
-    delta += (m - n) * (handledCPCount + 1);
-    n = m;
-    for (const cp of codePoints) {
-      if (cp < n)
-        delta++;
-      if (cp === n) {
-        let q = delta;
-        for (let k = PUNYCODE_BASE;; k += PUNYCODE_BASE) {
-          const t = k <= bias ? PUNYCODE_TMIN : k >= bias + PUNYCODE_TMAX ? PUNYCODE_TMAX : k - bias;
-          if (q < t)
-            break;
-          const digit = t + (q - t) % (PUNYCODE_BASE - t);
-          result.push(DigitToChar(digit));
-          q = Math.floor((q - t) / (PUNYCODE_BASE - t));
-        }
-        result.push(DigitToChar(q));
-        bias = Adapt(delta, handledCPCount + 1, handledCPCount === basicLength);
-        delta = 0;
-        handledCPCount++;
-      }
-    }
-    delta++;
-    n++;
-  }
-  return result.join("");
-}
-var PUNYCODE_BASE = 36, PUNYCODE_TMIN = 1, PUNYCODE_TMAX = 26, PUNYCODE_SKEW = 38, PUNYCODE_DAMP = 700, PUNYCODE_INITIAL_BIAS = 72, PUNYCODE_INITIAL_N = 128, RE_REPLACE_NON_ASCII;
-var init_puny = __esm(() => {
-  init_pattern3();
-  RE_REPLACE_NON_ASCII = new RegExp(RE_NON_ASCII.source, "gu");
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/format/idna/format/bidi.mjs
-function HasBidiChars(value) {
-  if (IsAcePrefixed(value)) {
-    try {
-      return HasRightToLeftCharacters(Decode2(value.slice(4).toLowerCase()));
-    } catch {
-      return false;
-    }
-  }
-  return HasRightToLeftCharacters(value);
-}
-function GetBidiClass(codePoint) {
-  const char = String.fromCodePoint(codePoint);
-  return RE_EUROPEAN_NUMBER.test(char) ? "EN" : RE_ARABIC_INDIC_DIGIT.test(char) ? "AN" : RE_MARK_NONSPACING.test(char) ? "NSM" : RE_SCRIPT_HEBREW.test(char) ? "R" : RE_SCRIPT_ARABIC_LETTER.test(char) ? "AL" : RE_LETTER.test(char) ? "L" : "ON";
-}
-function HasRightToLeftCharacters(value) {
-  for (const ch of value)
-    if (RE_RTL_CLASSES.test(GetBidiClass(ch.codePointAt(0))))
-      return true;
-  return false;
-}
-function SatisfiesBidiRule(value) {
-  let isRtl = false;
-  let allowed = RE_LTR_ALLOWED;
-  let sawEN = false;
-  let sawAN = false;
-  let isFirst = true;
-  for (const ch of value) {
-    const bidiClass = GetBidiClass(ch.codePointAt(0));
-    if (isFirst) {
-      if (bidiClass !== "L" && bidiClass !== "R" && bidiClass !== "AL")
-        return false;
-      isRtl = bidiClass === "R" || bidiClass === "AL";
-      allowed = isRtl ? RE_RTL_ALLOWED : RE_LTR_ALLOWED;
-      isFirst = false;
-    }
-    if (!allowed.test(bidiClass))
-      return false;
-    if (bidiClass === "EN")
-      sawEN = true;
-    else if (bidiClass === "AN")
-      sawAN = true;
-  }
-  if (isRtl && sawEN && sawAN)
-    return false;
-  return true;
-}
-var RE_RTL_ALLOWED, RE_LTR_ALLOWED, RE_RTL_CLASSES;
-var init_bidi = __esm(() => {
-  init_puny();
-  init_pattern3();
-  RE_RTL_ALLOWED = /^(?:R|AL|AN|EN|ES|CS|ET|ON|BN|NSM)$/;
-  RE_LTR_ALLOWED = /^(?:L|EN|ES|CS|ET|ON|BN|NSM)$/;
-  RE_RTL_CLASSES = /^(?:R|AL|AN)$/;
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/format/idna/label/unicode.mjs
-function ExceedsMaxALabelLength(value) {
-  return RE_NON_ASCII.test(value) && Encode2(value).length + 4 > 63;
-}
-function HasInvalidHyphens(chars) {
-  if (chars[0] === "-" || chars[chars.length - 1] === "-")
-    return true;
-  return chars.slice(2).join("").startsWith("--");
-}
-function IsUnicodeLabel(value) {
-  if (ExceedsMaxALabelLength(value))
-    return false;
-  if (HasRightToLeftCharacters(value) && !SatisfiesBidiRule(value))
-    return false;
-  const chars = [...value];
-  const codePoints = chars.map((c) => c.codePointAt(0));
-  const length = codePoints.length;
-  if (HasInvalidHyphens(chars))
-    return false;
-  if (RE_COMBINING_MARK.test(chars[0]))
-    return false;
-  let hasJapanese = false;
-  for (let i = 0;i < length; i++) {
-    const codePoint = codePoints[i];
-    const char = chars[i];
-    if (RE_RFC5892_DISALLOWED.test(char))
-      return false;
-    if (!RE_PERMITTED_CATEGORY.test(char))
-      return false;
-    if (RE_SCRIPT_JAPANESE.test(char))
-      hasJapanese = true;
-    const prev = codePoints[i - 1], next = codePoints[i + 1];
-    switch (codePoint) {
-      case 183:
-        if (prev !== 108 || next !== 108)
-          return false;
-        break;
-      case 885:
-        if (!next || !RE_SCRIPT_GREEK.test(chars[i + 1]))
-          return false;
-        break;
-      case 1523:
-      case 1524:
-        if (!prev || !RE_SCRIPT_HEBREW.test(chars[i - 1]))
-          return false;
-        break;
-      case 8204:
-        if (!prev || prev < 128 && !RE_VIRAMA.test(chars[i - 1]))
-          return false;
-        break;
-      case 8205:
-        if (!prev || !RE_VIRAMA.test(chars[i - 1]))
-          return false;
-        break;
-      case 12539:
-        break;
-    }
-  }
-  if (value.includes("・") && !hasJapanese)
-    return false;
-  return true;
-}
-var init_unicode = __esm(() => {
-  init_pattern3();
-  init_bidi();
-  init_puny();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/format/idna/label/puny.mjs
-function IsPunyLabel(value) {
-  if (!IsAcePrefixed(value))
-    return false;
-  try {
-    const body = value.slice(4).toLowerCase();
-    if (body.lastIndexOf("-") === 0)
-      return false;
-    const decoded = Decode2(body);
-    if (!RE_NON_ASCII.test(decoded))
-      return false;
-    return IsUnicodeLabel(decoded);
-  } catch {
-    return false;
-  }
-}
-var init_puny2 = __esm(() => {
-  init_puny();
-  init_unicode();
-  init_pattern3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/format/idna/hostname.mjs
-function IsValidLabelLength(value) {
-  return value.length > 0 && value.length <= 63;
-}
-function IsLabel(value) {
-  return IsValidLabelLength(value) && (IsPunyLabel(value) || IsAsciiLabel(value));
-}
-function IsHostname(value) {
-  if (value.length === 0 || value.length > 253)
-    return false;
-  if (value.charCodeAt(value.length - 1) === 46)
-    return false;
-  return value.split(".").every((label) => IsLabel(label));
-}
-var init_hostname = __esm(() => {
-  init_ascii();
-  init_puny2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/format/idna/idn-hostname.mjs
-function IsValidLabelLength2(value) {
-  return value.length > 0 && value.length <= 63;
-}
-function IsLabel2(value) {
-  return IsValidLabelLength2(value) && (IsPunyLabel(value) || IsUnicodeLabel(value));
-}
-function NormalizeHostname(value) {
-  return value.replace(/[\uff01-\uff5e]/g, (char) => String.fromCharCode(char.charCodeAt(0) - 65248)).normalize("NFC").replace(/[\u00ad\u034f\u180b-\u180d\u200b\ufe00-\ufe0f\u{e0100}-\u{e01ef}]/gu, "").replace(/[\u002E\u3002\uFF0E\uFF61]/g, ".");
-}
-function IsIdnHostname(value) {
-  if (value.length === 0 || value.includes(" "))
-    return false;
-  const normalized = NormalizeHostname(value);
-  if (normalized.length > 253)
-    return false;
-  const labels = normalized.split(".");
-  const hasBidiChars = labels.some((label) => HasBidiChars(label));
-  return labels.every((label) => IsLabel2(label) && (!hasBidiChars || SatisfiesBidiRule(label)));
-}
-var init_idn_hostname = __esm(() => {
-  init_bidi();
-  init_unicode();
-  init_puny2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/format/idna/index.mjs
-var init_idna = __esm(() => {
-  init_hostname();
-  init_idn_hostname();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/format/hostname.mjs
-function IsHostname2(value) {
-  return IsHostname(value);
-}
-var init_hostname2 = __esm(() => {
-  init_idna();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/format/idn_email.mjs
-function IsIdnEmail(value) {
-  return IdnEmail.test(value.normalize("NFC"));
-}
-var IdnEmail;
-var init_idn_email = __esm(() => {
-  IdnEmail = /^(?:[A-Za-z0-9!#$%&'*+\/=?^_`{|}~\u{0080}-\u{10FFFF}-]+(?:\.[A-Za-z0-9!#$%&'*+\/=?^_`{|}~\u{0080}-\u{10FFFF}-]+)*|"(?:[^"\\]|\\.)*")@[\p{L}\p{N}](?:[\p{L}\p{N}-]{0,62})(?<!-)(?:\.[\p{L}\p{N}](?:[\p{L}\p{N}-]{0,62})(?<!-))*$/iu;
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/format/idn_hostname.mjs
-function IsIdnHostname2(value) {
-  return IsIdnHostname(value);
-}
-var init_idn_hostname2 = __esm(() => {
-  init_idna();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/format/ipv4.mjs
-function IsIPv4(value) {
-  return IPv4.test(value);
-}
-var IPv4;
-var init_ipv4 = __esm(() => {
-  IPv4 = /^(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)$/;
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/format/ipv6.mjs
-function IsIPv6(value) {
-  return IPv6.test(value);
-}
-var IPv6;
-var init_ipv6 = __esm(() => {
-  IPv6 = /^(?:(?:(?:[0-9a-f]{1,4}:){6}|::(?:[0-9a-f]{1,4}:){5}|(?:[0-9a-f]{1,4})?::(?:[0-9a-f]{1,4}:){4}|(?:(?:[0-9a-f]{1,4}:)?[0-9a-f]{1,4})?::(?:[0-9a-f]{1,4}:){3}|(?:(?:[0-9a-f]{1,4}:){0,2}[0-9a-f]{1,4})?::(?:[0-9a-f]{1,4}:){2}|(?:(?:[0-9a-f]{1,4}:){0,3}[0-9a-f]{1,4})?::[0-9a-f]{1,4}:|(?:(?:[0-9a-f]{1,4}:){0,4}[0-9a-f]{1,4})?::)(?:[0-9a-f]{1,4}:[0-9a-f]{1,4}|(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d))|(?:(?:[0-9a-f]{1,4}:){0,5}[0-9a-f]{1,4})?::[0-9a-f]{1,4}|(?:(?:[0-9a-f]{1,4}:){0,6}[0-9a-f]{1,4})?::)$/i;
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/format/iri_reference.mjs
-function IsIriReference(value) {
-  return !InvalidIriChars.test(value) && !MalformedScheme.test(value) && URL.canParse(value, "http://example.com");
-}
-var InvalidIriChars, MalformedScheme;
-var init_iri_reference = __esm(() => {
-  InvalidIriChars = /[\x00-\x20\x7F\\]|%(?![0-9a-fA-F]{2})/;
-  MalformedScheme = /^[a-zA-Z][a-zA-Z0-9+\-.]*\/\//;
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/format/iri.mjs
-function IsIri(value) {
-  if (InvalidIriChars2.test(value))
-    return false;
-  if (InvalidPercentEncoding.test(value))
-    return false;
-  return URL.canParse(value);
-}
-var InvalidIriChars2, InvalidPercentEncoding;
-var init_iri = __esm(() => {
-  InvalidIriChars2 = /[\x00-\x20<>\^`{|}\\]/;
-  InvalidPercentEncoding = /%(?![0-9a-fA-F]{2})/;
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/format/json_pointer_uri_fragment.mjs
-function IsJsonPointerUriFragment(value) {
-  return JsonPointerUriFragment.test(value);
-}
-var JsonPointerUriFragment;
-var init_json_pointer_uri_fragment = __esm(() => {
-  JsonPointerUriFragment = /^#(?:\/(?:[a-z0-9_\-.!$&'()*+,;:=@]|%[0-9a-f]{2}|~0|~1)*)*$/i;
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/format/json_pointer.mjs
-function IsJsonPointer(value) {
-  return JsonPointer.test(value);
-}
-var JsonPointer;
-var init_json_pointer = __esm(() => {
-  JsonPointer = /^(?:\/(?:[^~/]|~0|~1)*)*$/;
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/format/regex.mjs
-function IsRegex(value) {
-  try {
-    new RegExp(value, "u");
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/format/relative_json_pointer.mjs
-function IsRelativeJsonPointer(value) {
-  return RelativeJsonPointer.test(value);
-}
-var RelativeJsonPointer;
-var init_relative_json_pointer = __esm(() => {
-  RelativeJsonPointer = /^(?:0|[1-9][0-9]*)(?:#|(?:\/(?:[^~/]|~0|~1)*)*)$/;
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/format/uri_reference.mjs
-function IsUriReference(value) {
-  return UriReference.test(value);
-}
-var UriReference;
-var init_uri_reference = __esm(() => {
-  UriReference = /^(?:[a-z][a-z0-9+\-.]*:(?:\/\/(?:(?:[-a-z0-9._~!$&'()*+,;=:]|%[0-9a-f]{2})*@)?(?:\[(?:(?:(?:[\da-f]{1,4}:){6}(?:[\da-f]{1,4}:[\da-f]{1,4}|(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d))|::(?:[\da-f]{1,4}:){5}(?:[\da-f]{1,4}:[\da-f]{1,4}|(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d))|(?:[\da-f]{1,4})?::(?:[\da-f]{1,4}:){4}(?:[\da-f]{1,4}:[\da-f]{1,4}|(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d))|(?:(?:[\da-f]{1,4}:){0,1}[\da-f]{1,4})?::(?:[\da-f]{1,4}:){3}(?:[\da-f]{1,4}:[\da-f]{1,4}|(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d))|(?:(?:[\da-f]{1,4}:){0,2}[\da-f]{1,4})?::(?:[\da-f]{1,4}:){2}(?:[\da-f]{1,4}:[\da-f]{1,4}|(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d))|(?:(?:[\da-f]{1,4}:){0,3}[\da-f]{1,4})?::[\da-f]{1,4}:(?:[\da-f]{1,4}:[\da-f]{1,4}|(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d))|(?:(?:[\da-f]{1,4}:){0,4}[\da-f]{1,4})?::(?:[\da-f]{1,4}:[\da-f]{1,4}|(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d))|(?:(?:[\da-f]{1,4}:){0,5}[\da-f]{1,4})?::[\da-f]{1,4}|(?:(?:[\da-f]{1,4}:){0,6}[\da-f]{1,4})?::)|v[0-9a-f]+\.[-a-z0-9._~!$&'()*+,;=:]+)\]|(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)|(?:[-a-z0-9._~!$&'()*+,;=]|%[0-9a-f]{2})*)(?::\d*)?(?:\/(?:[-a-z0-9._~!$&'()*+,;=:@]|%[0-9a-f]{2})*)*|\/(?:(?:[-a-z0-9._~!$&'()*+,;=:@]|%[0-9a-f]{2})+(?:\/(?:[-a-z0-9._~!$&'()*+,;=:@]|%[0-9a-f]{2})*)*)?|(?:[-a-z0-9._~!$&'()*+,;=:@]|%[0-9a-f]{2})+(?:\/(?:[-a-z0-9._~!$&'()*+,;=:@]|%[0-9a-f]{2})*)*)?|(?:\/\/(?:(?:[-a-z0-9._~!$&'()*+,;=:]|%[0-9a-f]{2})*@)?(?:\[(?:(?:(?:[\da-f]{1,4}:){6}(?:[\da-f]{1,4}:[\da-f]{1,4}|(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d))|::(?:[\da-f]{1,4}:){5}(?:[\da-f]{1,4}:[\da-f]{1,4}|(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d))|(?:[\da-f]{1,4})?::(?:[\da-f]{1,4}:){4}(?:[\da-f]{1,4}:[\da-f]{1,4}|(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d))|(?:(?:[\da-f]{1,4}:){0,1}[\da-f]{1,4})?::(?:[\da-f]{1,4}:){3}(?:[\da-f]{1,4}:[\da-f]{1,4}|(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d))|(?:(?:[\da-f]{1,4}:){0,2}[\da-f]{1,4})?::(?:[\da-f]{1,4}:){2}(?:[\da-f]{1,4}:[\da-f]{1,4}|(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d))|(?:(?:[\da-f]{1,4}:){0,3}[\da-f]{1,4})?::[\da-f]{1,4}:(?:[\da-f]{1,4}:[\da-f]{1,4}|(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d))|(?:(?:[\da-f]{1,4}:){0,4}[\da-f]{1,4})?::(?:[\da-f]{1,4}:[\da-f]{1,4}|(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d))|(?:(?:[\da-f]{1,4}:){0,5}[\da-f]{1,4})?::[\da-f]{1,4}|(?:(?:[\da-f]{1,4}:){0,6}[\da-f]{1,4})?::)|v[0-9a-f]+\.[-a-z0-9._~!$&'()*+,;=:]+)\]|(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)|(?:[-a-z0-9._~!$&'()*+,;=]|%[0-9a-f]{2})*)(?::\d*)?(?:\/(?:[-a-z0-9._~!$&'()*+,;=:@]|%[0-9a-f]{2})*)*|\/(?:(?:[-a-z0-9._~!$&'()*+,;=:@]|%[0-9a-f]{2})+(?:\/(?:[-a-z0-9._~!$&'()*+,;=:@]|%[0-9a-f]{2})*)*)?|(?:[-a-z0-9._~!$&'()*+,;=@]|%[0-9a-f]{2})+(?:\/(?:[-a-z0-9._~!$&'()*+,;=:@]|%[0-9a-f]{2})*)*)?)(?:\?(?:[-a-z0-9._~!$&'()*+,;=:@/?]|%[0-9a-f]{2})*)?(?:#(?:[-a-z0-9._~!$&'()*+,;=:@/?]|%[0-9a-f]{2})*)?$/i;
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/format/uri_template.mjs
-function IsUriTemplate(value) {
-  return UriTemplate.test(value);
-}
-var UriTemplate;
-var init_uri_template = __esm(() => {
-  UriTemplate = /^(?:(?:[^\x00-\x20"<>%\\^`{|}\x7f]|%[0-9a-f]{2})|\{[+#./;?&=,!@|]?(?:[a-z0-9_]|%[0-9a-f]{2})+(?:\.(?:[a-z0-9_]|%[0-9a-f]{2})+)*(?::[1-9]\d{0,3}|\*)?(?:,(?:[a-z0-9_]|%[0-9a-f]{2})+(?:\.(?:[a-z0-9_]|%[0-9a-f]{2})+)*(?::[1-9]\d{0,3}|\*)?)*\})*$/i;
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/format/uri.mjs
-function IsUri(value) {
-  return Uri.test(value);
-}
-var Uri;
-var init_uri = __esm(() => {
-  Uri = /^[a-z][a-z0-9+\-.]*:(?:\/\/(?:(?:[-a-z0-9._~!$&'()*+,;=:]|%[0-9a-f]{2})*@)?(?:\[(?:(?:(?:[\da-f]{1,4}:){6}(?:[\da-f]{1,4}:[\da-f]{1,4}|(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d))|::(?:[\da-f]{1,4}:){5}(?:[\da-f]{1,4}:[\da-f]{1,4}|(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d))|(?:[\da-f]{1,4})?::(?:[\da-f]{1,4}:){4}(?:[\da-f]{1,4}:[\da-f]{1,4}|(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d))|(?:(?:[\da-f]{1,4}:){0,1}[\da-f]{1,4})?::(?:[\da-f]{1,4}:){3}(?:[\da-f]{1,4}:[\da-f]{1,4}|(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d))|(?:(?:[\da-f]{1,4}:){0,2}[\da-f]{1,4})?::(?:[\da-f]{1,4}:){2}(?:[\da-f]{1,4}:[\da-f]{1,4}|(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d))|(?:(?:[\da-f]{1,4}:){0,3}[\da-f]{1,4})?::[\da-f]{1,4}:(?:[\da-f]{1,4}:[\da-f]{1,4}|(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d))|(?:(?:[\da-f]{1,4}:){0,4}[\da-f]{1,4})?::(?:[\da-f]{1,4}:[\da-f]{1,4}|(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d))|(?:(?:[\da-f]{1,4}:){0,5}[\da-f]{1,4})?::[\da-f]{1,4}|(?:(?:[\da-f]{1,4}:){0,6}[\da-f]{1,4})?::)|v[0-9a-f]+\.[-a-z0-9._~!$&'()*+,;=:]+)\]|(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)|(?:[-a-z0-9._~!$&'()*+,;=]|%[0-9a-f]{2})*)(?::\d*)?(?:\/(?:[-a-z0-9._~!$&'()*+,;=:@]|%[0-9a-f]{2})*)*|\/(?:(?:[-a-z0-9._~!$&'()*+,;=:@]|%[0-9a-f]{2})+(?:\/(?:[-a-z0-9._~!$&'()*+,;=:@]|%[0-9a-f]{2})*)*)?|(?:[-a-z0-9._~!$&'()*+,;=:@]|%[0-9a-f]{2})+(?:\/(?:[-a-z0-9._~!$&'()*+,;=:@]|%[0-9a-f]{2})*)*)?(?:\?(?:[-a-z0-9._~!$&'()*+,;=:@/?]|%[0-9a-f]{2})*)?(?:#(?:[-a-z0-9._~!$&'()*+,;=:@/?]|%[0-9a-f]{2})*)?$/i;
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/format/url.mjs
-function IsUrl(value) {
-  return URL.canParse(value);
-}
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/format/uuid.mjs
-function IsUuid(value) {
-  return Uuid.test(value);
-}
-var Uuid;
-var init_uuid = __esm(() => {
-  Uuid = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/format/_registry.mjs
-function Clear() {
-  formats.clear();
-}
-function Test(format, value) {
-  return formats.get(format)?.(value) ?? true;
-}
-function Reset() {
-  Clear();
-  formats.set("date-time", IsDateTime);
-  formats.set("date", IsDate2);
-  formats.set("duration", IsDuration);
-  formats.set("email", IsEmail);
-  formats.set("hostname", IsHostname2);
-  formats.set("idn-email", IsIdnEmail);
-  formats.set("idn-hostname", IsIdnHostname2);
-  formats.set("ipv4", IsIPv4);
-  formats.set("ipv6", IsIPv6);
-  formats.set("iri-reference", IsIriReference);
-  formats.set("iri", IsIri);
-  formats.set("json-pointer-uri-fragment", IsJsonPointerUriFragment);
-  formats.set("json-pointer", IsJsonPointer);
-  formats.set("regex", IsRegex);
-  formats.set("relative-json-pointer", IsRelativeJsonPointer);
-  formats.set("time", IsTime);
-  formats.set("uri-reference", IsUriReference);
-  formats.set("uri-template", IsUriTemplate);
-  formats.set("uri", IsUri);
-  formats.set("url", IsUrl);
-  formats.set("uuid", IsUuid);
-}
-var formats;
-var init__registry = __esm(() => {
-  init_date_time();
-  init_date();
-  init_duration();
-  init_email();
-  init_hostname2();
-  init_idn_email();
-  init_idn_hostname2();
-  init_ipv4();
-  init_ipv6();
-  init_iri_reference();
-  init_iri();
-  init_json_pointer_uri_fragment();
-  init_json_pointer();
-  init_relative_json_pointer();
-  init_time();
-  init_uri_reference();
-  init_uri_template();
-  init_uri();
-  init_uuid();
-  formats = new Map;
-  Reset();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/format/format.mjs
-var init_format3 = __esm(() => {
-  init_date_time();
-  init_date();
-  init_duration();
-  init_email();
-  init_hostname2();
-  init_idn_email();
-  init_idn_hostname2();
-  init_ipv4();
-  init_ipv6();
-  init_iri_reference();
-  init_iri();
-  init_json_pointer_uri_fragment();
-  init_json_pointer();
-  init_relative_json_pointer();
-  init_time();
-  init_uri_reference();
-  init_uri_template();
-  init_uri();
-  init_uuid();
-  init__registry();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/format/index.mjs
-var init_format4 = __esm(() => {
-  init_format3();
-  init_format3();
-  init_format3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/format.mjs
-function CheckFormat(_stack, _context, schema, value) {
-  return Test(schema.format, value);
-}
-function ErrorFormat(stack, context, schemaPath, instancePath, schema, value) {
-  return CheckFormat(stack, context, schema, value) || context.AddError("format", schemaPath, instancePath, { format: schema.format });
-}
-var init_format5 = __esm(() => {
-  init__externals();
-  init_format4();
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/if.mjs
-function CheckIf(stack, context, schema, value) {
-  const thenSchema = IsThen(schema) ? schema.then : true;
-  const elseSchema = IsElse(schema) ? schema.else : true;
-  return CheckSchema(stack, context, schema.if, value) ? CheckSchema(stack, context, thenSchema, value) : CheckSchema(stack, context, elseSchema, value);
-}
-function ErrorIf(stack, context, schemaPath, instancePath, schema, value) {
-  const thenSchema = IsThen(schema) ? schema.then : true;
-  const elseSchema = IsElse(schema) ? schema.else : true;
-  const trueContext = new ErrorContext;
-  const isIf = ErrorSchema(stack, trueContext, `${schemaPath}/if`, instancePath, schema.if, value) ? ErrorSchema(stack, trueContext, `${schemaPath}/then`, instancePath, thenSchema, value) || context.AddError("if", schemaPath, instancePath, { failingKeyword: "then" }) : ErrorSchema(stack, context, `${schemaPath}/else`, instancePath, elseSchema, value) || context.AddError("if", schemaPath, instancePath, { failingKeyword: "else" });
-  if (isIf)
-    context.Merge([trueContext]);
-  return isIf;
-}
-var init_if2 = __esm(() => {
-  init_types11();
-  init__context();
-  init_schema4();
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/items.mjs
-function CheckItemsSized(stack, context, schema, value) {
-  return Every(schema.items, 0, (schema, index) => {
-    return IsLessEqualThan(value.length, index) || CheckSchemaPushStack(stack, context, schema, value[index]) && context.AddIndex(index);
-  });
-}
-function ErrorItemsSized(stack, context, schemaPath, instancePath, schema, value) {
-  return EveryAll(schema.items, 0, (schema, index) => {
-    const nextSchemaPath = `${schemaPath}/items/${index}`;
-    const nextInstancePath = `${instancePath}/${index}`;
-    return IsLessEqualThan(value.length, index) || ErrorSchemaPushStack(stack, context, nextSchemaPath, nextInstancePath, schema, value[index]) && context.AddIndex(index);
-  });
-}
-function CheckItemsUnsized(stack, context, schema, value) {
-  const offset = IsPrefixItems(schema) ? schema.prefixItems.length : 0;
-  return Every(value, offset, (element, index) => {
-    return CheckSchemaPushStack(stack, context, schema.items, element) && context.AddIndex(index);
-  });
-}
-function ErrorItemsUnsized(stack, context, schemaPath, instancePath, schema, value) {
-  const offset = IsPrefixItems(schema) ? schema.prefixItems.length : 0;
-  return EveryAll(value, offset, (element, index) => {
-    const nextSchemaPath = `${schemaPath}/items`;
-    const nextInstancePath = `${instancePath}/${index}`;
-    return ErrorSchemaPushStack(stack, context, nextSchemaPath, nextInstancePath, schema.items, element) && context.AddIndex(index);
-  });
-}
-function CheckItems(stack, context, schema, value) {
-  return IsItemsSized(schema) ? CheckItemsSized(stack, context, schema, value) : CheckItemsUnsized(stack, context, schema, value);
-}
-function ErrorItems(stack, context, schemaPath, instancePath, schema, value) {
-  return IsItemsSized(schema) ? ErrorItemsSized(stack, context, schemaPath, instancePath, schema, value) : ErrorItemsUnsized(stack, context, schemaPath, instancePath, schema, value);
-}
-var init_items2 = __esm(() => {
-  init_types11();
-  init_schema4();
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/maxContains.mjs
-function IsValid3(schema) {
-  return IsContains(schema);
-}
-function CheckMaxContains(stack, context, schema, value) {
-  if (!IsValid3(schema))
-    return true;
-  const count = Counted(value, (item) => CheckSchema(stack, context, schema.contains, item));
-  return IsLessEqualThan(count, schema.maxContains);
-}
-function ErrorMaxContains(stack, context, schemaPath, instancePath, schema, value) {
-  const minContains = IsMinContains(schema) ? schema.minContains : 1;
-  return CheckMaxContains(stack, context, schema, value) || context.AddError("contains", schemaPath, instancePath, { minContains, maxContains: schema.maxContains });
-}
-var init_maxContains2 = __esm(() => {
-  init_types11();
-  init_guard2();
-  init_schema4();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/maximum.mjs
-function CheckMaximum(_stack, _context, schema, value) {
-  return IsLessEqualThan(value, schema.maximum);
-}
-function ErrorMaximum(stack, context, schemaPath, instancePath, schema, value) {
-  return CheckMaximum(stack, context, schema, value) || context.AddError("maximum", schemaPath, instancePath, { comparison: "<=", limit: schema.maximum });
-}
-var init_maximum2 = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/maxItems.mjs
-function CheckMaxItems(_stack, _context, schema, value) {
-  return IsLessEqualThan(value.length, schema.maxItems);
-}
-function ErrorMaxItems(stack, context, schemaPath, instancePath, schema, value) {
-  return CheckMaxItems(stack, context, schema, value) || context.AddError("maxItems", schemaPath, instancePath, { limit: schema.maxItems });
-}
-var init_maxItems2 = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/maxLength.mjs
-function CheckMaxLength(_stack, _context, schema, value) {
-  return IsMaxLength2(value, schema.maxLength);
-}
-function ErrorMaxLength(stack, context, schemaPath, instancePath, schema, value) {
-  return CheckMaxLength(stack, context, schema, value) || context.AddError("maxLength", schemaPath, instancePath, { limit: schema.maxLength });
-}
-var init_maxLength2 = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/maxProperties.mjs
-function CheckMaxProperties(_stack, _context, schema, value) {
-  return IsLessEqualThan(Keys(value).length, schema.maxProperties);
-}
-function ErrorMaxProperties(stack, context, schemaPath, instancePath, schema, value) {
-  return CheckMaxProperties(stack, context, schema, value) || context.AddError("maxProperties", schemaPath, instancePath, { limit: schema.maxProperties });
-}
-var init_maxProperties2 = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/minContains.mjs
-function IsValid4(schema) {
-  return IsContains(schema);
-}
-function CheckMinContains(stack, context, schema, value) {
-  if (!IsValid4(schema))
-    return true;
-  const count = Counted(value, (item, index) => CheckSchema(stack, context, schema.contains, item) && context.AddIndex(index));
-  return IsGreaterEqualThan(count, schema.minContains);
-}
-function ErrorMinContains(stack, context, schemaPath, instancePath, schema, value) {
-  return CheckMinContains(stack, context, schema, value) || context.AddError("contains", schemaPath, instancePath, { minContains: schema.minContains });
-}
-var init_minContains2 = __esm(() => {
-  init_types11();
-  init_guard2();
-  init_schema4();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/minimum.mjs
-function CheckMinimum(_stack, _context, schema, value) {
-  return IsGreaterEqualThan(value, schema.minimum);
-}
-function ErrorMinimum(stack, context, schemaPath, instancePath, schema, value) {
-  return CheckMinimum(stack, context, schema, value) || context.AddError("minimum", schemaPath, instancePath, { comparison: ">=", limit: schema.minimum });
-}
-var init_minimum2 = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/minItems.mjs
-function CheckMinItems(_stack, _context, schema, value) {
-  return IsGreaterEqualThan(value.length, schema.minItems);
-}
-function ErrorMinItems(stack, context, schemaPath, instancePath, schema, value) {
-  return CheckMinItems(stack, context, schema, value) || context.AddError("minItems", schemaPath, instancePath, { limit: schema.minItems });
-}
-var init_minItems2 = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/minLength.mjs
-function CheckMinLength(_stack, _context, schema, value) {
-  return IsMinLength2(value, schema.minLength);
-}
-function ErrorMinLength(stack, context, schemaPath, instancePath, schema, value) {
-  return CheckMinLength(stack, context, schema, value) || context.AddError("minLength", schemaPath, instancePath, { limit: schema.minLength });
-}
-var init_minLength2 = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/minProperties.mjs
-function CheckMinProperties(_stack, _context, schema, value) {
-  return IsGreaterEqualThan(Keys(value).length, schema.minProperties);
-}
-function ErrorMinProperties(stack, context, schemaPath, instancePath, schema, value) {
-  return CheckMinProperties(stack, context, schema, value) || context.AddError("minProperties", schemaPath, instancePath, { limit: schema.minProperties });
-}
-var init_minProperties2 = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/multipleOf.mjs
-function CheckMultipleOf(_stack, _context, schema, value) {
-  return IsMultipleOf(value, schema.multipleOf);
-}
-function ErrorMultipleOf(stack, context, schemaPath, instancePath, schema, value) {
-  return CheckMultipleOf(stack, context, schema, value) || context.AddError("multipleOf", schemaPath, instancePath, { multipleOf: schema.multipleOf });
-}
-var init_multipleOf2 = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/not.mjs
-function CheckNot(stack, context, schema, value) {
-  const nextContext = new CheckContext;
-  const isSchema = !CheckSchema(stack, nextContext, schema.not, value);
-  const isNot = isSchema && context.Merge([nextContext]);
-  return isNot;
-}
-function ErrorNot(stack, context, schemaPath, instancePath, schema, value) {
-  return CheckNot(stack, context, schema, value) || context.AddError("not", schemaPath, instancePath, {});
-}
-var init_not2 = __esm(() => {
-  init__reducer();
-  init__context();
-  init_schema4();
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/oneOf.mjs
-function CheckOneOf(stack, context, schema, value) {
-  const passedContexts = schema.oneOf.reduce((result, schema) => {
-    const nextContext = new CheckContext;
-    return CheckSchema(stack, nextContext, schema, value) ? [...result, nextContext] : result;
-  }, []);
-  return IsEqual(passedContexts.length, 1) && context.Merge(passedContexts);
-}
-function ErrorOneOf(stack, context, schemaPath, instancePath, schema, value) {
-  const failedContexts = [];
-  const passingSchemas = [];
-  const passedContexts = schema.oneOf.reduce((result, schema, index) => {
-    const nextContext = new ErrorContext;
-    const nextSchemaPath = `${schemaPath}/oneOf/${index}`;
-    const isSchema = ErrorSchema(stack, nextContext, nextSchemaPath, instancePath, schema, value);
-    if (isSchema)
-      passingSchemas.push(index);
-    if (!isSchema)
-      failedContexts.push(nextContext);
-    return isSchema ? [...result, nextContext] : result;
-  }, []);
-  const isOneOf = IsEqual(passedContexts.length, 1) && context.Merge(passedContexts);
-  if (!isOneOf && IsEqual(passingSchemas.length, 0))
-    failedContexts.forEach((failed) => context.AddErrors(failed.GetErrors()));
-  return isOneOf || context.AddError("oneOf", schemaPath, instancePath, { passingSchemas });
-}
-var init_oneOf2 = __esm(() => {
-  init__reducer();
-  init__context();
-  init_schema4();
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/pattern.mjs
-function CheckPattern(_stack, _context, schema, value) {
-  const regexp = IsString(schema.pattern) ? UnicodeRegExp(schema.pattern) : schema.pattern;
-  return regexp.test(value);
-}
-function ErrorPattern(stack, context, schemaPath, instancePath, schema, value) {
-  return CheckPattern(stack, context, schema, value) || context.AddError("pattern", schemaPath, instancePath, { pattern: schema.pattern });
-}
-var init_pattern4 = __esm(() => {
-  init__externals();
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/patternProperties.mjs
-function CheckPatternProperties(stack, context, schema, value) {
-  return Every(Entries(schema.patternProperties), 0, ([pattern, schema]) => {
-    const regexp = UnicodeRegExp(pattern);
-    return Every(Entries(value), 0, ([key, prop]) => {
-      return !regexp.test(key) || CheckSchemaPushStack(stack, context, schema, prop) && context.AddKey(key);
-    });
-  });
-}
-function ErrorPatternProperties(stack, context, schemaPath, instancePath, schema, value) {
-  return EveryAll(Entries(schema.patternProperties), 0, ([pattern, schema]) => {
-    const nextSchemaPath = `${schemaPath}/patternProperties/${EncodeFragment(pattern)}`;
-    const regexp = UnicodeRegExp(pattern);
-    return EveryAll(Entries(value), 0, ([key, value]) => {
-      const nextInstancePath = `${instancePath}/${EncodeFragment(key)}`;
-      const notKey = !regexp.test(key);
-      return notKey || ErrorSchemaPushStack(stack, context, nextSchemaPath, nextInstancePath, schema, value) && context.AddKey(key);
-    });
-  });
-}
-var init_patternProperties2 = __esm(() => {
-  init__externals();
-  init_schema4();
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/prefixItems.mjs
-function CheckPrefixItems(stack, context, schema, value) {
-  return IsEqual(value.length, 0) || Every(schema.prefixItems, 0, (schema, index) => {
-    return IsLessEqualThan(value.length, index) || CheckSchemaPushStack(stack, context, schema, value[index]) && context.AddIndex(index);
-  });
-}
-function ErrorPrefixItems(stack, context, schemaPath, instancePath, schema, value) {
-  return IsEqual(value.length, 0) || EveryAll(schema.prefixItems, 0, (schema, index) => {
-    const nextSchemaPath = `${schemaPath}/prefixItems/${index}`;
-    const nextInstancePath = `${instancePath}/${index}`;
-    return IsLessEqualThan(value.length, index) || ErrorSchemaPushStack(stack, context, nextSchemaPath, nextInstancePath, schema, value[index]) && context.AddIndex(index);
-  });
-}
-var init_prefixItems2 = __esm(() => {
-  init_schema4();
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/_exact_optional.mjs
-function IsExactOptional(required, key) {
-  return required.includes(key) || Get().exactOptionalPropertyTypes;
-}
-function InexactOptionalCheck(value, key) {
-  return IsUndefined(value[key]);
-}
-var init__exact_optional = __esm(() => {
-  init_settings2();
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/properties.mjs
-function CheckProperties(stack, context, schema, value) {
-  const required = IsRequired(schema) ? schema.required : [];
-  const isProperties = Every(Entries(schema.properties), 0, ([key, schema]) => {
-    const isProperty = !HasPropertyKey(value, key) || CheckSchemaPushStack(stack, context, schema, value[key]) && context.AddKey(key);
-    return IsExactOptional(required, key) ? isProperty : InexactOptionalCheck(value, key) || isProperty;
-  });
-  return isProperties;
-}
-function ErrorProperties(stack, context, schemaPath, instancePath, schema, value) {
-  const required = IsRequired(schema) ? schema.required : [];
-  const isProperties = EveryAll(Entries(schema.properties), 0, ([key, schema]) => {
-    const nextSchemaPath = `${schemaPath}/properties/${EncodeFragment(key)}`;
-    const nextInstancePath = `${instancePath}/${EncodeFragment(key)}`;
-    const isProperty = () => !HasPropertyKey(value, key) || ErrorSchemaPushStack(stack, context, nextSchemaPath, nextInstancePath, schema, value[key]) && context.AddKey(key);
-    return IsExactOptional(required, key) ? isProperty() : InexactOptionalCheck(value, key) || isProperty();
-  });
-  return isProperties;
-}
-var init_properties3 = __esm(() => {
-  init_types11();
-  init_schema4();
-  init__exact_optional();
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/propertyNames.mjs
-function CheckPropertyNames(stack, context, schema, value) {
-  return Every(Keys(value), 0, (key, _index) => CheckSchema(stack, context, schema.propertyNames, key));
-}
-function ErrorPropertyNames(stack, context, schemaPath, instancePath, schema, value) {
-  const propertyNames = [];
-  const isPropertyNames = EveryAll(Keys(value), 0, (key, _index) => {
-    const nextInstancePath = `${instancePath}/${EncodeFragment(key)}`;
-    const nextSchemaPath = `${schemaPath}/propertyNames`;
-    const isPropertyName = ErrorSchema(stack, context, nextSchemaPath, nextInstancePath, schema.propertyNames, key);
-    if (!isPropertyName)
-      propertyNames.push(key);
-    return isPropertyName;
-  });
-  return isPropertyNames || context.AddError("propertyNames", schemaPath, instancePath, { propertyNames });
-}
-var init_propertyNames2 = __esm(() => {
-  init_schema4();
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/recursiveRef.mjs
-function CheckRecursiveRef(stack, context, schema, value) {
-  const target = RecursiveRef(stack, schema) ?? false;
-  const nextStack = target ? { ...stack, pendingResource: true } : stack;
-  return IsSchema2(target) && CheckSchema(nextStack, context, target, value);
-}
-function ErrorRecursiveRef(stack, context, schemaPath, instancePath, schema, value) {
-  const target = RecursiveRef(stack, schema) ?? false;
-  const nextStack = target ? { ...stack, pendingResource: true } : stack;
-  return IsSchema2(target) && ErrorSchema(nextStack, context, schemaPath, instancePath, target, value);
-}
-var init_recursiveRef2 = __esm(() => {
-  init_types11();
-  init__functions();
-  init_resolve3();
-  init_schema4();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/ref.mjs
-function CheckRef(stack, context, schema, value) {
-  const result = Ref2(stack, schema);
-  const target = result.schema ?? false;
-  const nextContext = new CheckContext;
-  const valid = IsSchema2(target) && CheckSchema(result.stack, nextContext, target, value);
-  if (valid)
-    context.Merge([nextContext]);
-  return valid;
-}
-function ErrorRef(stack, context, schemaPath, instancePath, schema, value) {
-  const result = Ref2(stack, schema);
-  const target = result.schema ?? false;
-  const nextContext = new ErrorContext;
-  const valid = IsSchema2(target) && ErrorSchema(result.stack, nextContext, schemaPath, instancePath, target, value);
-  if (valid)
-    context.Merge([nextContext]);
-  if (!valid)
-    context.AddErrors(nextContext.GetErrors());
-  return valid;
-}
-var init_ref4 = __esm(() => {
-  init__functions();
-  init_types11();
-  init_resolve3();
-  init__context();
-  init_guard2();
-  init_schema4();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/required.mjs
-function CheckRequired(_stack, _context, schema, value) {
-  return Every(schema.required, 0, (key) => HasPropertyKey(value, key));
-}
-function ErrorRequired(_stack, context, schemaPath, instancePath, schema, value) {
-  const requiredProperties = [];
-  const isRequired = EveryAll(schema.required, 0, (key) => {
-    const hasKey = HasPropertyKey(value, key);
-    if (!hasKey)
-      requiredProperties.push(key);
-    return hasKey;
-  });
-  return isRequired || context.AddError("required", schemaPath, instancePath, { requiredProperties });
-}
-var init_required4 = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/type.mjs
-function CheckTypeName(_stack, _context, type, _schema, value) {
-  return IsEqual(type, "object") ? IsObjectNotArray(value) : IsEqual(type, "array") ? IsArray(value) : IsEqual(type, "boolean") ? IsBoolean(value) : IsEqual(type, "integer") ? IsInteger(value) : IsEqual(type, "number") ? IsNumber(value) : IsEqual(type, "null") ? IsNull(value) : IsEqual(type, "string") ? IsString(value) : IsEqual(type, "bigint") ? IsBigInt(value) : IsEqual(type, "constructor") ? IsConstructor(value) : IsEqual(type, "function") ? IsFunction(value) : IsEqual(type, "symbol") ? IsSymbol(value) : IsEqual(type, "undefined") ? IsUndefined(value) : IsEqual(type, "void") ? IsUndefined(value) : true;
-}
-function CheckTypeNames(stack, context, types, schema, value) {
-  return Some(types, (type) => CheckTypeName(stack, context, type, schema, value));
-}
-function CheckType(stack, context, schema, value) {
-  return IsArray(schema.type) ? CheckTypeNames(stack, context, schema.type, schema, value) : CheckTypeName(stack, context, schema.type, schema, value);
-}
-function ErrorType(stack, context, schemaPath, instancePath, schema, value) {
-  const isType = IsArray(schema.type) ? CheckTypeNames(stack, context, schema.type, schema, value) : CheckTypeName(stack, context, schema.type, schema, value);
-  return isType || context.AddError("type", schemaPath, instancePath, { type: schema.type });
-}
-var init_type2 = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/unevaluatedItems.mjs
-function CheckUnevaluatedItems(stack, context, schema, value) {
-  const indices = context.GetIndices();
-  return Every(value, 0, (item, index) => {
-    return (indices.has(index) || CheckSchema(stack, context, schema.unevaluatedItems, item)) && context.AddIndex(index);
-  });
-}
-function ErrorUnevaluatedItems(stack, context, schemaPath, instancePath, schema, value) {
-  const indices = context.GetIndices();
-  const unevaluatedItems = [];
-  const isUnevaluatedItems = EveryAll(value, 0, (item, index) => {
-    const nextContext = new ErrorContext;
-    const isEvaluatedItem = (indices.has(index) || ErrorSchema(stack, nextContext, schemaPath, instancePath, schema.unevaluatedItems, item)) && context.AddIndex(index);
-    if (!isEvaluatedItem)
-      unevaluatedItems.push(index);
-    return isEvaluatedItem;
-  });
-  return isUnevaluatedItems || context.AddError("unevaluatedItems", schemaPath, instancePath, { unevaluatedItems });
-}
-var init_unevaluatedItems2 = __esm(() => {
-  init__context();
-  init_schema4();
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/unevaluatedProperties.mjs
-function CheckUnevaluatedProperties(stack, context, schema, value) {
-  const keys = context.GetKeys();
-  return Every(Entries(value), 0, ([key, prop]) => {
-    return keys.has(key) || CheckSchema(stack, context, schema.unevaluatedProperties, prop) && context.AddKey(key);
-  });
-}
-function ErrorUnevaluatedProperties(stack, context, schemaPath, instancePath, schema, value) {
-  const keys = context.GetKeys();
-  const unevaluatedProperties = [];
-  const isUnevaluatedProperties = EveryAll(Entries(value), 0, ([key, prop]) => {
-    const nextContext = new ErrorContext;
-    const isEvaluatedProperty = keys.has(key) || ErrorSchema(stack, nextContext, schemaPath, instancePath, schema.unevaluatedProperties, prop) && context.AddKey(key);
-    if (!isEvaluatedProperty)
-      unevaluatedProperties.push(key);
-    return isEvaluatedProperty;
-  });
-  return isUnevaluatedProperties || context.AddError("unevaluatedProperties", schemaPath, instancePath, { unevaluatedProperties });
-}
-var init_unevaluatedProperties2 = __esm(() => {
-  init__context();
-  init_schema4();
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/uniqueItems.mjs
-function IsValid5(schema) {
-  return !IsEqual(schema.uniqueItems, false);
-}
-function CheckUniqueItems(_stack, _context, schema, value) {
-  if (!IsValid5(schema))
-    return true;
-  const set = new Set(value.map(Hash)).size;
-  const isLength = value.length;
-  return IsEqual(set, isLength);
-}
-function ErrorUniqueItems(_stack, context, schemaPath, instancePath, schema, value) {
-  if (!IsValid5(schema))
-    return true;
-  const set = new Set;
-  const duplicateItems = value.reduce((result, value, index) => {
-    const hash = Hash(value);
-    if (set.has(hash))
-      return [...result, index];
-    set.add(hash);
-    return result;
-  }, []);
-  const isUniqueItems = IsEqual(duplicateItems.length, 0);
-  return isUniqueItems || context.AddError("uniqueItems", schemaPath, instancePath, { duplicateItems });
-}
-var init_uniqueItems2 = __esm(() => {
-  init_hashing();
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/schema.mjs
-function CheckSchemaPushStack(stack, context, schema, value) {
-  return context.Push() && CheckSchema(stack, context, schema, value) && context.Pop();
-}
-function CheckSchema(stack, context, schema, value) {
-  const current = NextStack(stack, schema);
-  const result = IsSchemaBoolean(schema) ? CheckSchemaBoolean(current, context, schema, value) : (!IsType(schema) || CheckType(current, context, schema, value)) && (!(IsObject(value) && !IsArray(value)) || (!IsRequired(schema) || CheckRequired(current, context, schema, value)) && (!IsAdditionalProperties(schema) || CheckAdditionalProperties(current, context, schema, value)) && (!IsDependencies(schema) || CheckDependencies(current, context, schema, value)) && (!IsDependentRequired(schema) || CheckDependentRequired(current, context, schema, value)) && (!IsDependentSchemas(schema) || CheckDependentSchemas(current, context, schema, value)) && (!IsPatternProperties(schema) || CheckPatternProperties(current, context, schema, value)) && (!IsProperties(schema) || CheckProperties(current, context, schema, value)) && (!IsPropertyNames(schema) || CheckPropertyNames(current, context, schema, value)) && (!IsMinProperties(schema) || CheckMinProperties(current, context, schema, value)) && (!IsMaxProperties(schema) || CheckMaxProperties(current, context, schema, value))) && (!IsArray(value) || (!IsAdditionalItems(schema) || CheckAdditionalItems(current, context, schema, value)) && (!IsContains(schema) || CheckContains(current, context, schema, value)) && (!IsItems(schema) || CheckItems(current, context, schema, value)) && (!IsMinContains(schema) || CheckMinContains(current, context, schema, value)) && (!IsMaxContains(schema) || CheckMaxContains(current, context, schema, value)) && (!IsMinItems(schema) || CheckMinItems(current, context, schema, value)) && (!IsMaxItems(schema) || CheckMaxItems(current, context, schema, value)) && (!IsPrefixItems(schema) || CheckPrefixItems(current, context, schema, value)) && (!IsUniqueItems(schema) || CheckUniqueItems(current, context, schema, value))) && (!IsString(value) || (!IsMinLength3(schema) || CheckMinLength(current, context, schema, value)) && (!IsMaxLength3(schema) || CheckMaxLength(current, context, schema, value)) && (!IsFormat(schema) || CheckFormat(current, context, schema, value)) && (!IsPattern(schema) || CheckPattern(current, context, schema, value))) && (!(IsNumber(value) || IsBigInt(value)) || (!IsExclusiveMinimum(schema) || CheckExclusiveMinimum(current, context, schema, value)) && (!IsExclusiveMaximum(schema) || CheckExclusiveMaximum(current, context, schema, value)) && (!IsMinimum(schema) || CheckMinimum(current, context, schema, value)) && (!IsMaximum(schema) || CheckMaximum(current, context, schema, value)) && (!IsMultipleOf2(schema) || CheckMultipleOf(current, context, schema, value))) && (!IsRef2(schema) || CheckRef(current, context, schema, value)) && (!IsRecursiveRef(schema) || CheckRecursiveRef(current, context, schema, value)) && (!IsDynamicRef(schema) || CheckDynamicRef(current, context, schema, value)) && (!IsConst(schema) || CheckConst(current, context, schema, value)) && (!IsEnum2(schema) || CheckEnum(current, context, schema, value)) && (!IsIf(schema) || CheckIf(current, context, schema, value)) && (!IsNot(schema) || CheckNot(current, context, schema, value)) && (!IsAllOf(schema) || CheckAllOf(current, context, schema, value)) && (!IsAnyOf(schema) || CheckAnyOf(current, context, schema, value)) && (!IsOneOf(schema) || CheckOneOf(current, context, schema, value)) && (!IsUnevaluatedItems(schema) || (!IsArray(value) || CheckUnevaluatedItems(current, context, schema, value))) && (!IsUnevaluatedProperties(schema) || (!IsObject(value) || CheckUnevaluatedProperties(current, context, schema, value))) && (!IsRefine2(schema) || CheckRefine(current, context, schema, value));
-  return result;
-}
-function ErrorSchemaPushStack(stack, context, schemaPath, instancePath, schema, value) {
-  return context.Push() && ErrorSchema(stack, context, schemaPath, instancePath, schema, value) && context.Pop();
-}
-function ErrorSchema(stack, context, schemaPath, instancePath, schema, value) {
-  if (context.AtCapacity())
-    return false;
-  const current = NextStack(stack, schema);
-  const result = IsSchemaBoolean(schema) ? ErrorSchemaBoolean(current, context, schemaPath, instancePath, schema, value) : !!(+(!IsType(schema) || ErrorType(current, context, schemaPath, instancePath, schema, value)) & +(!(IsObject(value) && !IsArray(value)) || !!(+(!IsRequired(schema) || ErrorRequired(current, context, schemaPath, instancePath, schema, value)) & +(!IsAdditionalProperties(schema) || ErrorAdditionalProperties(current, context, schemaPath, instancePath, schema, value)) & +(!IsDependencies(schema) || ErrorDependencies(current, context, schemaPath, instancePath, schema, value)) & +(!IsDependentRequired(schema) || ErrorDependentRequired(current, context, schemaPath, instancePath, schema, value)) & +(!IsDependentSchemas(schema) || ErrorDependentSchemas(current, context, schemaPath, instancePath, schema, value)) & +(!IsPatternProperties(schema) || ErrorPatternProperties(current, context, schemaPath, instancePath, schema, value)) & +(!IsProperties(schema) || ErrorProperties(current, context, schemaPath, instancePath, schema, value)) & +(!IsPropertyNames(schema) || ErrorPropertyNames(current, context, schemaPath, instancePath, schema, value)) & +(!IsMinProperties(schema) || ErrorMinProperties(current, context, schemaPath, instancePath, schema, value)) & +(!IsMaxProperties(schema) || ErrorMaxProperties(current, context, schemaPath, instancePath, schema, value)))) & +(!IsArray(value) || !!(+(!IsAdditionalItems(schema) || ErrorAdditionalItems(current, context, schemaPath, instancePath, schema, value)) & +(!IsContains(schema) || ErrorContains(current, context, schemaPath, instancePath, schema, value)) & +(!IsItems(schema) || ErrorItems(current, context, schemaPath, instancePath, schema, value)) & +(!IsMinContains(schema) || ErrorMinContains(current, context, schemaPath, instancePath, schema, value)) & +(!IsMaxContains(schema) || ErrorMaxContains(current, context, schemaPath, instancePath, schema, value)) & +(!IsMinItems(schema) || ErrorMinItems(current, context, schemaPath, instancePath, schema, value)) & +(!IsMaxItems(schema) || ErrorMaxItems(current, context, schemaPath, instancePath, schema, value)) & +(!IsPrefixItems(schema) || ErrorPrefixItems(current, context, schemaPath, instancePath, schema, value)) & +(!IsUniqueItems(schema) || ErrorUniqueItems(current, context, schemaPath, instancePath, schema, value)))) & +(!IsString(value) || !!(+(!IsMinLength3(schema) || ErrorMinLength(current, context, schemaPath, instancePath, schema, value)) & +(!IsMaxLength3(schema) || ErrorMaxLength(current, context, schemaPath, instancePath, schema, value)) & +(!IsFormat(schema) || ErrorFormat(current, context, schemaPath, instancePath, schema, value)) & +(!IsPattern(schema) || ErrorPattern(current, context, schemaPath, instancePath, schema, value)))) & +(!(IsNumber(value) || IsBigInt(value)) || !!(+(!IsExclusiveMinimum(schema) || ErrorExclusiveMinimum(current, context, schemaPath, instancePath, schema, value)) & +(!IsExclusiveMaximum(schema) || ErrorExclusiveMaximum(current, context, schemaPath, instancePath, schema, value)) & +(!IsMinimum(schema) || ErrorMinimum(current, context, schemaPath, instancePath, schema, value)) & +(!IsMaximum(schema) || ErrorMaximum(current, context, schemaPath, instancePath, schema, value)) & +(!IsMultipleOf2(schema) || ErrorMultipleOf(current, context, schemaPath, instancePath, schema, value)))) & +(!IsRef2(schema) || ErrorRef(current, context, schemaPath, instancePath, schema, value)) & +(!IsRecursiveRef(schema) || ErrorRecursiveRef(current, context, schemaPath, instancePath, schema, value)) & +(!IsDynamicRef(schema) || ErrorDynamicRef(current, context, schemaPath, instancePath, schema, value)) & +(!IsConst(schema) || ErrorConst(current, context, schemaPath, instancePath, schema, value)) & +(!IsEnum2(schema) || ErrorEnum(current, context, schemaPath, instancePath, schema, value)) & +(!IsIf(schema) || ErrorIf(current, context, schemaPath, instancePath, schema, value)) & +(!IsNot(schema) || ErrorNot(current, context, schemaPath, instancePath, schema, value)) & +(!IsAllOf(schema) || ErrorAllOf(current, context, schemaPath, instancePath, schema, value)) & +(!IsAnyOf(schema) || ErrorAnyOf(current, context, schemaPath, instancePath, schema, value)) & +(!IsOneOf(schema) || ErrorOneOf(current, context, schemaPath, instancePath, schema, value)) & +(!IsUnevaluatedItems(schema) || (!IsArray(value) || ErrorUnevaluatedItems(current, context, schemaPath, instancePath, schema, value))) & +(!IsUnevaluatedProperties(schema) || (!IsObject(value) || ErrorUnevaluatedProperties(current, context, schemaPath, instancePath, schema, value)))) && (!IsRefine2(schema) || ErrorRefine(current, context, schemaPath, instancePath, schema, value));
-  return result;
-}
-var init_schema4 = __esm(() => {
-  init_types11();
-  init__refine3();
-  init__stack();
-  init_guard2();
-  init_additionalItems2();
-  init_additionalProperties2();
-  init_allOf2();
-  init_anyOf2();
-  init_boolean3();
-  init_const3();
-  init_contains2();
-  init_dependencies3();
-  init_dependentRequired2();
-  init_dependentSchemas2();
-  init_dynamicRef2();
-  init_enum5();
-  init_exclusiveMaximum2();
-  init_exclusiveMinimum2();
-  init_format5();
-  init_if2();
-  init_items2();
-  init_maxContains2();
-  init_maximum2();
-  init_maxItems2();
-  init_maxLength2();
-  init_maxProperties2();
-  init_minContains2();
-  init_minimum2();
-  init_minItems2();
-  init_minLength2();
-  init_minProperties2();
-  init_multipleOf2();
-  init_not2();
-  init_oneOf2();
-  init_pattern4();
-  init_patternProperties2();
-  init_prefixItems2();
-  init_properties3();
-  init_propertyNames2();
-  init_recursiveRef2();
-  init_ref4();
-  init_required4();
-  init_type2();
-  init_unevaluatedItems2();
-  init_unevaluatedProperties2();
-  init_uniqueItems2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/_functions.mjs
-var names, funcs;
-var init__functions = __esm(() => {
-  init_guard2();
-  init_schema4();
-  names = new Map;
-  funcs = new Map;
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/engine/index.mjs
-var init_engine3 = __esm(() => {
-  init__context();
-  init__externals();
-  init__functions();
-  init__reducer();
-  init__refine3();
-  init__stack();
-  init_additionalItems2();
-  init_additionalProperties2();
-  init_allOf2();
-  init_anyOf2();
-  init_boolean3();
-  init_const3();
-  init_contains2();
-  init_dependencies3();
-  init_dependentRequired2();
-  init_dependentSchemas2();
-  init_enum5();
-  init_exclusiveMaximum2();
-  init_exclusiveMinimum2();
-  init_format5();
-  init_if2();
-  init_items2();
-  init_maxContains2();
-  init_maxItems2();
-  init_maxLength2();
-  init_maxProperties2();
-  init_maximum2();
-  init_minContains2();
-  init_minItems2();
-  init_minLength2();
-  init_minProperties2();
-  init_minimum2();
-  init_multipleOf2();
-  init_not2();
-  init_oneOf2();
-  init_pattern4();
-  init_patternProperties2();
-  init_prefixItems2();
-  init_properties3();
-  init_propertyNames2();
-  init_recursiveRef2();
-  init_ref4();
-  init_required4();
-  init_schema4();
-  init_type2();
-  init_unevaluatedItems2();
-  init_unevaluatedProperties2();
-  init_uniqueItems2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/intern/intern.mjs
-var registry3, resolved;
-var init_intern = __esm(() => {
-  init_arguments();
-  init_system2();
-  init_types11();
-  init__stack();
-  init_guard2();
-  init_resolve3();
-  registry3 = new Map;
-  resolved = new Map;
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/intern/index.mjs
-var init_intern2 = __esm(() => {
-  init_intern();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/meta/schema.mjs
-var init_schema5 = () => {};
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/meta/draft_2020_12.mjs
-var init_draft_2020_12 = () => {};
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/meta/draft_2019_09.mjs
-var init_draft_2019_09 = () => {};
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/meta/draft_7.mjs
-var init_draft_7 = () => {};
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/meta/draft_6.mjs
-var init_draft_6 = () => {};
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/meta/draft_4.mjs
-var init_draft_4 = () => {};
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/meta/draft_3.mjs
-var init_draft_3 = () => {};
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/meta/meta.mjs
-var init_meta = __esm(() => {
-  init_draft_2020_12();
-  init_draft_2019_09();
-  init_draft_7();
-  init_draft_6();
-  init_draft_4();
-  init_draft_3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/meta/index.mjs
-var init_meta2 = __esm(() => {
-  init_schema5();
-  init_meta();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/static/index.mjs
-var init_static3 = () => {};
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/build.mjs
-var init_build2 = __esm(() => {
-  init_arguments();
-  init_environment4();
-  init_hashing();
-  init_guard2();
-  init_engine3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/errors.mjs
-function Errors(...args) {
-  const [context, schema, value] = Match(args, {
-    3: (context, schema, value) => [context, schema, value],
-    2: (schema, value) => [{}, schema, value]
-  });
-  const stack = Stack(context, schema);
-  const errorContext = new ErrorContext;
-  const result = ErrorSchema(stack, errorContext, "#", "", schema, value);
-  const errors = errorContext.GetErrors();
-  const locale = Get2();
-  const localized = errors.map((error) => ({ ...error, message: locale(error) }));
-  return [result, localized];
-}
-var init_errors6 = __esm(() => {
-  init_arguments();
-  init__config();
-  init_engine3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/system/settings/internal.mjs
-function EnableParseErrors() {
-  const settings = Get();
-  TempMaxErrors = settings.maxErrors;
-  settings.maxErrors = settings.maxParseErrors;
-}
-function DisableParseErrors() {
-  const settings = Get();
-  settings.maxErrors = TempMaxErrors;
-}
-var TempMaxErrors = 0;
-var init_internal = __esm(() => {
-  init_settings();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/check.mjs
-function Check(...args) {
-  const [context, schema, value] = Match(args, {
-    3: (context, schema, value) => [context, schema, value],
-    2: (schema, value) => [{}, schema, value]
-  });
-  const stack = Stack(context, schema);
-  const checkContext = new CheckContext;
-  return CheckSchema(stack, checkContext, schema, value);
-}
-var init_check2 = __esm(() => {
-  init_arguments();
-  init_engine3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/parse.mjs
-var init_parse3 = __esm(() => {
-  init_internal();
-  init_arguments();
-  init_check2();
-  init_errors6();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/compile.mjs
-var init_compile2 = __esm(() => {
-  init_arguments();
-  init_build2();
-  init_errors6();
-  init_parse3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/schema.mjs
-var init_schema6 = __esm(() => {
-  init_engine3();
-  init_intern2();
-  init_meta2();
-  init_pointer2();
-  init_resolve3();
-  init_static3();
-  init_types11();
-  init_build2();
-  init_compile2();
-  init_check2();
-  init_parse3();
-  init_errors6();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/schema/index.mjs
-var init_schema7 = __esm(() => {
-  init_schema6();
-  init_schema6();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/check/check.mjs
-function Check2(...args) {
-  const [context, type, value] = Match(args, {
-    3: (context, type, value) => [context, type, value],
-    2: (type, value) => [{}, type, value]
-  });
-  return Check(context, type, value);
-}
-var init_check3 = __esm(() => {
-  init_arguments();
-  init_schema7();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/check/index.mjs
-var init_check4 = __esm(() => {
-  init_check3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/errors/errors.mjs
-function Errors2(...args) {
-  const [context, type, value] = Match(args, {
-    3: (context, type, value) => [context, type, value],
-    2: (type, value) => [{}, type, value]
-  });
-  const [_, errors] = Errors(context, type, value);
-  return errors;
-}
-var init_errors7 = __esm(() => {
-  init_arguments();
-  init_schema7();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/errors/index.mjs
-var init_errors8 = __esm(() => {
-  init_errors7();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/assert/assert.mjs
-var AssertError;
-var init_assert = __esm(() => {
-  init_arguments();
-  init_check4();
-  init_errors8();
-  AssertError = class AssertError extends Error {
-    constructor(source, value, errors) {
-      super(source);
-      Object.defineProperty(this, "cause", {
-        value: { source, errors, value },
-        writable: false,
-        configurable: false,
-        enumerable: false
-      });
-    }
-  };
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/assert/index.mjs
-var init_assert2 = __esm(() => {
-  init_assert();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/type/index.mjs
-var init_type3 = __esm(() => {
-  init_action();
-  init_engine2();
-  init_extends3();
-  init_script2();
-  init_types10();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/clean/from_array.mjs
-function FromArray6(context, type, value) {
-  if (!IsArray(value))
-    return value;
-  return value.map((value) => FromType19(context, type.items, value));
-}
-var init_from_array4 = __esm(() => {
-  init_guard2();
-  init_from_type11();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/clean/from_cyclic.mjs
-function FromCyclic6(context, type, value) {
-  return FromType19({ ...context, ...type.$defs }, Ref(type.$ref), value);
-}
-var init_from_cyclic6 = __esm(() => {
-  init_type3();
-  init_from_type11();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/clean/from_intersect.mjs
-function EvaluateIntersection(context, type) {
-  const additionalProperties = HasPropertyKey(type, "unevaluatedProperties") ? { additionalProperties: type.unevaluatedProperties } : {};
-  const instantiated = Instantiate(context, type);
-  const evaluated = Evaluate(instantiated);
-  return IsObject2(evaluated) ? With(evaluated, additionalProperties) : evaluated;
-}
-function FromIntersect6(context, type, value) {
-  const evaluated = EvaluateIntersection(context, type);
-  return FromType19(context, evaluated, value);
-}
-var init_from_intersect6 = __esm(() => {
-  init_type3();
-  init_guard2();
-  init_from_type11();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/clean/additional.mjs
-function GetAdditionalProperties(type) {
-  const additionalProperties = HasPropertyKey(type, "additionalProperties") ? type.additionalProperties : undefined;
-  return additionalProperties;
-}
-var init_additional = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/clean/from_object.mjs
-function FromObject10(context, type, value) {
-  if (!IsObject(value) || IsArray(value))
-    return value;
-  const additionalProperties = GetAdditionalProperties(type);
-  for (const key of Keys(value)) {
-    if (HasPropertyKey(type.properties, key)) {
-      value[key] = FromType19(context, type.properties[key], value[key]);
-      continue;
-    }
-    const unknownCheck = IsBoolean(additionalProperties) && IsEqual(additionalProperties, true) || IsSchema(additionalProperties) && Check2(context, additionalProperties, value[key]);
-    if (unknownCheck) {
-      value[key] = FromType19(context, additionalProperties, value[key]);
-      continue;
-    }
-    delete value[key];
-  }
-  return value;
-}
-var init_from_object6 = __esm(() => {
-  init_type3();
-  init_guard2();
-  init_from_type11();
-  init_check4();
-  init_additional();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/clean/from_record.mjs
-function FromRecord3(context, type, value) {
-  if (!IsObject(value))
-    return value;
-  const additionalProperties = GetAdditionalProperties(type);
-  const [recordPattern, recordValue] = [new RegExp(RecordPattern(type)), RecordValue(type)];
-  for (const key of Keys(value)) {
-    if (recordPattern.test(key)) {
-      value[key] = FromType19(context, recordValue, value[key]);
-      continue;
-    }
-    const unknownCheck = IsBoolean(additionalProperties) && IsEqual(additionalProperties, true) || IsSchema(additionalProperties) && Check2(context, additionalProperties, value[key]);
-    if (unknownCheck) {
-      value[key] = FromType19(context, additionalProperties, value[key]);
-      continue;
-    }
-    delete value[key];
-  }
-  return value;
-}
-var init_from_record2 = __esm(() => {
-  init_type3();
-  init_guard2();
-  init_from_type11();
-  init_check4();
-  init_additional();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/clean/from_ref.mjs
-function FromRef5(context, type, value) {
-  return HasPropertyKey(context, type.$ref) ? FromType19(context, context[type.$ref], value) : value;
-}
-var init_from_ref = __esm(() => {
-  init_guard2();
-  init_from_type11();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/clean/from_tuple.mjs
-function FromTuple5(context, schema, value) {
-  if (!IsArray(value))
-    return value;
-  const length = Math.min(value.length, schema.items.length);
-  for (let index = 0;index < length; index++) {
-    value[index] = FromType19(context, schema.items[index], value[index]);
-  }
-  return IsGreaterThan(value.length, length) ? value.slice(0, length) : value;
-}
-var init_from_tuple5 = __esm(() => {
-  init_guard2();
-  init_from_type11();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/clone/clone.mjs
-function Clone2(value) {
-  return Clone(value);
-}
-var init_clone2 = __esm(() => {
-  init_clone();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/clone/index.mjs
-var init_clone3 = __esm(() => {
-  init_clone2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/clean/from_union.mjs
-function FromUnion9(context, type, value) {
-  for (const schema of type.anyOf) {
-    const clean = FromType19(context, schema, Clone2(value));
-    if (Check2(context, schema, clean))
-      return clean;
-  }
-  return value;
-}
-var init_from_union7 = __esm(() => {
-  init_check4();
-  init_clone3();
-  init_from_type11();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/clean/from_type.mjs
-function FromType19(context, type, value) {
-  return IsArray2(type) ? FromArray6(context, type, value) : IsCyclic(type) ? FromCyclic6(context, type, value) : IsIntersect(type) ? FromIntersect6(context, type, value) : IsObject2(type) ? FromObject10(context, type, value) : IsRecord(type) ? FromRecord3(context, type, value) : IsRef(type) ? FromRef5(context, type, value) : IsTuple(type) ? FromTuple5(context, type, value) : IsUnion(type) ? FromUnion9(context, type, value) : value;
-}
-var init_from_type11 = __esm(() => {
-  init_type3();
-  init_from_array4();
-  init_from_cyclic6();
-  init_from_intersect6();
-  init_from_object6();
-  init_from_record2();
-  init_from_ref();
-  init_from_tuple5();
-  init_from_union7();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/shared/union_priority_sort.mjs
-function Modifiers(type, next) {
-  for (const key of Keys(type)) {
-    if (HasPropertyKey(next, key))
-      continue;
-    next[key] = type[key];
-  }
-  return next;
-}
-function FromProperties4(properties) {
-  const result = {};
-  for (const key of Keys(properties))
-    result[key] = FromType20(properties[key]);
-  return result;
-}
-function FromPriorityTypes(types) {
-  return FromTypes6(Priority(types));
-}
-function FromTypes6(types) {
-  return types.map((type) => FromType20(type));
-}
-function FromType20(type) {
-  const next = IsArray2(type) ? _Array_(FromType20(type.items), ArrayOptions(type)) : IsIntersect(type) ? Intersect(FromTypes6(type.allOf)) : IsUnion(type) ? Union(FromPriorityTypes(type.anyOf)) : IsObject2(type) ? _Object_(FromProperties4(type.properties)) : IsRecord(type) ? Record(RecordKey(type), FromType20(RecordValue(type))) : IsTuple(type) ? Tuple(FromTypes6(type.items)) : type;
-  return Modifiers(type, next);
-}
-function UnionPrioritySort(type) {
-  const result = FromType20(type);
-  return result;
-}
-var init_union_priority_sort = __esm(() => {
-  init_guard2();
-  init_type3();
-  init_type3();
-  init_type3();
-  init_type3();
-  init_type3();
-  init_type3();
-  init_type3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/clean/clean.mjs
-function Clean(...args) {
-  const [context, type, value] = Match(args, {
-    3: (context, type, value) => [context, type, value],
-    2: (type, value) => [{}, type, value]
-  });
-  const sorted = Get().unionPrioritySort ? UnionPrioritySort(type) : type;
-  return FromType19(context, sorted, value);
-}
-var init_clean = __esm(() => {
-  init_system2();
-  init_from_type11();
-  init_union_priority_sort();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/clean/index.mjs
-var init_clean2 = __esm(() => {
-  init_clean();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/convert/try/try_result.mjs
-function IsOk(value) {
-  return IsObject(value) && HasPropertyKey(value, "value");
-}
-function Ok(value) {
-  return { value };
-}
-function Fail() {
-  return;
-}
-var init_try_result = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/convert/try/try_array.mjs
-function TryArray(value) {
-  return IsArray(value) ? Ok(value) : Ok([value]);
-}
-var init_try_array = __esm(() => {
-  init_guard2();
-  init_try_result();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/convert/try/try_bigint.mjs
-function FromBoolean2(value) {
-  return IsEqual(value, true) ? Ok(BigInt(1)) : Ok(BigInt(0));
-}
-function IsStringBigIntLike(value) {
-  return bigintPattern.test(value);
-}
-function IsStringDecimalLike(value) {
-  return decimalPattern.test(value);
-}
-function IsStringIntegerLike(value) {
-  return integerPattern.test(value);
-}
-function FromString2(value) {
-  const lowercase = value.toLowerCase();
-  return IsStringBigIntLike(value) ? Ok(BigInt(value.slice(0, value.length - 1))) : IsStringDecimalLike(value) ? Ok(BigInt(value.split(".")[0])) : IsStringIntegerLike(value) ? Ok(BigInt(value)) : IsEqual(lowercase, "false") ? Ok(BigInt(0)) : IsEqual(lowercase, "true") ? Ok(BigInt(1)) : Fail();
-}
-function TryBigInt(value) {
-  return IsBigInt(value) ? Ok(value) : IsBoolean(value) ? FromBoolean2(value) : IsNumber(value) ? Ok(BigInt(Math.trunc(value))) : IsNull(value) ? Ok(BigInt(0)) : IsString(value) ? FromString2(value) : IsUndefined(value) ? Ok(BigInt(0)) : Fail();
-}
-var bigintPattern, decimalPattern, integerPattern;
-var init_try_bigint = __esm(() => {
-  init_guard2();
-  init_try_result();
-  bigintPattern = /^-?(0|[1-9]\d*)n$/;
-  decimalPattern = /^-?(0|[1-9]\d*)\.\d+$/;
-  integerPattern = /^-?(0|[1-9]\d*)$/;
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/convert/try/try_boolean.mjs
-function FromBigInt2(value) {
-  return IsEqual(value, BigInt(0)) ? Ok(false) : IsEqual(value, BigInt(1)) ? Ok(true) : Fail();
-}
-function FromNumber2(value) {
-  return IsEqual(value, 0) ? Ok(false) : IsEqual(value, 1) ? Ok(true) : Fail();
-}
-function FromString3(value) {
-  return IsEqual(value.toLowerCase(), "false") ? Ok(false) : IsEqual(value.toLowerCase(), "true") ? Ok(true) : IsEqual(value, "0") ? Ok(false) : IsEqual(value, "1") ? Ok(true) : Fail();
-}
-function TryBoolean(value) {
-  return IsBigInt(value) ? FromBigInt2(value) : IsBoolean(value) ? Ok(value) : IsNumber(value) ? FromNumber2(value) : IsNull(value) ? Ok(false) : IsString(value) ? FromString3(value) : IsUndefined(value) ? Ok(false) : Fail();
-}
-var init_try_boolean = __esm(() => {
-  init_guard2();
-  init_try_result();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/convert/try/try_null.mjs
-function FromBigInt3(value) {
-  return IsEqual(value, BigInt(0)) ? Ok(null) : Fail();
-}
-function FromBoolean3(value) {
-  return IsEqual(value, false) ? Ok(null) : Fail();
-}
-function FromNumber3(value) {
-  return IsEqual(value, 0) ? Ok(null) : Fail();
-}
-function FromString4(value) {
-  const lowercase = value.toLowerCase();
-  const predicate = IsEqual(lowercase, "undefined") || IsEqual(lowercase, "null") || IsEqual(value, "") || IsEqual(value, "0");
-  return predicate ? Ok(null) : Fail();
-}
-function TryNull(value) {
-  return IsBigInt(value) ? FromBigInt3(value) : IsBoolean(value) ? FromBoolean3(value) : IsNumber(value) ? FromNumber3(value) : IsNull(value) ? Ok(null) : IsString(value) ? FromString4(value) : IsUndefined(value) ? Ok(null) : Fail();
-}
-var init_try_null = __esm(() => {
-  init_guard2();
-  init_try_result();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/convert/try/try_number.mjs
-function FromBigInt4(value) {
-  return value <= maxBigInt && value >= minBigInt ? Ok(Number(value)) : Fail();
-}
-function FromBoolean4(value) {
-  return Ok(value ? 1 : 0);
-}
-function FromString5(value) {
-  const coerced = +value;
-  if (IsNumber(coerced))
-    return Ok(coerced);
-  const lowercase = value.toLowerCase();
-  if (IsEqual(lowercase, "false"))
-    return Ok(0);
-  if (IsEqual(lowercase, "true"))
-    return Ok(1);
-  const result = TryBigInt(value);
-  if (IsOk(result))
-    return result.value <= maxBigInt && result.value >= minBigInt ? Ok(Number(result.value)) : Fail();
-  return Fail();
-}
-function TryNumber(value) {
-  return IsBigInt(value) ? FromBigInt4(value) : IsBoolean(value) ? FromBoolean4(value) : IsNumber(value) ? Ok(value) : IsNull(value) ? Ok(0) : IsString(value) ? FromString5(value) : IsUndefined(value) ? Ok(0) : Fail();
-}
-var maxBigInt, minBigInt;
-var init_try_number = __esm(() => {
-  init_guard2();
-  init_try_result();
-  init_try_bigint();
-  maxBigInt = BigInt(Number.MAX_SAFE_INTEGER);
-  minBigInt = BigInt(Number.MIN_SAFE_INTEGER);
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/convert/try/try_string.mjs
-function TryString(value) {
-  return IsBigInt(value) ? Ok(value.toString()) : IsBoolean(value) ? Ok(value.toString()) : IsNumber(value) ? Ok(value.toString()) : IsNull(value) ? Ok("null") : IsString(value) ? Ok(value) : IsUndefined(value) ? Ok("") : Fail();
-}
-var init_try_string = __esm(() => {
-  init_guard2();
-  init_try_result();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/convert/try/try_undefined.mjs
-function FromBigInt5(value) {
-  return IsEqual(value, BigInt(0)) ? Ok(undefined) : Fail();
-}
-function FromBoolean5(value) {
-  return IsEqual(value, false) ? Ok(undefined) : Fail();
-}
-function FromNumber4(value) {
-  return IsEqual(value, 0) ? Ok(undefined) : Fail();
-}
-function FromString6(value) {
-  const lowercase = value.toLowerCase();
-  const predicate = IsEqual(lowercase, "undefined") || IsEqual(lowercase, "null") || IsEqual(value, "") || IsEqual(value, "0");
-  return predicate ? Ok(undefined) : Fail();
-}
-function TryUndefined(value) {
-  return IsBigInt(value) ? FromBigInt5(value) : IsBoolean(value) ? FromBoolean5(value) : IsNumber(value) ? FromNumber4(value) : IsNull(value) ? Ok(undefined) : IsString(value) ? FromString6(value) : IsUndefined(value) ? Ok(value) : Fail();
-}
-var init_try_undefined = __esm(() => {
-  init_guard2();
-  init_try_result();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/convert/try/try.mjs
-var init_try = __esm(() => {
-  init_try_array();
-  init_try_bigint();
-  init_try_boolean();
-  init_try_null();
-  init_try_number();
-  init_try_result();
-  init_try_string();
-  init_try_undefined();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/convert/try/index.mjs
-var init_try2 = __esm(() => {
-  init_try();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/convert/from_array.mjs
-function FromArray7(context, type, value) {
-  const result = TryArray(value);
-  return result.value.map((value) => FromType21(context, type.items, value));
-}
-var init_from_array5 = __esm(() => {
-  init_from_type12();
-  init_try2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/convert/from_bigint.mjs
-function FromBigInt6(_context, _type, value) {
-  const result = TryBigInt(value);
-  return IsOk(result) ? result.value : value;
-}
-var init_from_bigint = __esm(() => {
-  init_try2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/convert/from_boolean.mjs
-function FromBoolean6(_context, _type, value) {
-  const result = TryBoolean(value);
-  return IsOk(result) ? result.value : value;
-}
-var init_from_boolean = __esm(() => {
-  init_try2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/convert/from_cyclic.mjs
-function FromCyclic7(context, type, value) {
-  return FromType21({ ...context, ...type.$defs }, Ref(type.$ref), value);
-}
-var init_from_cyclic7 = __esm(() => {
-  init_type3();
-  init_from_type12();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/convert/from_enum.mjs
-function FromEnum3(context, type, value) {
-  return FromType21(context, Evaluate(type), value);
-}
-var init_from_enum2 = __esm(() => {
-  init_type3();
-  init_from_type12();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/convert/from_integer.mjs
-function FromInteger(_context, _type, value) {
-  const result = TryNumber(value);
-  return IsOk(result) ? Math.trunc(result.value) : value;
-}
-var init_from_integer = __esm(() => {
-  init_try2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/convert/from_intersect.mjs
-function FromIntersect7(context, type, value) {
-  const instantiated = Instantiate(context, type);
-  const evaluated = Evaluate(instantiated);
-  return FromType21(context, evaluated, value);
-}
-var init_from_intersect7 = __esm(() => {
-  init_type3();
-  init_from_type12();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/convert/from_literal.mjs
-function FromLiteralBigInt(_context, type, value) {
-  const result = TryBigInt(value);
-  return IsOk(result) && IsEqual(type.const, result.value) ? result.value : value;
-}
-function FromLiteralBoolean(_context, type, value) {
-  const result = TryBoolean(value);
-  return IsOk(result) && IsEqual(type.const, result.value) ? result.value : value;
-}
-function FromLiteralNumber(_context, type, value) {
-  const result = TryNumber(value);
-  return IsOk(result) && IsEqual(type.const, result.value) ? result.value : value;
-}
-function FromLiteralString(_context, type, value) {
-  const result = TryString(value);
-  return IsOk(result) && IsEqual(type.const, result.value) ? result.value : value;
-}
-function FromLiteral6(context, type, value) {
-  if (IsEqual(type.const, value))
-    return value;
-  return IsLiteralBigInt(type) ? FromLiteralBigInt(context, type, value) : IsLiteralBoolean(type) ? FromLiteralBoolean(context, type, value) : IsLiteralNumber(type) ? FromLiteralNumber(context, type, value) : IsLiteralString(type) ? FromLiteralString(context, type, value) : Unreachable();
-}
-var init_from_literal2 = __esm(() => {
-  init_unreachable();
-  init_guard2();
-  init_type3();
-  init_try2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/convert/from_null.mjs
-function FromNull2(_context, _type, value) {
-  const result = TryNull(value);
-  return IsOk(result) ? result.value : value;
-}
-var init_from_null = __esm(() => {
-  init_try2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/convert/from_number.mjs
-function FromNumber5(_context, _type, value) {
-  const result = TryNumber(value);
-  return IsOk(result) ? result.value : value;
-}
-var init_from_number = __esm(() => {
-  init_try2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/convert/from_additional.mjs
-function FromAdditionalProperties(context, entries, additionalProperties, value) {
-  const keys = Keys(value);
-  for (const [regexp, _] of entries) {
-    for (const key of keys) {
-      if (!regexp.test(key)) {
-        value[key] = FromType21(context, additionalProperties, value[key]);
-      }
-    }
-  }
-  return value;
-}
-var init_from_additional = __esm(() => {
-  init_guard2();
-  init_from_type12();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/shared/optional_undefined.mjs
-function IsOptionalUndefined(property, key, value) {
-  return IsOptional(property) && IsUndefined(value[key]);
-}
-var init_optional_undefined = __esm(() => {
-  init_guard2();
-  init_type3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/convert/from_object.mjs
-function FromProperties5(context, type, value) {
-  const entries = EntriesRegExp(type.properties);
-  const keys = Keys(value);
-  for (const [regexp, property] of entries) {
-    for (const key of keys) {
-      if (!regexp.test(key) || IsOptionalUndefined(property, key, value))
-        continue;
-      value[key] = FromType21(context, property, value[key]);
-    }
-  }
-  return HasPropertyKey(type, "additionalProperties") && IsObject(type.additionalProperties) ? FromAdditionalProperties(context, entries, type.additionalProperties, value) : value;
-}
-function FromObject11(context, type, value) {
-  return IsObjectNotArray(value) ? FromProperties5(context, type, value) : value;
-}
-var init_from_object7 = __esm(() => {
-  init_guard2();
-  init_from_type12();
-  init_from_additional();
-  init_optional_undefined();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/convert/from_record.mjs
-function FromPatternProperties(context, type, value) {
-  const entries = EntriesRegExp(type.patternProperties);
-  const keys = Keys(value);
-  for (const [regexp, schema] of entries) {
-    for (const key of keys) {
-      if (regexp.test(key)) {
-        value[key] = FromType21(context, schema, value[key]);
-      }
-    }
-  }
-  return HasPropertyKey(type, "additionalProperties") && IsObject(type.additionalProperties) ? FromAdditionalProperties(context, entries, type.additionalProperties, value) : value;
-}
-function FromRecord4(context, type, value) {
-  return IsObjectNotArray(value) ? FromPatternProperties(context, type, value) : value;
-}
-var init_from_record3 = __esm(() => {
-  init_guard2();
-  init_from_type12();
-  init_from_additional();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/convert/from_ref.mjs
-function FromRef6(context, type, value) {
-  return HasPropertyKey(context, type.$ref) ? FromType21(context, context[type.$ref], value) : value;
-}
-var init_from_ref2 = __esm(() => {
-  init_from_type12();
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/convert/from_string.mjs
-function FromString7(_context, _type, value) {
-  const result = TryString(value);
-  return IsOk(result) ? result.value : value;
-}
-var init_from_string = __esm(() => {
-  init_try2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/convert/from_template_literal.mjs
-function FromTemplateLiteral4(context, type, value) {
-  return FromType21(context, Evaluate(type), value);
-}
-var init_from_template_literal3 = __esm(() => {
-  init_type3();
-  init_from_type12();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/convert/from_tuple.mjs
-function FromTuple6(context, type, value) {
-  if (!IsArray(value))
-    return value;
-  for (let index = 0;index < Math.min(type.items.length, value.length); index++) {
-    value[index] = FromType21(context, type.items[index], value[index]);
-  }
-  return value;
-}
-var init_from_tuple6 = __esm(() => {
-  init_guard2();
-  init_from_type12();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/convert/from_undefined.mjs
-function FromUndefined2(_context, _type, value) {
-  const result = TryUndefined(value);
-  return IsOk(result) ? result.value : value;
-}
-var init_from_undefined = __esm(() => {
-  init_try2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/convert/from_union.mjs
-function FromUnion10(context, type, value) {
-  const matched = type.anyOf.some((type) => Check2(context, type, value));
-  if (matched)
-    return value;
-  const candidates = type.anyOf.map((type) => FromType21(context, type, Clone2(value)));
-  const selected = candidates.find((value) => Check2(context, type, value));
-  return IsUndefined(selected) ? value : selected;
-}
-var init_from_union8 = __esm(() => {
-  init_guard2();
-  init_check4();
-  init_clone3();
-  init_from_type12();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/convert/from_void.mjs
-function FromVoid(_context, _type, value) {
-  const result = TryUndefined(value);
-  return IsOk(result) ? undefined : value;
-}
-var init_from_void = __esm(() => {
-  init_try2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/convert/from_type.mjs
-function FromType21(context, type, value) {
-  return IsArray2(type) ? FromArray7(context, type, value) : IsBigInt2(type) ? FromBigInt6(context, type, value) : IsBoolean3(type) ? FromBoolean6(context, type, value) : IsCyclic(type) ? FromCyclic7(context, type, value) : IsEnum(type) ? FromEnum3(context, type, value) : IsInteger2(type) ? FromInteger(context, type, value) : IsIntersect(type) ? FromIntersect7(context, type, value) : IsLiteral(type) ? FromLiteral6(context, type, value) : IsNull2(type) ? FromNull2(context, type, value) : IsNumber3(type) ? FromNumber5(context, type, value) : IsObject2(type) ? FromObject11(context, type, value) : IsRecord(type) ? FromRecord4(context, type, value) : IsRef(type) ? FromRef6(context, type, value) : IsString3(type) ? FromString7(context, type, value) : IsTemplateLiteral(type) ? FromTemplateLiteral4(context, type, value) : IsTuple(type) ? FromTuple6(context, type, value) : IsUndefined2(type) ? FromUndefined2(context, type, value) : IsUnion(type) ? FromUnion10(context, type, value) : IsVoid(type) ? FromVoid(context, type, value) : value;
-}
-var init_from_type12 = __esm(() => {
-  init_type3();
-  init_from_array5();
-  init_from_bigint();
-  init_from_boolean();
-  init_from_cyclic7();
-  init_from_enum2();
-  init_from_integer();
-  init_from_intersect7();
-  init_from_literal2();
-  init_from_null();
-  init_from_number();
-  init_from_object7();
-  init_from_record3();
-  init_from_ref2();
-  init_from_string();
-  init_from_template_literal3();
-  init_from_tuple6();
-  init_from_undefined();
-  init_from_union8();
-  init_from_void();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/convert/convert.mjs
-function Convert(...args) {
-  const [context, type, value] = Match(args, {
-    3: (context, type, value) => [context, type, value],
-    2: (type, value) => [{}, type, value]
-  });
-  return FromType21(context, type, value);
-}
-var init_convert = __esm(() => {
-  init_arguments();
-  init_from_type12();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/convert/index.mjs
-var init_convert2 = __esm(() => {
-  init_convert();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/default/from_array.mjs
-function FromArray8(context, type, value) {
-  if (!IsArray(value))
-    return value;
-  for (let i = 0;i < value.length; i++) {
-    value[i] = FromType22(context, type.items, value[i]);
-  }
-  return value;
-}
-var init_from_array6 = __esm(() => {
-  init_guard2();
-  init_from_type13();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/default/from_cyclic.mjs
-function FromCyclic8(context, type, value) {
-  return FromType22({ ...context, ...type.$defs }, Ref(type.$ref), value);
-}
-var init_from_cyclic8 = __esm(() => {
-  init_type3();
-  init_from_type13();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/default/from_default.mjs
-function FromDefault(type, value) {
-  if (!IsUndefined(value))
-    return value;
-  return IsFunction(type.default) ? type.default() : Clone2(type.default);
-}
-var init_from_default = __esm(() => {
-  init_guard2();
-  init_clone3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/default/from_intersect.mjs
-function FromIntersect8(context, type, value) {
-  const instantiated = Instantiate(context, type);
-  const evaluated = Evaluate(instantiated);
-  return FromType22(context, evaluated, value);
-}
-var init_from_intersect8 = __esm(() => {
-  init_type3();
-  init_from_type13();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/default/from_object.mjs
-function FromObject12(context, type, value) {
-  if (!IsObject(value))
-    return value;
-  const knownPropertyKeys = Keys(type.properties);
-  for (const key of knownPropertyKeys) {
-    const propertyValue = FromType22(context, type.properties[key], value[key]);
-    const isUnassignableUndefined = IsUndefined(propertyValue) && (IsOptional(type.properties[key]) || !HasPropertyKey(type.properties[key], "default"));
-    if (isUnassignableUndefined)
-      continue;
-    value[key] = propertyValue;
-  }
-  if (!IsAdditionalProperties(type) || IsBoolean(type.additionalProperties))
-    return value;
-  for (const key of Keys(value)) {
-    if (knownPropertyKeys.includes(key))
-      continue;
-    value[key] = FromType22(context, type.additionalProperties, value[key]);
-  }
-  return value;
-}
-var init_from_object8 = __esm(() => {
-  init_type3();
-  init_guard2();
-  init_from_type13();
-  init_types11();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/default/from_record.mjs
-function FromRecord5(context, type, value) {
-  if (!IsObject(value))
-    return value;
-  const [recordKey, recordValue] = [new RegExp(RecordPattern(type)), RecordValue(type)];
-  for (const key of Keys(value)) {
-    if (!(recordKey.test(key) && IsDefault(recordValue)))
-      continue;
-    value[key] = FromType22(context, recordValue, value[key]);
-  }
-  if (!IsAdditionalProperties(type))
-    return value;
-  for (const key of Keys(value)) {
-    if (recordKey.test(key))
-      continue;
-    value[key] = FromType22(context, type.additionalProperties, value[key]);
-  }
-  return value;
-}
-var init_from_record4 = __esm(() => {
-  init_type3();
-  init_types11();
-  init_guard2();
-  init_from_type13();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/default/from_ref.mjs
-function FromRef7(context, type, value) {
-  return HasPropertyKey(context, type.$ref) ? FromType22(context, context[type.$ref], value) : value;
-}
-var init_from_ref3 = __esm(() => {
-  init_guard2();
-  init_from_type13();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/default/from_tuple.mjs
-function FromTuple7(context, schema, value) {
-  if (!IsArray(value))
-    return value;
-  const [items, max] = [schema.items, Math.max(schema.items.length, value.length)];
-  for (let i = 0;i < max; i++) {
-    if (i < items.length)
-      value[i] = FromType22(context, items[i], value[i]);
-  }
-  return value;
-}
-var init_from_tuple7 = __esm(() => {
-  init_guard2();
-  init_from_type13();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/default/from_union.mjs
-function FromUnion11(context, schema, value) {
-  for (const inner of schema.anyOf) {
-    const result = FromType22(context, inner, Clone2(value));
-    if (Check2(context, inner, result)) {
-      return result;
-    }
-  }
-  return value;
-}
-var init_from_union9 = __esm(() => {
-  init_check4();
-  init_clone3();
-  init_from_type13();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/default/from_type.mjs
-function FromType22(context, type, value) {
-  const defaulted = IsDefault(type) ? FromDefault(type, value) : value;
-  return IsArray2(type) ? FromArray8(context, type, defaulted) : IsCyclic(type) ? FromCyclic8(context, type, defaulted) : IsIntersect(type) ? FromIntersect8(context, type, defaulted) : IsObject2(type) ? FromObject12(context, type, defaulted) : IsRecord(type) ? FromRecord5(context, type, defaulted) : IsRef(type) ? FromRef7(context, type, defaulted) : IsTuple(type) ? FromTuple7(context, type, defaulted) : IsUnion(type) ? FromUnion11(context, type, defaulted) : defaulted;
-}
-var init_from_type13 = __esm(() => {
-  init_schema7();
-  init_type3();
-  init_from_array6();
-  init_from_cyclic8();
-  init_from_default();
-  init_from_intersect8();
-  init_from_object8();
-  init_from_record4();
-  init_from_ref3();
-  init_from_tuple7();
-  init_from_union9();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/default/default.mjs
-function Default(...args) {
-  const [context, type, value] = Match(args, {
-    3: (context, type, value) => [context, type, value],
-    2: (type, value) => [{}, type, value]
-  });
-  return FromType22(context, type, value);
-}
-var init_default2 = __esm(() => {
-  init_arguments();
-  init_from_type13();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/default/index.mjs
-var init_default3 = __esm(() => {
-  init_default2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/pipeline/pipeline.mjs
-function Pipeline(pipeline) {
-  return (...args) => {
-    const [context, type, value] = Match(args, {
-      3: (context, type, value) => [context, type, value],
-      2: (type, value) => [{}, type, value]
-    });
-    return pipeline.reduce((result, func) => func(context, type, result), value);
-  };
-}
-var init_pipeline = __esm(() => {
-  init_arguments();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/pipeline/index.mjs
-var init_pipeline2 = __esm(() => {
-  init_pipeline();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/codec/callback.mjs
-function Decode3(_context, type, value) {
-  return type["~codec"].decode(value);
-}
-function Encode3(_context, type, value) {
-  return type["~codec"].encode(value);
-}
-function Callback(direction, context, type, value) {
-  if (!IsCodec(type))
-    return value;
-  return IsEqual(direction, "Decode") ? Decode3(context, type, value) : Encode3(context, type, value);
-}
-var init_callback = __esm(() => {
-  init_guard2();
-  init_type3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/codec/from_array.mjs
-function Decode4(direction, context, type, value) {
-  if (!IsArray(value))
-    return value;
-  for (let i = 0;i < value.length; i++) {
-    value[i] = FromType23(direction, context, type.items, value[i]);
-  }
-  return Callback(direction, context, type, value);
-}
-function Encode4(direction, context, type, value) {
-  const exterior = Callback(direction, context, type, value);
-  if (!IsArray(exterior))
-    return exterior;
-  for (let i = 0;i < exterior.length; i++) {
-    exterior[i] = FromType23(direction, context, type.items, exterior[i]);
-  }
-  return exterior;
-}
-function FromArray9(direction, context, type, value) {
-  return IsEqual(direction, "Decode") ? Decode4(direction, context, type, value) : Encode4(direction, context, type, value);
-}
-var init_from_array7 = __esm(() => {
-  init_guard2();
-  init_from_type14();
-  init_callback();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/codec/from_cyclic.mjs
-function FromCyclic9(direction, context, type, value) {
-  value = FromType23(direction, { ...context, ...type.$defs }, Ref(type.$ref), value);
-  return Callback(direction, context, type, value);
-}
-var init_from_cyclic9 = __esm(() => {
-  init_type3();
-  init_from_type14();
-  init_callback();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/codec/from_intersect.mjs
-function MergeInteriors(interiors) {
-  return interiors.reduce((results, interior) => ({ ...results, ...interior }), {});
-}
-function NonMatchingInterior(value, interiors) {
-  for (const interior of interiors)
-    if (!IsDeepEqual(value, interior))
-      return interior;
-  return value;
-}
-function Decode5(direction, context, type, value) {
-  if (IsEqual(type.allOf.length, 0))
-    return Callback(direction, context, type, value);
-  const interiors = type.allOf.map((schema) => FromType23(direction, context, schema, Clean(schema, Clone2(value))));
-  const structural = interiors.every((result) => IsObject(result));
-  const exterior = structural ? MergeInteriors(interiors) : NonMatchingInterior(value, interiors);
-  return Callback(direction, context, type, exterior);
-}
-function Encode5(direction, context, type, value) {
-  if (IsEqual(type.allOf.length, 0))
-    return Callback(direction, context, type, value);
-  const exterior = Callback(direction, context, type, value);
-  const interiors = type.allOf.map((schema) => FromType23(direction, context, schema, Clean(schema, Clone2(exterior))));
-  const structural = interiors.every((result) => IsObject(result));
-  if (structural)
-    return MergeInteriors(interiors);
-  return NonMatchingInterior(exterior, interiors);
-}
-function FromIntersect9(direction, context, type, value) {
-  return IsEqual(direction, "Decode") ? Decode5(direction, context, type, value) : Encode5(direction, context, type, value);
-}
-var init_from_intersect9 = __esm(() => {
-  init_guard2();
-  init_from_type14();
-  init_callback();
-  init_clone3();
-  init_clean2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/codec/from_object.mjs
-function Decode6(direction, context, type, value) {
-  if (!IsObjectNotArray(value))
-    return value;
-  for (const key of Keys(type.properties)) {
-    if (!HasPropertyKey(value, key) || IsOptionalUndefined(type.properties[key], key, value))
-      continue;
-    value[key] = FromType23(direction, context, type.properties[key], value[key]);
-  }
-  return Callback(direction, context, type, value);
-}
-function Encode6(direction, context, type, value) {
-  const exterior = Callback(direction, context, type, value);
-  if (!IsObjectNotArray(exterior))
-    return exterior;
-  for (const key of Keys(type.properties)) {
-    if (!HasPropertyKey(exterior, key) || IsOptionalUndefined(type.properties[key], key, exterior))
-      continue;
-    exterior[key] = FromType23(direction, context, type.properties[key], exterior[key]);
-  }
-  return exterior;
-}
-function FromObject13(direction, context, type, value) {
-  return IsEqual(direction, "Decode") ? Decode6(direction, context, type, value) : Encode6(direction, context, type, value);
-}
-var init_from_object9 = __esm(() => {
-  init_guard2();
-  init_from_type14();
-  init_callback();
-  init_optional_undefined();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/codec/from_record.mjs
-function Decode7(direction, context, type, value) {
-  if (!IsObjectNotArray(value))
-    return value;
-  const regexp = new RegExp(RecordPattern(type));
-  for (const key of Keys(value)) {
-    if (!regexp.test(key))
-      continue;
-    value[key] = FromType23(direction, context, RecordValue(type), value[key]);
-  }
-  return Callback(direction, context, type, value);
-}
-function Encode7(direction, context, type, value) {
-  const exterior = Callback(direction, context, type, value);
-  if (!IsObjectNotArray(exterior))
-    return exterior;
-  const regexp = new RegExp(RecordPattern(type));
-  for (const key of Keys(exterior)) {
-    if (!regexp.test(key))
-      continue;
-    exterior[key] = FromType23(direction, context, RecordValue(type), exterior[key]);
-  }
-  return exterior;
-}
-function FromRecord6(direction, context, type, value) {
-  return IsEqual(direction, "Decode") ? Decode7(direction, context, type, value) : Encode7(direction, context, type, value);
-}
-var init_from_record5 = __esm(() => {
-  init_guard2();
-  init_type3();
-  init_from_type14();
-  init_callback();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/codec/from_ref.mjs
-function ResolveRef(direction, context, type, value) {
-  return HasPropertyKey(context, type.$ref) ? FromType23(direction, context, context[type.$ref], value) : value;
-}
-function FromRef8(direction, context, type, value) {
-  return IsEqual(direction, "Decode") ? Callback(direction, context, type, ResolveRef(direction, context, type, value)) : ResolveRef(direction, context, type, Callback(direction, context, type, value));
-}
-var init_from_ref4 = __esm(() => {
-  init_guard2();
-  init_from_type14();
-  init_callback();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/codec/from_tuple.mjs
-function Decode8(direction, context, type, value) {
-  if (!IsArray(value))
-    return value;
-  for (let i = 0;i < Math.min(type.items.length, value.length); i++) {
-    value[i] = FromType23(direction, context, type.items[i], value[i]);
-  }
-  return Callback(direction, context, type, value);
-}
-function Encode8(direction, context, type, value) {
-  const exterior = Callback(direction, context, type, value);
-  if (!IsArray(exterior))
-    return value;
-  for (let i = 0;i < Math.min(type.items.length, exterior.length); i++) {
-    exterior[i] = FromType23(direction, context, type.items[i], exterior[i]);
-  }
-  return exterior;
-}
-function FromTuple8(direction, context, type, value) {
-  return IsEqual(direction, "Decode") ? Decode8(direction, context, type, value) : Encode8(direction, context, type, value);
-}
-var init_from_tuple8 = __esm(() => {
-  init_guard2();
-  init_from_type14();
-  init_callback();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/codec/from_union.mjs
-function Decode9(direction, context, type, value) {
-  for (const schema of type.anyOf) {
-    if (!Check2(context, schema, value))
-      continue;
-    const variant = FromType23(direction, context, schema, value);
-    return Callback(direction, context, type, variant);
-  }
-  return value;
-}
-function Encode9(direction, context, type, value) {
-  const exterior = Callback(direction, context, type, value);
-  for (const schema of type.anyOf) {
-    const variant = FromType23(direction, context, schema, Clone2(exterior));
-    if (!Check2(context, schema, variant))
-      continue;
-    return variant;
-  }
-  return exterior;
-}
-function FromUnion12(direction, context, type, value) {
-  return IsEqual(direction, "Decode") ? Decode9(direction, context, type, value) : Encode9(direction, context, type, value);
-}
-var init_from_union10 = __esm(() => {
-  init_guard2();
-  init_callback();
-  init_from_type14();
-  init_clone3();
-  init_check4();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/codec/from_type.mjs
-function FromType23(direction, context, type, value) {
-  return IsArray2(type) ? FromArray9(direction, context, type, value) : IsCyclic(type) ? FromCyclic9(direction, context, type, value) : IsIntersect(type) ? FromIntersect9(direction, context, type, value) : IsObject2(type) ? FromObject13(direction, context, type, value) : IsRecord(type) ? FromRecord6(direction, context, type, value) : IsRef(type) ? FromRef8(direction, context, type, value) : IsTuple(type) ? FromTuple8(direction, context, type, value) : IsUnion(type) ? FromUnion12(direction, context, type, value) : Callback(direction, context, type, value);
-}
-var init_from_type14 = __esm(() => {
-  init_type3();
-  init_from_array7();
-  init_from_cyclic9();
-  init_from_intersect9();
-  init_from_object9();
-  init_from_record5();
-  init_from_ref4();
-  init_from_tuple8();
-  init_from_union10();
-  init_callback();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/codec/decode.mjs
-function Assert(context, type, value) {
-  if (!Check2(context, type, value))
-    throw new DecodeError(value, Errors2(context, type, value));
-  return value;
-}
-function DecodeUnsafe(context, type, value) {
-  const sorted = Get().unionPrioritySort ? UnionPrioritySort(type) : type;
-  return FromType23("Decode", context, sorted, value);
-}
-var DecodeError, Decoder;
-var init_decode2 = __esm(() => {
-  init_system2();
-  init_assert2();
-  init_check4();
-  init_errors8();
-  init_clean2();
-  init_clone3();
-  init_convert2();
-  init_default3();
-  init_pipeline2();
-  init_from_type14();
-  init_union_priority_sort();
-  DecodeError = class DecodeError extends AssertError {
-    constructor(value, errors) {
-      super("Decode", value, errors);
-    }
-  };
-  Decoder = Pipeline([
-    (_context, _type, value) => Clone2(value),
-    (context, type, value) => Default(context, type, value),
-    (context, type, value) => Convert(context, type, value),
-    (context, type, value) => Clean(context, type, value),
-    (context, type, value) => Assert(context, type, value),
-    (context, type, value) => DecodeUnsafe(context, type, value)
-  ]);
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/codec/encode.mjs
-function Assert2(context, type, value) {
-  if (!Check2(context, type, value))
-    throw new EncodeError(value, Errors2(context, type, value));
-  return value;
-}
-function EncodeUnsafe(context, type, value) {
-  const sorted = Get().unionPrioritySort ? UnionPrioritySort(type) : type;
-  return FromType23("Encode", context, sorted, value);
-}
-var EncodeError, Encoder;
-var init_encode2 = __esm(() => {
-  init_system2();
-  init_assert2();
-  init_check4();
-  init_errors8();
-  init_clean2();
-  init_clone3();
-  init_convert2();
-  init_default3();
-  init_pipeline2();
-  init_from_type14();
-  init_union_priority_sort();
-  EncodeError = class EncodeError extends AssertError {
-    constructor(value, errors) {
-      super("Encode", value, errors);
-    }
-  };
-  Encoder = Pipeline([
-    (_context, _type, value) => Clone2(value),
-    (context, type, value) => EncodeUnsafe(context, type, value),
-    (context, type, value) => Default(context, type, value),
-    (context, type, value) => Convert(context, type, value),
-    (context, type, value) => Clean(context, type, value),
-    (context, type, value) => Assert2(context, type, value)
-  ]);
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/codec/has.mjs
-var visited;
-var init_has = __esm(() => {
-  init_arguments();
-  init_guard2();
-  init_type3();
-  init_type3();
-  init_type3();
-  init_type3();
-  init_type3();
-  init_type3();
-  init_type3();
-  init_type3();
-  init_type3();
-  visited = new Set;
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/codec/index.mjs
-var init_codec = __esm(() => {
-  init_decode2();
-  init_encode2();
-  init_has();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/create/error.mjs
-var init_error = () => {};
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/create/from_default.mjs
-var init_from_default2 = __esm(() => {
-  init_guard2();
-  init_clone3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/create/from_array.mjs
-var init_from_array8 = __esm(() => {
-  init_types11();
-  init_from_type15();
-  init_error();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/create/from_bigint.mjs
-var init_from_bigint2 = __esm(() => {
-  init_types11();
-});
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/create/from_constructor.mjs
-var init_from_constructor = __esm(() => {
-  init_from_type15();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/create/from_cyclic.mjs
-var init_from_cyclic10 = __esm(() => {
-  init_type3();
-  init_from_type15();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/create/from_enum.mjs
-var init_from_enum3 = __esm(() => {
-  init_type3();
-  init_from_type15();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/create/from_function.mjs
-var init_from_function = __esm(() => {
-  init_from_type15();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/create/from_integer.mjs
-var init_from_integer2 = __esm(() => {
-  init_guard2();
-  init_types11();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/create/from_intersect.mjs
-var init_from_intersect10 = __esm(() => {
-  init_type3();
-  init_from_type15();
-});
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/create/from_never.mjs
-var init_from_never = __esm(() => {
-  init_error();
-});
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/create/from_number.mjs
-var init_from_number2 = __esm(() => {
-  init_guard2();
-  init_types11();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/create/from_object.mjs
-var init_from_object10 = __esm(() => {
-  init_guard2();
-  init_from_type15();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/create/from_record.mjs
-var init_from_record6 = __esm(() => {
-  init_types11();
-  init_error();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/create/from_ref.mjs
-var init_from_ref5 = __esm(() => {
-  init_guard2();
-  init_from_type15();
-  init_error();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/create/from_string.mjs
-var init_from_string2 = __esm(() => {
-  init_types11();
-});
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/create/from_template_literal.mjs
-var init_from_template_literal4 = __esm(() => {
-  init_type3();
-  init_template_literal3();
-  init_from_type15();
-  init_error();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/create/from_tuple.mjs
-var init_from_tuple9 = __esm(() => {
-  init_from_type15();
-});
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/create/from_union.mjs
-var init_from_union11 = __esm(() => {
-  init_guard2();
-  init_from_type15();
-});
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/create/from_type.mjs
-var init_from_type15 = __esm(() => {
-  init_type3();
-  init_types11();
-  init_from_default2();
-  init_from_array8();
-  init_from_bigint2();
-  init_from_constructor();
-  init_from_cyclic10();
-  init_from_enum3();
-  init_from_function();
-  init_from_integer2();
-  init_from_intersect10();
-  init_from_never();
-  init_from_number2();
-  init_from_object10();
-  init_from_record6();
-  init_from_ref5();
-  init_from_string2();
-  init_from_template_literal4();
-  init_from_tuple9();
-  init_from_union11();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/create/create.mjs
-var init_create3 = __esm(() => {
-  init_arguments();
-  init_from_type15();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/create/index.mjs
-var init_create4 = __esm(() => {
-  init_error();
-  init_create3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/equal/equal.mjs
-var init_equal = __esm(() => {
-  init_guard2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/equal/index.mjs
-var init_equal2 = __esm(() => {
-  init_equal();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/hash/hash.mjs
-var init_hash2 = __esm(() => {
-  init_hashing();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/hash/index.mjs
-var init_hash3 = __esm(() => {
-  init_hash2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/parse/parse.mjs
-function Assert3(context, type, value) {
-  EnableParseErrors();
-  const errors = Errors2(context, type, value);
-  DisableParseErrors();
-  if (!Check2(context, type, value))
-    throw new ParseError(value, errors);
-  return value;
-}
-var ParseError, Parser2;
-var init_parse4 = __esm(() => {
-  init_internal();
-  init_system2();
-  init_assert2();
-  init_check4();
-  init_errors8();
-  init_clean2();
-  init_clone3();
-  init_convert2();
-  init_default3();
-  init_pipeline2();
-  ParseError = class ParseError extends AssertError {
-    constructor(value, errors) {
-      super("Parse", value, errors);
-    }
-  };
-  Parser2 = Pipeline([
-    (_context, _type, value) => Clone2(value),
-    (context, type, value) => Default(context, type, value),
-    (context, type, value) => Convert(context, type, value),
-    (context, type, value) => Clean(context, type, value),
-    (context, type, value) => Assert3(context, type, value)
-  ]);
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/parse/index.mjs
-var init_parse5 = __esm(() => {
-  init_parse4();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/delta/diff.mjs
-var init_diff = __esm(() => {
-  init_guard2();
-  init_equal2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/delta/edit.mjs
-var Insert2, Update2, Delete, Edit;
-var init_edit2 = __esm(() => {
-  init_type3();
-  Insert2 = _Object_({
-    type: Literal("insert"),
-    path: String2(),
-    value: Unknown()
-  });
-  Update2 = Object({
-    type: Literal("update"),
-    path: String2(),
-    value: Unknown()
-  });
-  Delete = _Object_({
-    type: Literal("delete"),
-    path: String2()
-  });
-  Edit = Union([Insert2, Update2, Delete]);
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/pointer/index.mjs
-var init_pointer3 = __esm(() => {
-  init_pointer2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/delta/patch.mjs
-var init_patch = __esm(() => {
-  init_clone3();
-  init_pointer3();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/delta/index.mjs
-var init_delta = __esm(() => {
-  init_diff();
-  init_edit2();
-  init_patch();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/repair/error.mjs
-var init_error2 = () => {};
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/repair/from_array.mjs
-var init_from_array9 = __esm(() => {
-  init_types11();
-  init_guard2();
-  init_check4();
-  init_create4();
-  init_hash3();
-  init_from_type16();
-  init_error2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/repair/from_enum.mjs
-var init_from_enum4 = __esm(() => {
-  init_type3();
-  init_from_type16();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/repair/from_intersect.mjs
-var init_from_intersect11 = __esm(() => {
-  init_type3();
-  init_from_type16();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/repair/from_object.mjs
-var init_from_object11 = __esm(() => {
-  init_guard2();
-  init_check4();
-  init_create4();
-  init_types11();
-  init_from_type16();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/repair/from_record.mjs
-var init_from_record7 = __esm(() => {
-  init_types11();
-  init_type3();
-  init_guard2();
-  init_create4();
-  init_check4();
-  init_from_type16();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/repair/from_ref.mjs
-var init_from_ref6 = __esm(() => {
-  init_guard2();
-  init_from_type16();
-  init_error2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/repair/from_template_literal.mjs
-var init_from_template_literal5 = __esm(() => {
-  init_template_literal3();
-  init_from_type16();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/repair/from_tuple.mjs
-var init_from_tuple10 = __esm(() => {
-  init_guard2();
-  init_check4();
-  init_create4();
-  init_from_type16();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/shared/union_score_select.mjs
-var init_union_score_select = __esm(() => {
-  init_type3();
-  init_guard2();
-  init_check4();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/repair/from_union.mjs
-var init_from_union12 = __esm(() => {
-  init_types11();
-  init_type3();
-  init_evaluate3();
-  init_check4();
-  init_clone3();
-  init_create4();
-  init_from_type16();
-  init_union_score_select();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/repair/from_unknown.mjs
-var init_from_unknown = __esm(() => {
-  init_check4();
-  init_create4();
-  init_convert2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/repair/from_type.mjs
-var init_from_type16 = __esm(() => {
-  init_guard2();
-  init_type3();
-  init_check4();
-  init_create4();
-  init_from_array9();
-  init_from_enum4();
-  init_from_intersect11();
-  init_from_object11();
-  init_from_record7();
-  init_from_ref6();
-  init_from_template_literal5();
-  init_from_tuple10();
-  init_from_union12();
-  init_from_unknown();
-  init_error2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/repair/repair.mjs
-var init_repair = __esm(() => {
-  init_arguments();
-  init_from_type16();
-  init_assert2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/repair/index.mjs
-var init_repair2 = __esm(() => {
-  init_repair();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/shared/index.mjs
-var init_shared2 = __esm(() => {
-  init_optional_undefined();
-  init_union_priority_sort();
-  init_union_score_select();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/value.mjs
-var init_value = __esm(() => {
-  init_assert2();
-  init_check4();
-  init_clean2();
-  init_clone3();
-  init_codec();
-  init_convert2();
-  init_create4();
-  init_default3();
-  init_equal2();
-  init_errors8();
-  init_hash3();
-  init_parse5();
-  init_delta();
-  init_pointer3();
-  init_repair2();
-});
-
-// node_modules/.bun/typebox@1.3.34/node_modules/typebox/build/value/index.mjs
-var init_value2 = __esm(() => {
-  init_value();
-  init_value();
-  init_assert2();
-  init_check4();
-  init_clean2();
-  init_clone3();
-  init_codec();
-  init_convert2();
-  init_create4();
-  init_errors8();
-  init_default3();
-  init_equal2();
-  init_hash3();
-  init_parse5();
-  init_delta();
-  init_pipeline2();
-  init_pointer3();
-  init_repair2();
-  init_shared2();
-});
-
-// packages/omo-senpi/src/components/thread/contracts/aliases.ts
-var address, count, thinking, deadline, send2, tables;
-var init_aliases2 = __esm(() => {
-  address = { thread_id: "thread" };
-  count = { tail: "limit", last: "limit", count: "limit" };
-  thinking = { level: "reasoning", thinking: "reasoning", thinking_level: "reasoning" };
-  deadline = { timeout: "deadline_ms" };
-  send2 = { ...address, ...deadline, text: "message", mode: "delivery" };
-  tables = {
-    thread_create: { ...address, ...deadline, ...thinking, message: "prompt", title: "name", mode: "delivery" },
-    thread_read: { ...address, ...deadline, ...count, lines: "limit", limit_bytes: "max_bytes", bytes: "max_bytes" },
-    thread_list: { ...count, search: "query" },
-    thread_send: send2,
-    thread_handoff: send2,
-    thread_set_model: { ...address, ...thinking },
-    thread_set_reasoning: { ...address, ...thinking },
-    thread_rename: { ...address, title: "name" },
-    thread_interrupt: address,
-    thread_close: address,
-    thread_archive: address,
-    thread_resume: address
-  };
-});
-
-// packages/omo-senpi/src/components/thread/contracts/permission-presets.ts
-var init_permission_presets = () => {};
-
-// packages/omo-senpi/src/components/thread/contracts/parse.ts
-var TOOL_OF_SCHEMA;
-var init_parse6 = __esm(() => {
-  init_value2();
-  init_errors5();
-  init_aliases2();
-  init_params();
-  init_permission_presets();
-  TOOL_OF_SCHEMA = new Map(Object.entries(threadToolParamSchemas).map(([tool, schema]) => [schema, tool]));
-});
-
-// packages/omo-senpi/src/components/thread/contracts/state.ts
-var THREAD_ACTIVITIES;
-var init_state2 = __esm(() => {
-  THREAD_ACTIVITIES = ["idle", "running", "awaiting_approval", "queued", "errored"];
-});
-
-// packages/omo-senpi/src/components/thread/contracts/results.ts
-var init_results = __esm(() => {
-  init_state2();
-});
-
-// packages/omo-senpi/src/components/thread/contracts/index.ts
-var init_contracts = __esm(() => {
-  init_fields();
-  init_params();
-  init_parse6();
-  init_results();
 });
 // packages/omo-senpi/src/components/thread/reader-file-window.ts
 var init_reader_file_window = __esm(() => {
-  init_contracts();
+  init_constants6();
 });
 
 // packages/omo-senpi/src/components/thread/reader.ts
 var init_reader = __esm(() => {
   init_thread_read_cursor();
-  init_contracts();
+  init_constants6();
   init_errors5();
   init_reader_file_window();
 });
@@ -162260,8 +153383,7 @@ var init_reader = __esm(() => {
 // packages/omo-senpi/src/components/thread/paged-reader.ts
 var init_paged_reader = __esm(() => {
   init_thread_read_cursor();
-  init_contracts();
-  init_errors5();
+  init_constants6();
   init_reader();
 });
 
@@ -162293,10 +153415,16 @@ var init_transcript_tail = __esm(() => {
   unpaged = new WeakMap;
 });
 
+// packages/omo-senpi/src/components/thread/contracts/state.ts
+var THREAD_ACTIVITIES;
+var init_state2 = __esm(() => {
+  THREAD_ACTIVITIES = ["idle", "running", "awaiting_approval", "queued", "errored"];
+});
+
 // packages/omo-senpi/src/components/thread/tools/thread-state.ts
 var ACTIVITIES, RETRY_WAIT_KINDS;
 var init_thread_state = __esm(() => {
-  init_contracts();
+  init_state2();
   ACTIVITIES = new Set(THREAD_ACTIVITIES);
   RETRY_WAIT_KINDS = new Set(["rate_limit", "retry"]);
 });
@@ -162323,6 +153451,14 @@ var init_close_ladder = __esm(() => {
     "session_not_attached",
     "not_attached"
   ]);
+});
+
+// packages/omo-senpi/src/components/thread/wake/engine-state.ts
+var init_engine_state = () => {};
+
+// packages/omo-senpi/src/components/thread/control/in-use.ts
+var init_in_use = __esm(() => {
+  init_engine_state();
 });
 // packages/omo-senpi/src/components/thread/control/wait-settled.ts
 var IN_PROGRESS, RUN_RECORDS;
@@ -162377,9 +153513,11 @@ var init_find_session = __esm(() => {
 });
 
 // packages/omo-senpi/src/components/thread/address/refusals.ts
+var SILENT_DEVICES;
 var init_refusals = __esm(() => {
   init_errors5();
   init_refusal_texts();
+  SILENT_DEVICES = new Set(["address.device_unanswered", "address.listing_incomplete"]);
 });
 
 // packages/omo-senpi/src/components/thread/address/device.ts
@@ -162495,6 +153633,12 @@ var init_metadata = __esm(() => {
       exposure: THREAD_TOOL_EXPOSURE
     },
     {
+      name: "thread_restart",
+      label: "Restart session on installed engine",
+      description: "Restarts another session onto the newest omo engine installed on its device, keeping its id, transcript and held messages, for when tool.thread_list() in an eval cell or a send names engine_outdated; a session mid-turn is refused unless interrupt: true, and one in an interactive terminal is refused naming it" + ROUTE_TO_TASK,
+      exposure: THREAD_TOOL_EXPOSURE
+    },
+    {
       name: "thread_retract",
       label: "Withdraw queued follow-up",
       description: "Withdraws a follow-up sent to another session before its turn starts, by the turn_id its send answered; a turn that already started answers too_late with its status" + ROUTE_TO_TASK,
@@ -162602,14 +153746,18 @@ var init_relay_control = __esm(() => {
   init_transcript_tail();
   init_paged_reader();
   init_remote_ops();
-  init_fields();
+  init_constants6();
   init_close_ladder();
+  init_in_use();
   init_refusal_texts();
   init_port();
   init_wait_settled();
   init_relay_session_host();
   init_thread_row();
 });
+
+// packages/omo-senpi/src/components/thread/contracts/permission-presets.ts
+var init_permission_presets = () => {};
 // packages/omo-senpi/src/components/thread/control/unacted.ts
 function unacted(result) {
   beforeEffect.add(result);
@@ -162635,6 +153783,18 @@ var init_set_model_lazy = __esm(() => {
   init_refusal_texts();
 });
 
+// packages/omo-senpi/src/components/thread/gateway/constants.ts
+var QUEUED_TTL_MS, ROOT_LIFETIME_MS, TARGET_MAX_BYTES, STEER_RESERVE_BYTES, GATEWAY_RECEIPT_RETENTION_MS, DELIVERY_RETENTION_MS, RETENTION_SWEEP_INTERVAL_MS;
+var init_constants7 = __esm(() => {
+  QUEUED_TTL_MS = 24 * 60 * 60 * 1000;
+  ROOT_LIFETIME_MS = 7 * 24 * 60 * 60 * 1000;
+  TARGET_MAX_BYTES = 1024 * 1024;
+  STEER_RESERVE_BYTES = 256 * 1024;
+  GATEWAY_RECEIPT_RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
+  DELIVERY_RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
+  RETENTION_SWEEP_INTERVAL_MS = 60 * 60 * 1000;
+});
+
 // packages/omo-senpi/src/components/thread/gateway/hash-args.ts
 var init_hash_args = () => {};
 
@@ -162647,21 +153807,9 @@ var init_client_message_id = () => {};
 
 // packages/omo-senpi/src/components/thread/gateway/adapter.ts
 var init_adapter = () => {};
-// packages/omo-senpi/src/components/thread/gateway/constants.ts
-var QUEUED_TTL_MS, ROOT_LIFETIME_MS, TARGET_MAX_BYTES, STEER_RESERVE_BYTES, GATEWAY_RECEIPT_RETENTION_MS, DELIVERY_RETENTION_MS, RETENTION_SWEEP_INTERVAL_MS;
-var init_constants6 = __esm(() => {
-  QUEUED_TTL_MS = 24 * 60 * 60 * 1000;
-  ROOT_LIFETIME_MS = 7 * 24 * 60 * 60 * 1000;
-  TARGET_MAX_BYTES = 1024 * 1024;
-  STEER_RESERVE_BYTES = 256 * 1024;
-  GATEWAY_RECEIPT_RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
-  DELIVERY_RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
-  RETENTION_SWEEP_INTERVAL_MS = 60 * 60 * 1000;
-});
-
 // packages/omo-senpi/src/components/thread/gateway/provenance.ts
 var init_provenance2 = __esm(() => {
-  init_constants6();
+  init_constants7();
 });
 // packages/omo-senpi/src/components/thread/remote/undispatched.ts
 var ROUTE_UNLISTED = "route_unlisted", UNDISPATCHED;
@@ -162725,13 +153873,14 @@ var NO_SESSION;
 var init_sessions = __esm(() => {
   init_relay_control();
   init_relay_session_host();
-  init_fields();
+  init_constants6();
   init_permission_presets();
   init_operations();
   init_set_model_lazy();
   init_port();
   init_errors5();
   init_refusal_texts();
+  init_constants7();
   init_hash_args();
   init_provenance_resolver();
   init_address_book();
@@ -162839,7 +153988,7 @@ var init_on_device = __esm(() => {
 });
 
 // packages/omo-senpi/src/components/thread/address/resolve.ts
-var init_resolve4 = __esm(() => {
+var init_resolve2 = __esm(() => {
   init_errors5();
   init_address_book();
   init_remote_ops();
@@ -162855,7 +154004,7 @@ var init_resolve4 = __esm(() => {
 var init_contract = __esm(() => {
   init_refusals();
   init_reply();
-  init_resolve4();
+  init_resolve2();
 });
 
 // packages/omo-senpi/src/components/thread/address/index.ts
@@ -162864,7 +154013,7 @@ var init_address = __esm(() => {
   init_device();
   init_refusals();
   init_contract();
-  init_resolve4();
+  init_resolve2();
 });
 
 // packages/omo-senpi/src/components/thread/address/typed-address.ts
@@ -162908,6 +154057,7 @@ var init_remote = __esm(() => {
   init_codes();
   init_factories();
   init_seams();
+  init_follow();
   init_address();
   init_typed_address();
   init_person_surface();
@@ -162917,6 +154067,7 @@ var init_remote = __esm(() => {
   init_device_service2();
   init_local_service();
   init_thread_runtime();
+  init_constants6();
 });
 
 // packages/memory-core/src/journal/fsync.ts
@@ -162934,7 +154085,7 @@ var hexBytes = (hex) => {
   const pairs = hex.match(/../g);
   return Uint8Array.from((pairs ?? []).map((pair) => Number.parseInt(pair, 16)));
 }, ED25519_PKCS8_PREFIX, ED25519_SPKI_PREFIX;
-var init_keys2 = __esm(() => {
+var init_keys = __esm(() => {
   init_jcs();
   ED25519_PKCS8_PREFIX = hexBytes("302e020100300506032b657004220420");
   ED25519_SPKI_PREFIX = hexBytes("302a300506032b6570032100");
@@ -162943,7 +154094,7 @@ var init_keys2 = __esm(() => {
 // packages/memory-core/src/sync/crypto/vendor/sync-format/chain.ts
 var init_chain = __esm(() => {
   init_jcs();
-  init_keys2();
+  init_keys();
 });
 
 // packages/memory-core/src/sync/crypto/recovery-kind.ts
@@ -162953,17 +154104,17 @@ var init_recovery_kind = __esm(() => {
 });
 
 // packages/memory-core/src/sync/crypto/parse.ts
-var init_parse7 = __esm(() => {
+var init_parse3 = __esm(() => {
   init_recovery_kind();
   init_recovery_kind();
 });
 
 // packages/memory-core/src/sync/crypto/anchor.ts
-var anchors, candidates2, bootstraps;
-var init_anchor2 = __esm(() => {
-  init_parse7();
+var anchors, candidates, bootstraps;
+var init_anchor = __esm(() => {
+  init_parse3();
   anchors = new WeakSet;
-  candidates2 = new WeakSet;
+  candidates = new WeakSet;
   bootstraps = new WeakSet;
 });
 
@@ -162992,7 +154143,7 @@ var init_strict_ed255192 = __esm(() => {
 // packages/memory-core/src/sync/crypto/signatures.ts
 var init_signatures = __esm(() => {
   init_jcs();
-  init_keys2();
+  init_keys();
   init_strict_ed255192();
 });
 // packages/memory-core/src/sync/publication.ts
@@ -163005,34 +154156,11 @@ var SOURCES;
 var init_trust_pin = __esm(() => {
   init_resilient();
   init_fsync();
-  init_anchor2();
+  init_anchor();
   init_signatures();
   init_device_retire();
   init_publication();
   SOURCES = new Set(["pairing", "recovery", "creator"]);
-});
-
-// packages/account-core/src/refresh-attempt.ts
-var REFRESH_SEND_BUDGET_MS, clockSchema, refreshAttemptSchema;
-var init_refresh_attempt = __esm(() => {
-  init_zod();
-  init_credential_owner();
-  REFRESH_SEND_BUDGET_MS = 60000 - 30000 - 5000;
-  clockSchema = object({
-    wallTimeMs: number2().int().nonnegative().safe(),
-    continuousTimeMs: number2().finite().nonnegative(),
-    bootId: string2().min(1)
-  });
-  refreshAttemptSchema = object({
-    writerProtocol: literal(2),
-    origin: string2().url(),
-    owner: credentialOwnerSchema,
-    refreshTokenHash: string2().regex(/^[a-f0-9]{64}$/),
-    idempotencyKey: string2().regex(/^[A-Za-z0-9_-]{43}$/),
-    firstSend: clockSchema,
-    deadline: number2().int().nonnegative().safe(),
-    state: _enum(["ready", "sent_unknown", "successor_received_uncommitted", "exhausted"])
-  });
 });
 
 // packages/account-core/src/calls/show.ts
@@ -163059,7 +154187,7 @@ var init_agent_dir = () => {};
 
 // packages/omo-native/remote-cold-wake.ts
 var init_remote_cold_wake = __esm(() => {
-  init_src6();
+  init_src7();
 });
 
 // packages/omo-native/remote-exit.ts
@@ -163070,7 +154198,7 @@ var init_remote_render = () => {};
 
 // packages/omo-native/remote-bootstrap.ts
 var init_remote_bootstrap = __esm(() => {
-  init_src6();
+  init_src7();
   init_package3();
   init_remote_cold_wake();
   init_remote_exit();
@@ -163086,7 +154214,7 @@ var init_remote_permission_preset = __esm(() => {
 // packages/omo-native/remote-session-args.ts
 var SESSION_VERBS;
 var init_remote_session_args = __esm(() => {
-  init_fields();
+  init_remote();
   init_remote_exit();
   init_remote_permission_preset();
   SESSION_VERBS = ["open", "send", "model", "interrupt", "close"];
@@ -165572,7 +156700,7 @@ function getUnsupportedOpenCodeVersionMessage(openCodeVersion) {
   if (!openCodeVersion) {
     return null;
   }
-  if (compareVersions(openCodeVersion, MIN_OPENCODE_VERSION) >= 0) {
+  if (compareVersions2(openCodeVersion, MIN_OPENCODE_VERSION) >= 0) {
     return null;
   }
   return `Detected OpenCode ${openCodeVersion}, but ${MIN_OPENCODE_VERSION}+ is required. Update OpenCode, then rerun the installer.`;
@@ -165580,12 +156708,12 @@ function getUnsupportedOpenCodeVersionMessage(openCodeVersion) {
 
 // packages/omo-codex/src/install/install-codex.ts
 init_home_directory();
-import { join as join62, resolve as resolve15 } from "node:path";
+import { join as join62, resolve as resolve16 } from "node:path";
 import { existsSync as existsSync27 } from "node:fs";
 
 // packages/omo-codex/src/install/codex-cache-bins.ts
 import { chmod, lstat as lstat4, mkdir, readFile as readFile4, readdir as readdir2, readlink as readlink3, rm as rm3, stat as stat2, symlink, writeFile as writeFile2 } from "node:fs/promises";
-import { basename as basename4, isAbsolute as isAbsolute2, join as join29, relative, resolve as resolve8, sep } from "node:path";
+import { basename as basename4, isAbsolute as isAbsolute2, join as join28, relative, resolve as resolve9, sep } from "node:path";
 
 // packages/omo-codex/src/install/codex-cache-command-shim.ts
 var COMMAND_SHIM_MARKER = ":: generated by oh-my-openagent Codex installer";
@@ -165637,7 +156765,7 @@ function windowsCommandShim(targetPath) {
 
 // packages/omo-codex/src/install/codex-cache-dangling-bins.ts
 import { lstat as lstat2, readFile as readFile2, readdir, readlink, rm, stat } from "node:fs/promises";
-import { dirname as dirname10, isAbsolute, join as join25, resolve as resolve6 } from "node:path";
+import { dirname as dirname10, isAbsolute, join as join24, resolve as resolve7 } from "node:path";
 
 // packages/omo-codex/src/install/codex-cache-fs.ts
 import { lstat } from "node:fs/promises";
@@ -165665,7 +156793,7 @@ async function removeDanglingManagedComponentBins(binDir, platform, managedBinNa
     const binName = managedBinNameForEntry(entry.name, platform);
     if (binName === null || !managedBinNames.has(binName))
       continue;
-    const linkPath = join25(binDir, entry.name);
+    const linkPath = join24(binDir, entry.name);
     if (platform === "win32") {
       await removeDanglingGeneratedCommandShim(linkPath);
       continue;
@@ -165684,7 +156812,7 @@ async function removeDanglingManagedSymlink(linkPath) {
     if (!linkStat.isSymbolicLink())
       return;
     const linkTarget = await readlink(linkPath);
-    const target = isAbsolute(linkTarget) ? linkTarget : resolve6(dirname10(linkPath), linkTarget);
+    const target = isAbsolute(linkTarget) ? linkTarget : resolve7(dirname10(linkPath), linkTarget);
     if (!await isFileSystemEntry(target) && isManagedComponentBinTarget(target))
       await rm(linkPath, { force: true });
   } catch (error) {
@@ -165747,12 +156875,12 @@ function hasOmoCodexPluginPrefix(parts, endExclusive) {
 
 // packages/omo-codex/src/install/codex-cache-legacy-bins.ts
 import { lstat as lstat3, readlink as readlink2, rm as rm2 } from "node:fs/promises";
-import { join as join27 } from "node:path";
+import { join as join26 } from "node:path";
 
 // packages/omo-codex/src/install/codex-generated-file.ts
 init_home_directory();
 import { open as open2, readFile as readFile3 } from "node:fs/promises";
-import { join as join26, resolve as resolve7 } from "node:path";
+import { join as join25, resolve as resolve8 } from "node:path";
 var HEADER_BYTES = 4096;
 var EXECUTABLE_MAGIC = [
   [127, 69, 76, 70],
@@ -165783,12 +156911,12 @@ async function readGeneratedFileHead(path, homeDir = userHomeDir()) {
 async function isNativeInstallTarget(path, homeDir) {
   let record;
   try {
-    record = JSON.parse(await readFile3(join26(homeDir, ".omo", "install.json"), "utf8"));
+    record = JSON.parse(await readFile3(join25(omoHomeDir(process.env, homeDir), "install.json"), "utf8"));
   } catch {
     return false;
   }
   const binPath = typeof record === "object" && record !== null ? Reflect.get(record, "binPath") : undefined;
-  return typeof binPath === "string" && binPath !== "" && resolve7(binPath) === resolve7(path);
+  return typeof binPath === "string" && binPath !== "" && resolve8(binPath) === resolve8(path);
 }
 
 // packages/omo-codex/src/install/codex-cache-legacy-bins.ts
@@ -165808,7 +156936,7 @@ function isLegacyCodexBinTarget(binName, target) {
 }
 async function removeLegacyCodexComponentBins(binDir, platform) {
   for (const entry of LEGACY_CODEX_COMPONENT_BINS) {
-    const linkPath = join27(binDir, platform === "win32" ? `${entry.name}.cmd` : entry.name);
+    const linkPath = join26(binDir, platform === "win32" ? `${entry.name}.cmd` : entry.name);
     await removeLegacyCodexComponentBin(linkPath, entry.component, platform);
   }
 }
@@ -165859,7 +156987,7 @@ function isNodeErrorWithCode2(error) {
 }
 
 // packages/omo-codex/src/install/codex-cache-runtime-wrapper.ts
-import { join as join28 } from "node:path";
+import { join as join27 } from "node:path";
 var RUNTIME_WRAPPER_MARKER = "OMO_GENERATED_RUNTIME_WRAPPER";
 function hasRuntimeWrapperHeader(content) {
   const markerLine = content.split(`
@@ -165867,7 +156995,7 @@ function hasRuntimeWrapperHeader(content) {
   return markerLine === `# ${RUNTIME_WRAPPER_MARKER}` || markerLine === `rem ${RUNTIME_WRAPPER_MARKER}`;
 }
 function posixRuntimeWrapper(binName, cliPath, codexHome, binDir, nodeCliPath) {
-  const ulwLoopBin = toPosixPath2(join28(binDir, "omo-ulw-loop"));
+  const ulwLoopBin = toPosixPath2(join27(binDir, "omo-ulw-loop"));
   const nodeCli = escapePosixDoubleQuoted(toPosixPath2(nodeCliPath));
   const escapedCliPath = escapePosixDoubleQuoted(toPosixPath2(cliPath));
   const escapedCodexHome = escapePosixDoubleQuoted(toPosixPath2(codexHome));
@@ -165914,7 +157042,7 @@ function posixRuntimeWrapper(binName, cliPath, codexHome, binDir, nodeCliPath) {
 `);
 }
 function windowsRuntimeWrapper(binName, cliPath, codexHome, binDir, nodeCliPath) {
-  const ulwLoopBin = join28(binDir, "omo-ulw-loop.cmd");
+  const ulwLoopBin = join27(binDir, "omo-ulw-loop.cmd");
   return [
     "@echo off",
     `rem ${RUNTIME_WRAPPER_MARKER}`,
@@ -165977,34 +157105,34 @@ async function removeCachedManagedNpmBinShims(pluginRoot) {
   const binLinks = await discoverPackageBins(pluginRoot);
   if (binLinks.length === 0)
     return;
-  const npmBinDir = join29(pluginRoot, "node_modules", ".bin");
+  const npmBinDir = join28(pluginRoot, "node_modules", ".bin");
   if (!await isFileSystemEntry2(npmBinDir))
     return;
   const managedBinNames = new Set(binLinks.map((link) => link.name));
   for (const name of managedBinNames) {
     for (const suffix of ["", ".cmd", ".ps1"]) {
-      await rm3(join29(npmBinDir, `${name}${suffix}`), { force: true });
+      await rm3(join28(npmBinDir, `${name}${suffix}`), { force: true });
     }
   }
 }
 async function linkRootRuntimeBin(input) {
-  const cliPath = join29(input.repoRoot, "dist", "cli", "index.js");
+  const cliPath = join28(input.repoRoot, "dist", "cli", "index.js");
   const platform = input.platform ?? process.platform;
-  const legacyPath = join29(input.binDir, platform === "win32" ? "omo.cmd" : "omo");
+  const legacyPath = join28(input.binDir, platform === "win32" ? "omo.cmd" : "omo");
   if (!await isFile(cliPath)) {
     await removeGeneratedRuntimeWrapper(legacyPath);
     return null;
   }
   const binName = "omo-agent-toolkit";
-  const nodeCliPath = join29(input.repoRoot, "dist", "cli-node", "index.js");
+  const nodeCliPath = join28(input.repoRoot, "dist", "cli-node", "index.js");
   await mkdir(input.binDir, { recursive: true });
   if (platform === "win32") {
-    const linkPath = join29(input.binDir, `${binName}.cmd`);
+    const linkPath = join28(input.binDir, `${binName}.cmd`);
     await replaceRuntimeWrapper(linkPath, windowsRuntimeWrapper(binName, cliPath, input.codexHome, input.binDir, nodeCliPath));
     await removeGeneratedRuntimeWrapper(legacyPath);
     return { name: binName, path: linkPath, target: cliPath };
   }
-  const linkPath = join29(input.binDir, binName);
+  const linkPath = join28(input.binDir, binName);
   await replaceRuntimeWrapper(linkPath, posixRuntimeWrapper(binName, cliPath, input.codexHome, input.binDir, nodeCliPath));
   await chmod(linkPath, 493);
   await removeGeneratedRuntimeWrapper(legacyPath);
@@ -166012,11 +157140,11 @@ async function linkRootRuntimeBin(input) {
 }
 async function linkCachedPluginBin(binDir, link, platform) {
   if (platform === "win32") {
-    const linkPath = join29(binDir, `${link.name}.cmd`);
+    const linkPath = join28(binDir, `${link.name}.cmd`);
     await replaceCommandShim(linkPath, link.target);
     return linkPath;
   }
-  const linkPath = join29(binDir, link.name);
+  const linkPath = join28(binDir, link.name);
   await replaceSymlink(linkPath, link.target);
   return linkPath;
 }
@@ -166047,14 +157175,14 @@ async function discoverPackageBins(root) {
 async function collectPackageBins(directory, root, links) {
   const entries = await readdir2(directory, { withFileTypes: true });
   if (entries.some((entry) => entry.isFile() && entry.name === "package.json")) {
-    await appendPackageBinLinks(join29(directory, "package.json"), directory, root, links);
+    await appendPackageBinLinks(join28(directory, "package.json"), directory, root, links);
   }
   for (const entry of entries) {
     if (!entry.isDirectory())
       continue;
     if (entry.name === "node_modules" || entry.name === ".git" || entry.name === "dist")
       continue;
-    const childPath = join29(directory, entry.name);
+    const childPath = join28(directory, entry.name);
     if (!childPath.startsWith(root))
       continue;
     await collectPackageBins(childPath, root, links);
@@ -166096,8 +157224,8 @@ function isReservedNestedBinName(name, packageRoot, root) {
 function resolvePackageBinTarget(packageRoot, target) {
   if (target.includes("\x00"))
     throw new Error("Package bin target must stay inside package root");
-  const root = resolve8(packageRoot);
-  const resolvedTarget = resolve8(root, target);
+  const root = resolve9(packageRoot);
+  const resolvedTarget = resolve9(root, target);
   const relativeTarget = relative(root, resolvedTarget);
   if (relativeTarget === "" || relativeTarget !== ".." && !relativeTarget.startsWith(`..${sep}`) && !isAbsolute2(relativeTarget)) {
     return resolvedTarget;
@@ -166189,11 +157317,11 @@ async function existingNonSymlink(path) {
 }
 // packages/omo-codex/src/install/codex-cache-install.ts
 import { cp as cp3, mkdir as mkdir3, readFile as readFile9, readdir as readdir5, rename as rename2, rm as rm5 } from "node:fs/promises";
-import { basename as basename5, dirname as dirname13, join as join36, sep as sep6 } from "node:path";
+import { basename as basename5, dirname as dirname13, join as join35, sep as sep6 } from "node:path";
 
 // packages/omo-codex/src/install/codex-cache-bundled-mcps.ts
 import { cp, mkdir as mkdir2, readFile as readFile5, stat as stat3 } from "node:fs/promises";
-import { dirname as dirname11, join as join30, resolve as resolve9 } from "node:path";
+import { dirname as dirname11, join as join29, resolve as resolve10 } from "node:path";
 var BUNDLED_MCP_RUNTIMES = [
   {
     label: "Git Bash MCP",
@@ -166211,7 +157339,7 @@ var BUNDLED_MCP_RUNTIMES = [
   }
 ];
 async function copyBundledMcpRuntimeDists(input) {
-  const sourceArgs = await readSourceMcpArgs(join30(input.sourceRoot, ".mcp.json"));
+  const sourceArgs = await readSourceMcpArgs(join29(input.sourceRoot, ".mcp.json"));
   for (const runtime of BUNDLED_MCP_RUNTIMES) {
     if (!sourceArgs.has(runtime.sourceArg))
       continue;
@@ -166220,14 +157348,14 @@ async function copyBundledMcpRuntimeDists(input) {
 }
 function resolveBundledMcpRuntimeArg(pluginRoot, arg) {
   const runtime = BUNDLED_MCP_RUNTIMES.find((candidate) => candidate.sourceArg === arg);
-  return runtime ? join30(pluginRoot, runtime.destinationArg) : null;
+  return runtime ? join29(pluginRoot, runtime.destinationArg) : null;
 }
 async function copyBundledMcpRuntimeDist(pluginRoot, sourceRoot, runtime) {
-  const sourcePath = resolve9(sourceRoot, runtime.sourceDistFromPlugin);
+  const sourcePath = resolve10(sourceRoot, runtime.sourceDistFromPlugin);
   if (!await isDirectory(sourcePath)) {
     throw new Error(`missing built ${runtime.label} dist at ${sourcePath}`);
   }
-  const destinationPath = join30(pluginRoot, runtime.destinationDistFromPlugin);
+  const destinationPath = join29(pluginRoot, runtime.destinationDistFromPlugin);
   await mkdir2(dirname11(destinationPath), { recursive: true });
   await cp(sourcePath, destinationPath, { recursive: true });
 }
@@ -166266,27 +157394,27 @@ async function isDirectory(path) {
 // packages/omo-codex/src/install/codex-cache-local-dependencies.ts
 import { realpathSync as realpathSync7 } from "node:fs";
 import { readFile as readFile6, readdir as readdir3, writeFile as writeFile3 } from "node:fs/promises";
-import { dirname as dirname12, isAbsolute as isAbsolute4, join as join32, relative as relative3, resolve as resolve11, sep as sep2 } from "node:path";
+import { dirname as dirname12, isAbsolute as isAbsolute4, join as join31, relative as relative3, resolve as resolve12, sep as sep2 } from "node:path";
 
 // packages/omo-codex/src/install/codex-cache-paths.ts
 import { existsSync as existsSync23, readdirSync as readdirSync7 } from "node:fs";
-import { isAbsolute as isAbsolute3, join as join31, relative as relative2, resolve as resolve10 } from "node:path";
+import { isAbsolute as isAbsolute3, join as join30, relative as relative2, resolve as resolve11 } from "node:path";
 var DEFAULT_CODEX_MARKETPLACE_NAME = "sisyphuslabs";
 var DEFAULT_CODEX_PLUGIN_NAME = "omo";
 function resolveDefaultCodexHome(homeDir) {
-  return join31(homeDir, ".codex");
+  return join30(homeDir, ".codex");
 }
 function resolveCodexPluginCacheRoot(codexHome, input = {}) {
-  return join31(codexHome, "plugins", "cache", input.marketplaceName ?? DEFAULT_CODEX_MARKETPLACE_NAME, input.pluginName ?? DEFAULT_CODEX_PLUGIN_NAME);
+  return join30(codexHome, "plugins", "cache", input.marketplaceName ?? DEFAULT_CODEX_MARKETPLACE_NAME, input.pluginName ?? DEFAULT_CODEX_PLUGIN_NAME);
 }
 function resolveCachedCodexComponentCliPath(pluginRoot, componentName) {
-  return join31(pluginRoot, "components", componentName, "dist", "cli.js");
+  return join30(pluginRoot, "components", componentName, "dist", "cli.js");
 }
 function resolveCodexComponentBinCandidates(input) {
   return [
-    input.env.CODEX_LOCAL_BIN_DIR ? join31(input.env.CODEX_LOCAL_BIN_DIR, input.executableName) : undefined,
-    join31(input.homeDir, ".local", "bin", input.executableName),
-    join31(resolveDefaultCodexHome(input.homeDir), "bin", input.executableName)
+    input.env.CODEX_LOCAL_BIN_DIR ? join30(input.env.CODEX_LOCAL_BIN_DIR, input.executableName) : undefined,
+    join30(input.homeDir, ".local", "bin", input.executableName),
+    join30(resolveDefaultCodexHome(input.homeDir), "bin", input.executableName)
   ].filter((value) => typeof value === "string");
 }
 function findNewestCachedCodexComponentCli(input) {
@@ -166295,17 +157423,17 @@ function findNewestCachedCodexComponentCli(input) {
     return null;
   const versions = readdirSync7(versionsRoot, { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort(compareVersionNames).reverse();
   for (const version of versions) {
-    const candidate = resolveCachedCodexComponentCliPath(join31(versionsRoot, version), input.componentName);
+    const candidate = resolveCachedCodexComponentCliPath(join30(versionsRoot, version), input.componentName);
     if (existsSync23(candidate))
       return candidate;
   }
   return null;
 }
 function resolveCachedRuntimePath(pluginRoot, sourceRoot, runtimePath) {
-  const targetPath = resolve10(pluginRoot, runtimePath);
+  const targetPath = resolve11(pluginRoot, runtimePath);
   if (isPathInside(targetPath, pluginRoot))
     return targetPath;
-  return resolve10(sourceRoot, runtimePath);
+  return resolve11(sourceRoot, runtimePath);
 }
 function isPathInside(candidatePath, rootPath) {
   const pathFromRoot = relative2(rootPath, candidatePath);
@@ -166336,7 +157464,7 @@ async function rewriteCachedPackageLocalFileDependencies(pluginRoot, sourceRoot)
     if (!isPlainRecord4(parsed))
       continue;
     const packageDir = dirname12(packageJsonPath);
-    const sourcePackageDir = join32(sourceRoot, relative3(pluginRoot, packageDir));
+    const sourcePackageDir = join31(sourceRoot, relative3(pluginRoot, packageDir));
     let changed = false;
     for (const field of ["dependencies", "optionalDependencies", "peerDependencies"]) {
       const dependencies = parsed[field];
@@ -166348,10 +157476,10 @@ async function rewriteCachedPackageLocalFileDependencies(pluginRoot, sourceRoot)
         const filePath = specifier.slice("file:".length);
         if (filePath.length === 0 || isAbsolute4(filePath))
           continue;
-        const targetPath = resolve11(packageDir, filePath);
+        const targetPath = resolve12(packageDir, filePath);
         if (isPathInside(targetPath, pluginRoot))
           continue;
-        const sourceTargetPath = resolve11(sourcePackageDir, filePath);
+        const sourceTargetPath = resolve12(sourcePackageDir, filePath);
         dependencies[name] = `file:${sourceTargetPath}`;
         rewritePackageLockFileDependency({
           dependencyName: name,
@@ -166377,7 +157505,7 @@ async function rewriteCachedPackageLocalFileDependencies(pluginRoot, sourceRoot)
   return rewroteAnyPackageJson;
 }
 async function readPackageLock(pluginRoot) {
-  const path = join32(pluginRoot, "package-lock.json");
+  const path = join31(pluginRoot, "package-lock.json");
   try {
     const parsed = JSON.parse(await readFile6(path, "utf8"));
     return { path, value: isPlainRecord4(parsed) ? parsed : null, changed: false };
@@ -166438,14 +157566,14 @@ function canonicalizeExistingPath(path) {
 async function collectPackageJsonPaths(directory, root, paths) {
   const entries = await readdir3(directory, { withFileTypes: true });
   if (entries.some((entry) => entry.isFile() && entry.name === "package.json")) {
-    paths.push(join32(directory, "package.json"));
+    paths.push(join31(directory, "package.json"));
   }
   for (const entry of entries) {
     if (!entry.isDirectory())
       continue;
     if (entry.name === "node_modules" || entry.name === ".git" || entry.name === "dist")
       continue;
-    const childPath = join32(directory, entry.name);
+    const childPath = join31(directory, entry.name);
     if (!isPathInside(childPath, root))
       continue;
     await collectPackageJsonPaths(childPath, root, paths);
@@ -166454,10 +157582,10 @@ async function collectPackageJsonPaths(directory, root, paths) {
 
 // packages/omo-codex/src/install/codex-cache-mcp-manifest.ts
 import { readFile as readFile7, writeFile as writeFile4 } from "node:fs/promises";
-import { join as join33, sep as sep3 } from "node:path";
+import { join as join32, sep as sep3 } from "node:path";
 var CONTEXT7_API_KEY_ENV = "CONTEXT7_API_KEY";
 async function rewriteCachedMcpManifest(pluginRoot, sourceRoot = pluginRoot) {
-  const manifestPath = join33(pluginRoot, ".mcp.json");
+  const manifestPath = join32(pluginRoot, ".mcp.json");
   if (!await fileExistsStrict(manifestPath))
     return;
   const raw = await readFile7(manifestPath, "utf8");
@@ -166550,7 +157678,7 @@ function isPlaceholderContext7ApiKey(value) {
   return normalized.length === 0 || normalized === "your api key";
 }
 async function rewriteCachedManifestRoot(pluginRoot, fromRoot, toRoot) {
-  const manifestPath = join33(pluginRoot, ".mcp.json");
+  const manifestPath = join32(pluginRoot, ".mcp.json");
   if (!await fileExistsStrict(manifestPath))
     return;
   const raw = await readFile7(manifestPath, "utf8");
@@ -166586,7 +157714,7 @@ async function rewriteCachedManifestRoot(pluginRoot, fromRoot, toRoot) {
 
 // packages/omo-codex/src/install/codex-cache-payload.ts
 import { cp as cp2, lstat as lstat5, mkdtemp, readdir as readdir4, rename, rm as rm4, stat as stat4 } from "node:fs/promises";
-import { join as join34, relative as relative4, sep as sep4 } from "node:path";
+import { join as join33, relative as relative4, sep as sep4 } from "node:path";
 var NPM_BIN_PATH_SEGMENT = `${sep4}node_modules${sep4}.bin${sep4}`;
 var isNpmBinEntry = (pluginRoot, path) => `${sep4}${relative4(pluginRoot, path)}`.includes(NPM_BIN_PATH_SEGMENT);
 async function finalizeCachedPluginPayload(pluginRoot) {
@@ -166598,7 +157726,7 @@ async function finalizeCachedPluginPayload(pluginRoot) {
 var unsupportedEntryError = (paths) => new Error(`Codex plugin contains unsupported entry types: ${[...paths].sort().join(", ")}`);
 async function materializeDirectory(pluginRoot, directory) {
   for (const name of await readdir4(directory)) {
-    const path = join34(directory, name);
+    const path = join33(directory, name);
     let entry = await lstat5(path);
     if (isNpmBinEntry(pluginRoot, path) && !entry.isFile() && !entry.isDirectory()) {
       await rm4(path, { recursive: true, force: true });
@@ -166609,9 +157737,9 @@ async function materializeDirectory(pluginRoot, directory) {
         return;
       }) === undefined)
         throw unsupportedEntryError([relative4(pluginRoot, path)]);
-      const staging = await mkdtemp(join34(directory, ".omo-materialize-"));
+      const staging = await mkdtemp(join33(directory, ".omo-materialize-"));
       try {
-        const copyPath = join34(staging, "entry");
+        const copyPath = join33(staging, "entry");
         await cp2(path, copyPath, {
           recursive: true,
           dereference: true,
@@ -166636,7 +157764,7 @@ async function materializeDirectory(pluginRoot, directory) {
 async function unsupportedEntries(root, directory) {
   const unsupported = [];
   for (const name of await readdir4(directory)) {
-    const path = join34(directory, name);
+    const path = join33(directory, name);
     const entry = await lstat5(path);
     if (entry.isDirectory())
       unsupported.push(...await unsupportedEntries(root, path));
@@ -166648,7 +157776,7 @@ async function unsupportedEntries(root, directory) {
 
 // packages/omo-codex/src/install/codex-hook-targets.ts
 import { readFile as readFile8 } from "node:fs/promises";
-import { join as join35, sep as sep5 } from "node:path";
+import { join as join34, sep as sep5 } from "node:path";
 var PLUGIN_ROOT_TARGET_PATTERN = /\$\{PLUGIN_ROOT\}[\\/]+([^"']+)/g;
 async function findMissingHookCommandTargets(pluginRoot) {
   const commands = [];
@@ -166665,7 +157793,7 @@ async function findMissingHookCommandTargets(pluginRoot) {
       const targetSuffix = match[1];
       if (targetSuffix === undefined)
         continue;
-      const target = join35(pluginRoot, ...targetSuffix.split(/[\\/]+/));
+      const target = join34(pluginRoot, ...targetSuffix.split(/[\\/]+/));
       if (seen.has(target))
         continue;
       seen.add(target);
@@ -166676,17 +157804,17 @@ async function findMissingHookCommandTargets(pluginRoot) {
   return missing;
 }
 async function hookManifestPaths(pluginRoot) {
-  const pluginManifestPath = join35(pluginRoot, ".codex-plugin", "plugin.json");
+  const pluginManifestPath = join34(pluginRoot, ".codex-plugin", "plugin.json");
   if (!await fileExistsStrict(pluginManifestPath))
-    return [join35(pluginRoot, "hooks", "hooks.json")];
+    return [join34(pluginRoot, "hooks", "hooks.json")];
   const parsed = JSON.parse(await readFile8(pluginManifestPath, "utf8"));
   if (!isPlainRecord4(parsed))
     return [];
   if (typeof parsed.hooks === "string" && parsed.hooks.trim() !== "") {
-    return [join35(pluginRoot, stripDotSlash(parsed.hooks))];
+    return [join34(pluginRoot, stripDotSlash(parsed.hooks))];
   }
   if (Array.isArray(parsed.hooks)) {
-    return parsed.hooks.filter((hookPath) => typeof hookPath === "string" && hookPath.trim() !== "").map((hookPath) => join35(pluginRoot, stripDotSlash(hookPath)));
+    return parsed.hooks.filter((hookPath) => typeof hookPath === "string" && hookPath.trim() !== "").map((hookPath) => join34(pluginRoot, stripDotSlash(hookPath)));
   }
   return [];
 }
@@ -166724,7 +157852,7 @@ async function installCachedPlugin(input) {
     await maybeRunNpmInstall(input.sourcePath, input.runCommand, npmInstallEnv);
     await maybeRunNpmBuild(input.sourcePath, input.runCommand, env);
   }
-  const targetPath = join36(input.codexHome, "plugins", "cache", input.marketplaceName, input.name, input.version);
+  const targetPath = join35(input.codexHome, "plugins", "cache", input.marketplaceName, input.name, input.version);
   const tempPath = createTempSiblingPath(targetPath);
   await rm5(tempPath, { recursive: true, force: true });
   try {
@@ -166750,7 +157878,7 @@ async function installCachedPlugin(input) {
         continue;
       if (!/^[a-zA-Z0-9_+-][a-zA-Z0-9._+-]*$/.test(entry.name))
         continue;
-      await rm5(join36(dirname13(targetPath), entry.name), { recursive: true, force: true });
+      await rm5(join35(dirname13(targetPath), entry.name), { recursive: true, force: true });
     }
   } catch (error) {
     await rm5(tempPath, { recursive: true, force: true });
@@ -166759,14 +157887,14 @@ async function installCachedPlugin(input) {
   return { name: input.name, version: input.version, path: targetPath };
 }
 async function maybeRunNpmInstall(cwd, runCommand, env, args = ["install"]) {
-  if (!await fileExistsStrict(join36(cwd, "package.json")))
+  if (!await fileExistsStrict(join35(cwd, "package.json")))
     return;
   await runCommand("npm", args, { cwd, env });
 }
 async function maybeRunNpmBuild(cwd, runCommand, env) {
-  if (!await fileExistsStrict(join36(cwd, "package.json")))
+  if (!await fileExistsStrict(join35(cwd, "package.json")))
     return;
-  const packageJson = JSON.parse(await readFile9(join36(cwd, "package.json"), "utf8"));
+  const packageJson = JSON.parse(await readFile9(join35(cwd, "package.json"), "utf8"));
   if (!isPlainRecord4(packageJson))
     return;
   const scripts = packageJson.scripts;
@@ -166775,9 +157903,9 @@ async function maybeRunNpmBuild(cwd, runCommand, env) {
   await runCommand("npm", ["run", "build"], { cwd, env });
 }
 async function maybeRunNpmSyncSkills(cwd, runCommand, env) {
-  if (!await fileExistsStrict(join36(cwd, "package.json")))
+  if (!await fileExistsStrict(join35(cwd, "package.json")))
     return;
-  const packageJson = JSON.parse(await readFile9(join36(cwd, "package.json"), "utf8"));
+  const packageJson = JSON.parse(await readFile9(join35(cwd, "package.json"), "utf8"));
   if (!isPlainRecord4(packageJson))
     return;
   const scripts = packageJson.scripts;
@@ -166789,10 +157917,10 @@ function sanitizeNpmInstallEnv(env) {
   return Object.fromEntries(Object.entries(env).filter(([key]) => key.toLowerCase() !== "npm_config_allow_scripts"));
 }
 function createTempSiblingPath(targetPath) {
-  return join36(dirname13(targetPath), `.tmp-${basename5(targetPath)}-${process.pid}-${Date.now()}`);
+  return join35(dirname13(targetPath), `.tmp-${basename5(targetPath)}-${process.pid}-${Date.now()}`);
 }
 function createBackupSiblingPath(targetPath) {
-  return join36(dirname13(targetPath), `.backup-${basename5(targetPath)}-${process.pid}-${Date.now()}`);
+  return join35(dirname13(targetPath), `.backup-${basename5(targetPath)}-${process.pid}-${Date.now()}`);
 }
 async function copyDirectory(sourcePath, targetPath) {
   await mkdir3(dirname13(targetPath), { recursive: true });
@@ -166840,18 +157968,18 @@ var removedSparkshellPromptSurfaceFiles = new Set(["directive.md", "plugin.json"
 var removedSparkshellTextFilePattern = /\.(?:json|md|toml|ya?ml)$/i;
 async function assertNoRemovedSparkshellPromptReferences(pluginRoot) {
   for (const filePath of await listRemovedSparkshellPromptSurfaceFiles(pluginRoot, "")) {
-    const content = await readFile9(join36(pluginRoot, filePath), "utf8");
+    const content = await readFile9(join35(pluginRoot, filePath), "utf8");
     if (!removedSparkshellReferencePattern.test(content))
       continue;
     throw new Error(`removed sparkshell reference found in Codex plugin prompt surface: ${filePath}`);
   }
 }
 async function listRemovedSparkshellPromptSurfaceFiles(pluginRoot, relativeDirectory) {
-  const directory = relativeDirectory === "" ? pluginRoot : join36(pluginRoot, relativeDirectory);
+  const directory = relativeDirectory === "" ? pluginRoot : join35(pluginRoot, relativeDirectory);
   const entries = await readdir5(directory, { withFileTypes: true });
   const files = [];
   for (const entry of entries) {
-    const relativePath = relativeDirectory === "" ? entry.name : join36(relativeDirectory, entry.name);
+    const relativePath = relativeDirectory === "" ? entry.name : join35(relativeDirectory, entry.name);
     if (entry.isDirectory()) {
       if (shouldDescendIntoRemovedSparkshellPromptSurface(relativePath)) {
         files.push(...await listRemovedSparkshellPromptSurfaceFiles(pluginRoot, relativePath));
@@ -166891,23 +158019,23 @@ async function copyRootRuntimeDists(input) {
   if (repoRoot === null)
     return;
   for (const runtimePath of ["dist/cli", "dist/cli-node"]) {
-    const sourcePath = join36(repoRoot, runtimePath);
-    if (!await fileExistsStrict(join36(sourcePath, "index.js")))
+    const sourcePath = join35(repoRoot, runtimePath);
+    if (!await fileExistsStrict(join35(sourcePath, "index.js")))
       continue;
-    await mkdir3(dirname13(join36(input.pluginRoot, runtimePath)), { recursive: true });
-    await cp3(sourcePath, join36(input.pluginRoot, runtimePath), { recursive: true });
+    await mkdir3(dirname13(join35(input.pluginRoot, runtimePath)), { recursive: true });
+    await cp3(sourcePath, join35(input.pluginRoot, runtimePath), { recursive: true });
   }
 }
-var canonicalPromptRelativePaths = [join36("packages", "prompts-core", "prompts", "ultrawork", "codex.md")];
+var canonicalPromptRelativePaths = [join35("packages", "prompts-core", "prompts", "ultrawork", "codex.md")];
 async function copyCanonicalPromptSources(input) {
   const repoRoot = repoRootForCodexPluginSource(input.sourcePath);
   if (repoRoot === null)
     return;
   for (const relativePath of canonicalPromptRelativePaths) {
-    const sourceFile = join36(repoRoot, relativePath);
+    const sourceFile = join35(repoRoot, relativePath);
     if (!await fileExistsStrict(sourceFile))
       continue;
-    const targetFile = join36(input.pluginRoot, relativePath);
+    const targetFile = join35(input.pluginRoot, relativePath);
     await mkdir3(dirname13(targetFile), { recursive: true });
     await cp3(sourceFile, targetFile);
   }
@@ -166925,9 +158053,9 @@ function repoRootForCodexPluginSource(sourcePath) {
 }
 // packages/omo-codex/src/install/codex-cache-prune.ts
 import { lstat as lstat6, readdir as readdir6, rm as rm6, stat as stat5 } from "node:fs/promises";
-import { join as join37 } from "node:path";
+import { join as join36 } from "node:path";
 async function pruneMarketplaceCache(input) {
-  const cacheRoot = join37(input.codexHome, "plugins", "cache", input.marketplaceName);
+  const cacheRoot = join36(input.codexHome, "plugins", "cache", input.marketplaceName);
   if (!await fileExistsStrict(cacheRoot))
     return;
   const keep = new Set(input.keepPluginNames);
@@ -166935,15 +158063,15 @@ async function pruneMarketplaceCache(input) {
   for (const entry of entries) {
     if (!entry.isDirectory() || keep.has(entry.name))
       continue;
-    await rm6(join37(cacheRoot, entry.name), { recursive: true, force: true });
+    await rm6(join36(cacheRoot, entry.name), { recursive: true, force: true });
   }
 }
 async function pruneMarketplacePluginCaches(input) {
-  const cacheRoot = join37(input.codexHome, "plugins", "cache", input.marketplaceName);
+  const cacheRoot = join36(input.codexHome, "plugins", "cache", input.marketplaceName);
   if (!await fileExistsStrict(cacheRoot))
     return;
   for (const pluginName of input.pluginNames) {
-    await rm6(join37(cacheRoot, pluginName), { recursive: true, force: true });
+    await rm6(join36(cacheRoot, pluginName), { recursive: true, force: true });
   }
   const remainingEntries = await readCacheEntryNames(cacheRoot);
   if (remainingEntries.length === 0) {
@@ -166990,17 +158118,17 @@ async function isBrokenCacheSymlink(path) {
 }
 // packages/omo-codex/src/install/codex-cached-marketplace-manifest.ts
 import { mkdir as mkdir4, rename as rename3, rm as rm7, stat as stat6, writeFile as writeFile5 } from "node:fs/promises";
-import { join as join38 } from "node:path";
+import { join as join37 } from "node:path";
 async function writeCachedMarketplaceManifest(input) {
-  const marketplaceDir = join38(input.marketplaceRoot, ".agents", "plugins");
+  const marketplaceDir = join37(input.marketplaceRoot, ".agents", "plugins");
   await mkdir4(marketplaceDir, { recursive: true });
   for (const plugin of input.plugins) {
-    const pluginPath = join38(input.marketplaceRoot, plugin.name, plugin.version);
+    const pluginPath = join37(input.marketplaceRoot, plugin.name, plugin.version);
     if (!await isDirectory2(pluginPath))
       throw new Error(`Cannot write cached marketplace manifest: ${pluginPath} does not exist`);
   }
-  const manifestPath = join38(marketplaceDir, "marketplace.json");
-  const tempPath = join38(marketplaceDir, `.marketplace.json.tmp-${process.pid}-${Date.now()}`);
+  const manifestPath = join37(marketplaceDir, "marketplace.json");
+  const tempPath = join37(marketplaceDir, `.marketplace.json.tmp-${process.pid}-${Date.now()}`);
   try {
     await writeFile5(tempPath, `${JSON.stringify({
       name: input.marketplaceName,
@@ -167029,7 +158157,7 @@ async function isDirectory2(path) {
 // packages/omo-codex/src/install/codex-package-layout.ts
 import { existsSync as existsSync24 } from "node:fs";
 import { readFile as readFile10 } from "node:fs/promises";
-import { join as join39 } from "node:path";
+import { join as join38 } from "node:path";
 var PACKAGED_CODEX_INSTALLER_NAMES = new Set([
   "@code-yeongyu/lazycodex",
   "@code-yeongyu/lazycodex-ai",
@@ -167039,9 +158167,9 @@ var PACKAGED_CODEX_INSTALLER_NAMES = new Set([
   "oh-my-openagent"
 ]);
 async function shouldBuildSourcePackages(repoRoot) {
-  if (existsSync24(join39(repoRoot, "packages", "omo-opencode", "src", "index.ts")))
+  if (existsSync24(join38(repoRoot, "packages", "omo-opencode", "src", "index.ts")))
     return true;
-  const packageJsonPath = join39(repoRoot, "package.json");
+  const packageJsonPath = join38(repoRoot, "package.json");
   if (!existsSync24(packageJsonPath))
     return true;
   const packageJson = JSON.parse(await readFile10(packageJsonPath, "utf8"));
@@ -167649,12 +158777,12 @@ function tomlKeySegment(value) {
 
 // packages/omo-codex/src/install/codex-config-atomic-write.ts
 import { lstat as lstat7, readlink as readlink4, realpath, rename as rename4, unlink as unlink2, writeFile as writeFile6 } from "node:fs/promises";
-import { basename as basename6, dirname as dirname14, isAbsolute as isAbsolute5, join as join40, resolve as resolve12 } from "node:path";
+import { basename as basename6, dirname as dirname14, isAbsolute as isAbsolute5, join as join39, resolve as resolve13 } from "node:path";
 var RENAME_RETRY_DELAYS_MS = [10, 25, 50];
 var RETRIABLE_RENAME_CODES = new Set(["EPERM", "EBUSY"]);
 async function writeFileAtomic(targetPath, data) {
   const writeTarget = await resolveSymlinkTarget(targetPath);
-  const temporaryPath = join40(dirname14(writeTarget), `.tmp-${basename6(writeTarget)}-${process.pid}-${Date.now()}`);
+  const temporaryPath = join39(dirname14(writeTarget), `.tmp-${basename6(writeTarget)}-${process.pid}-${Date.now()}`);
   await writeFile6(temporaryPath, data);
   try {
     await renameWithRetry(temporaryPath, writeTarget);
@@ -167683,7 +158811,7 @@ async function resolveSymlinkTarget(targetPath) {
     if (!(error instanceof Error))
       throw error;
     const linkValue = await readlink4(targetPath);
-    return isAbsolute5(linkValue) ? linkValue : resolve12(dirname14(targetPath), linkValue);
+    return isAbsolute5(linkValue) ? linkValue : resolve13(dirname14(targetPath), linkValue);
   }
 }
 async function renameWithRetry(fromPath, toPath) {
@@ -167709,6 +158837,15 @@ function delay(milliseconds) {
 }
 
 // packages/omo-codex/src/install/toml-setting-reader.ts
+function hasTomlSetting(config, keyPath) {
+  const targetPath = parseTomlDottedKey(keyPath);
+  if (!targetPath)
+    return false;
+  return hasTomlAssignment(config, (tablePath, settingPath) => {
+    const fullPath = [...tablePath, ...settingPath];
+    return fullPath.length === targetPath.length && fullPath.every((part, index) => part === targetPath[index]);
+  });
+}
 function hasTomlRootDottedKeyPrefix(config, rootKey) {
   return hasTomlAssignment(config, (tablePath, settingPath) => tablePath.length === 0 && settingPath.length > 1 && settingPath[0] === rootKey);
 }
@@ -167956,14 +159093,52 @@ trusted_hash = ${JSON.stringify(state.trustedHash)}
   return replaceOrInsertSetting(config, section, "trusted_hash", JSON.stringify(state.trustedHash));
 }
 function ensurePluginMcpEnabled(config, pluginKey, serverName, enabled) {
-  const header = `plugins.${JSON.stringify(pluginKey)}.mcp_servers.${serverName}`;
-  const section = findTomlSection(config, header);
+  const pluginHeader = `plugins.${JSON.stringify(pluginKey)}`;
+  const header = `${pluginHeader}.mcp_servers.${serverName}`;
   const enabledValue = enabled ? "true" : "false";
-  if (!section)
-    return appendBlock(config, `[${header}]
+  const section = findTomlSection(config, header);
+  if (section)
+    return replaceOrInsertSetting(config, section, "enabled", enabledValue);
+  const pluginSection = findTomlSection(config, pluginHeader);
+  if (pluginSection) {
+    const inline = findInlineMcpServersLine(pluginSection.text);
+    if (inline)
+      return insertInlineMcpServer(config, pluginSection, inline, serverName, enabledValue);
+    if (hasTomlSetting(pluginSection.text, `${pluginHeader}.mcp_servers.${serverName}`))
+      return config;
+    if (hasDottedMcpServersKey(pluginSection.text)) {
+      return replaceOrInsertSetting(config, pluginSection, `mcp_servers.${serverName}.enabled`, enabledValue);
+    }
+  }
+  return appendBlock(config, `[${header}]
 enabled = ${enabledValue}
 `);
-  return replaceOrInsertSetting(config, section, "enabled", enabledValue);
+}
+function findInlineMcpServersLine(sectionText) {
+  let offset = 0;
+  for (const line of sectionText.split(`
+`)) {
+    if (/^\s*(?:mcp_servers|"mcp_servers"|'mcp_servers')\s*=\s*\{/.test(line))
+      return { offset, line };
+    offset += line.length + 1;
+  }
+  return null;
+}
+function hasDottedMcpServersKey(sectionText) {
+  return sectionText.split(`
+`).some((line) => /^\s*(?:mcp_servers|"mcp_servers"|'mcp_servers')\s*\./.test(line));
+}
+function insertInlineMcpServer(config, pluginSection, inline, serverName, enabledValue) {
+  const value = stripUnquotedInlineComment3(inline.line).trimEnd();
+  const body = value.slice(value.indexOf("{") + 1, value.lastIndexOf("}"));
+  if (new RegExp(`(?:^|[{,\\s])(?:${serverName}|"${serverName}"|'${serverName}')\\s*[=.]`).test(body))
+    return config;
+  const closeIndex = value.lastIndexOf("}");
+  const separator = body.trim().length === 0 ? " " : ", ";
+  const head = value.slice(0, closeIndex).trimEnd();
+  const nextLine = `${head}${separator}${serverName} = { enabled = ${enabledValue} } ${inline.line.slice(closeIndex)}`;
+  const lineStart = pluginSection.start + inline.offset;
+  return config.slice(0, lineStart) + nextLine + config.slice(lineStart + inline.line.length);
 }
 function removeStaleContext7PlaceholderMcp(config) {
   return removeTomlSections(config, (header, section) => header === "mcp_servers.context7" && isContext7PlaceholderSection(section.text));
@@ -168154,7 +159329,7 @@ function isRootSetting(line, key) {
 
 // packages/omo-codex/src/install/codex-model-catalog.ts
 import { readFile as readFile11 } from "node:fs/promises";
-import { join as join41 } from "node:path";
+import { join as join40 } from "node:path";
 var CODEX_ASTRA_MODEL = "gpt-6.3-astra";
 var FALLBACK_CODEX_MODEL_CATALOG = {
   current: {
@@ -168198,7 +159373,7 @@ var FALLBACK_CODEX_MODEL_CATALOG = {
   ]
 };
 async function readCodexModelCatalog(codexPackageRoot) {
-  const catalogPath = join41(codexPackageRoot, "plugin", "model-catalog.json");
+  const catalogPath = join40(codexPackageRoot, "plugin", "model-catalog.json");
   try {
     const parsed = JSON.parse(await readFile11(catalogPath, "utf8"));
     return parseCodexModelCatalog(parsed) ?? FALLBACK_CODEX_MODEL_CATALOG;
@@ -168282,7 +159457,7 @@ function isRootSetting2(line, key) {
 
 // packages/omo-codex/src/install/codex-multi-agent-v2-config.ts
 import { readFileSync as readFileSync11 } from "node:fs";
-import { dirname as dirname15, isAbsolute as isAbsolute6, join as join42 } from "node:path";
+import { dirname as dirname15, isAbsolute as isAbsolute6, join as join41 } from "node:path";
 var CODEX_AGENTS_HEADER = "agents";
 var CODEX_MULTI_AGENT_V2_HEADER = "features.multi_agent_v2";
 function ensureCodexMultiAgentV2Config(config, options = {}) {
@@ -168310,8 +159485,8 @@ function resolveCodexMultiAgentVersion(config, configPath) {
 }
 function resolveCatalogPath(configuredPath, configPath) {
   if (configuredPath === null)
-    return join42(dirname15(configPath), "models_cache.json");
-  return isAbsolute6(configuredPath) ? configuredPath : join42(dirname15(configPath), configuredPath);
+    return join41(dirname15(configPath), "models_cache.json");
+  return isAbsolute6(configuredPath) ? configuredPath : join41(dirname15(configPath), configuredPath);
 }
 function readCatalogMultiAgentVersion(model, cachePath) {
   let raw;
@@ -168474,7 +159649,7 @@ function isMissingFileError(error) {
 // packages/omo-codex/src/install/codex-hook-trust.ts
 import { createHash as createHash3 } from "node:crypto";
 import { readFile as readFile13 } from "node:fs/promises";
-import { join as join43 } from "node:path";
+import { join as join42 } from "node:path";
 var EVENT_LABELS = new Map([
   ["PreToolUse", "pre_tool_use"],
   ["PermissionRequest", "permission_request"],
@@ -168488,7 +159663,7 @@ var EVENT_LABELS = new Map([
   ["Stop", "stop"]
 ]);
 async function trustedHookStatesForPlugin(input) {
-  const manifestPath = join43(input.pluginRoot, ".codex-plugin", "plugin.json");
+  const manifestPath = join42(input.pluginRoot, ".codex-plugin", "plugin.json");
   if (!await exists(manifestPath))
     return [];
   const manifest = JSON.parse(await readFile13(manifestPath, "utf8"));
@@ -168496,7 +159671,7 @@ async function trustedHookStatesForPlugin(input) {
     return [];
   const states = [];
   for (const hookPath of hookManifestPaths2(manifest.hooks)) {
-    const hooksPath = join43(input.pluginRoot, hookPath);
+    const hooksPath = join42(input.pluginRoot, hookPath);
     if (!await exists(hooksPath))
       continue;
     const parsed = JSON.parse(await readFile13(hooksPath, "utf8"));
@@ -168683,7 +159858,7 @@ function recordAt2(value, key) {
 
 // packages/omo-codex/src/install/codex-marketplace-snapshot.ts
 import { cp as cp4, mkdir as mkdir6, rename as rename5, rm as rm8, writeFile as writeFile7 } from "node:fs/promises";
-import { join as join44, sep as sep7 } from "node:path";
+import { join as join43, sep as sep7 } from "node:path";
 var INSTALLED_MARKETPLACES_DIR = ".tmp/marketplaces";
 async function writeInstalledMarketplaceSnapshot(input) {
   const marketplaceRoot = installedMarketplaceRoot(input.codexHome, input.marketplace.name);
@@ -168696,21 +159871,21 @@ async function writeInstalledMarketplaceSnapshot(input) {
   return snapshotPlugins;
 }
 function installedMarketplaceRoot(codexHome, marketplaceName) {
-  return join44(codexHome, INSTALLED_MARKETPLACES_DIR, marketplaceName);
+  return join43(codexHome, INSTALLED_MARKETPLACES_DIR, marketplaceName);
 }
 async function writeMarketplaceManifest(marketplaceRoot, marketplace) {
-  const manifestDir = join44(marketplaceRoot, ".agents", "plugins");
+  const manifestDir = join43(marketplaceRoot, ".agents", "plugins");
   await mkdir6(manifestDir, { recursive: true });
-  const tempPath = join44(manifestDir, `.marketplace-${process.pid}-${Date.now()}.json.tmp`);
+  const tempPath = join43(manifestDir, `.marketplace-${process.pid}-${Date.now()}.json.tmp`);
   await writeFile7(tempPath, `${JSON.stringify(marketplace, null, "\t")}
 `);
-  await rename5(tempPath, join44(manifestDir, "marketplace.json"));
+  await rename5(tempPath, join43(manifestDir, "marketplace.json"));
 }
 async function writeSnapshotPlugin(marketplaceRoot, plugin) {
-  const pluginsDir = join44(marketplaceRoot, "plugins");
+  const pluginsDir = join43(marketplaceRoot, "plugins");
   await mkdir6(pluginsDir, { recursive: true });
-  const targetPath = join44(pluginsDir, plugin.name);
-  const tempPath = join44(pluginsDir, `.tmp-${plugin.name}-${process.pid}-${Date.now()}`);
+  const targetPath = join43(pluginsDir, plugin.name);
+  const tempPath = join43(pluginsDir, `.tmp-${plugin.name}-${process.pid}-${Date.now()}`);
   await rm8(tempPath, { recursive: true, force: true });
   await cp4(plugin.sourcePath, tempPath, {
     recursive: true,
@@ -168732,15 +159907,15 @@ function shouldCopyMarketplaceSourcePath(path, root) {
 
 // packages/omo-codex/src/install/link-cached-plugin-agents.ts
 import { copyFile, lstat as lstat11, mkdir as mkdir7, readdir as readdir8, readFile as readFile18, rm as rm12, writeFile as writeFile10 } from "node:fs/promises";
-import { basename as basename7, join as join49 } from "node:path";
+import { basename as basename7, join as join48 } from "node:path";
 
 // packages/omo-codex/src/install/agent-model-overrides.ts
 import { readFile as readFile15, rm as rm9, writeFile as writeFile9 } from "node:fs/promises";
-import { join as join46 } from "node:path";
+import { join as join45 } from "node:path";
 
 // packages/omo-codex/src/install/preserved-agent-settings.ts
 import { lstat as lstat8, readFile as readFile14, readdir as readdir7, writeFile as writeFile8 } from "node:fs/promises";
-import { join as join45 } from "node:path";
+import { join as join44 } from "node:path";
 
 // packages/omo-codex/src/install/managed-agent-reasoning-defaults.ts
 var PREVIOUS_CODEX_ASTRA_MODELS = ["gpt-6-astra", "gpt-6.2-astra"];
@@ -168962,7 +160137,7 @@ function resolveManagedAgentReasoning(input) {
 
 // packages/omo-codex/src/install/preserved-agent-settings.ts
 async function capturePreservedAgentReasoning(input) {
-  const agentsDir = join45(input.codexHome, "agents");
+  const agentsDir = join44(input.codexHome, "agents");
   if (!await exists2(agentsDir))
     return new Map;
   const preserved = new Map;
@@ -168970,7 +160145,7 @@ async function capturePreservedAgentReasoning(input) {
   for (const entry of agentEntries) {
     if (!entry.name.endsWith(".toml"))
       continue;
-    const content = await readTextIfExists(join45(agentsDir, entry.name));
+    const content = await readTextIfExists(join44(agentsDir, entry.name));
     if (content === null)
       continue;
     const effort = extractReasoningEffort(content);
@@ -168984,7 +160159,7 @@ async function capturePreservedAgentReasoning(input) {
   return preserved;
 }
 async function capturePreservedAgentServiceTier(input) {
-  const agentsDir = join45(input.codexHome, "agents");
+  const agentsDir = join44(input.codexHome, "agents");
   if (!await exists2(agentsDir))
     return new Map;
   const preserved = new Map;
@@ -168992,7 +160167,7 @@ async function capturePreservedAgentServiceTier(input) {
   for (const entry of agentEntries) {
     if (!entry.name.endsWith(".toml"))
       continue;
-    const content = await readTextIfExists(join45(agentsDir, entry.name));
+    const content = await readTextIfExists(join44(agentsDir, entry.name));
     if (content === null)
       continue;
     preserved.set(agentNameFromToml(entry.name), extractServiceTier(content));
@@ -169183,7 +160358,7 @@ async function applyAgentOverride(input) {
   await writeFile9(input.linkPath, content);
 }
 function receiptPath(codexHome) {
-  return join46(codexHome, "agents", RECEIPT_FILE);
+  return join45(codexHome, "agents", RECEIPT_FILE);
 }
 function parseJson(content) {
   try {
@@ -169216,7 +160391,7 @@ function handEditedAgentModel(installedModel, receipt) {
 
 // packages/omo-codex/src/install/retired-managed-agent-purge.ts
 import { lstat as lstat9, readFile as readFile16, rm as rm10 } from "node:fs/promises";
-import { join as join47 } from "node:path";
+import { join as join46 } from "node:path";
 var RETIRED_MANAGED_AGENT_FILES = [
   {
     fileName: "codex-ultrawork-reviewer.toml",
@@ -169228,11 +160403,11 @@ var RETIRED_MANAGED_AGENT_FILES = [
   }
 ];
 async function purgeRetiredManagedAgentFiles(input) {
-  const agentsDir = join47(input.codexHome, "agents");
+  const agentsDir = join46(input.codexHome, "agents");
   if (!await exists3(agentsDir))
     return;
   for (const retiredAgent of RETIRED_MANAGED_AGENT_FILES) {
-    const agentPath = join47(agentsDir, retiredAgent.fileName);
+    const agentPath = join46(agentsDir, retiredAgent.fileName);
     if (!await exists3(agentPath))
       continue;
     const agentStat = await lstat9(agentPath);
@@ -169275,12 +160450,12 @@ function nodeErrorCode2(error) {
 // packages/omo-codex/src/install/default-agent-role.ts
 import { createHash as createHash4 } from "node:crypto";
 import { lstat as lstat10, readFile as readFile17, rm as rm11 } from "node:fs/promises";
-import { join as join48 } from "node:path";
+import { join as join47 } from "node:path";
 var REGISTRATION = { name: "default", configFile: "./agents/default.toml" };
 async function installDefaultAgentRole(input) {
-  const target = join48(input.codexHome, "agents", "default.toml");
-  const receipt = join48(input.codexHome, "agents", ".lazycodex-default.sha256");
-  const configPath = join48(input.codexHome, "config.toml");
+  const target = join47(input.codexHome, "agents", "default.toml");
+  const receipt = join47(input.codexHome, "agents", ".lazycodex-default.sha256");
+  const configPath = join47(input.codexHome, "config.toml");
   const config = await readIfPresent(configPath);
   const entry = await lstat10(target).catch((error) => {
     if (error instanceof Error && "code" in error && error.code === "ENOENT")
@@ -169341,7 +160516,7 @@ async function linkCachedPluginAgents(input) {
     await writeManifest(input.pluginRoot, []);
     return [];
   }
-  const agentsDir = join49(input.codexHome, "agents");
+  const agentsDir = join48(input.codexHome, "agents");
   await mkdir7(agentsDir, { recursive: true });
   const previousReceipts = await readAgentModelReceipts(input.codexHome);
   const receipts = new Map;
@@ -169349,7 +160524,7 @@ async function linkCachedPluginAgents(input) {
   for (const agentPath of bundledAgents) {
     const agentFileName = basename7(agentPath);
     const agentName = agentNameFromToml2(agentFileName);
-    const linkPath = join49(agentsDir, agentFileName);
+    const linkPath = join48(agentsDir, agentFileName);
     receipts.set(agentName, await syncAgentFile({
       ...input,
       agentName,
@@ -169402,7 +160577,7 @@ async function syncAgentFile(input) {
   };
 }
 async function discoverBundledAgents(pluginRoot) {
-  const componentsRoot = join49(pluginRoot, "components");
+  const componentsRoot = join48(pluginRoot, "components");
   if (!await exists4(componentsRoot))
     return [];
   const componentEntries = await readdir8(componentsRoot, { withFileTypes: true });
@@ -169410,14 +160585,14 @@ async function discoverBundledAgents(pluginRoot) {
   for (const entry of componentEntries) {
     if (!entry.isDirectory())
       continue;
-    const agentsRoot = join49(componentsRoot, entry.name, "agents");
+    const agentsRoot = join48(componentsRoot, entry.name, "agents");
     if (!await exists4(agentsRoot))
       continue;
     const agentEntries = await readdir8(agentsRoot, { withFileTypes: true });
     for (const file of agentEntries) {
       if (!file.isFile() || !file.name.endsWith(".toml"))
         continue;
-      agents.push(join49(agentsRoot, file.name));
+      agents.push(join48(agentsRoot, file.name));
     }
   }
   agents.sort();
@@ -169437,7 +160612,7 @@ async function prepareReplacement(linkPath) {
   await rm12(linkPath, { force: true });
 }
 async function writeManifest(pluginRoot, agentPaths) {
-  const manifestPath = join49(pluginRoot, MANIFEST_FILE);
+  const manifestPath = join48(pluginRoot, MANIFEST_FILE);
   const payload = { agents: [...agentPaths].sort() };
   await writeFile10(manifestPath, `${JSON.stringify(payload, null, "\t")}
 `);
@@ -169509,10 +160684,10 @@ function agentNameFromToml3(fileName) {
 
 // packages/omo-codex/src/install/codex-marketplace.ts
 import { readFile as readFile19 } from "node:fs/promises";
-import { join as join50 } from "node:path";
+import { join as join49 } from "node:path";
 var DEFAULT_MARKETPLACE_PATH = "packages/omo-codex/marketplace.json";
 async function readMarketplace(repoRoot, options) {
-  const marketplacePath = options?.marketplacePath ?? join50(repoRoot, DEFAULT_MARKETPLACE_PATH);
+  const marketplacePath = options?.marketplacePath ?? join49(repoRoot, DEFAULT_MARKETPLACE_PATH);
   const raw = await readFile19(marketplacePath, "utf8");
   const parsed = JSON.parse(raw);
   if (!isPlainRecord4(parsed))
@@ -169531,10 +160706,10 @@ async function readMarketplace(repoRoot, options) {
 function resolvePluginSource(repoRoot, plugin, options) {
   const sourcePath = localSourcePath(options?.pathOverride ?? plugin.source);
   const relativePath = sourcePath.slice(2);
-  return join50(repoRoot, ...relativePath.split(/[\\/]/));
+  return join49(repoRoot, ...relativePath.split(/[\\/]/));
 }
 async function readPluginManifest(pluginRoot) {
-  const raw = await readFile19(join50(pluginRoot, ".codex-plugin", "plugin.json"), "utf8");
+  const raw = await readFile19(join49(pluginRoot, ".codex-plugin", "plugin.json"), "utf8");
   const parsed = JSON.parse(raw);
   if (!isPlainRecord4(parsed))
     throw new Error(`${pluginRoot} plugin.json must be an object`);
@@ -169616,10 +160791,10 @@ function validateLocalSourcePath(path) {
 
 // packages/omo-codex/src/install/lazycodex-version-stamp.ts
 import { readdir as readdir9, readFile as readFile20, writeFile as writeFile11 } from "node:fs/promises";
-import { join as join51 } from "node:path";
+import { join as join50 } from "node:path";
 async function readDistributionManifest(repoRoot, env = {}) {
   try {
-    const parsed = JSON.parse(await readFile20(join51(repoRoot, "package.json"), "utf8"));
+    const parsed = JSON.parse(await readFile20(join50(repoRoot, "package.json"), "utf8"));
     if (!isPlainRecord4(parsed) || typeof parsed.version !== "string" || parsed.version.trim().length === 0)
       return;
     const launcherName = env.OMO_DISTRIBUTION_NAME?.trim();
@@ -169645,19 +160820,19 @@ function resolveLazyCodexPluginVersion(input) {
   return input.manifestVersion ?? "local";
 }
 async function stampLazyCodexPluginVersion(input) {
-  const manifestPath = join51(input.pluginRoot, ".codex-plugin", "plugin.json");
+  const manifestPath = join50(input.pluginRoot, ".codex-plugin", "plugin.json");
   const hookPaths = await readPluginHookPaths(manifestPath);
   await stampJsonVersion(manifestPath, input.version);
-  await stampJsonVersion(join51(input.pluginRoot, "package.json"), input.version);
+  await stampJsonVersion(join50(input.pluginRoot, "package.json"), input.version);
   for (const hookPath of hookPaths) {
-    await stampHookStatusMessages(join51(input.pluginRoot, hookPath), input.version);
+    await stampHookStatusMessages(join50(input.pluginRoot, hookPath), input.version);
   }
   await stampComponentVersions(input);
 }
 async function writeLazyCodexInstallSnapshot(input) {
   if (input.distributionManifest === undefined)
     return;
-  await writeFile11(join51(input.pluginRoot, "lazycodex-install.json"), `${JSON.stringify({
+  await writeFile11(join50(input.pluginRoot, "lazycodex-install.json"), `${JSON.stringify({
     packageName: input.distributionManifest.name,
     version: input.distributionManifest.version
   }, null, "\t")}
@@ -169714,16 +160889,16 @@ async function stampHookStatusMessages(path, version) {
 async function stampComponentVersions(input) {
   let entries;
   try {
-    entries = await readdir9(join51(input.pluginRoot, "components"));
+    entries = await readdir9(join50(input.pluginRoot, "components"));
   } catch (error) {
     if (error instanceof Error)
       return;
     throw error;
   }
   for (const entry of entries) {
-    const componentRoot = join51(input.pluginRoot, "components", entry);
-    await stampJsonVersion(join51(componentRoot, "package.json"), input.version);
-    await stampHookStatusMessages(join51(componentRoot, "hooks", "hooks.json"), input.version);
+    const componentRoot = join50(input.pluginRoot, "components", entry);
+    await stampJsonVersion(join50(componentRoot, "package.json"), input.version);
+    await stampHookStatusMessages(join50(componentRoot, "hooks", "hooks.json"), input.version);
   }
 }
 function stampHookGroups(hooks, version) {
@@ -169781,7 +160956,7 @@ var defaultRunCommand = async (command, args, options) => {
 
 // packages/omo-codex/src/install/codex-project-local-cleanup.ts
 import { copyFile as copyFile2, lstat as lstat12, readFile as readFile21, writeFile as writeFile12 } from "node:fs/promises";
-import { dirname as dirname17, join as join52, resolve as resolve13 } from "node:path";
+import { dirname as dirname17, join as join51, resolve as resolve14 } from "node:path";
 var LEGACY_AGENT_CONFLICT_KEYS = ["max_threads"];
 var PROJECT_LOCAL_ARTIFACT_PATHS = [".codex/hooks.json", ".codex/agents", ".codex/prompts", ".codex/skills"];
 async function repairNearestProjectLocalCodexArtifacts(input) {
@@ -169879,17 +161054,17 @@ async function findProjectLocalCodexConfigs(startDirectory, codexHome) {
   if (startDirectoryStat !== null && !startDirectoryStat.isDirectory()) {
     throw new ProjectLocalCleanupStartDirectoryError(startDirectory);
   }
-  const codexHomeConfigPath = codexHome === undefined ? null : join52(resolve13(codexHome), "config.toml");
-  let current = resolve13(startDirectory);
+  const codexHomeConfigPath = codexHome === undefined ? null : join51(resolve14(codexHome), "config.toml");
+  let current = resolve14(startDirectory);
   const configPathsFromCwd = [];
   while (true) {
-    const configPath = join52(current, ".codex", "config.toml");
+    const configPath = join51(current, ".codex", "config.toml");
     if (await isRegularProjectLocalConfig(current, configPath)) {
-      if (codexHomeConfigPath === null || resolve13(configPath) !== codexHomeConfigPath) {
+      if (codexHomeConfigPath === null || resolve14(configPath) !== codexHomeConfigPath) {
         configPathsFromCwd.push(configPath);
       }
     }
-    if (await exists5(join52(current, ".git"))) {
+    if (await exists5(join51(current, ".git"))) {
       return configPathsFromCwd.length === 0 ? null : {
         projectRoot: current,
         configPaths: [...configPathsFromCwd].reverse(),
@@ -169909,7 +161084,7 @@ async function findProjectLocalCodexConfigs(startDirectory, codexHome) {
   }
 }
 async function isRegularProjectLocalConfig(directory, configPath) {
-  const codexDirStat = await maybeLstat(join52(directory, ".codex"));
+  const codexDirStat = await maybeLstat(join51(directory, ".codex"));
   if (codexDirStat === null || !codexDirStat.isDirectory() || codexDirStat.isSymbolicLink())
     return false;
   const configStat = await maybeLstat(configPath);
@@ -169929,7 +161104,7 @@ async function collectProjectLocalArtifacts(projectRoots) {
   const seenPaths = new Set;
   for (const projectRoot of projectRoots) {
     for (const relativePath of PROJECT_LOCAL_ARTIFACT_PATHS) {
-      const artifactPath = join52(projectRoot, relativePath);
+      const artifactPath = join51(projectRoot, relativePath);
       if (seenPaths.has(artifactPath))
         continue;
       const entryStat = await maybeLstat(artifactPath);
@@ -170007,7 +161182,7 @@ function formatUnknownError(error) {
 import { createHash as createHash5 } from "node:crypto";
 import { lstat as lstat13, readFile as readFile23, readdir as readdir11, rm as rm13 } from "node:fs/promises";
 import { tmpdir as tmpdir4 } from "node:os";
-import { join as join53, posix as posix6 } from "node:path";
+import { join as join52, posix as posix6 } from "node:path";
 
 // packages/omo-codex/src/install/lsp-daemon-reaper-attestation.ts
 import { execFile } from "node:child_process";
@@ -170180,7 +161355,7 @@ async function readBinary(readFileImpl, path) {
 var LEGACY_EXIT_WAIT_TIMEOUT_MS = 5000;
 var LEGACY_VERSION_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._+-]{0,127}$/;
 async function reapLspDaemons(codexHome, deps = {}) {
-  const daemonRoot = join53(codexHome, "codex-lsp", "daemon");
+  const daemonRoot = join52(codexHome, "codex-lsp", "daemon");
   const platform = deps.platform ?? process.platform;
   const tmpDir = deps.tmpDir ?? tmpdir4();
   const probe = deps.probeLegacyJsonRpc ?? probeLegacyJsonRpcEndpoint;
@@ -170190,7 +161365,7 @@ async function reapLspDaemons(codexHome, deps = {}) {
   const entries = await readdir11(daemonRoot, { withFileTypes: true }).catch(() => []);
   const results = [];
   for (const entry of [...entries].sort((left, right) => left.name.localeCompare(right.name))) {
-    const versionPath = join53(daemonRoot, entry.name);
+    const versionPath = join52(daemonRoot, entry.name);
     const parsedVersion = parseVersionEntry(entry.name);
     if (parsedVersion === null || !entry.isDirectory()) {
       await removeVersionDir(versionPath);
@@ -170238,7 +161413,7 @@ function parseVersionEntry(entryName) {
   return LEGACY_VERSION_PATTERN.test(version) ? version : null;
 }
 async function readLegacyMetadata(input) {
-  const pidText = await readRegularTrimmedFile(join53(input.versionPath, "daemon.pid"));
+  const pidText = await readRegularTrimmedFile(join52(input.versionPath, "daemon.pid"));
   if (pidText === "non_regular")
     return { kind: "remove", reason: "removed non-regular legacy daemon metadata" };
   if (pidText === null)
@@ -170246,7 +161421,7 @@ async function readLegacyMetadata(input) {
   const pid = Number.parseInt(pidText, 10);
   if (!Number.isInteger(pid) || pid <= 0)
     return { kind: "remove", reason: "removed malformed legacy daemon metadata" };
-  const endpointText = await readRegularTrimmedFile(join53(input.versionPath, "daemon.endpoint"));
+  const endpointText = await readRegularTrimmedFile(join52(input.versionPath, "daemon.endpoint"));
   if (endpointText === "non_regular")
     return { kind: "remove", reason: "removed non-regular legacy daemon metadata" };
   if (endpointText === null)
@@ -170325,25 +161500,25 @@ function processIsRunning(pid) {
 
 // packages/omo-codex/src/install/codex-installer-bin-dir.ts
 init_home_directory();
-import { join as join54, resolve as resolve14 } from "node:path";
+import { join as join53, resolve as resolve15 } from "node:path";
 function resolveCodexInstallerBinDir(input) {
   const explicitBinDir = input.binDir ?? input.env?.CODEX_LOCAL_BIN_DIR;
   if (explicitBinDir !== undefined && explicitBinDir.trim().length > 0)
-    return resolve14(explicitBinDir.trim());
+    return resolve15(explicitBinDir.trim());
   const homeDir = input.homeDir ?? userHomeDir();
-  const defaultCodexHome = resolve14(homeDir, ".codex");
-  const resolvedCodexHome = resolve14(input.codexHome);
+  const defaultCodexHome = resolve15(homeDir, ".codex");
+  const resolvedCodexHome = resolve15(input.codexHome);
   if (resolvedCodexHome !== defaultCodexHome)
-    return join54(resolvedCodexHome, "bin");
-  return resolve14(homeDir, ".local", "bin");
+    return join53(resolvedCodexHome, "bin");
+  return resolve15(homeDir, ".local", "bin");
 }
 
 // packages/omo-codex/src/install/codex-installed-bin-dir.ts
 import { readFile as readFile24, readdir as readdir12, writeFile as writeFile13 } from "node:fs/promises";
-import { join as join55 } from "node:path";
+import { join as join54 } from "node:path";
 var INSTALLED_BIN_DIR_MANIFEST = ".installed-bin-dir.json";
 async function writeInstalledCodexBinDir(input) {
-  await writeFile13(join55(input.pluginRoot, INSTALLED_BIN_DIR_MANIFEST), `${JSON.stringify({ binDir: input.binDir }, null, 2)}
+  await writeFile13(join54(input.pluginRoot, INSTALLED_BIN_DIR_MANIFEST), `${JSON.stringify({ binDir: input.binDir }, null, 2)}
 `);
 }
 async function readInstalledCodexBinDir(codexHome) {
@@ -170356,14 +161531,14 @@ async function readInstalledCodexBinDir(codexHome) {
 }
 async function installedBinDirManifestPaths(codexHome) {
   const paths = [
-    join55(codexHome, ".tmp", "marketplaces", "sisyphuslabs", "plugins", "omo", INSTALLED_BIN_DIR_MANIFEST)
+    join54(codexHome, ".tmp", "marketplaces", "sisyphuslabs", "plugins", "omo", INSTALLED_BIN_DIR_MANIFEST)
   ];
-  const versionRoot = join55(codexHome, "plugins", "cache", "sisyphuslabs", "omo");
+  const versionRoot = join54(codexHome, "plugins", "cache", "sisyphuslabs", "omo");
   const entries = await readdir12(versionRoot, { withFileTypes: true }).catch(() => null);
   if (entries !== null) {
     for (const entry of entries) {
       if (entry.isDirectory())
-        paths.push(join55(versionRoot, entry.name, INSTALLED_BIN_DIR_MANIFEST));
+        paths.push(join54(versionRoot, entry.name, INSTALLED_BIN_DIR_MANIFEST));
     }
   }
   return paths;
@@ -170388,7 +161563,7 @@ async function readBinDirFromManifest(manifestPath) {
 
 // packages/omo-codex/src/install/codex-git-bash-hooks.ts
 import { readFile as readFile25, writeFile as writeFile14 } from "node:fs/promises";
-import { join as join56 } from "node:path";
+import { join as join55 } from "node:path";
 var WINDOWS_ONLY_GIT_BASH_HOOKS = new Set([
   "./hooks/pre-tool-use-recommending-git-bash-mcp.json",
   "./hooks/post-compact-resetting-git-bash-mcp-reminder.json"
@@ -170396,7 +161571,7 @@ var WINDOWS_ONLY_GIT_BASH_HOOKS = new Set([
 async function removeGitBashHooksOffWindows(input) {
   if (input.platform === "win32")
     return;
-  const manifestPath = join56(input.pluginRoot, ".codex-plugin", "plugin.json");
+  const manifestPath = join55(input.pluginRoot, ".codex-plugin", "plugin.json");
   const parsed = JSON.parse(await readFile25(manifestPath, "utf8"));
   if (!isPlainRecord4(parsed) || !Array.isArray(parsed.hooks))
     return;
@@ -170405,6 +161580,78 @@ async function removeGitBashHooksOffWindows(input) {
     return;
   await writeFile14(manifestPath, `${JSON.stringify({ ...parsed, hooks }, null, "\t")}
 `);
+}
+
+// packages/omo-codex/src/install/codex-windows-powershell.ts
+import { realpathSync as realpathSync8, statSync as statSync4 } from "node:fs";
+import { readFile as readFile26, writeFile as writeFile15 } from "node:fs/promises";
+import { join as join56 } from "node:path";
+var SHIPPED_WINDOWS_POWERSHELL = "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe";
+var PLAIN_WINDOWS_ROOT = /^[A-Za-z]:(?:\\[A-Za-z0-9_.-]+)+$/;
+var diskFacts = {
+  isFile: (path) => {
+    try {
+      return statSync4(path).isFile();
+    } catch {
+      return false;
+    }
+  },
+  realpath: (path) => realpathSync8.native(path)
+};
+function windowsPowerShellPath(env, facts = diskFacts) {
+  for (const name of ["systemroot", "windir"]) {
+    const value = Object.entries(env).find(([key]) => key.toLowerCase() === name)?.[1]?.replace(/\\+$/, "");
+    if (value === undefined || !PLAIN_WINDOWS_ROOT.test(value) || value.split("\\").includes(".."))
+      continue;
+    const system32 = `${value}\\System32`;
+    const candidate = `${system32}\\WindowsPowerShell\\v1.0\\powershell.exe`;
+    if (!facts.isFile(candidate))
+      continue;
+    try {
+      const real = facts.realpath(candidate).toLowerCase();
+      const realSystem32 = facts.realpath(system32).toLowerCase();
+      if (real.startsWith(`${realSystem32}\\`))
+        return candidate;
+    } catch {
+      continue;
+    }
+  }
+  return SHIPPED_WINDOWS_POWERSHELL;
+}
+async function pinWindowsPowerShellInHooks(input) {
+  if (input.platform !== "win32")
+    return;
+  const powershell = windowsPowerShellPath(input.env, input.facts);
+  if (powershell.toLowerCase() === SHIPPED_WINDOWS_POWERSHELL.toLowerCase())
+    return;
+  const manifest = JSON.parse(await readFile26(join56(input.pluginRoot, ".codex-plugin", "plugin.json"), "utf8"));
+  if (!isPlainRecord4(manifest))
+    return;
+  const hookPaths = typeof manifest.hooks === "string" ? [manifest.hooks] : Array.isArray(manifest.hooks) ? manifest.hooks : [];
+  for (const hookPath of hookPaths) {
+    if (typeof hookPath !== "string")
+      continue;
+    const path = join56(input.pluginRoot, hookPath);
+    const hooks = JSON.parse(await readFile26(path, "utf8"));
+    if (rerootLaunchers(hooks, powershell))
+      await writeFile15(path, `${JSON.stringify(hooks, null, "\t")}
+`);
+  }
+}
+function rerootLaunchers(value, powershell) {
+  if (Array.isArray(value))
+    return value.map((entry) => rerootLaunchers(entry, powershell)).includes(true);
+  if (!isPlainRecord4(value))
+    return false;
+  let changed = false;
+  const line = value.commandWindows;
+  if (value.type === "command" && typeof line === "string" && line.startsWith(`${SHIPPED_WINDOWS_POWERSHELL} `)) {
+    value.commandWindows = `${powershell}${line.slice(SHIPPED_WINDOWS_POWERSHELL.length)}`;
+    changed = true;
+  }
+  for (const entry of Object.values(value))
+    changed = rerootLaunchers(entry, powershell) || changed;
+  return changed;
 }
 
 // packages/omo-codex/src/install/install-ast-grep-sg.ts
@@ -170460,9 +161707,9 @@ var SISYPHUS_LEGACY_CACHE_MARKETPLACES = ["lazycodex", "code-yeongyu-codex-plugi
 async function runCodexInstaller(options = {}) {
   const env = options.env ?? process.env;
   const platform = options.platform ?? process.platform;
-  const repoRoot = resolve15(options.repoRoot ?? findRepoRoot({ importerDir: import.meta.dir, env }));
-  const codexHome = resolve15(options.codexHome ?? env.CODEX_HOME ?? join62(userHomeDir(), ".codex"));
-  const projectDirectory = resolve15(options.projectDirectory ?? env.OMO_CODEX_PROJECT ?? process.cwd());
+  const repoRoot = resolve16(options.repoRoot ?? findRepoRoot({ importerDir: import.meta.dir, env }));
+  const codexHome = resolve16(options.codexHome ?? env.CODEX_HOME ?? join62(userHomeDir(), ".codex"));
+  const projectDirectory = resolve16(options.projectDirectory ?? env.OMO_CODEX_PROJECT ?? process.cwd());
   const binDir = resolveCodexInstallerBinDir({ binDir: options.binDir, codexHome, env });
   const runCommand = options.runCommand ?? defaultRunCommand;
   const log = options.log ?? (() => {
@@ -170515,6 +161762,12 @@ async function runCodexInstaller(options = {}) {
       await writeLazyCodexInstallSnapshot({ pluginRoot: plugin.path, distributionManifest });
       await writeInstalledCodexBinDir({ pluginRoot: plugin.path, binDir });
       await removeGitBashHooksOffWindows({ platform, pluginRoot: plugin.path });
+      await pinWindowsPowerShellInHooks({
+        env,
+        platform,
+        pluginRoot: plugin.path,
+        ...options.windowsPathFacts === undefined ? {} : { facts: options.windowsPathFacts }
+      });
     }
     const links = await linkCachedPluginBins({ binDir, pluginRoot: plugin.path, platform });
     for (const link of links) {
@@ -170633,14 +161886,14 @@ function findRepoRootFromImporter(importerDir) {
           return packageRoot;
       }
     }
-    current = resolve15(current, "..");
+    current = resolve16(current, "..");
   }
   throw new Error("Unable to locate vendored Codex plugin: expected packages/omo-codex/plugin/.codex-plugin/plugin.json in this package or a sibling oh-my-openagent or oh-my-opencode package within 7 parent levels");
 }
 function findRepoRoot(input) {
   const wrapperPackageRoot = input.env?.OMO_WRAPPER_PACKAGE_ROOT;
   if (wrapperPackageRoot !== undefined && wrapperPackageRoot.trim().length > 0) {
-    const resolvedWrapperPackageRoot = resolve15(wrapperPackageRoot);
+    const resolvedWrapperPackageRoot = resolve16(wrapperPackageRoot);
     if (isRepoRootWithCodexPlugin(resolvedWrapperPackageRoot))
       return resolvedWrapperPackageRoot;
   }
@@ -170783,12 +162036,12 @@ function defaultRunCommand2(command, args) {
 }
 // packages/omo-codex/src/install/codex-cleanup.ts
 init_home_directory();
-import { lstat as lstat16, readFile as readFile27, readdir as readdir14, rm as rm15, rmdir } from "node:fs/promises";
-import { isAbsolute as isAbsolute11, join as join65, relative as relative7, resolve as resolve18 } from "node:path";
+import { lstat as lstat16, readFile as readFile28, readdir as readdir14, rm as rm15, rmdir } from "node:fs/promises";
+import { isAbsolute as isAbsolute11, join as join65, relative as relative7, resolve as resolve19 } from "node:path";
 
 // packages/omo-codex/src/install/codex-cleanup-bins.ts
 import { lstat as lstat14, readdir as readdir13, readlink as readlink6, rm as rm14 } from "node:fs/promises";
-import { dirname as dirname20, isAbsolute as isAbsolute9, join as join63, resolve as resolve16 } from "node:path";
+import { dirname as dirname20, isAbsolute as isAbsolute9, join as join63, resolve as resolve17 } from "node:path";
 var ROOT_RUNTIME_BIN_NAME = "omo";
 var MANAGED_CODEX_BIN_NAMES = new Set([
   ROOT_RUNTIME_BIN_NAME,
@@ -170844,7 +162097,7 @@ async function isManagedCodexBin(linkPath, platform, binName) {
     if (platform === "win32")
       return false;
     const linkTarget = await readlink6(linkPath);
-    const target = isAbsolute9(linkTarget) ? linkTarget : resolve16(dirname20(linkPath), linkTarget);
+    const target = isAbsolute9(linkTarget) ? linkTarget : resolve17(dirname20(linkPath), linkTarget);
     return isManagedComponentBinTarget(target) || isLegacyCodexBinTarget(binName, target);
   }
   if (!entryStat.isFile())
@@ -170854,7 +162107,7 @@ async function isManagedCodexBin(linkPath, platform, binName) {
 }
 
 // packages/omo-codex/src/install/codex-cleanup-config.ts
-import { lstat as lstat15, mkdir as mkdir8, readFile as readFile26, writeFile as writeFile15 } from "node:fs/promises";
+import { lstat as lstat15, mkdir as mkdir8, readFile as readFile27, writeFile as writeFile16 } from "node:fs/promises";
 import { dirname as dirname21 } from "node:path";
 var MANAGED_MARKETPLACES = ["sisyphuslabs", "lazycodex", "code-yeongyu-codex-plugins"];
 var LEGACY_MANAGED_CODEX_AGENT_NAMES_TO_PURGE2 = ["codex-ultrawork-reviewer"];
@@ -170887,14 +162140,14 @@ function cleanupCodexLightConfigText(config) {
 async function cleanupCodexConfig(configPath, now) {
   if (!await configExists(configPath))
     return { changed: false };
-  const original = await readFile26(configPath, "utf8");
+  const original = await readFile27(configPath, "utf8");
   const next = cleanupCodexLightConfigText(original);
   if (next === original)
     return { changed: false };
   const backupPath = `${configPath}.backup-${formatBackupTimestamp2(now?.() ?? new Date)}`;
   await mkdir8(dirname21(configPath), { recursive: true });
-  await writeFile15(backupPath, original);
-  await writeFile15(configPath, `${next.trimEnd()}
+  await writeFile16(backupPath, original);
+  await writeFile16(configPath, `${next.trimEnd()}
 `);
   return { changed: true, backupPath };
 }
@@ -170971,28 +162224,28 @@ function nodeErrorCode5(error) {
 }
 
 // packages/omo-codex/src/install/codex-cleanup-safety.ts
-import { dirname as dirname22, isAbsolute as isAbsolute10, join as join64, relative as relative6, resolve as resolve17 } from "node:path";
+import { dirname as dirname22, isAbsolute as isAbsolute10, join as join64, relative as relative6, resolve as resolve18 } from "node:path";
 function codexHomeResolvesToFilesystemRoot(codexHome) {
-  const resolved = resolve17(codexHome);
+  const resolved = resolve18(codexHome);
   return dirname22(resolved) === resolved;
 }
 function validateManagedCleanupTarget(input) {
   if (!isAbsolute10(input.path))
     return skipped(input.path, "outside managed Codex cleanup scope");
-  const codexHome = resolve17(input.codexHome);
+  const codexHome = resolve18(input.codexHome);
   if (codexHomeResolvesToFilesystemRoot(codexHome))
     return skipped(input.path, "Codex home resolves to a filesystem root");
-  const target = resolve17(input.path);
+  const target = resolve18(input.path);
   if (!isWithinDirectory(codexHome, target))
     return skipped(input.path, "outside managed Codex cleanup scope");
   if (target === codexHome)
     return skipped(input.path, "outside managed Codex cleanup scope");
   const exactManagedRoots = new Set([
-    resolve17(join64(codexHome, "plugins", "cache", "sisyphuslabs")),
-    resolve17(join64(codexHome, ".tmp", "marketplaces", "sisyphuslabs")),
-    resolve17(join64(codexHome, "runtime", "ast-grep")),
-    resolve17(join64(codexHome, "runtime", "node")),
-    resolve17(join64(codexHome, "plugins", "data", "omo-sisyphuslabs", "bootstrap"))
+    resolve18(join64(codexHome, "plugins", "cache", "sisyphuslabs")),
+    resolve18(join64(codexHome, ".tmp", "marketplaces", "sisyphuslabs")),
+    resolve18(join64(codexHome, "runtime", "ast-grep")),
+    resolve18(join64(codexHome, "runtime", "node")),
+    resolve18(join64(codexHome, "plugins", "data", "omo-sisyphuslabs", "bootstrap"))
   ]);
   if (exactManagedRoots.has(target))
     return null;
@@ -171022,7 +162275,7 @@ function skipped(path, reason) {
 var INSTALLED_AGENTS_MANIFEST = ".installed-agents.json";
 async function cleanupCodexLight(input = {}) {
   const env = input.env ?? process.env;
-  const codexHome = resolve18(input.codexHome ?? env.CODEX_HOME ?? join65(userHomeDir(), ".codex"));
+  const codexHome = resolve19(input.codexHome ?? env.CODEX_HOME ?? join65(userHomeDir(), ".codex"));
   const configPath = join65(codexHome, "config.toml");
   const installedBinDir = await readInstalledCodexBinDir(codexHome);
   const agentPaths = await collectInstalledAgentPaths(codexHome, configPath);
@@ -171171,13 +162424,13 @@ async function collectInstalledAgentPaths(codexHome, configPath) {
 async function readManagedAgentPathsFromConfig(codexHome, configPath) {
   if (!await exists6(configPath))
     return [];
-  const config = await readFile27(configPath, "utf8");
+  const config = await readFile28(configPath, "utf8");
   return MANAGED_CODEX_AGENT_NAMES2.filter((agentName) => config.includes(`config_file = ${JSON.stringify(`./agents/${agentName}.toml`)}`)).map((agentName) => join65(codexHome, "agents", `${agentName}.toml`));
 }
 async function readInstalledAgentManifest(manifestPath) {
   if (!await exists6(manifestPath))
     return [];
-  const parsed = JSON.parse(await readFile27(manifestPath, "utf8"));
+  const parsed = JSON.parse(await readFile28(manifestPath, "utf8"));
   if (!isPlainRecord4(parsed) || !Array.isArray(parsed.agents))
     return [];
   return parsed.agents.filter((path) => typeof path === "string");
@@ -171236,7 +162489,7 @@ init_home_directory();
 init_resolve_agent_home();
 import { execFile as execFile3 } from "node:child_process";
 import { existsSync as existsSync30 } from "node:fs";
-import { dirname as dirname26, join as join71, resolve as resolve22 } from "node:path";
+import { dirname as dirname26, join as join71, resolve as resolve23 } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify as promisify2 } from "node:util";
 
@@ -171297,7 +162550,7 @@ function launcherCmdOwnership(path, io = { readPrefix }) {
 
 // packages/omo-senpi/src/install/local-launcher.ts
 import { chmodSync as chmodSync4, mkdirSync as mkdirSync13, rmSync as rmSync5, writeFileSync as writeFileSync9 } from "node:fs";
-import { dirname as dirname23, join as join67, resolve as resolve20 } from "node:path";
+import { dirname as dirname23, join as join67, resolve as resolve21 } from "node:path";
 
 // packages/omo-native/bin/lib/brand-logo.generated.js
 var OMO_BRAND_LOGO = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiPgogIDxwYXRoIGZpbGw9IiNGNEY0RjQiIGQ9Ik01MTIuMDAgMTAwLjUwIEM1OTEuMTMgMTAwLjUwIDY5Ny42NiAxMDIuMzcgNzQ5LjM5IDEwNi4yNyBDODAxLjExIDExMC4xNyA4MDIuMzUgMTE1Ljg0IDgyMi4zNSAxMjMuOTAgQzg0Mi4zNCAxMzEuOTYgODU2LjQwIDE0MS42OCA4NjkuMzYgMTU0LjY0IEM4ODIuMzIgMTY3LjYwIDg5Mi4wNCAxODEuNjYgOTAwLjEwIDIwMS42NSBDOTA4LjE2IDIyMS42NSA5MTMuODMgMjIyLjg5IDkxNy43MyAyNzQuNjEgQzkyMS42MyAzMjYuMzQgOTIzLjUwIDQzMi44NyA5MjMuNTAgNTEyLjAwIEM5MjMuNTAgNTkxLjEzIDkyMS42MyA2OTcuNjYgOTE3LjczIDc0OS4zOSBDOTEzLjgzIDgwMS4xMSA5MDguMTYgODAyLjM1IDkwMC4xMCA4MjIuMzUgQzg5Mi4wNCA4NDIuMzQgODgyLjMyIDg1Ni40MCA4NjkuMzYgODY5LjM2IEM4NTYuNDAgODgyLjMyIDg0Mi4zNCA4OTIuMDQgODIyLjM1IDkwMC4xMCBDODAyLjM1IDkwOC4xNiA4MDEuMTEgOTEzLjgzIDc0OS4zOSA5MTcuNzMgQzY5Ny42NiA5MjEuNjMgNTkxLjEzIDkyMy41MCA1MTIuMDAgOTIzLjUwIEM0MzIuODcgOTIzLjUwIDMyNi4zNCA5MjEuNjMgMjc0LjYxIDkxNy43MyBDMjIyLjg5IDkxMy44MyAyMjEuNjUgOTA4LjE2IDIwMS42NSA5MDAuMTAgQzE4MS42NiA4OTIuMDQgMTY3LjYwIDg4Mi4zMiAxNTQuNjQgODY5LjM2IEMxNDEuNjggODU2LjQwIDEzMS45NiA4NDIuMzQgMTIzLjkwIDgyMi4zNSBDMTE1Ljg0IDgwMi4zNSAxMTAuMTcgODAxLjExIDEwNi4yNyA3NDkuMzkgQzEwMi4zNyA2OTcuNjYgMTAwLjUwIDU5MS4xMyAxMDAuNTAgNTEyLjAwIEMxMDAuNTAgNDMyLjg3IDEwMi4zNyAzMjYuMzQgMTA2LjI3IDI3NC42MSBDMTEwLjE3IDIyMi44OSAxMTUuODQgMjIxLjY1IDEyMy45MCAyMDEuNjUgQzEzMS45NiAxODEuNjYgMTQxLjY4IDE2Ny42MCAxNTQuNjQgMTU0LjY0IEMxNjcuNjAgMTQxLjY4IDE4MS42NiAxMzEuOTYgMjAxLjY1IDEyMy45MCBDMjIxLjY1IDExNS44NCAyMjIuODkgMTEwLjE3IDI3NC42MSAxMDYuMjcgQzMyNi4zNCAxMDIuMzcgNDMyLjg3IDEwMC41MCA1MTIuMDAgMTAwLjUwWiIvPgogIDxnIHRyYW5zZm9ybT0ic2NhbGUoMC41KSI+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjAwMDAwMCwyMDQ4LjAwMDAwMCkgc2NhbGUoMC4wNTAwMDAsLTAuMDUwMDAwKSI+CiAgICAgIDxwYXRoIGZpbGw9IiMwNDE2MTciIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTkyNzAgMzIxNjcgYy0zMDkgLTY0IC00NTYgLTE1MiAtNjIxIC0zNzMgLTU2MiAtNzQ4IC03NzYgLTI2ODkKLTU0NyAtNDk4NCAxMTggLTExODcgMzI1IC0yNjAwIDU3MCAtMzg5MCAxNDMgLTc1MyAxNTIgLTY1MyAtMTI4IC0xMzgwIC00MDMKLTEwNDUgLTY0MyAtMTg3MyAtODEyIC0yODAwIC04NTMgLTQ2ODkgMTk3OSAtNzk4NiA3ODU4IC05MTQ4IDExNDAgLTIyNSAyNTE0Ci0zOTcgMzIwMiAtNDAwIGwzNjEgLTIgNzkgNTUgYzI2NCAxODIgMjEwIDY0MiAtMTExIDk0MiAtMzg3IDM2MiAtOTUwIDUzMgotMjgwMSA4NDUgLTMwMDQgNTA3IC00MjQ5IDk2NSAtNTUyMCAyMDMwIC0xMzU4IDExMzggLTIwMTIgMjg3OCAtMTgwOSA0ODEwCjU0NSA1MTk1IDY2MTcgODcyNiAxMzUyOSA3ODY2IDU1MDYgLTY4NCA5NDgwIC00MjU1IDk0ODAgLTg1MTggMCAtMjYwNyAtMTQ2MgotNDUyMiAtNDE1NyAtNTQ0OCAtOTI3IC0zMTggLTE1MzQgLTQ1OSAtMzIwMyAtNzQwIC0xODUxIC0zMTMgLTI0MTQgLTQ4MwotMjgwMSAtODQ1IC0zMjEgLTMwMCAtMzc1IC03NjAgLTExMSAtOTQyIGw3OSAtNTUgMzYxIDIgYzY4OCAzIDIwNjIgMTc1IDMyMDIKNDAwIDU4NzkgMTE2MiA4NzExIDQ0NTkgNzg1OCA5MTQ4IC0xNjkgOTI3IC00MDkgMTc1NSAtODEyIDI4MDAgLTI4MCA3MjcKLTI3MSA2MjcgLTEyOCAxMzgwIDI0NSAxMjkwIDQ1MiAyNzAzIDU3MCAzODkwIDI3MSAyNzIwIC03NyA0ODYxIC04NTUgNTI1OQotNzU4IDM4OCAtMjMxMCAtMjM4IC01MDIxIC0yMDI0IC04NjggLTU3MSAtNzY0IC01NTcgLTE0ODkgLTIxMSAtMzI3MSAxNTU4Ci02NzU1IDE1NTggLTEwMDI2IDAgLTcyNSAtMzQ2IC02MjEgLTM2MCAtMTQ4OSAyMTEgLTIzNzEgMTU2MiAtMzk1OSAyMjc4Ci00NzA4IDIxMjJ6IG00MTMyIC0zMzQ1IGMxNzUgLTE3NSAxMjQgLTI2OCAtNDA5IC03MzkgLTEwMjggLTkxMCAtMTk5NSAtMjA1MwotMjcxMyAtMzIwOSAtOTcgLTE1NiAtMjAwIC0zMTggLTIyOCAtMzU5IC0yMjEgLTMyMSAtNjQ2IC03NiAtNDY5IDI3MCAxNTMKMzAxIDg4MyAxMzM0IDEzODggMTk2NSA1NzggNzIzIDE0NjYgMTYxNCAyMDI5IDIwMzUgMTkxIDE0MiAyODggMTUxIDQwMiAzN3oKbTE0NTA3IC0xIGM0OTYgLTM0MSAxNDgyIC0xMzIzIDIwODAgLTIwNzEgNTA1IC02MzEgMTIzNSAtMTY2NCAxMzg4IC0xOTY1CjE3NyAtMzQ2IC0yNDggLTU5MSAtNDY5IC0yNzAgLTI4IDQxIC0xMzEgMjAzIC0yMjggMzU5IC03MTggMTE1NiAtMTY4NSAyMjk5Ci0yNzEzIDMyMDkgLTUzNSA0NzMgLTU4NSA1NjQgLTQwNyA3NDIgMTAwIDEwMCAxOTkgOTkgMzQ5IC00eiBNMTk5MTAgMjUzMDggYy00MDM5IC0yMDUgLTcyMTIgLTE2NjYgLTkwODYgLTQxODQgLTE4NDAgLTI0NzMgLTE3NTMKLTU3OTQgMTk2IC03NTQwIDExNjEgLTEwNDAgMjQ0NyAtMTUxOCA1NDIwIC0yMDE1IDEzNzQgLTIyOSAxOTk4IC0zODAgMjQ1NgotNTkxIDc1NCAtMzQ4IDExNjMgLTEwMDAgMTAzMyAtMTY1MCAtMTAgLTQ5IC0xIC03MiA0NyAtMTI0IGw2MCAtNjQgNDQ0IDAKNDQ0IDAgNjAgNjQgYzQ4IDUyIDU3IDc1IDQ3IDEyNCAtMTMwIDY1MCAyNzkgMTMwMiAxMDMzIDE2NTAgNDU4IDIxMSAxMDgyCjM2MiAyNDU2IDU5MSAyOTczIDQ5NyA0MjU5IDk3NSA1NDIwIDIwMTUgMjA4NCAxODY2IDIwMjYgNTM3NCAtMTMxIDc5NTYKLTIwNjMgMjQ2OSAtNTk5NSAzOTY2IC05ODk5IDM3Njh6IG0tNDY0NCAtNDM3NCBjMTM1NiAtMzYwIDIyNzIgLTE5MDkgMTk5OAotMzM3OCAtNDI2IC0yMjc4IC0yODU2IC0zMTQ0IC00NDI0IC0xNTc2IC0xNDk3IDE0OTYgLTkyNCA0MjE4IDEwMzEgNDg5OSAzOTMKMTM3IDk5NiAxNjEgMTM5NSA1NXogbTExNDgwIDM1IGMxNDkxIC0yNjEgMjUwNCAtMTkyMSAyMTU0IC0zNTMyIC00ODcgLTIyNDcKLTMxMDggLTMwMjQgLTQ1MjUgLTEzNDEgLTE3MTkgMjA0MiAtMTI5IDUzMTAgMjM3MSA0ODczeiBtLTY5NDggLTI5ODAgYzE3MgotNDAgMzQxIC0xMzMgNDk1IC0yNzMgOTUgLTg2IDE0MyAtMTE2IDE4NyAtMTE2IDQ0IDAgOTIgMzAgMTg3IDExNiA3MTggNjUwCjE3MTYgMTg4IDE4NTQgLTg2MCAzNSAtMjY3IDE4IC05NjggLTI1IC0xMDQ4IC0xMTkgLTIxOSAtMzUwIC0yNTEgLTQ5MSAtNjgKLTY4IDg5IC03MyAxMjQgLTg1IDY3MCAtMTMgNjIzIC0yNSA2NzUgLTIwMCA4MzggLTIxMiAxOTggLTUxNiAxOTkgLTczNSAyCi0xODAgLTE2MSAtMTkyIC0yMTIgLTIwNSAtODQwIC0xMiAtNTQ2IC0xNyAtNTgxIC04NSAtNjcwIC0xMjIgLTE1OSAtMzA4Ci0xNTkgLTQzMCAwIC02OCA4OSAtNzMgMTI0IC04NSA2NzAgLTEzIDYyOCAtMjUgNjc5IC0yMDUgODQwIC0yMTkgMTk3IC01MjMKMTk2IC03MzUgLTIgLTE3NSAtMTYzIC0xODcgLTIxNSAtMjAwIC04MzggLTEyIC01NDYgLTE3IC01ODEgLTg1IC02NzAgLTE0MQotMTgzIC0zNzIgLTE1MSAtNDkxIDY4IC03NCAxMzYgLTU0IDEwMzkgMzAgMTMzMiAxNzAgNTk0IDc1OCA5NzggMTMwNCA4NDl6IE0xNDM0MCAyMDI5MCBjLTE4NTggLTM3MiAtMjIzMCAtMzIyOCAtNTQ2IC00MTkxIDEyODAgLTczMiAyNzg2IDMzOAoyNzg2IDE5ODEgMCAxMzkxIC0xMDY4IDI0NDUgLTIyNDAgMjIxMHogTTI1OTkwIDIwMjkxIGMtMTczMyAtMzQzIC0yMjA4IC0yOTgxIC03MzIgLTQwNjkgMTI4NyAtOTQ5IDI5ODEgMTA4CjI5ODIgMTg2MCAwIDEzOTIgLTEwNzAgMjQ0MyAtMjI1MCAyMjA5eiIvPgogICAgPC9nPgogIDwvZz4KPC9zdmc+Cg==";
@@ -171338,7 +162591,7 @@ function renderLocalLauncher(options) {
   return `${LAUNCHER_HEADER}import { spawn } from "node:child_process"
 import { existsSync } from "node:fs"
 import { homedir } from "node:os"
-import { join } from "node:path"
+import { join, resolve } from "node:path"
 import { pathToFileURL } from "node:url"
 
 const brand = ${JSON.stringify(brand)}
@@ -171358,7 +162611,8 @@ try {
 // The same directory the published launcher pins, so a local install shares one state location
 // with the published one and with anything either of them spawns.
 const agentDir = process.env.OMO_CODING_AGENT_DIR ?? process.env.SENPI_CODING_AGENT_DIR
-  ?? process.env.PI_CODING_AGENT_DIR ?? join(homedir(), ".omo", "agent")
+  ?? process.env.PI_CODING_AGENT_DIR
+  ?? join(process.env.OMO_HOME?.trim() ? resolve(process.env.OMO_HOME.trim()) : join(homedir(), ".omo"), "agent")
 const env = {
   ...process.env,
   // The plugin this launcher prepends with --extension is the engine's own, never a user flag (#14465).
@@ -171409,9 +162663,9 @@ function installLocalLauncher(options) {
 
 // packages/omo-senpi/src/install/plugin-artifacts.ts
 init_manifest();
-import { createHash as createHash7 } from "node:crypto";
+import { createHash as createHash8 } from "node:crypto";
 import { constants as constants9 } from "node:fs";
-import { access as access3, readFile as readFile29, stat as stat7 } from "node:fs/promises";
+import { access as access3, readFile as readFile30, stat as stat7 } from "node:fs/promises";
 import { dirname as dirname25, join as join70 } from "node:path";
 
 // packages/omo-senpi/plugin/scripts/runtime-files.mjs
@@ -171495,7 +162749,7 @@ var SDK_RUNTIME_FILES = [
     lazy: true,
     ceiling: 456347,
     staticSet: "omo-sdk-sign-in-static-modules.json",
-    packages: ["typebox", "zod"]
+    packages: ["zod"]
   }
 ];
 var runtimeArtifactPaths = (table = SDK_RUNTIME_FILES) => table.map((row) => join68(...row.output.split("/")));
@@ -171515,15 +162769,15 @@ function sdkRuntimeChunkPaths(stampText, pathJoin = join68) {
 
 // packages/omo-senpi/src/install/senpi-settings.ts
 import { constants as constants8 } from "node:fs";
-import { access as access2, copyFile as copyFile3, mkdir as mkdir9, readFile as readFile28, rename as rename6, writeFile as writeFile16 } from "node:fs/promises";
-import { basename as basename10, dirname as dirname24, join as join69, resolve as resolve21 } from "node:path";
+import { access as access2, copyFile as copyFile3, mkdir as mkdir9, readFile as readFile29, rename as rename6, writeFile as writeFile17 } from "node:fs/promises";
+import { basename as basename10, dirname as dirname24, join as join69, resolve as resolve22 } from "node:path";
 var OMO_SENPI_PACKAGE_NAME = "@code-yeongyu/omo-senpi";
 var GENERATED_PLUGIN_BASENAME = /^omo-senpi-cli-plugin-[A-Za-z0-9]{6}$/;
 var LEGACY_BUILTIN_SHADOW_PACKAGES = [join69("packages", "pi-goal"), join69("packages", "pi-webfetch")];
 async function readSettings(settingsPath) {
   let raw;
   try {
-    raw = await readFile28(settingsPath, "utf8");
+    raw = await readFile29(settingsPath, "utf8");
   } catch (error) {
     if (isErrno(error, "ENOENT"))
       return {};
@@ -171547,13 +162801,13 @@ function dedupePackages(packages) {
   return [...new Set(packages)];
 }
 function removeLegacyBuiltinShadows(packages, repoRoot, agentDir) {
-  const shadowPaths = new Set(LEGACY_BUILTIN_SHADOW_PACKAGES.map((path) => resolve21(repoRoot, path)));
-  return packages.filter((entry) => !shadowPaths.has(resolve21(agentDir, entry)));
+  const shadowPaths = new Set(LEGACY_BUILTIN_SHADOW_PACKAGES.map((path) => resolve22(repoRoot, path)));
+  return packages.filter((entry) => !shadowPaths.has(resolve22(agentDir, entry)));
 }
 async function removeSupersededOmoPackages(packages, currentPluginPath, agentDir) {
-  const currentPath = resolve21(currentPluginPath);
+  const currentPath = resolve22(currentPluginPath);
   const entries = await Promise.all(packages.map(async (entry) => {
-    const packagePath = resolve21(agentDir, entry);
+    const packagePath = resolve22(agentDir, entry);
     if (packagePath === currentPath)
       return currentPath;
     if (await readPackageName(packagePath) === OMO_SENPI_PACKAGE_NAME)
@@ -171570,11 +162824,11 @@ async function writeSettingsAtomically(settingsPath, settings) {
   if (await fileExists(settingsPath)) {
     await copyFile3(settingsPath, backupPath);
   } else {
-    await writeFile16(backupPath, `{}
+    await writeFile17(backupPath, `{}
 `, "utf8");
   }
   const tempPath = `${settingsPath}.${process.pid}.${Date.now()}.tmp`;
-  await writeFile16(tempPath, `${JSON.stringify(settings, null, 2)}
+  await writeFile17(tempPath, `${JSON.stringify(settings, null, 2)}
 `, "utf8");
   await rename6(tempPath, settingsPath);
   return backupPath;
@@ -171597,7 +162851,7 @@ function isRecord15(value) {
 async function readPackageName(packagePath) {
   let raw;
   try {
-    raw = await readFile28(join69(packagePath, "package.json"), "utf8");
+    raw = await readFile29(join69(packagePath, "package.json"), "utf8");
   } catch (error) {
     if (isErrno(error, "ENOENT") || isErrno(error, "ENOTDIR"))
       return;
@@ -171737,7 +162991,7 @@ async function hasMissingPluginArtifact(pluginPath) {
   }
   let chunks;
   try {
-    chunks = sdkRuntimeChunkPaths(await readFile29(join70(pluginPath, SDK_RUNTIME_STAMP), "utf8"));
+    chunks = sdkRuntimeChunkPaths(await readFile30(join70(pluginPath, SDK_RUNTIME_STAMP), "utf8"));
   } catch {
     return true;
   }
@@ -171763,7 +163017,7 @@ async function verifyAstGrepRuntimeIntegrity(pluginPath, platform) {
   }
   let manifest;
   try {
-    manifest = JSON.parse(await readFile29(manifestPath, "utf8"));
+    manifest = JSON.parse(await readFile30(manifestPath, "utf8"));
   } catch (error) {
     throw astGrepIntegrityError(runtimeEntry, `manifest is unreadable or invalid JSON: ${messageOf(error)}`);
   }
@@ -171772,7 +163026,7 @@ async function verifyAstGrepRuntimeIntegrity(pluginPath, platform) {
   }
   let actualSha256;
   try {
-    actualSha256 = createHash7("sha256").update(await readFile29(runtimeEntry)).digest("hex");
+    actualSha256 = createHash8("sha256").update(await readFile30(runtimeEntry)).digest("hex");
   } catch (error) {
     throw astGrepIntegrityError(runtimeEntry, `runtime hash could not be computed: ${messageOf(error)}`);
   }
@@ -171842,10 +163096,10 @@ async function runSenpiInstaller(options = {}) {
 function resolveInstallContext(options) {
   const env = options.env ?? process.env;
   const allowBuild = options.pluginPath === undefined;
-  const repoRoot = resolve22(options.repoRoot ?? (allowBuild ? findRepoRoot2(dirname26(fileURLToPath(import.meta.url))) : dirname26(resolve22(options.pluginPath))));
+  const repoRoot = resolve23(options.repoRoot ?? (allowBuild ? findRepoRoot2(dirname26(fileURLToPath(import.meta.url))) : dirname26(resolve23(options.pluginPath))));
   const homeDir = options.homeDir ?? resolveHomeDir2(options.env);
-  const agentDir = resolve22(options.agentDir ?? resolveAgentHome({ env, homeDir }));
-  const pluginPath = resolve22(options.pluginPath ?? join71(repoRoot, "packages", "omo-senpi", "plugin"));
+  const agentDir = resolve23(options.agentDir ?? resolveAgentHome({ env, homeDir }));
+  const pluginPath = resolve23(options.pluginPath ?? join71(repoRoot, "packages", "omo-senpi", "plugin"));
   return {
     env,
     repoRoot,
@@ -171877,7 +163131,7 @@ function findRepoRoot2(importerDir) {
   for (let depth = 0;depth <= 7; depth += 1) {
     if (fileExistsSync(join71(current, "packages", "omo-senpi", "plugin", "package.json")))
       return current;
-    current = resolve22(current, "..");
+    current = resolve23(current, "..");
   }
   throw new Error("Unable to locate packages/omo-senpi/plugin/package.json from installer module");
 }
@@ -171913,7 +163167,7 @@ async function runNativeDevInstaller(options) {
   return runSenpiInstaller(options);
 }
 // packages/omo-opencode/src/cli/install-native/legacy-omo-bin.ts
-import { lstatSync as lstatSync5, readFileSync as readFileSync15, realpathSync as realpathSync8, statSync as statSync4 } from "node:fs";
+import { lstatSync as lstatSync5, readFileSync as readFileSync16, realpathSync as realpathSync9, statSync as statSync5 } from "node:fs";
 import { dirname as dirname27, isAbsolute as isAbsolute12, join as join72, posix as posix9, win32 as win325 } from "node:path";
 var NATIVE_OMO_PACKAGE = "omo-ai";
 var LEGACY_OMO_BIN_PACKAGES = ["oh-my-openagent", "oh-my-opencode", "lazycodex"];
@@ -172026,9 +163280,9 @@ function bunxEntryPaths(binPath) {
   const sidecar = `${binPath.slice(0, -4)}.bunx`;
   let contents;
   try {
-    if (!statSync4(sidecar).isFile())
+    if (!statSync5(sidecar).isFile())
       return [];
-    contents = readFileSync15(sidecar).toString("utf16le");
+    contents = readFileSync16(sidecar).toString("utf16le");
   } catch {
     return [];
   }
@@ -172077,7 +163331,7 @@ function parseManifest(manifest) {
 }
 function realPathOf(path) {
   try {
-    return realpathSync8(path);
+    return realpathSync9(path);
   } catch {
     return path;
   }
@@ -172087,7 +163341,7 @@ function readShimText(path) {
 }
 function readWholeFile(path) {
   try {
-    return readFileSync15(path, "utf8");
+    return readFileSync16(path, "utf8");
   } catch {
     return null;
   }
@@ -172349,12 +163603,12 @@ async function starGitHubRepositories(platform = "both", runCommand = runGitHubS
 init_provider_availability();
 
 // packages/omo-opencode/src/cli/config-manager/add-tui-plugin-to-tui-config.ts
-import { existsSync as existsSync32, mkdirSync as mkdirSync14, readFileSync as readFileSync17 } from "node:fs";
+import { existsSync as existsSync32, mkdirSync as mkdirSync14, readFileSync as readFileSync18 } from "node:fs";
 import { join as join74 } from "node:path";
 
 // packages/omo-opencode/src/cli/doctor/checks/tui-plugin-config.ts
 init_shared();
-import { existsSync as existsSync31, readFileSync as readFileSync16 } from "node:fs";
+import { existsSync as existsSync31, readFileSync as readFileSync17 } from "node:fs";
 import { join as join73 } from "node:path";
 var TUI_SUBPATH = "tui";
 var TUI_EXPORT_SUBPATH = `./${TUI_SUBPATH}`;
@@ -172381,7 +163635,7 @@ function packageJsonExportsTui(pkgJsonPath) {
   if (!existsSync31(pkgJsonPath))
     return null;
   try {
-    const parsed = JSON.parse(readFileSync16(pkgJsonPath, "utf-8"));
+    const parsed = JSON.parse(readFileSync17(pkgJsonPath, "utf-8"));
     if (parsed.exports === undefined)
       return null;
     if (typeof parsed.exports === "string")
@@ -172423,7 +163677,7 @@ function isOurFilePluginEntry(entry) {
     const pkgJsonPath = fileEntryPackageJsonPath(entry);
     if (!existsSync31(pkgJsonPath))
       return false;
-    const parsed = JSON.parse(readFileSync16(pkgJsonPath, "utf-8"));
+    const parsed = JSON.parse(readFileSync17(pkgJsonPath, "utf-8"));
     return typeof parsed.name === "string" && ACCEPTED_PACKAGE_NAMES.includes(parsed.name);
   } catch (error) {
     log2("[tui-plugin-config] Failed to inspect file plugin package", {
@@ -172476,7 +163730,7 @@ function detectServerPluginRegistration() {
     return { registered: false, configPath: null, entry: null, packageExportsTui: null };
   }
   try {
-    const parsed = parseJsonc(readFileSync16(configPath, "utf-8"));
+    const parsed = parseJsonc(readFileSync17(configPath, "utf-8"));
     const plugins = parsed.plugin ?? [];
     let serverEntry;
     for (const entry of plugins) {
@@ -172514,7 +163768,7 @@ function detectTuiPluginRegistration() {
     };
   }
   try {
-    const parsed = parseJsonc(readFileSync16(tuiJsonPath, "utf-8"));
+    const parsed = parseJsonc(readFileSync17(tuiJsonPath, "utf-8"));
     const plugins = parsed.plugin ?? [];
     return {
       registered: plugins.some(isTuiPluginEntry),
@@ -172666,7 +163920,7 @@ init_shared();
 init_write_file_atomically();
 function readConfig(path) {
   try {
-    const parsed = parseJsonc(readFileSync17(path, "utf-8"));
+    const parsed = parseJsonc(readFileSync18(path, "utf-8"));
     if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
       return parsed;
     }
@@ -172757,7 +164011,7 @@ function ensureTuiPluginEntry(opts = {}) {
 // packages/omo-opencode/src/cli/config-manager/refresh-opencode-plugin-sandbox.ts
 init_shared();
 init_config_context();
-import { existsSync as existsSync33, readFileSync as readFileSync18 } from "node:fs";
+import { existsSync as existsSync33, readFileSync as readFileSync19 } from "node:fs";
 import { join as join75 } from "node:path";
 function readPluginEntries(configDir) {
   for (const name of ["opencode.jsonc", "opencode.json"]) {
@@ -172765,7 +164019,7 @@ function readPluginEntries(configDir) {
     if (!existsSync33(configPath))
       continue;
     try {
-      const parsed = parseJsonc(readFileSync18(configPath, "utf-8"));
+      const parsed = parseJsonc(readFileSync19(configPath, "utf-8"));
       if (!parsed || typeof parsed !== "object" || Array.isArray(parsed))
         continue;
       return (parsed.plugin ?? []).filter((entry) => typeof entry === "string");
@@ -172837,7 +164091,7 @@ function describeResult2(result) {
 }
 async function installAstGrepForOpenCode(options = {}) {
   const platform = options.platform ?? process.platform;
-  const baseDir = join76(options.homeDir ?? userHomeDir(), ".omo");
+  const baseDir = omoHomeDir(process.env, options.homeDir ?? userHomeDir());
   const targetDir = astGrepRuntimeDir(baseDir, platform, options.arch ?? process.arch);
   const skillDir = join76(options.sharedSkillsRoot ?? sharedSkillsRootPath(), "ast-grep");
   const installer = options.installer ?? runAstGrepSkillInstall;
@@ -175419,7 +166673,7 @@ init_js_yaml();
 
 // packages/skills-loader-core/src/features/opencode-skill-loader/skill-provenance.ts
 init_home_directory();
-import { basename as basename11, dirname as dirname29, join as join80, resolve as resolve25, sep as sep10 } from "node:path";
+import { basename as basename11, dirname as dirname29, join as join80, resolve as resolve26, sep as sep10 } from "node:path";
 
 // packages/skills-loader-core/src/shared/claude-config-dir.ts
 init_src();
@@ -175433,8 +166687,8 @@ function getClaudeConfigDir() {
 }
 // packages/skills-loader-core/src/shared/opencode-config-dir.ts
 init_home_directory();
-import { existsSync as existsSync35, realpathSync as realpathSync9 } from "node:fs";
-import { join as join78, posix as posix10, resolve as resolve23, win32 as win326 } from "node:path";
+import { existsSync as existsSync35, realpathSync as realpathSync10 } from "node:fs";
+import { join as join78, posix as posix10, resolve as resolve24, win32 as win326 } from "node:path";
 
 // packages/skills-loader-core/src/shared/plugin-identity.ts
 init_src();
@@ -175483,11 +166737,11 @@ function resolveConfigPath2(pathValue) {
   if (isWslEnvironment2() && pathValue.startsWith("/")) {
     return posix10.normalize(pathValue);
   }
-  const resolvedPath = resolve23(pathValue);
+  const resolvedPath = resolve24(pathValue);
   if (!existsSync35(resolvedPath))
     return resolvedPath;
   try {
-    return realpathSync9(resolvedPath);
+    return realpathSync10(resolvedPath);
   } catch (error) {
     if (error instanceof Error) {
       return resolvedPath;
@@ -175558,23 +166812,23 @@ function getOpenCodeConfigDir2(options) {
   return tauriDir;
 }
 // packages/skills-loader-core/src/shared/project-discovery-dirs.ts
-import { execFileSync as execFileSync3 } from "node:child_process";
-import { existsSync as existsSync36, realpathSync as realpathSync10 } from "node:fs";
-import { dirname as dirname28, join as join79, resolve as resolve24, win32 as win327 } from "node:path";
+import { execFileSync as execFileSync4 } from "node:child_process";
+import { existsSync as existsSync36, realpathSync as realpathSync11 } from "node:fs";
+import { dirname as dirname28, join as join79, resolve as resolve25, win32 as win327 } from "node:path";
 var worktreePathCache2 = new Map;
 function normalizePath(path) {
-  const resolvedPath = process.platform !== "win32" && win327.isAbsolute(path) ? path : resolve24(path);
+  const resolvedPath = process.platform !== "win32" && win327.isAbsolute(path) ? path : resolve25(path);
   if (!existsSync36(resolvedPath)) {
     return resolvedPath;
   }
   try {
-    return realpathSync10.native(resolvedPath);
+    return realpathSync11.native(resolvedPath);
   } catch (error) {
     if (!(error instanceof Error)) {
       throw error;
     }
     try {
-      return realpathSync10(resolvedPath);
+      return realpathSync11(resolvedPath);
     } catch (fallbackError) {
       if (!(fallbackError instanceof Error)) {
         throw fallbackError;
@@ -175588,7 +166842,7 @@ function pathKey2(path) {
   return process.platform === "win32" ? normalized.toLowerCase() : normalized;
 }
 function detectWorktreePath(directory) {
-  const resolvedDirectory = resolve24(directory);
+  const resolvedDirectory = resolve25(directory);
   const cacheKey = pathKey2(normalizePath(resolvedDirectory));
   if (worktreePathCache2.has(cacheKey)) {
     return worktreePathCache2.get(cacheKey);
@@ -175605,7 +166859,7 @@ function detectWorktreePath(directory) {
     ancestor = parent;
   }
   try {
-    const worktreePath = execFileSync3("git", ["rev-parse", "--show-toplevel"], {
+    const worktreePath = execFileSync4("git", ["rev-parse", "--show-toplevel"], {
       cwd: resolvedDirectory,
       encoding: "utf-8",
       timeout: 5000,
@@ -175631,7 +166885,7 @@ function knownUserSkillRoots() {
   return [
     join80(getClaudeConfigDir(), "skills"),
     join80(home, ".agents", "skills"),
-    join80(home, ".omo", "agent", "skills"),
+    join80(omoHomeDir(process.env, home), "agent", "skills"),
     join80(home, ".senpi", "agent", "skills"),
     sharedSkillsRootPath(),
     ...getOpenCodeConfigDirs2({ binary: "opencode" }).flatMap((dir) => [join80(dir, "skills"), join80(dir, "skill")])
@@ -175869,6 +167123,15 @@ function loadOmoOpenCodeConfigChain(directory, environment = process.env) {
   if (Object.keys(resolvedModels.config).length > 0) {
     const source = loaded.layers[0]?.source.path ?? directory;
     views.push({ config: resolvedModels.config, keyPrefix: "", path: source });
+  }
+  const allowedProviders = collectAllowedProviders({
+    layers: loaded.layers,
+    harness: "opencode",
+    ...selectedProfile === undefined ? {} : { profile: selectedProfile }
+  });
+  if (allowedProviders !== undefined) {
+    const source = loaded.layers[0]?.source.path ?? directory;
+    views.push({ config: { task: { allowedProviders: [...allowedProviders] } }, keyPrefix: "", path: source });
   }
   let protectedUserView = {};
   for (const layer of loaded.layers) {
@@ -176610,6 +167873,7 @@ var OhMyOpenCodeConfigSchema = object({
   ralph_loop: record(string2(), unknown()).optional(),
   runtime_fallback: union([boolean2(), RuntimeFallbackConfigSchema]).optional(),
   background_task: BackgroundTaskConfigSchema.optional(),
+  task: object({ allowedProviders: array(string2()).optional() }).optional(),
   notification: NotificationConfigSchema.optional(),
   model_capabilities: ModelCapabilitiesConfigSchema.optional(),
   openclaw: OpenClawConfigSchema.optional(),
@@ -176822,7 +168086,8 @@ function validatePluginConfig(directory, environment = process.env) {
     messages,
     warnings,
     path: failing[0]?.path ?? firstFailingView?.path ?? firstView?.path ?? null,
-    config: migrateRalphLoopConfig(migrateLegacyUlwExecuteKey(config))
+    config: migrateRalphLoopConfig(migrateLegacyUlwExecuteKey(config)),
+    unreadable: chain.diagnostics.some((diagnostic) => diagnostic.kind === "read" || diagnostic.kind === "parse")
   };
 }
 
@@ -177558,26 +168823,29 @@ function buildTaskRef(section, label) {
   };
 }
 // packages/boulder-state/src/top-level-task.ts
-import { existsSync as existsSync37, readFileSync as readFileSync19 } from "node:fs";
+import { existsSync as existsSync37, readFileSync as readFileSync20 } from "node:fs";
 function readCurrentTopLevelTask(planPath) {
   if (!existsSync37(planPath)) {
     return null;
   }
   try {
-    const content = readFileSync19(planPath, "utf-8");
+    const content = readFileSync20(planPath, "utf-8");
     return parseCurrentTopLevelTask(content);
   } catch {
     return null;
   }
 }
+// packages/boulder-state/src/storage/read-state.ts
+import { existsSync as existsSync40, readFileSync as readFileSync22 } from "node:fs";
+
 // packages/boulder-state/src/storage/path.ts
 import { existsSync as existsSync38 } from "node:fs";
-import { isAbsolute as isAbsolute14, join as join82, relative as relative9, resolve as resolve26 } from "node:path";
+import { isAbsolute as isAbsolute14, join as join82, relative as relative9, resolve as resolve27 } from "node:path";
 function getBoulderFilePath(directory) {
   return join82(directory, BOULDER_DIR, BOULDER_FILE);
 }
 function resolveTrackedPath(baseDirectory, trackedPath) {
-  return isAbsolute14(trackedPath) ? resolve26(trackedPath) : resolve26(baseDirectory, trackedPath);
+  return isAbsolute14(trackedPath) ? resolve27(trackedPath) : resolve27(baseDirectory, trackedPath);
 }
 function resolveBoulderPlanPath(directory, state) {
   const absolutePlanPath = resolveTrackedPath(directory, state.active_plan);
@@ -177585,26 +168853,27 @@ function resolveBoulderPlanPath(directory, state) {
   if (!worktreePath) {
     return absolutePlanPath;
   }
-  const absoluteDirectory = resolve26(directory);
+  const absoluteDirectory = resolve27(directory);
   const relativePlanPath = relative9(absoluteDirectory, absolutePlanPath);
   if (relativePlanPath.length === 0 || relativePlanPath.startsWith("..") || isAbsolute14(relativePlanPath)) {
     return absolutePlanPath;
   }
   const absoluteWorktreePath = resolveTrackedPath(directory, worktreePath);
-  const worktreePlanPath = resolve26(absoluteWorktreePath, relativePlanPath);
+  const worktreePlanPath = resolve27(absoluteWorktreePath, relativePlanPath);
   return existsSync38(worktreePlanPath) ? worktreePlanPath : absolutePlanPath;
 }
 function resolveBoulderPlanPathForWork(directory, work) {
   return resolveBoulderPlanPath(directory, work);
 }
+
 // packages/boulder-state/src/storage/plan-progress.ts
-import { existsSync as existsSync39, readFileSync as readFileSync20, readdirSync as readdirSync9, statSync as statSync5 } from "node:fs";
+import { existsSync as existsSync39, readFileSync as readFileSync21, readdirSync as readdirSync9, statSync as statSync6 } from "node:fs";
 function getPlanProgress(planPath) {
   if (!existsSync39(planPath)) {
     return { total: 0, completed: 0, isComplete: false };
   }
   try {
-    const content = readFileSync20(planPath, "utf-8");
+    const content = readFileSync21(planPath, "utf-8");
     const checklist = parsePlanChecklist(content);
     return {
       total: checklist.total,
@@ -177615,6 +168884,7 @@ function getPlanProgress(planPath) {
     return { total: 0, completed: 0, isComplete: false };
   }
 }
+
 // packages/boulder-state/src/storage/shared.ts
 var RESERVED_KEYS = new Set(["__proto__", "prototype", "constructor"]);
 var SESSION_ID_PREFIX_PATTERN = /^(codex|opencode|senpi):/;
@@ -177682,15 +168952,15 @@ function selectMirrorWork(state) {
   });
   return sorted[0] ?? null;
 }
+
 // packages/boulder-state/src/storage/read-state.ts
-import { existsSync as existsSync40, readFileSync as readFileSync21 } from "node:fs";
 function readBoulderState(directory) {
   const filePath = getBoulderFilePath(directory);
   if (!existsSync40(filePath)) {
     return null;
   }
   try {
-    const content = readFileSync21(filePath, "utf-8");
+    const content = readFileSync22(filePath, "utf-8");
     const parsed = JSON.parse(content);
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed) || Object.keys(parsed).length === 0) {
       return null;
@@ -177751,6 +169021,9 @@ function getBoulderWorks(state) {
   }
   return [buildWorkFromMirror(state)];
 }
+
+// packages/boulder-state/src/storage/write-state.ts
+var DISK_FULL_CODES = new Set(["ENOSPC", "EDQUOT"]);
 // packages/boulder-state/src/storage/stale-work.ts
 var DEFAULT_STALE_WORK_THRESHOLD_MS = 6 * 60 * 60 * 1000;
 // packages/omo-opencode/src/features/claude-code-session-state/index.ts
@@ -177758,7 +169031,7 @@ init_state();
 // packages/omo-opencode/src/features/run-continuation-state/constants.ts
 var CONTINUATION_MARKER_DIR = ".omo/run-continuation";
 // packages/omo-opencode/src/features/run-continuation-state/storage.ts
-import { existsSync as existsSync41, mkdirSync as mkdirSync15, readFileSync as readFileSync22, rmSync as rmSync7, writeFileSync as writeFileSync10 } from "node:fs";
+import { existsSync as existsSync41, mkdirSync as mkdirSync15, readFileSync as readFileSync23, rmSync as rmSync7, writeFileSync as writeFileSync10 } from "node:fs";
 import { join as join83 } from "node:path";
 function getMarkerPath(directory, sessionID) {
   return join83(directory, CONTINUATION_MARKER_DIR, `${sessionID}.json`);
@@ -177768,7 +169041,7 @@ function readContinuationMarker(directory, sessionID) {
   if (!existsSync41(markerPath))
     return null;
   try {
-    const raw = readFileSync22(markerPath, "utf-8");
+    const raw = readFileSync23(markerPath, "utf-8");
     const parsed = JSON.parse(raw);
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed))
       return null;
@@ -177833,7 +169106,7 @@ async function isSessionInBoulderLineage(input) {
 // packages/omo-opencode/src/hooks/atlas/session-last-agent.ts
 init_shared();
 init_compaction_marker();
-import { readFileSync as readFileSync23, readdirSync as readdirSync10 } from "node:fs";
+import { readFileSync as readFileSync24, readdirSync as readdirSync10 } from "node:fs";
 import { join as join84 } from "node:path";
 var defaultSessionLastAgentDeps = {
   getMessageDir,
@@ -177894,7 +169167,7 @@ async function getLastAgentFromSession(sessionID, client, deps = {}) {
   try {
     const messages = readdirSync10(messageDir).filter((fileName) => fileName.endsWith(".json")).map((fileName) => {
       try {
-        const content = readFileSync23(join84(messageDir, fileName), "utf-8");
+        const content = readFileSync24(join84(messageDir, fileName), "utf-8");
         const parsed = JSON.parse(content);
         return {
           fileName,
@@ -177937,7 +169210,7 @@ init_agent_display_names();
 
 // packages/omo-opencode/src/hooks/ralph-loop/storage.ts
 init_frontmatter2();
-import { existsSync as existsSync42, readFileSync as readFileSync24, writeFileSync as writeFileSync11, unlinkSync as unlinkSync6, mkdirSync as mkdirSync16 } from "node:fs";
+import { existsSync as existsSync42, readFileSync as readFileSync25, writeFileSync as writeFileSync11, unlinkSync as unlinkSync6, mkdirSync as mkdirSync16 } from "node:fs";
 import { dirname as dirname32, join as join85 } from "node:path";
 
 // packages/omo-opencode/src/hooks/ralph-loop/constants.ts
@@ -177955,7 +169228,7 @@ function readState(directory, customPath) {
     return null;
   }
   try {
-    const content = readFileSync24(filePath, "utf-8");
+    const content = readFileSync25(filePath, "utf-8");
     const { data, body } = parseFrontmatter(content);
     const active = data.active;
     const iteration = data.iteration;
@@ -178337,7 +169610,7 @@ async function getMainSessionStatus(ctx) {
 }
 
 // packages/omo-opencode/src/cli/run/v2-client.ts
-import { readFileSync as readFileSync25, existsSync as existsSync43 } from "node:fs";
+import { readFileSync as readFileSync26, existsSync as existsSync43 } from "node:fs";
 
 // packages/omo-opencode/src/v2/event-shape.ts
 function isRecord16(value) {
@@ -178414,7 +169687,7 @@ function textFrom(body) {
 function parentsFrom(file) {
   if (!file || !existsSync43(file))
     return {};
-  const parsed = JSON.parse(readFileSync25(file, "utf8"));
+  const parsed = JSON.parse(readFileSync26(file, "utf8"));
   if (!isRecord17(parsed))
     return {};
   return Object.fromEntries(Object.entries(parsed).filter((entry) => typeof entry[1] === "string"));
@@ -178422,7 +169695,7 @@ function parentsFrom(file) {
 function todosFrom(file, sessionID) {
   if (!file || !sessionID || !existsSync43(file))
     return [];
-  const parsed = JSON.parse(readFileSync25(file, "utf8"));
+  const parsed = JSON.parse(readFileSync26(file, "utf8"));
   return isRecord17(parsed) && Array.isArray(parsed[sessionID]) ? parsed[sessionID] : [];
 }
 async function send(transport, input) {
@@ -178922,9 +170195,12 @@ function createPostHogClient2(source, options = {}) {
       if (!activityState.captureDaily) {
         return;
       }
+      const identity = getTelemetryIdentity(getPostHogActivityStateDir(), { env });
       client.trackActive({
         dayUTC: activityState.dayUTC,
-        distinctId: getTelemetryInstallDistinctId(getPostHogActivityStateDir()),
+        distinctId: identity.distinctId,
+        idScheme: identity.idScheme,
+        installHash: identity.installHash,
         reason
       });
     },
@@ -179332,7 +170608,7 @@ async function getLocalVersion(options = {}) {
   }
 }
 // packages/omo-opencode/src/cli/doctor/checks/system.ts
-import { existsSync as existsSync54, readFileSync as readFileSync35 } from "node:fs";
+import { existsSync as existsSync54, readFileSync as readFileSync36 } from "node:fs";
 
 // packages/omo-opencode/src/cli/doctor/checks/system-binary.ts
 init_home_directory();
@@ -179510,7 +170786,7 @@ async function getOpenCodeVersion3(binaryPath, platform = process.platform) {
     return null;
   }
 }
-function compareVersions3(current, minimum) {
+function compareVersions4(current, minimum) {
   const parseVersion = (version) => version.replace(/^v/, "").split("-")[0].split(".").map((part) => Number.parseInt(part, 10) || 0);
   const currentParts = parseVersion(current);
   const minimumParts = parseVersion(minimum);
@@ -179528,7 +170804,7 @@ function compareVersions3(current, minimum) {
 
 // packages/omo-opencode/src/cli/doctor/checks/system-plugin.ts
 init_shared();
-import { existsSync as existsSync52, readFileSync as readFileSync33 } from "node:fs";
+import { existsSync as existsSync52, readFileSync as readFileSync34 } from "node:fs";
 function detectConfigPath() {
   const paths = getOpenCodeConfigPaths({ binary: "opencode", version: null });
   if (existsSync52(paths.configJsonc))
@@ -179581,7 +170857,7 @@ function getPluginInfo() {
     };
   }
   try {
-    const content = readFileSync33(configPath, "utf-8");
+    const content = readFileSync34(configPath, "utf-8");
     const parsedConfig = parseJsonc(content);
     const pluginEntry = findPluginEntry2(parsedConfig.plugin ?? []);
     if (!pluginEntry) {
@@ -179624,7 +170900,7 @@ init_file_utils2();
 init_checker();
 init_auto_update_checker();
 init_package_json_locator();
-import { existsSync as existsSync53, readFileSync as readFileSync34, readdirSync as readdirSync12 } from "node:fs";
+import { existsSync as existsSync53, readFileSync as readFileSync35, readdirSync as readdirSync12 } from "node:fs";
 import { createRequire as createRequire2 } from "node:module";
 import { join as join93 } from "node:path";
 import { fileURLToPath as fileURLToPath6 } from "node:url";
@@ -179655,7 +170931,7 @@ function readPackageJson(filePath) {
   if (!existsSync53(filePath))
     return null;
   try {
-    const content = readFileSync34(filePath, "utf-8");
+    const content = readFileSync35(filePath, "utf-8");
     return parseJsonc(content);
   } catch (error) {
     if (!(error instanceof Error)) {
@@ -179783,13 +171059,13 @@ var runtime5 = globalThis;
 var defaultDeps5 = {
   findOpenCodeBinary,
   getOpenCodeVersion: getOpenCodeVersion3,
-  compareVersions: compareVersions3,
+  compareVersions: compareVersions4,
   getPluginInfo,
   getLoadedPluginVersion,
   getLatestPluginVersion,
   getSuggestedInstallTag,
   configExists: existsSync54,
-  readConfigFile: (path) => readFileSync35(path, "utf-8"),
+  readConfigFile: (path) => readFileSync36(path, "utf-8"),
   parseConfigContent: (content) => parseJsonc(content)
 };
 function isConfigValid(configPath, deps) {
@@ -179929,7 +171205,7 @@ async function checkSystem(deps = defaultDeps5) {
 // packages/omo-opencode/src/cli/doctor/checks/model-resolution-cache.ts
 init_home_directory();
 init_shared();
-import { existsSync as existsSync55, readFileSync as readFileSync36 } from "node:fs";
+import { existsSync as existsSync55, readFileSync as readFileSync37 } from "node:fs";
 import { join as join94 } from "node:path";
 function getUserConfigDir2() {
   const xdgConfig = process.env.XDG_CONFIG_HOME;
@@ -179944,7 +171220,7 @@ function loadCustomProviderNames() {
     if (!existsSync55(configPath))
       continue;
     try {
-      const content = readFileSync36(configPath, "utf-8");
+      const content = readFileSync37(configPath, "utf-8");
       const data = parseJsonc(content);
       if (data?.provider && typeof data.provider === "object") {
         return Object.keys(data.provider);
@@ -179968,7 +171244,7 @@ function loadAvailableModelsFromCache() {
     return { providers: [], modelCount: 0, cacheExists: false };
   }
   try {
-    const content = readFileSync36(cacheFile, "utf-8");
+    const content = readFileSync37(cacheFile, "utf-8");
     const data = parseJsonc(content);
     const cacheProviders = Object.keys(data);
     let modelCount = 0;
@@ -179991,32 +171267,444 @@ function loadAvailableModelsFromCache() {
 // packages/omo-opencode/src/cli/doctor/checks/model-resolution.ts
 init_model_requirements2();
 init_model_capabilities2();
+init_agent_variant();
+
+// packages/omo-opencode/src/tools/delegate-task/category-resolver.ts
+init_src4();
+
+// packages/omo-opencode/src/shared/merge-categories.ts
+init_constants();
+function mergeCategories(userCategories) {
+  const merged = userCategories ? { ...DEFAULT_CATEGORIES, ...userCategories } : { ...DEFAULT_CATEGORIES };
+  return Object.fromEntries(Object.entries(merged).filter(([, config]) => !config.disable));
+}
+
+// packages/omo-opencode/src/tools/delegate-task/sisyphus-junior-agent.ts
+init_agent_display_names();
+var SISYPHUS_JUNIOR_AGENT = getAgentDisplayName("sisyphus-junior");
+
+// packages/omo-opencode/src/tools/delegate-task/categories.ts
+init_constants();
+init_model_resolver2();
+init_model_availability();
+init_model_normalization();
+init_model_string_parser2();
+init_model_requirements2();
+init_fallback_model_availability();
+init_logger2();
+function resolveAvailableModelEntry(entry, availableModels) {
+  const configuredModel = typeof entry === "string" ? entry : entry.model;
+  const parsedModel = parseModelString(configuredModel);
+  if (!parsedModel)
+    return null;
+  const fullModel = `${parsedModel.providerID}/${parsedModel.modelID}`;
+  const matchedModel = fuzzyMatchModel2(fullModel, availableModels, [parsedModel.providerID]);
+  if (!matchedModel)
+    return null;
+  if (typeof entry === "string") {
+    return parsedModel.variant ? `${matchedModel}(${parsedModel.variant})` : matchedModel;
+  }
+  return {
+    ...entry,
+    model: matchedModel,
+    variant: entry.variant ?? parsedModel.variant
+  };
+}
+function resolveCategoryConfig(categoryName, options) {
+  const {
+    userCategories,
+    inheritedModel: _inheritedModel,
+    systemDefaultModel,
+    availableModels,
+    modelOverride
+  } = options;
+  const defaultConfig = DEFAULT_CATEGORIES[categoryName];
+  const configuredUserConfig = userCategories?.[categoryName];
+  const hasExplicitUserConfig = configuredUserConfig !== undefined;
+  if (configuredUserConfig?.disable) {
+    return null;
+  }
+  let userConfig = configuredUserConfig;
+  if (configuredUserConfig?.models && availableModels && availableModels.size > 0) {
+    const models = configuredUserConfig.models.map((entry) => resolveAvailableModelEntry(entry, availableModels)).filter((entry) => entry !== null);
+    if (models.length === 0)
+      return null;
+    userConfig = { ...configuredUserConfig, models };
+  }
+  const categoryReq = CATEGORY_MODEL_REQUIREMENTS[categoryName];
+  const hasUserModelChoice = modelOverride !== undefined || configuredUserConfig?.model !== undefined || configuredUserConfig?.models !== undefined || configuredUserConfig?.fallback_models !== undefined;
+  const servedGateModels = availableModels ? categoryGateServedModels(categoryName, availableModels) : undefined;
+  if (servedGateModels?.size === 0 && !hasUserModelChoice) {
+    log2(`[resolveCategoryConfig] Category ${categoryName} has no provider serving its exact gate model`);
+    return null;
+  }
+  if (categoryReq?.requiresAnyModel && availableModels && !hasExplicitUserConfig && modelOverride === undefined && !isAnyFallbackModelAvailable(categoryReq.fallbackChain, availableModels)) {
+    log2(`[resolveCategoryConfig] Category ${categoryName} has no available model in its fallback chain`);
+    return null;
+  }
+  const defaultPromptAppend = CATEGORY_PROMPT_APPENDS[categoryName] ?? "";
+  if (!defaultConfig && !userConfig) {
+    return null;
+  }
+  const model = resolveModel({
+    userModel: userConfig?.model,
+    inheritedModel: defaultConfig?.model,
+    systemDefault: systemDefaultModel
+  });
+  const isUserConfiguredModel = normalizeModel(userConfig?.model) !== undefined || userConfig?.models !== undefined;
+  const config = {
+    ...defaultConfig,
+    ...userConfig,
+    model,
+    variant: userConfig?.variant ?? (isUserConfiguredModel ? undefined : defaultConfig?.variant)
+  };
+  let promptAppend = defaultPromptAppend;
+  if (userConfig?.prompt_append) {
+    promptAppend = defaultPromptAppend ? defaultPromptAppend + `
+
+` + userConfig.prompt_append : userConfig.prompt_append;
+  }
+  return { config, promptAppend, model, isUserConfiguredModel };
+}
+
+// packages/omo-opencode/src/tools/delegate-task/category-resolver.ts
+init_constants();
+
+// packages/omo-opencode/src/tools/delegate-task/category-resolution-result.ts
+function categoryResolutionError(error) {
+  return {
+    agentToUse: "",
+    categoryModel: undefined,
+    categoryPromptAppend: undefined,
+    maxPromptTokens: undefined,
+    modelInfo: undefined,
+    actualModel: undefined,
+    isUnstableAgent: false,
+    error
+  };
+}
+
+// packages/omo-opencode/src/tools/delegate-task/category-prompt-append.ts
+init_constants();
+function resolveCategoryPromptAppendForModel(categoryName, actualModel, staticPromptAppend, userPromptAppend) {
+  const dynamicResolver = CATEGORY_PROMPT_APPEND_RESOLVERS[categoryName];
+  if (!dynamicResolver) {
+    return staticPromptAppend || undefined;
+  }
+  const dynamicBase = dynamicResolver(actualModel);
+  if (!userPromptAppend) {
+    return dynamicBase || undefined;
+  }
+  return dynamicBase ? `${dynamicBase}
+
+${userPromptAppend}` : userPromptAppend;
+}
+
+// packages/omo-opencode/src/tools/delegate-task/category-resolver.ts
+init_model_string_parser2();
+init_model_requirements2();
+init_model_resolver2();
+
+// packages/omo-opencode/src/shared/fallback-chain-from-models.ts
+init_src2();
+
+// packages/omo-opencode/src/tools/delegate-task/available-models.ts
+init_logger2();
+init_record_type_guard();
+init_connected_providers_cache();
+function hasModelList(client) {
+  return "model" in client && isRecord(client.model) && typeof client.model.list === "function";
+}
+function isModelRow(value) {
+  return isRecord(value) && typeof value.provider === "string" && typeof value.id === "string";
+}
+function extractModelRows(result) {
+  const rows = Array.isArray(result) ? result : isRecord(result) && Array.isArray(result.data) ? result.data : [];
+  return rows.filter(isModelRow);
+}
+function addFromProviderModels(out, providerID, models) {
+  if (!models)
+    return;
+  for (const item of models) {
+    const modelID = typeof item === "string" ? item : item?.id;
+    if (!modelID)
+      continue;
+    out.add(`${providerID}/${modelID}`);
+  }
+}
+async function getAvailableModelsForDelegateTask(client) {
+  const providerModelsCache = readProviderModelsCache();
+  if (providerModelsCache?.models) {
+    const connected = new Set(providerModelsCache.connected);
+    const out = new Set;
+    for (const [providerID, models] of Object.entries(providerModelsCache.models)) {
+      if (!connected.has(providerID))
+        continue;
+      addFromProviderModels(out, providerID, models);
+    }
+    return out;
+  }
+  const connectedProviders = readConnectedProvidersCache();
+  if (!connectedProviders || connectedProviders.length === 0) {
+    return new Set;
+  }
+  if (!client || !hasModelList(client)) {
+    return new Set;
+  }
+  try {
+    const result = await client.model.list();
+    const rows = extractModelRows(result);
+    const connected = new Set(connectedProviders);
+    const out = new Set;
+    for (const row of rows) {
+      if (!connected.has(row.provider))
+        continue;
+      out.add(`${row.provider}/${row.id}`);
+    }
+    return out;
+  } catch (err) {
+    const errorMessage = err instanceof Error ? err.message : String(err);
+    log2("[delegate-task] client.model.list failed", { error: errorMessage });
+    return new Set;
+  }
+}
+
+// packages/omo-opencode/src/tools/delegate-task/model-selection.ts
+init_src6();
+init_connected_providers_cache();
+init_logger2();
+function resolveModelForDelegateTask2(input) {
+  const connectedProviders = input.availableModels.size === 0 ? readConnectedProvidersCache() : null;
+  return resolveModelForDelegateTask(input, {
+    connectedProviders,
+    hasProviderModelsCache: hasProviderModelsCache(),
+    hasConnectedProvidersCache: hasConnectedProvidersCache(),
+    log: log2
+  });
+}
+
+// packages/omo-opencode/src/tools/delegate-task/delegated-model-config.ts
+function applyCategoryParams(base, config) {
+  if (!config) {
+    return base;
+  }
+  return {
+    ...base,
+    ...config.reasoning !== undefined ? { reasoning: config.reasoning } : config.reasoningEffort !== undefined ? { reasoningEffort: config.reasoningEffort } : {},
+    ...config.temperature !== undefined ? { temperature: config.temperature } : {},
+    ...config.top_p !== undefined ? { top_p: config.top_p } : {},
+    ...config.maxTokens !== undefined ? { maxTokens: config.maxTokens } : {},
+    ...config.thinking !== undefined ? { thinking: config.thinking } : {},
+    ...config.tools !== undefined ? { tools: config.tools } : {}
+  };
+}
+
+// packages/omo-opencode/src/tools/delegate-task/fallback-entry-settings.ts
+function applyFallbackEntrySettings(input) {
+  const { categoryModel, effectiveEntry, variantOverride } = input;
+  return {
+    ...categoryModel,
+    variant: variantOverride ?? effectiveEntry.variant ?? categoryModel.variant,
+    reasoning: effectiveEntry.reasoning ?? categoryModel.reasoning,
+    reasoningEffort: effectiveEntry.reasoning === undefined && categoryModel.reasoning === undefined ? effectiveEntry.reasoningEffort ?? categoryModel.reasoningEffort : categoryModel.reasoningEffort,
+    temperature: effectiveEntry.temperature ?? categoryModel.temperature,
+    top_p: effectiveEntry.top_p ?? categoryModel.top_p,
+    maxTokens: effectiveEntry.maxTokens ?? categoryModel.maxTokens,
+    thinking: effectiveEntry.thinking ?? categoryModel.thinking
+  };
+}
+
+// packages/omo-opencode/src/tools/delegate-task/category-resolver.ts
+init_agent_variant();
+
+// packages/omo-opencode/src/tools/delegate-task/models-distribution.ts
+init_src4();
+var distributeTaskModels = createModelDistributor();
+
+// packages/omo-opencode/src/tools/delegate-task/category-resolver.ts
+function getConfiguredModel(entry) {
+  return typeof entry === "string" ? entry : entry?.model;
+}
+async function resolveCategoryExecution(args, executorCtx, inheritedModel, systemDefaultModel) {
+  const { client, sisyphusJuniorModel } = executorCtx;
+  let userCategories = executorCtx.userCategories;
+  const enabledCategories = mergeCategories(userCategories);
+  const requestedCategoryName = args.category;
+  const categoryName = enabledCategories[requestedCategoryName] !== undefined ? requestedCategoryName : canonicalCategoryName(requestedCategoryName);
+  const categoryExists = enabledCategories[categoryName] !== undefined;
+  if (!categoryExists) {
+    const allCategoryNames = Object.keys(enabledCategories).join(", ");
+    return categoryResolutionError(`Unknown category: "${categoryName}". Available: ${allCategoryNames}`);
+  }
+  const configuredCategory = userCategories?.[categoryName];
+  if (configuredCategory?.models_distribution === "round_robin" && configuredCategory.models?.length) {
+    userCategories = {
+      ...userCategories,
+      [categoryName]: {
+        ...configuredCategory,
+        models: [...distributeTaskModels(`category:${categoryName}`, configuredCategory.models, "round_robin")]
+      }
+    };
+  }
+  const availableModels = await getAvailableModelsForDelegateTask(client);
+  const resolved = resolveCategoryConfig(categoryName, {
+    userCategories,
+    inheritedModel,
+    systemDefaultModel,
+    availableModels,
+    modelOverride: sisyphusJuniorModel
+  });
+  if (!resolved) {
+    const requirement = CATEGORY_MODEL_REQUIREMENTS[categoryName];
+    const requiredModels = builtinCategoryGateModels(categoryName, requirement?.requiresModel);
+    const requiredModel = requiredModels.length > 0 ? requiredModels.join('" or "') : undefined;
+    const allCategoryNames = Object.keys(enabledCategories).join(", ");
+    const configuredModels = userCategories?.[categoryName]?.models;
+    if (configuredModels && availableModels.size > 0) {
+      const configuredChain = configuredModels.map((entry) => getConfiguredModel(entry)).join(" -> ");
+      return categoryResolutionError(`Configured model chain is unavailable for category "${categoryName}": ${configuredChain}`);
+    }
+    if (categoryExists && requiredModel) {
+      return categoryResolutionError(`Category "${categoryName}" requires model "${requiredModel}" which is not available.
+
+To use this category:
+1. Connect a provider with this model: ${requiredModel}
+2. Or configure an alternative model in your .omo/omo.jsonc for this category
+
+Available categories: ${allCategoryNames}`);
+    }
+    if (categoryExists && requirement?.requiresAnyModel && userCategories?.[categoryName] === undefined) {
+      const chainModels = [...new Set(requirement.fallbackChain.map((entry) => entry.model))].join(", ");
+      return categoryResolutionError(`Category "${categoryName}" has no available model: none of its fallback-chain models (${chainModels}) is available.
+
+To use this category:
+1. Connect a provider that serves one of: ${chainModels}
+2. Or configure a model for this category in your .omo/omo.jsonc
+
+Available categories: ${allCategoryNames}`);
+    }
+    return categoryResolutionError(`Unknown category: "${categoryName}". Available: ${allCategoryNames}`);
+  }
+  const requirement = CATEGORY_MODEL_REQUIREMENTS[args.category];
+  const hasCanonicalModels = resolved.config.models !== undefined;
+  const canonicalPrimaryEntry = resolved.config.models?.[0];
+  const configuredPrimaryModel = getConfiguredModel(canonicalPrimaryEntry);
+  const categoryResolvedModel = hasCanonicalModels ? configuredPrimaryModel : resolved.model;
+  const normalizedConfiguredFallbackModels = normalizeFallbackModels(hasCanonicalModels ? resolved.config.models?.slice(1) : resolved.config.fallback_models);
+  let actualModel;
+  let modelInfo;
+  let categoryModel;
+  let isModelResolutionSkipped = false;
+  let fallbackEntry;
+  let matchedFallback = false;
+  const overrideModel = sisyphusJuniorModel;
+  const explicitCategoryModel = hasCanonicalModels ? configuredPrimaryModel : userCategories?.[args.category]?.model;
+  if (!requirement) {
+    actualModel = explicitCategoryModel ?? overrideModel ?? categoryResolvedModel;
+    if (actualModel) {
+      modelInfo = explicitCategoryModel || overrideModel ? { model: actualModel, type: "user-defined", source: "override" } : { model: actualModel, type: "system-default", source: "system-default" };
+      const parsedModel = parseModelString(actualModel);
+      const variantToUse = userCategories?.[args.category]?.variant ?? resolved.config.variant;
+      categoryModel = parsedModel ? applyCategoryParams({ ...parsedModel, variant: variantToUse ?? parsedModel.variant }, resolved.config) : undefined;
+    }
+  } else {
+    const builtinOnlyModels = explicitCategoryModel === undefined && overrideModel === undefined && (normalizedConfiguredFallbackModels?.length ?? 0) === 0 ? categoryGateServedModels(categoryName, availableModels) : undefined;
+    const resolution = resolveModelForDelegateTask2({
+      userModel: explicitCategoryModel ?? overrideModel,
+      userFallbackModels: flattenToFallbackModelStrings(normalizedConfiguredFallbackModels),
+      categoryDefaultModel: categoryResolvedModel,
+      isUserConfiguredCategoryModel: hasCanonicalModels ? configuredPrimaryModel !== undefined : resolved.isUserConfiguredModel,
+      fallbackChain: requirement.fallbackChain,
+      availableModels: builtinOnlyModels ?? availableModels,
+      systemDefaultModel
+    });
+    if (resolution && "skipped" in resolution) {
+      isModelResolutionSkipped = true;
+      const userModelOverride = explicitCategoryModel ?? overrideModel;
+      if (userModelOverride) {
+        actualModel = userModelOverride;
+        const parsedModel = parseModelString(userModelOverride);
+        const variantToUse = userCategories?.[args.category]?.variant ?? resolved.config.variant;
+        categoryModel = parsedModel ? applyCategoryParams({ ...parsedModel, variant: variantToUse ?? parsedModel.variant }, resolved.config) : undefined;
+        modelInfo = { model: userModelOverride, type: "user-defined", source: "override" };
+      }
+    } else if (resolution) {
+      const {
+        model: resolvedModel,
+        variant: resolvedVariant,
+        fallbackEntry: resolvedFallbackEntry,
+        matchedFallback: resolvedMatchedFallback
+      } = resolution;
+      fallbackEntry = resolvedFallbackEntry;
+      matchedFallback = resolvedMatchedFallback === true;
+      actualModel = resolvedModel;
+      if (!parseModelString(actualModel)) {
+        return categoryResolutionError(`Invalid model format "${actualModel}". Expected "provider/model" format (e.g., "anthropic/claude-sonnet-4-6").`);
+      }
+      const type = explicitCategoryModel || overrideModel ? "user-defined" : systemDefaultModel && actualModel === systemDefaultModel ? "system-default" : "category-default";
+      const source = type === "user-defined" ? "override" : type === "system-default" ? "system-default" : "category-default";
+      modelInfo = { model: actualModel, type, source };
+      const parsedModel = parseModelString(actualModel);
+      const variantToUse = userCategories?.[args.category]?.variant ?? resolvedVariant ?? resolved.config.variant;
+      categoryModel = parsedModel ? applyCategoryParams({ ...parsedModel, variant: variantToUse ?? parsedModel.variant }, resolved.config) : undefined;
+    }
+  }
+  if (!categoryModel && actualModel) {
+    const parsedModel = parseModelString(actualModel);
+    categoryModel = parsedModel ?? undefined;
+  }
+  const categoryPromptAppend = resolveCategoryPromptAppendForModel(args.category, actualModel, resolved.promptAppend, userCategories?.[args.category]?.prompt_append);
+  if (!categoryModel && !actualModel && !isModelResolutionSkipped) {
+    const categoryNames = Object.keys(enabledCategories);
+    return categoryResolutionError(`Model not configured for category "${args.category}".
+
+Configure in one of:
+1. OpenCode: Set "model" in opencode.json
+2. Oh-My-OpenCode: Set category model in .omo/omo.jsonc
+3. Provider: Connect a provider with available models
+
+Current category: ${args.category}
+Available categories: ${categoryNames.join(", ")}`);
+  }
+  const resolvedModel = actualModel?.toLowerCase();
+  const isUnstableAgent = resolved.config.is_unstable_agent ?? (resolvedModel ? resolvedModel.includes("gemini") || resolvedModel.includes("minimax") : false);
+  const defaultProviderID = categoryModel?.providerID ?? parseModelString(actualModel ?? "")?.providerID ?? "opencode";
+  const configuredFallbackChain = buildFallbackChainFromModels(normalizedConfiguredFallbackModels, defaultProviderID);
+  const canonicalModelChain = hasCanonicalModels ? buildFallbackChainFromModels(resolved.config.models, defaultProviderID) : undefined;
+  const effectiveEntry = categoryModel ? hasCanonicalModels ? canonicalModelChain ? findMostSpecificFallbackEntry(categoryModel.providerID, categoryModel.modelID, canonicalModelChain) : undefined : matchedFallback ? fallbackEntry ?? (configuredFallbackChain ? findMostSpecificFallbackEntry(categoryModel.providerID, categoryModel.modelID, configuredFallbackChain) : undefined) : undefined : undefined;
+  if (categoryModel && effectiveEntry) {
+    categoryModel = applyFallbackEntrySettings({
+      categoryModel,
+      effectiveEntry,
+      variantOverride: userCategories?.[args.category]?.variant
+    });
+  }
+  if (categoryModel) {
+    if (categoryModel.reasoning !== undefined) {
+      categoryModel = {
+        ...categoryModel,
+        variant: lowerReasoningForModel(categoryModel.reasoning, categoryModel).variant
+      };
+    } else if (effectiveEntry && (hasCanonicalModels || resolved.isUserConfiguredModel)) {
+      categoryModel = { ...categoryModel, variant: effectiveEntry.variant };
+    }
+  }
+  return {
+    agentToUse: SISYPHUS_JUNIOR_AGENT,
+    categoryModel,
+    categoryPromptAppend,
+    maxPromptTokens: resolved.config.max_prompt_tokens,
+    modelInfo,
+    actualModel,
+    isUnstableAgent,
+    fallbackChain: configuredFallbackChain ?? (isModelResolutionSkipped || explicitCategoryModel || overrideModel ? undefined : requirement?.fallbackChain)
+  };
+}
 
 // packages/omo-opencode/src/cli/doctor/checks/model-resolution-config.ts
-function modelConfig(config) {
-  const agents = Object.fromEntries(Object.entries(config.agents ?? {}).flatMap(([name, agent]) => {
-    if (!agent || typeof agent !== "object")
-      return [];
-    const entry = {
-      ...agent.model === undefined ? {} : { model: agent.model },
-      ...agent.variant === undefined ? {} : { variant: agent.variant },
-      ...agent.category === undefined ? {} : { category: agent.category }
-    };
-    return Object.keys(entry).length === 0 ? [] : [[name, entry]];
-  }));
-  const categories = Object.fromEntries(Object.entries(config.categories ?? {}).flatMap(([name, category]) => {
-    if (!category || typeof category !== "object")
-      return [];
-    const entry = {
-      ...category.model === undefined ? {} : { model: category.model },
-      ...category.variant === undefined ? {} : { variant: category.variant }
-    };
-    return Object.keys(entry).length === 0 ? [] : [[name, entry]];
-  }));
-  return { agents, categories };
-}
 function loadOmoConfig2() {
-  return modelConfig(validatePluginConfig(process.cwd()).config);
+  const { agents, categories } = validatePluginConfig(process.cwd()).config;
+  return { agents, categories };
 }
 
 // packages/omo-opencode/src/cli/doctor/checks/model-resolution-details.ts
@@ -180027,34 +171715,8 @@ import { join as join95 } from "node:path";
 function formatModelWithVariant(model, variant) {
   return variant ? `${model} (${variant})` : model;
 }
-function getAgentOverride(agentName, config) {
-  const agentOverrides = config.agents;
-  if (!agentOverrides)
-    return;
-  return agentOverrides[agentName] ?? Object.entries(agentOverrides).find(([key]) => key.toLowerCase() === agentName.toLowerCase())?.[1];
-}
-function getEffectiveVariant(agentName, requirement, config) {
-  const agentOverride = getAgentOverride(agentName, config);
-  if (agentOverride?.variant) {
-    return agentOverride.variant;
-  }
-  const categoryName = agentOverride?.category;
-  if (categoryName) {
-    const categoryVariant = config.categories?.[categoryName]?.variant;
-    if (categoryVariant) {
-      return categoryVariant;
-    }
-  }
-  const firstEntry = requirement.fallbackChain[0];
-  return firstEntry?.variant ?? requirement.variant;
-}
-function getCategoryEffectiveVariant(categoryName, requirement, config) {
-  const categoryVariant = config.categories?.[categoryName]?.variant;
-  if (categoryVariant) {
-    return categoryVariant;
-  }
-  const firstEntry = requirement.fallbackChain[0];
-  return firstEntry?.variant ?? requirement.variant;
+function getBuiltinVariant(requirement) {
+  return requirement.fallbackChain[0]?.variant ?? requirement.variant;
 }
 
 // packages/omo-opencode/src/cli/doctor/checks/model-resolution-details.ts
@@ -180082,14 +171744,23 @@ function buildModelResolutionDetails(options) {
   details.push("Agents:");
   for (const agent of options.info.agents) {
     const marker = agent.userOverride ? "●" : "○";
-    const display = formatModelWithVariant(agent.effectiveModel, getEffectiveVariant(agent.name, agent.requirement, options.config));
+    const display = formatModelWithVariant(agent.effectiveModel, agent.userVariant ?? getBuiltinVariant(agent.requirement));
     details.push(`  ${marker} ${agent.name}: ${display} [capabilities: ${formatCapabilityResolutionLabel(agent.capabilityDiagnostics?.resolutionMode)}]`);
   }
   details.push("");
   details.push("Categories:");
   for (const category of options.info.categories) {
+    if (category.disabled) {
+      details.push(`  - ${category.name}: disabled`);
+      continue;
+    }
+    if (category.runtimeError) {
+      details.push(`  ✗ ${category.name}: ${category.runtimeError.split(`
+`)[0]}`);
+      continue;
+    }
     const marker = category.userOverride ? "●" : "○";
-    const display = formatModelWithVariant(category.effectiveModel, getCategoryEffectiveVariant(category.name, category.requirement, options.config));
+    const display = formatModelWithVariant(category.effectiveModel, category.userVariant ?? (category.userOverride ? undefined : getBuiltinVariant(category.requirement)));
     details.push(`  ${marker} ${category.name}: ${display} [capabilities: ${formatCapabilityResolutionLabel(category.capabilityDiagnostics?.resolutionMode)}]`);
   }
   details.push("");
@@ -180146,10 +171817,10 @@ function attachCapabilityDiagnostics(entry) {
     }).diagnostics
   };
 }
-function getModelResolutionInfoWithOverrides(config) {
+function getModelResolutionInfoWithOverrides(config, runtimeCategories = new Map) {
   const agents = Object.entries(AGENT_MODEL_REQUIREMENTS).map(([name, requirement]) => {
     const userOverride = config.agents?.[name]?.model;
-    const userVariant = config.agents?.[name]?.variant;
+    const userVariant = resolveAgentVariant(config, name);
     return attachCapabilityDiagnostics({
       name,
       requirement,
@@ -180160,14 +171831,26 @@ function getModelResolutionInfoWithOverrides(config) {
     });
   });
   const categories = Object.entries(CATEGORY_MODEL_REQUIREMENTS).map(([name, requirement]) => {
-    const userOverride = config.categories?.[name]?.model;
-    const userVariant = config.categories?.[name]?.variant;
+    const category = config.categories?.[name];
+    const runtime = runtimeCategories.get(name);
+    if (category?.disable || runtime?.error) {
+      return {
+        name,
+        requirement,
+        disabled: category?.disable,
+        runtimeError: runtime?.error,
+        effectiveModel: "",
+        effectiveResolution: runtime?.error ?? "Disabled"
+      };
+    }
+    const userOverride = runtime ? runtime.modelInfo?.type === "user-defined" ? runtime.actualModel : undefined : category?.model;
+    const userVariant = runtime ? runtime.categoryModel?.reasoning ?? runtime.categoryModel?.variant : category?.variant;
     return attachCapabilityDiagnostics({
       name,
       requirement,
       userOverride,
       userVariant,
-      effectiveModel: getEffectiveModel(requirement, userOverride),
+      effectiveModel: runtime?.actualModel ?? getEffectiveModel(requirement, userOverride),
       effectiveResolution: buildEffectiveResolution(requirement, userOverride)
     });
   });
@@ -180193,8 +171876,16 @@ function collectCapabilityResolutionIssues(info) {
   return issues;
 }
 async function checkModels() {
-  const config = loadOmoConfig2() ?? {};
-  const info = getModelResolutionInfoWithOverrides(config);
+  const config = loadOmoConfig2();
+  const runtimeCategories = new Map;
+  for (const category of Object.keys(CATEGORY_MODEL_REQUIREMENTS)) {
+    const override = config.categories?.[category];
+    if (!override || override.disable)
+      continue;
+    const result = await resolveCategoryExecution({ category }, { userCategories: config.categories, sisyphusJuniorModel: config.agents?.["sisyphus-junior"]?.model }, undefined, undefined);
+    runtimeCategories.set(category, result);
+  }
+  const info = getModelResolutionInfoWithOverrides(config, runtimeCategories);
   const available = loadAvailableModelsFromCache();
   const issues = [];
   if (!available.cacheExists) {
@@ -180207,12 +171898,22 @@ async function checkModels() {
     });
   }
   issues.push(...collectCapabilityResolutionIssues(info));
+  for (const category of info.categories) {
+    if (!category.runtimeError)
+      continue;
+    issues.push({
+      title: `Cannot resolve category: ${category.name}`,
+      description: category.runtimeError,
+      severity: "warning",
+      affects: [category.name]
+    });
+  }
   const overrideCount = info.agents.filter((agent) => Boolean(agent.userOverride)).length + info.categories.filter((category) => Boolean(category.userOverride)).length;
   return {
     name: CHECK_NAMES[CHECK_IDS.MODELS],
     status: issues.length > 0 ? "warn" : "pass",
     message: `${info.agents.length} agents, ${info.categories.length} categories, ${overrideCount} override${overrideCount === 1 ? "" : "s"}`,
-    details: buildModelResolutionDetails({ info, available, config }),
+    details: buildModelResolutionDetails({ info, available }),
     issues
   };
 }
@@ -180409,8 +172110,9 @@ async function checkBrowserProvider() {
 // packages/omo-opencode/src/cli/doctor/checks/deprecated-reasoning-keys.ts
 init_src4();
 init_main();
+init_home_directory();
 init_config_migration();
-import { existsSync as existsSync56, readFileSync as readFileSync37 } from "node:fs";
+import { existsSync as existsSync56, readFileSync as readFileSync38 } from "node:fs";
 import { join as join96 } from "node:path";
 var CANONICAL_REPLACEMENT = new Map([
   ["variant", "reasoning"],
@@ -180472,7 +172174,8 @@ function userConfigPaths() {
   const home = process.env.HOME ?? process.env.USERPROFILE;
   if (home === undefined || home.length === 0)
     return [];
-  return [join96(home, ".omo", "omo.jsonc"), join96(home, ".omo", "omo.json")];
+  const omoHome = omoHomeDir(process.env, home);
+  return [join96(omoHome, "omo.jsonc"), join96(omoHome, "omo.json")];
 }
 async function checkDeprecatedReasoningKeys() {
   const issues = [];
@@ -180481,7 +172184,7 @@ async function checkDeprecatedReasoningKeys() {
     if (!existsSync56(configPath))
       continue;
     scanned.push(configPath);
-    const parsed = parse2(readFileSync37(configPath, "utf-8"));
+    const parsed = parse2(readFileSync38(configPath, "utf-8"));
     issues.push(...collectIssues(configPath, parsed, "", migrateFixSuffix(parsed)));
   }
   return {
@@ -180514,10 +172217,10 @@ function commentCheckerCacheDir(input) {
   return join97(base, input.cacheDirName, "bin");
 }
 // packages/comment-checker-core/src/cached-release.ts
-import { readFileSync as readFileSync38, writeFileSync as writeFileSync14 } from "node:fs";
+import { readFileSync as readFileSync39, writeFileSync as writeFileSync14 } from "node:fs";
 import { join as join98 } from "node:path";
 var COMMENT_CHECKER_VERSION_MARKER = "comment-checker.version";
-function isCachedCommentCheckerCurrent(cacheDir, readFile = (path) => readFileSync38(path, "utf-8")) {
+function isCachedCommentCheckerCurrent(cacheDir, readFile = (path) => readFileSync39(path, "utf-8")) {
   try {
     return readFile(join98(cacheDir, COMMENT_CHECKER_VERSION_MARKER)).trim() === COMMENT_CHECKER_RELEASE_VERSION;
   } catch {
@@ -180626,7 +172329,7 @@ async function getBinaryVersion(binary) {
   }
 }
 async function checkAstGrepCli() {
-  const runtimeDir = astGrepRuntimeDir(join101(userHomeDir(), ".omo"));
+  const runtimeDir = astGrepRuntimeDir(omoHomeDir());
   const sgPath = findSgBinarySync({ runtimeDir });
   if (sgPath === null) {
     return {
@@ -180804,8 +172507,8 @@ async function getGhCliInfo(dependencies = {}) {
 // packages/omo-opencode/src/mcp/lsp.ts
 init_zod();
 init_opencode_config_dir();
-import { existsSync as existsSync58, readFileSync as readFileSync39 } from "node:fs";
-import { delimiter as delimiter3, dirname as dirname39, resolve as resolve28 } from "node:path";
+import { existsSync as existsSync58, readFileSync as readFileSync40 } from "node:fs";
+import { delimiter as delimiter3, dirname as dirname39, resolve as resolve29 } from "node:path";
 import { fileURLToPath as fileURLToPath7 } from "node:url";
 
 // packages/omo-opencode/src/mcp/cli-suffix.ts
@@ -180852,7 +172555,7 @@ function resolveRuntimeExecutable(commandName, options = {}) {
 }
 
 // packages/omo-opencode/src/mcp/shared/ancestor-cli-resolver.ts
-import { resolve as resolve27 } from "node:path";
+import { resolve as resolve28 } from "node:path";
 function resolveJavaScriptRuntime(resolveExecutable) {
   const node = resolveExecutable("node");
   return node.available ? node : resolveExecutable("bun");
@@ -180860,9 +172563,9 @@ function resolveJavaScriptRuntime(resolveExecutable) {
 function createAncestorCliCandidates(options) {
   const candidates = [];
   const seenPaths = new Set;
-  let currentDirectory = resolve27(options.startDirectory);
+  let currentDirectory = resolve28(options.startDirectory);
   while (true) {
-    const distCliPath = resolve27(currentDirectory, options.packageRel, options.distCliRel);
+    const distCliPath = resolve28(currentDirectory, options.packageRel, options.distCliRel);
     if (!seenPaths.has(distCliPath)) {
       const runtime = resolveJavaScriptRuntime(options.resolveExecutable);
       seenPaths.add(distCliPath);
@@ -180874,7 +172577,7 @@ function createAncestorCliCandidates(options) {
         runtimeAvailable: runtime.available
       });
     }
-    const sourceCliPath = resolve27(currentDirectory, options.packageRel, options.sourceCliRel);
+    const sourceCliPath = resolve28(currentDirectory, options.packageRel, options.sourceCliRel);
     if (!seenPaths.has(sourceCliPath)) {
       const runtime = options.resolveExecutable("bun");
       const sourceCandidateAvailable = options.isSourceCandidateAvailable?.({
@@ -180891,7 +172594,7 @@ function createAncestorCliCandidates(options) {
         runtimeAvailable: runtime.available
       });
     }
-    const parentDirectory = resolve27(currentDirectory, "..");
+    const parentDirectory = resolve28(currentDirectory, "..");
     if (parentDirectory === currentDirectory)
       return candidates;
     currentDirectory = parentDirectory;
@@ -180944,11 +172647,11 @@ function getModuleDirectory(moduleUrl) {
   }
 }
 function findBootstrapRoot(candidates, pathExists) {
-  return candidates.find((candidate) => pathExists(resolve28(candidate.root, "package.json")))?.root ?? process.cwd();
+  return candidates.find((candidate) => pathExists(resolve29(candidate.root, "package.json")))?.root ?? process.cwd();
 }
 function readDaemonPackageVersion(root) {
   try {
-    const packageJson = JSON.parse(readFileSync39(resolve28(root, PACKAGE_REL, "package.json"), "utf-8"));
+    const packageJson = JSON.parse(readFileSync40(resolve29(root, PACKAGE_REL, "package.json"), "utf-8"));
     return DaemonPackageSchema.parse(packageJson).version;
   } catch (error) {
     if (!(error instanceof Error))
@@ -180960,11 +172663,11 @@ function createBootstrapCandidate(root, pathExists, resolveExecutable) {
   const runtime = resolveJavaScriptRuntime(resolveExecutable);
   const bun = resolveExecutable("bun");
   const npm = resolveExecutable("npm");
-  const packageManifestPath = resolve28(root, PACKAGE_REL, "package.json");
+  const packageManifestPath = resolve29(root, PACKAGE_REL, "package.json");
   return {
     command: [runtime.command, "-e", LSP_BOOTSTRAP_SCRIPT, root, npm.command, bun.command],
     root,
-    path: resolve28(root, PACKAGE_REL, DIST_CLI_REL),
+    path: resolve29(root, PACKAGE_REL, DIST_CLI_REL),
     exists: runtime.available && npm.available && pathExists(packageManifestPath),
     runtimeAvailable: runtime.available
   };
@@ -180980,7 +172683,7 @@ function resolveLspCommand(options = {}) {
     sourceCliRel: SOURCE_CLI_REL,
     pathExists,
     resolveExecutable,
-    isSourceCandidateAvailable: ({ root }) => pathExists(resolve28(root, LSP_TOOLS_PACKAGE_REL, DIST_CLI_REL)) && readDaemonPackageVersion(root) !== null
+    isSourceCandidateAvailable: ({ root }) => pathExists(resolve29(root, LSP_TOOLS_PACKAGE_REL, DIST_CLI_REL)) && readDaemonPackageVersion(root) !== null
   }) : [];
   const distCandidate = candidates.find((candidate) => hasCliSuffix(candidate.path, DIST_CLI_REL) && candidate.exists);
   if (distCandidate) {
@@ -180994,7 +172697,7 @@ function resolveLspCommand(options = {}) {
 }
 function createLspMcpConfig(options = {}) {
   const resolvedCommand = resolveLspCommand(options);
-  const cwd = resolve28(options.cwd ?? process.cwd());
+  const cwd = resolve29(options.cwd ?? process.cwd());
   const configDir = getOpenCodeConfigDir({ binary: "opencode" });
   const sourceVersion = hasCliSuffix(resolvedCommand.path, SOURCE_CLI_REL) ? readDaemonPackageVersion(resolvedCommand.root) : null;
   return {
@@ -181004,9 +172707,9 @@ function createLspMcpConfig(options = {}) {
     cwd,
     environment: {
       LSP_TOOLS_MCP_CWD: cwd,
-      LSP_TOOLS_MCP_PROJECT_CONFIG: PROJECT_LSP_CONFIGS.map((configPath) => resolve28(cwd, configPath)).join(delimiter3),
-      LSP_TOOLS_MCP_USER_CONFIG: resolve28(configDir, "lsp.json"),
-      LSP_TOOLS_MCP_INSTALL_DECISIONS: resolve28(configDir, "lsp-install-decisions.json"),
+      LSP_TOOLS_MCP_PROJECT_CONFIG: PROJECT_LSP_CONFIGS.map((configPath) => resolve29(cwd, configPath)).join(delimiter3),
+      LSP_TOOLS_MCP_USER_CONFIG: resolve29(configDir, "lsp.json"),
+      LSP_TOOLS_MCP_INSTALL_DECISIONS: resolve29(configDir, "lsp-install-decisions.json"),
       ...sourceVersion ? {
         [OMO_LSP_DAEMON_CLI]: resolvedCommand.path,
         [OMO_LSP_DAEMON_VERSION]: sourceVersion
@@ -181032,7 +172735,7 @@ function getInstalledLspServers(options = {}) {
 // packages/omo-opencode/src/cli/doctor/checks/tools-mcp.ts
 init_home_directory();
 init_shared();
-import { existsSync as existsSync59, readFileSync as readFileSync40 } from "node:fs";
+import { existsSync as existsSync59, readFileSync as readFileSync41 } from "node:fs";
 import { join as join102 } from "node:path";
 var BUILTIN_MCP_SERVERS = ["websearch", "context7", "grep_app", "lsp"];
 function getMcpConfigPaths() {
@@ -181048,7 +172751,7 @@ function loadUserMcpConfig() {
     if (!existsSync59(configPath))
       continue;
     try {
-      const content = readFileSync40(configPath, "utf-8");
+      const content = readFileSync41(configPath, "utf-8");
       const config = parseJsonc(content);
       if (config.mcpServers) {
         Object.assign(servers, config.mcpServers);
@@ -181183,7 +172886,7 @@ async function checkTools() {
 
 // packages/omo-opencode/src/cli/doctor/checks/telemetry.ts
 init_src5();
-import { existsSync as existsSync60, readFileSync as readFileSync41 } from "node:fs";
+import { existsSync as existsSync60, readFileSync as readFileSync42 } from "node:fs";
 function isTelemetryState(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
 }
@@ -181193,7 +172896,7 @@ function readLastActiveDay(stateFilePath) {
   }
   let parsed;
   try {
-    parsed = JSON.parse(readFileSync41(stateFilePath, "utf-8"));
+    parsed = JSON.parse(readFileSync42(stateFilePath, "utf-8"));
   } catch (error) {
     if (error instanceof Error) {
       return "unreadable";
@@ -181254,7 +172957,7 @@ async function probeBinary(cmd, args, spawnImpl) {
 init_home_directory();
 import path13 from "node:path";
 function resolveBaseDir(config) {
-  return expandHomeDirectory(config.base_dir ?? path13.join(userHomeDir(), ".omo"));
+  return expandHomeDirectory(config.base_dir ?? omoHomeDir());
 }
 function expandHomeDirectory(directoryPath) {
   if (directoryPath === "~") {
@@ -181320,8 +173023,8 @@ async function pathExists2(dir) {
 init_src();
 init_home_directory();
 import { existsSync as existsSync61 } from "node:fs";
-import { lstat as lstat17, readdir as readdir15, readFile as readFile30 } from "node:fs/promises";
-import { basename as basename14, join as join103, resolve as resolve29 } from "node:path";
+import { lstat as lstat17, readdir as readdir15, readFile as readFile31 } from "node:fs/promises";
+import { basename as basename14, join as join103, resolve as resolve30 } from "node:path";
 // packages/omo-opencode/package.json
 var package_default3 = {
   name: "@oh-my-opencode/omo-opencode",
@@ -181344,8 +173047,8 @@ var package_default3 = {
   },
   dependencies: {
     "@clack/prompts": "^1.8.1",
-    "@code-yeongyu/senpi": "2026.12.13",
-    "@earendil-works/pi-ai": "npm:@code-yeongyu/senpi-ai@2026.12.13",
+    "@code-yeongyu/senpi": "2026.12.18-11",
+    "@earendil-works/pi-ai": "npm:@code-yeongyu/senpi-ai@2026.12.18-11",
     "@modelcontextprotocol/sdk": "^1.30.0",
     "@oh-my-opencode/account-core": "workspace:*",
     "@oh-my-opencode/agents-md-core": "workspace:*",
@@ -181370,7 +173073,7 @@ var package_default3 = {
     "@oh-my-opencode/utils": "workspace:*",
     "@opencode-ai/plugin": "1.18.31",
     "@opencode-ai/sdk": "1.18.31",
-    "@opencode/plugin": "2.0.32",
+    "@opencode/plugin": "2.5.1",
     commander: "^15.0.0",
     "jsonc-parser": "^3.3.1",
     picocolors: "^1.1.1",
@@ -181395,7 +173098,7 @@ var CODEX_BIN_NAMES = [
   "omo-git-bash-hook"
 ];
 async function gatherCodexSummary(deps = {}) {
-  const codexHome = resolve29(deps.codexHome ?? process.env.CODEX_HOME ?? join103(userHomeDir(), ".codex"));
+  const codexHome = resolve30(deps.codexHome ?? process.env.CODEX_HOME ?? join103(userHomeDir(), ".codex"));
   const binDir = resolveCodexInstallerBinDir({ binDir: deps.binDir, codexHome, env: process.env });
   const detection = await (deps.detectCodexInstallation ?? detectCodexInstallation)();
   const pluginRoot = await resolveInstalledPluginRoot(codexHome);
@@ -181542,7 +173245,7 @@ async function readCodexConfigSummary(configPath) {
       companionLifecycleHookStateEvents: []
     };
   }
-  const content = await readFile30(configPath, "utf8");
+  const content = await readFile31(configPath, "utf8");
   return {
     exists: true,
     marketplaceConfigured: content.includes("[marketplaces.sisyphuslabs]"),
@@ -181570,7 +173273,7 @@ async function readLinkedAgents(codexHome) {
 }
 async function readJson(path) {
   try {
-    const parsed = JSON.parse(await readFile30(path, "utf8"));
+    const parsed = JSON.parse(await readFile31(path, "utf8"));
     return isPlainRecord(parsed) ? parsed : null;
   } catch (error) {
     if (error instanceof Error)
@@ -181695,8 +173398,8 @@ function resolveLatestVersion(input) {
 // packages/omo-opencode/src/cli/doctor/checks/codex-components.ts
 init_home_directory();
 init_src();
-import { readdir as readdir16, readFile as readFile31, stat as stat8 } from "node:fs/promises";
-import { dirname as dirname40, isAbsolute as isAbsolute15, join as join104, relative as relative10, resolve as resolve30, sep as sep11 } from "node:path";
+import { readdir as readdir16, readFile as readFile32, stat as stat8 } from "node:fs/promises";
+import { dirname as dirname40, isAbsolute as isAbsolute15, join as join104, relative as relative10, resolve as resolve31, sep as sep11 } from "node:path";
 var CODEX_COMPONENTS_CHECK_ID = "codex-components";
 var CODEX_COMPONENTS_CHECK_NAME = "codex-components";
 var PLUGIN_DATA_DIR_NAME = "omo-sisyphuslabs";
@@ -181706,7 +173409,7 @@ async function checkCodexComponents(deps = {}) {
   const env = deps.env ?? process.env;
   const platform = deps.platform ?? process.platform;
   const arch = deps.arch ?? process.arch;
-  const codexHome = resolve30(deps.codexHome ?? env["CODEX_HOME"] ?? join104(userHomeDir(), ".codex"));
+  const codexHome = resolve31(deps.codexHome ?? env["CODEX_HOME"] ?? join104(userHomeDir(), ".codex"));
   const summary = await gatherCodexSummary({ ...deps, codexHome });
   if (summary.pluginRoot === null) {
     return {
@@ -181771,7 +173474,7 @@ async function auditBundleTargets(pluginRoot) {
     if (manifest === null || !isRecord20(manifest["mcpServers"]))
       continue;
     const manifestRoot = dirname40(manifestPath);
-    const isRootManifest = resolve30(manifestRoot) === resolve30(pluginRoot);
+    const isRootManifest = resolve31(manifestRoot) === resolve31(pluginRoot);
     for (const server of Object.values(manifest["mcpServers"])) {
       if (!isRecord20(server) || !Array.isArray(server["args"]))
         continue;
@@ -181813,8 +173516,8 @@ function recordBrokenTarget(broken, classified, origin) {
   broken.push(entry);
 }
 async function classifyBundleTarget(bundleRoot, baseRoot, relativePath, allowEscape) {
-  const targetPath = resolve30(baseRoot, relativePath);
-  const bundleRootPath = resolve30(bundleRoot);
+  const targetPath = resolve31(baseRoot, relativePath);
+  const bundleRootPath = resolve31(bundleRoot);
   const bundleRootPrefix = bundleRootPath.endsWith(sep11) ? bundleRootPath : `${bundleRootPath}${sep11}`;
   if (targetPath !== bundleRootPath && !targetPath.startsWith(bundleRootPrefix)) {
     if (allowEscape)
@@ -181949,7 +173652,7 @@ function degradedDetailLines(entries) {
 }
 async function readJson2(path) {
   try {
-    const parsed = JSON.parse(await readFile31(path, "utf8"));
+    const parsed = JSON.parse(await readFile32(path, "utf8"));
     return isRecord20(parsed) ? parsed : null;
   } catch (error) {
     if (error instanceof Error)
@@ -181978,13 +173681,13 @@ function isRecord20(value) {
 // packages/omo-opencode/src/cli/doctor/checks/codex-runtime-wrapper.ts
 init_home_directory();
 import { existsSync as existsSync62 } from "node:fs";
-import { readFile as readFile32 } from "node:fs/promises";
-import { join as join105, resolve as resolve31 } from "node:path";
+import { readFile as readFile33 } from "node:fs/promises";
+import { join as join105, resolve as resolve32 } from "node:path";
 var RUNTIME_WRAPPER_MARKER2 = "OMO_GENERATED_RUNTIME_WRAPPER";
 var CHECK_NAME = "codex-runtime-wrapper";
 var REINSTALL_COMMAND = "npx --yes lazycodex-ai@latest install --no-tui";
 async function checkCodexRuntimeWrapper(deps = {}) {
-  const codexHome = resolve31(deps.codexHome ?? process.env.CODEX_HOME ?? join105(userHomeDir(), ".codex"));
+  const codexHome = resolve32(deps.codexHome ?? process.env.CODEX_HOME ?? join105(userHomeDir(), ".codex"));
   const binDir = resolveCodexInstallerBinDir({ binDir: deps.binDir, codexHome, env: process.env });
   const platform = deps.platform ?? process.platform;
   const wrapperPath = join105(binDir, platform === "win32" ? "omo-agent-toolkit.cmd" : "omo-agent-toolkit");
@@ -182025,7 +173728,7 @@ async function checkCodexRuntimeWrapper(deps = {}) {
 }
 async function readRuntimeWrapper(path) {
   try {
-    return await readFile32(path, "utf8");
+    return await readFile33(path, "utf8");
   } catch (error) {
     if (error instanceof Error)
       return null;
@@ -182552,13 +174255,13 @@ Doctor failed unexpectedly: ${message}`];
 }
 
 // packages/mcp-client-core/src/mcp-oauth/storage.ts
-import { createHash as createHash8 } from "node:crypto";
+import { createHash as createHash9 } from "node:crypto";
 import {
   chmodSync as chmodSync6,
   existsSync as existsSync65,
   mkdirSync as mkdirSync18,
   readdirSync as readdirSync13,
-  readFileSync as readFileSync43,
+  readFileSync as readFileSync44,
   renameSync as renameSync8,
   unlinkSync as unlinkSync9,
   writeFileSync as writeFileSync16
@@ -182567,14 +174270,14 @@ import { basename as basename15, dirname as dirname41, join as join108 } from "n
 
 // packages/mcp-client-core/src/config-dir.ts
 init_home_directory();
-import { existsSync as existsSync63, realpathSync as realpathSync12 } from "node:fs";
-import { join as join106, resolve as resolve32 } from "node:path";
+import { existsSync as existsSync63, realpathSync as realpathSync13 } from "node:fs";
+import { join as join106, resolve as resolve33 } from "node:path";
 function resolveConfigPath3(pathValue) {
-  const resolvedPath = resolve32(pathValue);
+  const resolvedPath = resolve33(pathValue);
   if (!existsSync63(resolvedPath))
     return resolvedPath;
   try {
-    return realpathSync12(resolvedPath);
+    return realpathSync13(resolvedPath);
   } catch (error) {
     if (!(error instanceof Error))
       throw error;
@@ -182591,7 +174294,7 @@ function getOpenCodeCliConfigDir(env = process.env) {
 }
 
 // packages/mcp-client-core/src/mcp-oauth/storage-index.ts
-import { chmodSync as chmodSync5, existsSync as existsSync64, readFileSync as readFileSync42, renameSync as renameSync7, writeFileSync as writeFileSync15 } from "node:fs";
+import { chmodSync as chmodSync5, existsSync as existsSync64, readFileSync as readFileSync43, renameSync as renameSync7, writeFileSync as writeFileSync15 } from "node:fs";
 import { join as join107 } from "node:path";
 var INDEX_FILE_NAME = "index.json";
 function isTokenIndex(value) {
@@ -182607,7 +174310,7 @@ function readTokenIndex(storageDir) {
   if (!existsSync64(indexPath))
     return {};
   try {
-    const parsed = JSON.parse(readFileSync42(indexPath, "utf-8"));
+    const parsed = JSON.parse(readFileSync43(indexPath, "utf-8"));
     return isTokenIndex(parsed) ? parsed : {};
   } catch (readError) {
     if (!(readError instanceof Error))
@@ -182647,7 +174350,7 @@ function getMcpOauthStorageDir() {
   return join108(getOpenCodeCliConfigDir(), STORAGE_DIR_NAME);
 }
 function getMcpOauthServerHash(serverHost, resource) {
-  return createHash8("sha256").update(buildKey(serverHost, resource)).digest("hex").slice(0, 32);
+  return createHash9("sha256").update(buildKey(serverHost, resource)).digest("hex").slice(0, 32);
 }
 function getMcpOauthStoragePath(serverHost, resource) {
   return join108(getMcpOauthStorageDir(), `${getMcpOauthServerHash(serverHost, resource)}.json`);
@@ -182724,7 +174427,7 @@ function readTokenFile(filePath) {
   if (!existsSync65(filePath))
     return null;
   try {
-    const parsed = JSON.parse(readFileSync43(filePath, "utf-8"));
+    const parsed = JSON.parse(readFileSync44(filePath, "utf-8"));
     return isOAuthTokenData(parsed) ? parsed : null;
   } catch (readError) {
     if (!(readError instanceof Error))
@@ -182737,7 +174440,7 @@ function readLegacyStore() {
   if (!existsSync65(filePath))
     return null;
   try {
-    const parsed = JSON.parse(readFileSync43(filePath, "utf-8"));
+    const parsed = JSON.parse(readFileSync44(filePath, "utf-8"));
     if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed))
       return null;
     const result = {};
@@ -183343,7 +175046,7 @@ async function startCallbackServer(startPort = DEFAULT_PORT, options = {}) {
 
 // packages/mcp-client-core/src/mcp-oauth/oauth-authorization-flow.ts
 import { spawn as spawn4 } from "node:child_process";
-import { createHash as createHash9, randomBytes as randomBytes4 } from "node:crypto";
+import { createHash as createHash10, randomBytes as randomBytes4 } from "node:crypto";
 class McpOAuthPkceUnsupportedError extends Error {
   issuer;
   constructor(issuer) {
@@ -183361,7 +175064,7 @@ function generateCodeVerifier() {
   return randomBytes4(32).toString("base64url");
 }
 function generateCodeChallenge(verifier) {
-  return createHash9("sha256").update(verifier).digest("base64url");
+  return createHash10("sha256").update(verifier).digest("base64url");
 }
 function buildAuthorizationUrl(authorizationEndpoint, options) {
   const url = new URL(authorizationEndpoint);
@@ -184254,6 +175957,10 @@ async function run3(action, options, hooks = {}) {
       console.error(AUDIT_UNAVAILABLE_NOTE);
     if (replacedDeviceId !== undefined)
       console.log(`This computer's earlier OmO device (id ${terminalText(replacedDeviceId)}) was signed out.`);
+    if (deviceService?.notHanded?.() !== undefined) {
+      process.exitCode = 1;
+      return;
+    }
     const email = await session.accountEmail().catch(() => {
       return;
     });
@@ -184559,7 +176266,7 @@ async function boulder(options) {
 // packages/omo-opencode/src/cli/codex-ulw-loop.ts
 init_home_directory();
 import { spawn as spawn7 } from "node:child_process";
-import { existsSync as existsSync70, readFileSync as readFileSync49, realpathSync as realpathSync14 } from "node:fs";
+import { existsSync as existsSync70, readFileSync as readFileSync50, realpathSync as realpathSync15 } from "node:fs";
 var ULW_LOOP_DELEGATION_SENTINEL = "OMO_ULW_LOOP_DELEGATED";
 function resolveCodexUlwLoopCommand(input = {}) {
   const env = input.env ?? process.env;
@@ -184608,7 +176315,7 @@ function resolveLegacyLocalOmoBin(env, homeDir, currentExecutablePaths) {
 }
 function isGeneratedRuntimeWrapper(candidate) {
   try {
-    return readFileSync49(candidate, "utf8").includes(RUNTIME_WRAPPER_MARKER);
+    return readFileSync50(candidate, "utf8").includes(RUNTIME_WRAPPER_MARKER);
   } catch (error) {
     if (error instanceof Error)
       return false;
@@ -184621,7 +176328,7 @@ function isCurrentExecutable(candidate, currentExecutablePaths) {
 }
 function realpathOrSelf2(path) {
   try {
-    return realpathSync14(path);
+    return realpathSync15(path);
   } catch (error) {
     if (error instanceof Error)
       return path;
@@ -185092,7 +176799,13 @@ function runConfigMigrate(options = {}) {
     cwd: options.cwd ?? process.cwd(),
     dryRun: options.dryRun ?? false,
     environment,
-    ...homeDir === undefined ? {} : { env: { HOME: homeDir }, homeDir },
+    ...homeDir === undefined ? {} : {
+      env: {
+        HOME: homeDir,
+        ...environment["OMO_HOME"] === undefined ? {} : { OMO_HOME: environment["OMO_HOME"] }
+      },
+      homeDir
+    },
     pathOperations: posix18
   });
   const report = reports(result);

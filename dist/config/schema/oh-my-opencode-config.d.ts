@@ -3636,6 +3636,9 @@ export declare const OhMyOpenCodeConfigSchema: z.ZodObject<{
             consecutiveThreshold: z.ZodOptional<z.ZodNumber>;
         }, z.core.$strip>>;
     }, z.core.$strip>>;
+    task: z.ZodOptional<z.ZodObject<{
+        allowedProviders: z.ZodOptional<z.ZodArray<z.ZodString>>;
+    }, z.core.$strip>>;
     notification: z.ZodOptional<z.ZodObject<{
         force_enable: z.ZodOptional<z.ZodBoolean>;
     }, z.core.$strip>>;

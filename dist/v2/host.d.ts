@@ -8,10 +8,12 @@ export declare function primeConnectedProvidersCache(client: Parameters<typeof u
     timeoutMs?: number;
 }): Promise<void>;
 export declare function refreshProviderCacheWhenServerReady(client: Parameters<typeof updateConnectedProvidersCache>[0], deps: {
-    probe: () => Promise<boolean>;
+    /** The server's model count, or undefined while it does not answer. */
+    probe: () => Promise<number | undefined>;
     update?: typeof updateConnectedProvidersCache;
     attempts?: number;
     delayMs?: number;
+    stablePolls?: number;
     sleep?: (ms: number) => Promise<void>;
 }): Promise<boolean>;
 export declare function setupOpenCodeV2(ctx: Plugin.Context, deps: {
