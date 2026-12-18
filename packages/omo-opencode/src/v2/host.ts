@@ -52,19 +52,24 @@ export async function primeConnectedProvidersCache(
 
 // The server answers 503 while plugins load, so the cache built above holds only
 // the plugin model registry, which omits newer and service-tier models
-// (gpt-6.2-sol, claude-opus-5-5-fast). Categories that require an exact model
-// would refuse them until a session's own refresh ran. Rebuild the cache in the
-// background as soon as the server's model list answers.
+// (gpt-6.3-astra, claude-opus-5-5-fast). Categories that require an exact model
+// would refuse them until a session's own refresh ran. The server's first
+// answer can also come before its catalog has finished loading (124 models,
+// then 131 half a second later), so the cache is rebuilt each time the
+// server's model count grows, until it has held steady for a few polls.
 const SERVER_READY_ATTEMPTS = 30
 const SERVER_READY_DELAY_MS = 2_000
+const SERVER_STABLE_POLLS = 3
 
 export async function refreshProviderCacheWhenServerReady(
   client: Parameters<typeof updateConnectedProvidersCache>[0],
   deps: {
-    probe: () => Promise<boolean>
+    /** The server's model count, or undefined while it does not answer. */
+    probe: () => Promise<number | undefined>
     update?: typeof updateConnectedProvidersCache
     attempts?: number
     delayMs?: number
+    stablePolls?: number
     sleep?: (ms: number) => Promise<void>
   },
 ): Promise<boolean> {
@@ -73,12 +78,22 @@ export async function refreshProviderCacheWhenServerReady(
     if (typeof timer === "object" && "unref" in timer) timer.unref()
   }))
   const attempts = deps.attempts ?? SERVER_READY_ATTEMPTS
+  const stablePolls = deps.stablePolls ?? SERVER_STABLE_POLLS
+  let refreshedAt: number | undefined
+  let steady = 0
   for (let attempt = 0; attempt < attempts; attempt += 1) {
     if (attempt > 0) await sleep(deps.delayMs ?? SERVER_READY_DELAY_MS)
-    if (!(await deps.probe().catch(() => false))) continue
+    const count = await deps.probe().catch(() => undefined)
+    if (count === undefined) continue
+    if (refreshedAt !== undefined && count <= refreshedAt) {
+      steady += 1
+      if (steady >= stablePolls) return true
+      continue
+    }
     try {
       await (deps.update ?? updateConnectedProvidersCache)(client)
-      return true
+      refreshedAt = count
+      steady = 0
     } catch (error) {
       log("[oh-my-openagent] provider cache refresh failed", {
         error: error instanceof Error ? error.message : String(error),
@@ -86,6 +101,7 @@ export async function refreshProviderCacheWhenServerReady(
       return false
     }
   }
+  if (refreshedAt !== undefined) return true
   log("[oh-my-openagent] provider cache refresh skipped: server model list never answered")
   return false
 }
@@ -152,9 +168,8 @@ export async function setupOpenCodeV2(
     {
       probe: async () => {
         const origin = await serveOrigin(process.argv, listenPortOf)
-        if (!origin) return false
-        await listModels(origin, v1Input.directory, fetch)
-        return true
+        if (!origin) return undefined
+        return (await listModels(origin, v1Input.directory, fetch)).length
       },
     },
   )

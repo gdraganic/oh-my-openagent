@@ -42,23 +42,40 @@ describe("V2 connected providers cache priming", () => {
 })
 
 describe("V2 provider cache refresh once the server answers", () => {
-  test("#given the server answers 503 while plugins load #when it becomes ready #then the cache is rebuilt once", async () => {
+  test("#given the server answers 503 while plugins load #when it becomes ready #then the cache is rebuilt and stops once the count holds", async () => {
     // given
+    const answers = [undefined, undefined, 131, 131, 131, 131]
     let calls = 0
     const updates: unknown[] = []
-    const probe = async () => {
-      calls += 1
-      if (calls < 3) throw new Error("OpenCode session request failed (503)")
-      return true
-    }
 
     // when
-    const refreshed = await refreshProviderCacheWhenServerReady({}, { probe, update: async (client) => { updates.push(client) }, sleep: async () => {} })
+    const refreshed = await refreshProviderCacheWhenServerReady({}, {
+      probe: async () => answers[calls++],
+      update: async (client) => { updates.push(client) },
+      sleep: async () => {},
+    })
 
     // then
     expect(refreshed).toBe(true)
-    expect(calls).toBe(3)
     expect(updates).toHaveLength(1)
+    expect(calls).toBe(6)
+  })
+
+  test("#given the catalog is still loading at the first answer #when the model count grows #then the cache is rebuilt again", async () => {
+    // given
+    const answers = [124, 131, 131, 131, 131]
+    let calls = 0
+    let updates = 0
+
+    // when
+    await refreshProviderCacheWhenServerReady({}, {
+      probe: async () => answers[calls++],
+      update: async () => { updates += 1 },
+      sleep: async () => {},
+    })
+
+    // then
+    expect(updates).toBe(2)
   })
 
   test("#given a server that never answers #when the attempts run out #then nothing is rebuilt", async () => {
@@ -67,7 +84,7 @@ describe("V2 provider cache refresh once the server answers", () => {
 
     // when
     const refreshed = await refreshProviderCacheWhenServerReady({}, {
-      probe: async () => false,
+      probe: async () => { throw new Error("OpenCode session request failed (503)") },
       update: async () => { updated = true },
       attempts: 4,
       sleep: async () => {},
