@@ -1,4 +1,3 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 
 import { getOpenCodeConfigDir } from "../shared/opencode-config-dir"
@@ -100,34 +99,4 @@ export function renderAgentMarkdown(name: string, config: Record<string, unknown
   lines.push("---", "", prompt ?? "")
   if (!lines[lines.length - 1]?.endsWith("\n")) lines.push("")
   return `${lines.join("\n")}`
-}
-
-export type WrittenAgent = {
-  name: string
-  id: string
-  path: string
-  changed: boolean
-}
-
-export function writeAgentMarkdown(input: {
-  directory: string
-  agents: Record<string, unknown>
-}): WrittenAgent[] {
-  mkdirSync(input.directory, { recursive: true })
-  const written: WrittenAgent[] = []
-  for (const [name, value] of Object.entries(input.agents)) {
-    if (!isRecord(value) || value.disable === true || value.disabled === true) continue
-    const markdown = renderAgentMarkdown(name, value)
-    if (!markdown) continue
-    const path = join(input.directory, agentFileName(name))
-    let changed = true
-    try {
-      changed = readFileSync(path, "utf8") !== markdown
-    } catch {
-      changed = true
-    }
-    if (changed) writeFileSync(path, markdown)
-    written.push({ name, id: nestedAgentID(name), path, changed })
-  }
-  return written
 }

@@ -7,6 +7,7 @@ import {
   readOpencodeConfigAgents,
 } from "../features/claude-code-agent-loader"
 import { log, migrateAgentConfig } from "../shared"
+import { excludeGeneratedAgents } from "../v2/agent-files"
 import type { AgentConfigRecord, AgentSourceMap, AgentSources, ApplyAgentConfigParams } from "./agent-config-types"
 
 function migratePluginAgents(rawPluginAgents: Record<string, unknown>): AgentSourceMap {
@@ -51,7 +52,7 @@ export function loadAgentSources(params: ApplyAgentConfigParams): AgentSources {
   const anthropicProvider = params.pluginConfig.claude_code?.anthropic_provider
   const userAgents = includeClaudeAgents ? loadUserAgents(anthropicProvider) : {}
   const projectAgents = includeClaudeAgents ? loadProjectAgents(params.ctx.directory, anthropicProvider) : {}
-  const opencodeGlobalAgents = loadOpencodeGlobalAgents()
+  const opencodeGlobalAgents = excludeGeneratedAgents(loadOpencodeGlobalAgents())
   const opencodeProjectAgents = loadOpencodeProjectAgents(params.ctx.directory)
   const pluginAgents = migratePluginAgents(params.pluginComponents.agents)
   const agentDefinitionAgents = params.pluginConfig.agent_definitions

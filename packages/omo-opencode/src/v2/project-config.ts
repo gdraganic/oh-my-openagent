@@ -4,7 +4,8 @@ import { join } from "node:path"
 import type { Plugin } from "@opencode/plugin"
 
 import { log } from "../shared/logger"
-import { agentMarkdownDirectory, nestedAgentID, writeAgentMarkdown } from "./agent-markdown"
+import { syncAgentFiles } from "./agent-files"
+import { agentMarkdownDirectory, nestedAgentID } from "./agent-markdown"
 import { toolInputSchema, toolResult } from "./tool-schema"
 
 type V2Context = Plugin.Context
@@ -245,8 +246,9 @@ export async function projectV1Surface(input: {
   }
 }): Promise<void> {
   const agents = isRecord(input.config.agent) ? input.config.agent : {}
-  const written = writeAgentMarkdown({
+  const written = syncAgentFiles({
     directory: input.agentDirectory ?? agentMarkdownDirectory(),
+    owner: input.directory,
     agents,
   })
   const agentIDs = new Map(written.map((agent) => [agent.name, agent.id]))
