@@ -10,6 +10,21 @@ Releases of [gdraganic/oh-my-openagent](https://github.com/gdraganic/oh-my-opena
 
 To release: add a `## [<version>] - YYYY-MM-DD` section here on `main` (with the `Fork-Patch: v2-support` trailer), then run the **Fork release** workflow with that version.
 
+## [5.1.202-fork.1] - 2026-12-29
+
+Rebased on upstream `dev` of 2026-12-29 (3,000 commits since 5.1.155-fork.1): upstream releases 5.1.156 to 5.1.202. Relevant to the OpenCode edition:
+
+- **Claude Opus 5.6 is the current Opus.** Sisyphus, Prometheus, Metis, oracle, Momus and `visual-engineering` gain an Opus 5.6 rung ahead of Opus 5.5, and `unspecified-high` starts on it. A `sisyphus` model set in `omo.jsonc` still wins.
+- **Five categories are left:** `visual-engineering`, `deep`, `quick`, `unspecified-low` and `unspecified-high`. The retired names stay accepted as aliases: `ultrabrain` → `deep`, `artistry` → `visual-engineering`, `writing` → `unspecified-low`. The `2026-12-category-retirement` migration rewrites them in config files.
+- **`librarian` is folded into `explore`,** which now covers both code and dependency research.
+- A project's `.omo` settings can no longer lift limits set in the user's config.
+- Background tasks: a pruned stale task ends its running attempt.
+- The auto-update check starts at plugin load. It reads only the `plugin` key, so it does not touch this fork's `plugins` entry.
+- `@opencode/plugin` moves to 2.6.7 (kept as a runtime dependency).
+- Upstream CI moved to Bun 1.5.0; the fork's release workflow follows it (it still pinned 1.3.10).
+
+Verified on OpenCode 2.6.7.
+
 ## [5.1.155-fork.1] - 2026-12-19
 
 Rebased on upstream `dev` of 2026-12-19 (2,567 commits since fork.1): upstream releases 5.1.111 to 5.1.155. Relevant to the OpenCode edition:
