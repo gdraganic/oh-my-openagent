@@ -157603,7 +157603,7 @@ function getCachedVersion(options = {}) {
 // package.json
 var package_default = {
   name: "oh-my-opencode",
-  version: "5.1.202-fork.1",
+  version: "5.1.202-fork.2",
   description: "The Best AI Agent Harness - Batteries-Included OpenCode Plugin with Multi-Model Orchestration, Parallel Background Agents, and Crafted LSP/AST Tools",
   main: "./dist/index.js",
   types: "dist/index.d.ts",
@@ -237255,6 +237255,216 @@ async function discoverAgentSkills(params) {
   ]);
 }
 
+// packages/omo-opencode/src/v2/agent-files.ts
+init_src();
+import { createHash as createHash12 } from "crypto";
+import { mkdirSync as mkdirSync30, readFileSync as readFileSync83, rmSync as rmSync12, writeFileSync as writeFileSync34 } from "fs";
+import { join as join158 } from "path";
+
+// packages/omo-opencode/src/v2/agent-markdown.ts
+import { join as join157 } from "path";
+var ACTION_ALIASES = {
+  bash: "shell"
+};
+function agentMarkdownDirectory(override) {
+  if (override)
+    return override;
+  return join157(getOpenCodeConfigDir2({ binary: "opencode" }), "agents");
+}
+function agentFileName(name) {
+  const cleaned = name.replace(/[\\/]/g, "-").replace(/^\.+/, "").trim();
+  return `${cleaned.length > 0 ? cleaned : "agent"}.md`;
+}
+function nestedAgentID(name) {
+  return name;
+}
+function isRecord16(value) {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+function permissionEffect(value) {
+  if (value === "allow" || value === "deny" || value === "ask")
+    return value;
+  return;
+}
+function permissionsFromV1(permission) {
+  if (!isRecord16(permission))
+    return [];
+  const rules = [];
+  for (const [rawAction, value] of Object.entries(permission)) {
+    const action = ACTION_ALIASES[rawAction] ?? rawAction;
+    const effect = permissionEffect(value);
+    if (effect) {
+      rules.push({ action, resource: "*", effect });
+      continue;
+    }
+    if (!isRecord16(value))
+      continue;
+    for (const [resource, nested] of Object.entries(value)) {
+      const nestedEffect = permissionEffect(nested);
+      if (!nestedEffect)
+        continue;
+      rules.push({ action, resource, effect: nestedEffect });
+    }
+  }
+  return rules;
+}
+function yamlString(value) {
+  return JSON.stringify(value);
+}
+function agentMode(value) {
+  if (value === "primary" || value === "subagent" || value === "all")
+    return value;
+  return;
+}
+function renderAgentMarkdown(name, config) {
+  const prompt = typeof config.prompt === "string" ? config.prompt : typeof config.system === "string" ? config.system : undefined;
+  if (prompt === undefined && typeof config.description !== "string")
+    return;
+  const lines = ["---"];
+  if (typeof config.description === "string")
+    lines.push(`description: ${yamlString(config.description)}`);
+  const mode = agentMode(config.mode);
+  if (mode)
+    lines.push(`mode: ${mode}`);
+  if (typeof config.model === "string" && config.model.length > 0)
+    lines.push(`model: ${yamlString(config.model)}`);
+  if (typeof config.color === "string")
+    lines.push(`color: ${yamlString(config.color)}`);
+  if (config.hidden === true)
+    lines.push("hidden: true");
+  if (typeof config.steps === "number" && Number.isInteger(config.steps) && config.steps > 0) {
+    lines.push(`steps: ${config.steps}`);
+  }
+  const permissions = permissionsFromV1(config.permission ?? config.permissions);
+  if (permissions.length > 0) {
+    lines.push("permissions:");
+    for (const rule of permissions) {
+      lines.push(`  - action: ${yamlString(rule.action)}`);
+      lines.push(`    resource: ${yamlString(rule.resource)}`);
+      lines.push(`    effect: ${rule.effect}`);
+    }
+  }
+  lines.push("---", "", prompt ?? "");
+  if (!lines[lines.length - 1]?.endsWith(`
+`))
+    lines.push("");
+  return `${lines.join(`
+`)}`;
+}
+
+// packages/omo-opencode/src/v2/agent-files.ts
+var MANIFEST_FILE = ".omo-agents.json";
+var BUILTIN_FILE_NAMES = new Set([...Object.keys(AGENT_DISPLAY_NAMES), ...Object.values(AGENT_DISPLAY_NAMES), "OpenCode-Builder"].map(agentFileName));
+var RETIRED_BUILTIN_MARKERS = {
+  "librarian.md": "(Librarian - OhMyOpenCode)"
+};
+function digest(content) {
+  return createHash12("sha256").update(content).digest("hex");
+}
+function readText2(path) {
+  try {
+    return readFileSync83(path, "utf8");
+  } catch (error) {
+    if (error instanceof Error && "code" in error && error.code === "ENOENT")
+      return;
+    throw error;
+  }
+}
+function readManifest(path) {
+  const text = readText2(path);
+  if (text === undefined)
+    return;
+  let data;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    return;
+  }
+  if (!isRecord9(data))
+    return;
+  const manifest = {};
+  for (const [fileName, entry] of Object.entries(data)) {
+    if (!isRecord9(entry) || typeof entry.sha256 !== "string" || !Array.isArray(entry.owners))
+      continue;
+    const owners = entry.owners.filter((owner) => typeof owner === "string");
+    manifest[fileName] = { sha256: entry.sha256, owners };
+  }
+  return manifest;
+}
+function isRetiredBuiltin(fileName, content) {
+  const marker = RETIRED_BUILTIN_MARKERS[fileName];
+  return marker !== undefined && content.includes(marker);
+}
+function isGenerated(manifest, fileName, content) {
+  const entry = manifest?.[fileName];
+  if (entry)
+    return digest(content) === entry.sha256;
+  if (manifest !== undefined)
+    return false;
+  return BUILTIN_FILE_NAMES.has(fileName) || isRetiredBuiltin(fileName, content);
+}
+function excludeGeneratedAgents(agents, directory = agentMarkdownDirectory()) {
+  const manifest = readManifest(join158(directory, MANIFEST_FILE));
+  return Object.fromEntries(Object.entries(agents).filter(([name]) => {
+    const fileName = agentFileName(name);
+    const content = readText2(join158(directory, fileName));
+    return content === undefined || !isGenerated(manifest, fileName, content);
+  }));
+}
+function removeLegacyRetiredBuiltins(directory) {
+  for (const fileName of Object.keys(RETIRED_BUILTIN_MARKERS)) {
+    const path = join158(directory, fileName);
+    const content = readText2(path);
+    if (content !== undefined && isRetiredBuiltin(fileName, content))
+      rmSync12(path, { force: true });
+  }
+}
+function syncAgentFiles(input) {
+  mkdirSync30(input.directory, { recursive: true });
+  const manifestPath = join158(input.directory, MANIFEST_FILE);
+  const previous = readManifest(manifestPath);
+  if (previous === undefined)
+    removeLegacyRetiredBuiltins(input.directory);
+  const manifest = { ...previous };
+  const written = [];
+  for (const [name, value] of Object.entries(input.agents)) {
+    if (!isRecord9(value) || value.disable === true || value.disabled === true)
+      continue;
+    const markdown = renderAgentMarkdown(name, value);
+    if (!markdown)
+      continue;
+    const fileName = agentFileName(name);
+    const path = join158(input.directory, fileName);
+    const current = readText2(path);
+    if (current !== undefined && !isGenerated(previous, fileName, current))
+      continue;
+    const changed = current !== markdown;
+    if (changed)
+      writeFileSync34(path, markdown);
+    const owners = new Set(manifest[fileName]?.owners).add(input.owner);
+    manifest[fileName] = { sha256: digest(markdown), owners: [...owners] };
+    written.push({ name, id: nestedAgentID(name), path, changed });
+  }
+  const produced = new Set(written.map((agent) => agentFileName(agent.name)));
+  for (const [fileName, entry] of Object.entries(manifest)) {
+    if (produced.has(fileName) || !entry.owners.includes(input.owner))
+      continue;
+    const owners = entry.owners.filter((owner) => owner !== input.owner);
+    if (owners.length > 0) {
+      manifest[fileName] = { ...entry, owners };
+      continue;
+    }
+    delete manifest[fileName];
+    const path = join158(input.directory, fileName);
+    const current = readText2(path);
+    if (current !== undefined && digest(current) === entry.sha256)
+      rmSync12(path, { force: true });
+  }
+  writeFileAtomically2(manifestPath, `${JSON.stringify(manifest, null, 2)}
+`);
+  return written;
+}
+
 // packages/omo-opencode/src/plugin-handlers/agent-source-loader.ts
 function migratePluginAgents(rawPluginAgents) {
   const migratedAgents = {};
@@ -237290,7 +237500,7 @@ function loadAgentSources(params) {
   const anthropicProvider = params.pluginConfig.claude_code?.anthropic_provider;
   const userAgents = includeClaudeAgents ? loadUserAgents(anthropicProvider) : {};
   const projectAgents = includeClaudeAgents ? loadProjectAgents(params.ctx.directory, anthropicProvider) : {};
-  const opencodeGlobalAgents = loadOpencodeGlobalAgents();
+  const opencodeGlobalAgents = excludeGeneratedAgents(loadOpencodeGlobalAgents());
   const opencodeProjectAgents = loadOpencodeProjectAgents(params.ctx.directory);
   const pluginAgents = migratePluginAgents(params.pluginComponents.agents);
   const agentDefinitionAgents = params.pluginConfig.agent_definitions ? loadAgentDefinitions(params.pluginConfig.agent_definitions, "definition-file", anthropicProvider) : {};
@@ -237352,7 +237562,7 @@ async function applyAgentConfig(params) {
 }
 // packages/claude-code-compat-core/src/features/claude-code-command-loader/loader.ts
 import { promises as fs19 } from "fs";
-import { join as join157, basename as basename30 } from "path";
+import { join as join159, basename as basename30 } from "path";
 
 // packages/claude-code-compat-core/src/features/claude-code-command-loader/loader-cache.ts
 var commandLoaderCache = new Map;
@@ -237400,7 +237610,7 @@ async function loadCommandsFromDir(commandsDir, scope, visited = new Set, prefix
         continue;
       if (entry.name.startsWith("."))
         continue;
-      const subDirPath = join157(commandsDir, entry.name);
+      const subDirPath = join159(commandsDir, entry.name);
       const subPrefix = prefix ? `${prefix}/${entry.name}` : entry.name;
       const subCommands = await loadCommandsFromDir(subDirPath, scope, visited, subPrefix);
       commands.push(...subCommands);
@@ -237408,7 +237618,7 @@ async function loadCommandsFromDir(commandsDir, scope, visited = new Set, prefix
     }
     if (!isMarkdownFile(entry))
       continue;
-    const commandPath = join157(commandsDir, entry.name);
+    const commandPath = join159(commandsDir, entry.name);
     const baseCommandName = basename30(entry.name, ".md");
     const commandName = prefix ? `${prefix}/${baseCommandName}` : baseCommandName;
     try {
@@ -237471,12 +237681,12 @@ function commandsToRecord(commands) {
   return result;
 }
 async function loadUserCommands() {
-  const userCommandsDir = join157(getClaudeConfigDir3(), "commands");
+  const userCommandsDir = join159(getClaudeConfigDir3(), "commands");
   const commands = await loadCommandsFromDir(userCommandsDir, "user");
   return commandsToRecord(commands);
 }
 async function loadProjectCommands(directory) {
-  const projectCommandsDir = join157(directory ?? process.cwd(), ".claude", "commands");
+  const projectCommandsDir = join159(directory ?? process.cwd(), ".claude", "commands");
   const commands = await loadCommandsFromDir(projectCommandsDir, "project");
   return commandsToRecord(commands);
 }
@@ -237679,7 +237889,7 @@ var grep_app = {
 };
 
 // packages/omo-opencode/src/mcp/lsp.ts
-import { existsSync as existsSync118, readFileSync as readFileSync83 } from "fs";
+import { existsSync as existsSync118, readFileSync as readFileSync84 } from "fs";
 import { delimiter as delimiter2, dirname as dirname66, resolve as resolve46 } from "path";
 import { fileURLToPath as fileURLToPath9 } from "url";
 import { z as z71 } from "zod";
@@ -237835,7 +238045,7 @@ function findBootstrapRoot(candidates, pathExists) {
 }
 function readDaemonPackageVersion(root) {
   try {
-    const packageJson = JSON.parse(readFileSync83(resolve46(root, PACKAGE_REL, "package.json"), "utf-8"));
+    const packageJson = JSON.parse(readFileSync84(resolve46(root, PACKAGE_REL, "package.json"), "utf-8"));
     return DaemonPackageSchema.parse(packageJson).version;
   } catch (error) {
     if (!(error instanceof Error))
@@ -241116,7 +241326,7 @@ function createChatHeadersHandler(args) {
 }
 
 // packages/omo-opencode/src/plugin/ultrawork-db-model-override.ts
-import { join as join158 } from "path";
+import { join as join160 } from "path";
 import { existsSync as existsSync119 } from "fs";
 async function importBunSqlite() {
   if (typeof globalThis.Bun === "undefined") {
@@ -241133,7 +241343,7 @@ async function importBunSqlite() {
   }
 }
 function getDbPath() {
-  return join158(getDataDir(), "opencode", "opencode.db");
+  return join160(getDataDir(), "opencode", "opencode.db");
 }
 var MAX_MICROTASK_RETRIES = 10;
 function logCaughtDbError(message, metadata, error) {
@@ -244172,7 +244382,7 @@ function parseWindowsProcessTable(output) {
   const entries = Array.isArray(parsed) ? parsed : parsed === undefined ? [] : [parsed];
   const processes = [];
   for (const entry of entries) {
-    if (!isRecord16(entry))
+    if (!isRecord17(entry))
       continue;
     const pid = numberField(entry, "ProcessId");
     const ppid = numberField(entry, "ParentProcessId");
@@ -244206,7 +244416,7 @@ function stringField(record, key) {
   const value = record[key];
   return typeof value === "string" ? value : undefined;
 }
-function isRecord16(value) {
+function isRecord17(value) {
   return typeof value === "object" && value !== null;
 }
 
@@ -244292,9 +244502,9 @@ function processKillErrorMeansAlive(error) {
 }
 
 // packages/utils/src/process-sweep/lsp-daemon-family.ts
-import { readFileSync as readFileSync84, readdirSync as readdirSync37 } from "fs";
+import { readFileSync as readFileSync85, readdirSync as readdirSync37 } from "fs";
 init_home_directory();
-import { basename as basename32, join as join159, resolve as resolve47 } from "path";
+import { basename as basename32, join as join161, resolve as resolve47 } from "path";
 
 // packages/utils/src/process-sweep/lsp-daemon-owner-attestation.ts
 import { readFile as readFile15 } from "fs/promises";
@@ -244318,7 +244528,7 @@ async function attestLspDaemonOwner(target, deps = {}) {
   }
 }
 function parseLspDaemonOwner(value) {
-  if (!isRecord17(value))
+  if (!isRecord18(value))
     return null;
   const pid = value["pid"];
   const nonce = value["nonce"];
@@ -244330,7 +244540,7 @@ function parseLspDaemonOwner(value) {
     return null;
   if (typeof startedAt !== "string" || startedAt.length === 0)
     return null;
-  if (!isRecord17(endpoint))
+  if (!isRecord18(endpoint))
     return null;
   const kind = endpoint["kind"];
   const path = endpoint["path"];
@@ -244382,7 +244592,7 @@ async function pingLspDaemonOwner(endpoint, authToken) {
         return finish(null);
       try {
         const response = JSON.parse(line);
-        if (!isRecord17(response) || response["id"] !== OWNER_PING_REQUEST_ID || "error" in response) {
+        if (!isRecord18(response) || response["id"] !== OWNER_PING_REQUEST_ID || "error" in response) {
           return finish(null);
         }
         finish(parseLspDaemonOwner(response["result"]));
@@ -244395,7 +244605,7 @@ async function pingLspDaemonOwner(endpoint, authToken) {
 function sameOwner(left, right) {
   return left.pid === right.pid && left.nonce === right.nonce && left.startedAt === right.startedAt && left.endpoint.kind === right.endpoint.kind && left.endpoint.path === right.endpoint.path && left.endpoint.dev === right.endpoint.dev && left.endpoint.ino === right.endpoint.ino;
 }
-function isRecord17(value) {
+function isRecord18(value) {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
@@ -244411,7 +244621,7 @@ function resolveLspDaemonBaseDir(options = {}) {
   if (override !== undefined && override.trim().length > 0)
     return resolve47(override);
   const homeDir = options.homeDir ?? env["HOME"] ?? env["USERPROFILE"] ?? userHomeDir();
-  return join159(omoHomeDir(env, homeDir), "lsp-daemon");
+  return join161(omoHomeDir(env, homeDir), "lsp-daemon");
 }
 var VERSION_ENTRY_PATTERN = /^v([A-Za-z0-9][A-Za-z0-9._+-]{0,127})$/;
 function listLspDaemonVersionDirs(baseDir) {
@@ -244430,12 +244640,12 @@ function listLspDaemonVersionDirs(baseDir) {
     const version = VERSION_ENTRY_PATTERN.exec(entry.name)?.[1];
     if (version === undefined)
       continue;
-    versions.push({ dir: join159(baseDir, entry.name), version });
+    versions.push({ dir: join161(baseDir, entry.name), version });
   }
   return versions.sort((left, right) => left.version.localeCompare(right.version));
 }
 function readLspDaemonOwnerTarget(versionDir) {
-  const ownerPath = join159(versionDir, "daemon.owner");
+  const ownerPath = join161(versionDir, "daemon.owner");
   let raw;
   try {
     raw = requireOwnerText(ownerPath);
@@ -244446,13 +244656,13 @@ function readLspDaemonOwnerTarget(versionDir) {
     const owner = parseLspDaemonOwner(JSON.parse(raw));
     if (owner === null)
       return null;
-    return { authPath: join159(versionDir, "daemon.auth"), owner, ownerPath, pid: owner.pid };
+    return { authPath: join161(versionDir, "daemon.auth"), owner, ownerPath, pid: owner.pid };
   } catch {
     return null;
   }
 }
 function requireOwnerText(path) {
-  return readFileSync84(path, "utf8");
+  return readFileSync85(path, "utf8");
 }
 async function planStaleLspDaemonVersionSweep(options) {
   const platform = options.platform ?? process.platform;
@@ -244521,33 +244731,33 @@ function matchLspDaemonProxyCommand(command, roots, platform) {
 // packages/utils/src/process-sweep/roots.ts
 init_home_directory();
 import { existsSync as existsSync120, readdirSync as readdirSync38, realpathSync as realpathSync31 } from "fs";
-import { join as join160, resolve as resolve48 } from "path";
+import { join as join162, resolve as resolve48 } from "path";
 function discoverOmoOwnedRoots(options = {}) {
   const env = options.env ?? process.env;
   const homeDir = options.homeDir ?? env["HOME"] ?? env["USERPROFILE"] ?? userHomeDir();
   const roots = new Set;
-  addRoot(roots, join160(homeDir, ".claude", "omo"));
+  addRoot(roots, join162(homeDir, ".claude", "omo"));
   addRoot(roots, options.pluginRoot);
   for (const root of options.extraRoots ?? [])
     addRoot(roots, root);
-  for (const root of readCodexPluginCacheRoots(options.codexHome ?? env["CODEX_HOME"] ?? join160(homeDir, ".codex"))) {
+  for (const root of readCodexPluginCacheRoots(options.codexHome ?? env["CODEX_HOME"] ?? join162(homeDir, ".codex"))) {
     addRoot(roots, root);
   }
   return [...roots];
 }
 function readCodexPluginCacheRoots(codexHome) {
-  const cacheRoot = join160(codexHome, "plugins", "cache");
+  const cacheRoot = join162(codexHome, "plugins", "cache");
   if (!existsSync120(cacheRoot))
     return [];
   const roots = [];
   for (const publisher of safeReadDir(cacheRoot)) {
     if (!OMO_CODEX_PLUGIN_CACHE_PUBLISHERS.has(publisher))
       continue;
-    const omoRoot = join160(cacheRoot, publisher, "omo");
+    const omoRoot = join162(cacheRoot, publisher, "omo");
     if (!existsSync120(omoRoot))
       continue;
     for (const version of safeReadDir(omoRoot))
-      roots.push(join160(omoRoot, version));
+      roots.push(join162(omoRoot, version));
   }
   return roots;
 }
@@ -244585,10 +244795,10 @@ function isNonFatalFsError(error) {
 var OMO_CODEX_PLUGIN_CACHE_PUBLISHERS = new Set(["sisyphuslabs"]);
 
 // packages/utils/src/process-sweep/sweeper.ts
-import { join as join161 } from "path";
+import { join as join163 } from "path";
 
 // packages/utils/src/process-sweep/family-sweeper.ts
-import { existsSync as existsSync121, mkdirSync as mkdirSync30, statSync as statSync24, utimesSync, writeFileSync as writeFileSync34 } from "fs";
+import { existsSync as existsSync121, mkdirSync as mkdirSync31, statSync as statSync24, utimesSync, writeFileSync as writeFileSync35 } from "fs";
 import { dirname as dirname67 } from "path";
 var DEFAULT_GRACE_MS = 2000;
 var DEFAULT_THROTTLE_MS = 60 * 60 * 1000;
@@ -244693,8 +244903,8 @@ function isSweepThrottled(stampFile, nowMs, throttleMs) {
   return nowMs - statSync24(stampFile).mtimeMs < throttleMs;
 }
 function writeSweepStamp(stampFile, nowMs) {
-  mkdirSync30(dirname67(stampFile), { recursive: true });
-  writeFileSync34(stampFile, `${new Date(nowMs).toISOString()}
+  mkdirSync31(dirname67(stampFile), { recursive: true });
+  writeFileSync35(stampFile, `${new Date(nowMs).toISOString()}
 `);
   const stampDate = new Date(nowMs);
   utimesSync(stampFile, stampDate, stampDate);
@@ -244710,7 +244920,7 @@ function delay8(ms) {
 // packages/utils/src/process-sweep/sweeper.ts
 var LSP_PROXY_SWEEP_STAMP_FILE = "lsp-proxy-sweep.stamp";
 async function sweepOrphanedLspDaemonProxies(options = {}) {
-  const stampFile = join161(resolveLspDaemonBaseDir(options), LSP_PROXY_SWEEP_STAMP_FILE);
+  const stampFile = join163(resolveLspDaemonBaseDir(options), LSP_PROXY_SWEEP_STAMP_FILE);
   const ownedRoots = options.ownedRoots ?? discoverOmoOwnedRoots(options);
   const result = await runProcessFamilySweep({
     familyLabel: "lsp-daemon proxy sweep",
@@ -244729,7 +244939,7 @@ async function sweepOrphanedLspDaemonProxies(options = {}) {
 var LSP_DAEMON_SWEEP_STAMP_FILE = "lsp-daemon-sweep.stamp";
 async function sweepStaleLspDaemonVersions(options = {}) {
   const baseDir = resolveLspDaemonBaseDir(options);
-  const stampFile = join161(baseDir, LSP_DAEMON_SWEEP_STAMP_FILE);
+  const stampFile = join163(baseDir, LSP_DAEMON_SWEEP_STAMP_FILE);
   const currentVersion = resolveCurrentLspDaemonVersion(options);
   const dryRun = options.dryRun === true;
   if (currentVersion === undefined) {
@@ -244801,20 +245011,20 @@ function defaultPluginRoot() {
 // packages/telemetry-core/src/activity-state.ts
 init_atomic_write();
 init_xdg_data_dir();
-import { existsSync as existsSync122, mkdirSync as mkdirSync32, readFileSync as readFileSync85 } from "fs";
-import { basename as basename33, join as join163 } from "path";
+import { existsSync as existsSync122, mkdirSync as mkdirSync33, readFileSync as readFileSync86 } from "fs";
+import { basename as basename33, join as join165 } from "path";
 
 // packages/telemetry-core/src/day-claim.ts
-import { closeSync as closeSync9, mkdirSync as mkdirSync31, openSync as openSync9, readdirSync as readdirSync39, rmSync as rmSync12 } from "fs";
-import { join as join162 } from "path";
+import { closeSync as closeSync9, mkdirSync as mkdirSync32, openSync as openSync9, readdirSync as readdirSync39, rmSync as rmSync13 } from "fs";
+import { join as join164 } from "path";
 var CLAIM_PREFIX = "daily-active.";
 var CLAIM_SUFFIX = ".claim";
 function getTelemetryDayClaimFilePath(stateDir, dayUTC) {
-  return join162(stateDir, `${CLAIM_PREFIX}${dayUTC}${CLAIM_SUFFIX}`);
+  return join164(stateDir, `${CLAIM_PREFIX}${dayUTC}${CLAIM_SUFFIX}`);
 }
 function claimUtcDay(stateDir, dayUTC) {
   try {
-    mkdirSync31(stateDir, { recursive: true });
+    mkdirSync32(stateDir, { recursive: true });
     closeSync9(openSync9(getTelemetryDayClaimFilePath(stateDir, dayUTC), "wx"));
   } catch (error) {
     return error.code === "EEXIST" ? "already-claimed" : "unavailable";
@@ -244836,7 +245046,7 @@ function pruneSupersededClaims(stateDir, dayUTC) {
     if (!entry.startsWith(CLAIM_PREFIX) || !entry.endsWith(CLAIM_SUFFIX))
       continue;
     try {
-      rmSync12(join162(stateDir, entry), { force: true });
+      rmSync13(join164(stateDir, entry), { force: true });
     } catch {}
   }
 }
@@ -244849,14 +245059,14 @@ function resolveTelemetryStateDir(product, options = {}) {
     env: options.env,
     osProvider: options.osProvider
   });
-  const xdgStateDir = options.env?.XDG_DATA_HOME === undefined ? undefined : join163(options.env.XDG_DATA_HOME, product.cacheDirName);
+  const xdgStateDir = options.env?.XDG_DATA_HOME === undefined ? undefined : join165(options.env.XDG_DATA_HOME, product.cacheDirName);
   if (dataDir === xdgStateDir || xdgStateDir === undefined && basename33(dataDir) === product.cacheDirName) {
     return dataDir;
   }
-  return join163(dataDir, product.cacheDirName);
+  return join165(dataDir, product.cacheDirName);
 }
 function getTelemetryActivityStateFilePath(stateDir) {
-  return join163(stateDir, POSTHOG_ACTIVITY_STATE_FILE);
+  return join165(stateDir, POSTHOG_ACTIVITY_STATE_FILE);
 }
 function getDailyActiveCaptureState(input) {
   const dayUTC = getUtcDayString(input.now ?? new Date);
@@ -244893,7 +245103,7 @@ function readPostHogActivityState(stateDir, diagnostics) {
     return {};
   }
   try {
-    const stateContent = readFileSync85(stateFilePath, "utf-8");
+    const stateContent = readFileSync86(stateFilePath, "utf-8");
     const stateJson = JSON.parse(stateContent);
     if (!isPostHogActivityState(stateJson)) {
       return {};
@@ -244912,7 +245122,7 @@ function readPostHogActivityState(stateDir, diagnostics) {
 function writePostHogActivityState(stateDir, nextState, diagnostics) {
   const stateFilePath = getTelemetryActivityStateFilePath(stateDir);
   try {
-    mkdirSync32(stateDir, { recursive: true });
+    mkdirSync33(stateDir, { recursive: true });
     writeFileAtomically(stateFilePath, `${JSON.stringify(nextState, null, 2)}
 `);
   } catch (error) {
@@ -254125,7 +254335,7 @@ var TOPLEVEL_SENTINELS = [
     field: "window_id"
   }
 ];
-function isRecord18(value) {
+function isRecord19(value) {
   return typeof value == "object" && value !== null && !Array.isArray(value);
 }
 function toRfc3339(timestamp) {
@@ -254147,7 +254357,7 @@ function relocateInto(properties, key, value) {
     properties[key] = value;
 }
 function buildV1Event(message) {
-  const sourceProperties = isRecord18(message.properties) ? message.properties : {};
+  const sourceProperties = isRecord19(message.properties) ? message.properties : {};
   const properties = {
     ...sourceProperties
   };
@@ -256772,8 +256982,8 @@ function createDefaultPostHogTransport(apiKey, options) {
 
 // packages/telemetry-core/src/device-id.ts
 import { execFileSync as execFileSync8 } from "child_process";
-import { createHash as createHash12 } from "crypto";
-import { readFileSync as readFileSync86 } from "fs";
+import { createHash as createHash13 } from "crypto";
+import { readFileSync as readFileSync87 } from "fs";
 var TELEMETRY_DEVICE_ID_ENV = "OMO_TELEMETRY_DEVICE_ID";
 var DEVICE_HASH_DOMAIN = "omo:device:v1\x00";
 var UUID_PATTERN2 = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -256782,7 +256992,7 @@ var HEX64_PATTERN = /^[0-9a-f]{64}$/;
 var DISABLE_VALUES = new Set(["0", "false", "no", "none", "off"]);
 var COMMAND_TIMEOUT_MS = 2000;
 var osReaders = {
-  readFile: (path) => readFileSync86(path, "utf8"),
+  readFile: (path) => readFileSync87(path, "utf8"),
   runCommand: (command, args) => execFileSync8(command, [...args], {
     encoding: "utf8",
     maxBuffer: 1024 * 1024,
@@ -256840,7 +257050,7 @@ function readEnvOverride(env) {
   return value === undefined ? { kind: "unset" } : { kind: "id", value };
 }
 function hashDeviceId(rawId) {
-  return createHash12("sha256").update(DEVICE_HASH_DOMAIN).update(rawId).digest("hex");
+  return createHash13("sha256").update(DEVICE_HASH_DOMAIN).update(rawId).digest("hex");
 }
 var cachedDefault;
 function getTelemetryDeviceHash(deps = {}) {
@@ -256862,14 +257072,14 @@ function getTelemetryDeviceHash(deps = {}) {
 }
 
 // packages/telemetry-core/src/install-id.ts
-import { createHash as createHash13, randomBytes as randomBytes4 } from "crypto";
-import { mkdirSync as mkdirSync33, readFileSync as readFileSync87, writeFileSync as writeFileSync35 } from "fs";
-import { dirname as dirname69, join as join164 } from "path";
+import { createHash as createHash14, randomBytes as randomBytes4 } from "crypto";
+import { mkdirSync as mkdirSync34, readFileSync as readFileSync88, writeFileSync as writeFileSync36 } from "fs";
+import { dirname as dirname69, join as join166 } from "path";
 var TELEMETRY_INSTALL_ID_FILE_NAME = "install-id";
 var INSTALL_ID_PATTERN = /^[0-9a-f]{64}$/;
 var fallbackInstallIds = new Map;
 function getTelemetryInstallDistinctId(stateDir) {
-  return createHash13("sha256").update(readOrCreateInstallId(join164(stateDir, TELEMETRY_INSTALL_ID_FILE_NAME))).digest("hex");
+  return createHash14("sha256").update(readOrCreateInstallId(join166(stateDir, TELEMETRY_INSTALL_ID_FILE_NAME))).digest("hex");
 }
 function readOrCreateInstallId(path) {
   const persisted = readInstallId(path);
@@ -256877,8 +257087,8 @@ function readOrCreateInstallId(path) {
     return persisted;
   const installId = randomBytes4(32).toString("hex");
   try {
-    mkdirSync33(dirname69(path), { recursive: true });
-    writeFileSync35(path, `${installId}
+    mkdirSync34(dirname69(path), { recursive: true });
+    writeFileSync36(path, `${installId}
 `, { flag: "wx", mode: 384 });
     fallbackInstallIds.delete(path);
     return installId;
@@ -256887,7 +257097,7 @@ function readOrCreateInstallId(path) {
     if (concurrentlyCreated !== undefined)
       return concurrentlyCreated;
     try {
-      writeFileSync35(path, `${installId}
+      writeFileSync36(path, `${installId}
 `, { flag: "w", mode: 384 });
       fallbackInstallIds.delete(path);
       return installId;
@@ -256901,7 +257111,7 @@ function readOrCreateInstallId(path) {
 }
 function readInstallId(path) {
   try {
-    const value = readFileSync87(path, "utf8").trim();
+    const value = readFileSync88(path, "utf8").trim();
     return INSTALL_ID_PATTERN.test(value) ? value : undefined;
   } catch {
     return;
@@ -257348,25 +257558,25 @@ function createPluginModule(overrides = {}) {
 init_logger2();
 
 // packages/omo-opencode/src/v2/adapter-state.ts
-import { existsSync as existsSync123, mkdirSync as mkdirSync34, readFileSync as readFileSync88, writeFileSync as writeFileSync36 } from "fs";
+import { existsSync as existsSync123, mkdirSync as mkdirSync35, readFileSync as readFileSync89, writeFileSync as writeFileSync37 } from "fs";
 import { dirname as dirname70 } from "path";
-function isRecord19(value) {
+function isRecord20(value) {
   return typeof value === "object" && value !== null;
 }
 function readJson2(file) {
   if (!existsSync123(file))
     return;
-  return JSON.parse(readFileSync88(file, "utf8"));
+  return JSON.parse(readFileSync89(file, "utf8"));
 }
 function writeJson(file, value) {
-  mkdirSync34(dirname70(file), { recursive: true });
-  writeFileSync36(file, JSON.stringify(value));
+  mkdirSync35(dirname70(file), { recursive: true });
+  writeFileSync37(file, JSON.stringify(value));
 }
 function todoItems(input) {
-  const source = isRecord19(input) && Array.isArray(input.todos) ? input.todos : Array.isArray(input) ? input : [];
+  const source = isRecord20(input) && Array.isArray(input.todos) ? input.todos : Array.isArray(input) ? input : [];
   const items = [];
   for (const entry of source) {
-    if (!isRecord19(entry) || typeof entry.content !== "string")
+    if (!isRecord20(entry) || typeof entry.content !== "string")
       continue;
     items.push({
       ...typeof entry.id === "string" ? { id: entry.id } : {},
@@ -257386,13 +257596,13 @@ function createAdapterState(directory) {
   const pendingManualContinue = new Set;
   function parents() {
     const parsed = readJson2(parentsFile);
-    if (!isRecord19(parsed))
+    if (!isRecord20(parsed))
       return {};
     return Object.fromEntries(Object.entries(parsed).filter((entry) => typeof entry[1] === "string"));
   }
   function todosBySession() {
     const parsed = readJson2(todosFile);
-    if (!isRecord19(parsed))
+    if (!isRecord20(parsed))
       return {};
     const result = {};
     for (const [sessionID, value] of Object.entries(parsed))
@@ -257437,7 +257647,7 @@ function createAdapterState(directory) {
       const parsed = readJson2(toastsFile);
       if (!Array.isArray(parsed))
         return [];
-      return parsed.filter(isRecord19).flatMap((entry) => {
+      return parsed.filter(isRecord20).flatMap((entry) => {
         if (typeof entry.message !== "string")
           return [];
         return [{
@@ -257458,34 +257668,34 @@ function createAdapterState(directory) {
 }
 
 // packages/omo-opencode/src/v2/client-state.ts
-import { existsSync as existsSync126, readdirSync as readdirSync41, readFileSync as readFileSync91 } from "fs";
+import { existsSync as existsSync126, readdirSync as readdirSync41, readFileSync as readFileSync92 } from "fs";
 import { readdir as readdir12 } from "fs/promises";
-import { join as join167 } from "path";
+import { join as join169 } from "path";
 init_paths();
 init_store();
 init_logger2();
 
 // packages/omo-opencode/src/v2/client-state-publisher.ts
-import { existsSync as existsSync125, mkdirSync as mkdirSync36, readFileSync as readFileSync90, writeFileSync as writeFileSync38 } from "fs";
-import { join as join166 } from "path";
+import { existsSync as existsSync125, mkdirSync as mkdirSync37, readFileSync as readFileSync91, writeFileSync as writeFileSync39 } from "fs";
+import { join as join168 } from "path";
 init_logger2();
 
 // packages/omo-opencode/src/v2/client-control.ts
 init_logger2();
-import { existsSync as existsSync124, mkdirSync as mkdirSync35, readdirSync as readdirSync40, readFileSync as readFileSync89, unlinkSync as unlinkSync25, writeFileSync as writeFileSync37 } from "fs";
-import { join as join165 } from "path";
+import { existsSync as existsSync124, mkdirSync as mkdirSync36, readdirSync as readdirSync40, readFileSync as readFileSync90, unlinkSync as unlinkSync25, writeFileSync as writeFileSync38 } from "fs";
+import { join as join167 } from "path";
 import { z as z76 } from "zod";
 var CLIENT_STATE_SCHEMA = 2;
-var isRecord20 = (value) => typeof value === "object" && value !== null && !Array.isArray(value);
+var isRecord21 = (value) => typeof value === "object" && value !== null && !Array.isArray(value);
 var HEALTH_WINDOW_MS = 60 * 60 * 1000;
 function categoryModels(categories) {
-  if (!isRecord20(categories))
+  if (!isRecord21(categories))
     return {};
   const result = {};
   for (const [name, value] of Object.entries(categories)) {
-    if (!isRecord20(value) || value.disable === true)
+    if (!isRecord21(value) || value.disable === true)
       continue;
-    const entry = (item) => typeof item === "string" ? item : isRecord20(item) && typeof item.model === "string" ? item.model : undefined;
+    const entry = (item) => typeof item === "string" ? item : isRecord21(item) && typeof item.model === "string" ? item.model : undefined;
     const chain = Array.isArray(value.models) ? value.models.map(entry) : [entry(value.model), ...Array.isArray(value.fallback_models) ? value.fallback_models.map(entry) : [entry(value.fallback_models)]];
     const models = chain.filter((model) => Boolean(model));
     if (models.length > 0)
@@ -257556,18 +257766,18 @@ async function runRequest(request, control) {
   return { ok: true, message: `Retrying "${task.description}"${providerID && modelID ? ` on ${providerID}/${modelID}` : ""} as ${retried.id}.` };
 }
 async function processClientRequests(stateDirectory, control) {
-  const requestDirectory = join165(stateDirectory, "requests");
+  const requestDirectory = join167(stateDirectory, "requests");
   if (!existsSync124(requestDirectory))
     return 0;
-  const resultsFile = join165(stateDirectory, "results.json");
+  const resultsFile = join167(stateDirectory, "results.json");
   let ran = 0;
   for (const name of readdirSync40(requestDirectory)) {
     if (!name.endsWith(".json"))
       continue;
-    const file = join165(requestDirectory, name);
+    const file = join167(requestDirectory, name);
     let parsed;
     try {
-      parsed = RequestSchema2.parse(JSON.parse(readFileSync89(file, "utf8")));
+      parsed = RequestSchema2.parse(JSON.parse(readFileSync90(file, "utf8")));
     } catch {
       parsed = undefined;
     }
@@ -257582,14 +257792,14 @@ async function processClientRequests(stateDirectory, control) {
     log3("[oh-my-openagent] client request", { action: parsed.action, taskId: parsed.taskId, ok: outcome.ok });
     let results = {};
     try {
-      results = existsSync124(resultsFile) ? JSON.parse(readFileSync89(resultsFile, "utf8")) : {};
+      results = existsSync124(resultsFile) ? JSON.parse(readFileSync90(resultsFile, "utf8")) : {};
     } catch {
       results = {};
     }
     results[parsed.id] = { ...outcome, at: Date.now(), action: parsed.action, taskId: parsed.taskId };
     const kept = Object.entries(results).sort(([, left], [, right]) => right.at - left.at).slice(0, RESULTS_KEPT);
-    mkdirSync35(stateDirectory, { recursive: true });
-    writeFileSync37(resultsFile, JSON.stringify(Object.fromEntries(kept)));
+    mkdirSync36(stateDirectory, { recursive: true });
+    writeFileSync38(resultsFile, JSON.stringify(Object.fromEntries(kept)));
     ran += 1;
   }
   return ran;
@@ -257678,15 +257888,15 @@ var META_INTERVAL_MS = 30000;
 var SNAPSHOT_INTERVAL_MS = 5000;
 var CONTROL_INTERVAL_MS = 1500;
 function writeIfChanged(directory, name, value) {
-  const file = join166(directory, name);
+  const file = join168(directory, name);
   const exists = existsSync125(file);
   if (!exists && Object.keys(value).length === 0)
     return;
   const text = JSON.stringify(value);
-  if (exists && readFileSync90(file, "utf8") === text)
+  if (exists && readFileSync91(file, "utf8") === text)
     return;
-  mkdirSync36(directory, { recursive: true });
-  writeFileSync38(file, text);
+  mkdirSync37(directory, { recursive: true });
+  writeFileSync39(file, text);
 }
 function startClientStatePublisher(input) {
   const readTasks = input.readTasks ?? (() => listRegisteredBackgroundTasks(input.owner));
@@ -257839,7 +258049,7 @@ function plansBySession(directory) {
   return bySession;
 }
 function goalsBySession(directory) {
-  const goalDir = join167(directory, ".omo", "goal");
+  const goalDir = join169(directory, ".omo", "goal");
   if (!existsSync126(goalDir))
     return {};
   const bySession = {};
@@ -257847,7 +258057,7 @@ function goalsBySession(directory) {
     if (!name.endsWith(".json"))
       continue;
     try {
-      const goal = GoalFileSchema.parse(JSON.parse(readFileSync91(join167(goalDir, name), "utf8"))).goal;
+      const goal = GoalFileSchema.parse(JSON.parse(readFileSync92(join169(goalDir, name), "utf8"))).goal;
       if (!goal)
         continue;
       bySession[goal.sessionID] = {
@@ -257868,7 +258078,7 @@ function goalsBySession(directory) {
   return bySession;
 }
 async function teamRunsByLead(config) {
-  const runtimeDir = join167(resolveBaseDir(config), "runtime");
+  const runtimeDir = join169(resolveBaseDir(config), "runtime");
   if (!existsSync126(runtimeDir))
     return {};
   const byLead = {};
@@ -257940,12 +258150,12 @@ function configPathsOf(directory) {
 init_logger2();
 
 // packages/omo-opencode/src/v2/catalog.ts
-import { existsSync as existsSync128, readFileSync as readFileSync93 } from "fs";
-import { join as join170 } from "path";
+import { existsSync as existsSync128, readFileSync as readFileSync94 } from "fs";
+import { join as join172 } from "path";
 
 // packages/omo-opencode/src/v2/serve-http.ts
-import { readFileSync as readFileSync92 } from "fs";
-import { join as join168 } from "path";
+import { readFileSync as readFileSync93 } from "fs";
+import { join as join170 } from "path";
 init_bun_spawn_shim();
 
 class SessionHttpError extends Error {
@@ -257956,7 +258166,7 @@ class SessionHttpError extends Error {
     this.name = "SessionHttpError";
   }
 }
-function isRecord21(value) {
+function isRecord22(value) {
   return typeof value === "object" && value !== null;
 }
 function argValue(argv, name) {
@@ -257990,8 +258200,8 @@ function basicAuth(password) {
 }
 function servicePassword() {
   try {
-    const parsed = JSON.parse(readFileSync92(join168(getOpenCodeConfigDir2({ binary: "opencode" }), "service.json"), "utf8"));
-    return isRecord21(parsed) && typeof parsed.password === "string" && parsed.password.length > 0 ? parsed.password : undefined;
+    const parsed = JSON.parse(readFileSync93(join170(getOpenCodeConfigDir2({ binary: "opencode" }), "service.json"), "utf8"));
+    return isRecord22(parsed) && typeof parsed.password === "string" && parsed.password.length > 0 ? parsed.password : undefined;
   } catch {
     return;
   }
@@ -258045,7 +258255,7 @@ async function listModels(origin, directory, fetchImpl) {
   if (!response.ok)
     throw new SessionHttpError(response.status);
   const body = await response.json();
-  return isRecord21(body) && Array.isArray(body.data) ? body.data.filter(isRecord21) : [];
+  return isRecord22(body) && Array.isArray(body.data) ? body.data.filter(isRecord22) : [];
 }
 async function listSessions(origin, fetchImpl) {
   const sessions = [];
@@ -258055,10 +258265,10 @@ async function listSessions(origin, fetchImpl) {
     if (cursor)
       url.searchParams.set("cursor", cursor);
     const body = await getJson(url.toString(), fetchImpl);
-    if (!isRecord21(body) || !Array.isArray(body.data))
+    if (!isRecord22(body) || !Array.isArray(body.data))
       break;
-    sessions.push(...body.data.filter(isRecord21));
-    const next = isRecord21(body.cursor) && typeof body.cursor.next === "string" ? body.cursor.next : undefined;
+    sessions.push(...body.data.filter(isRecord22));
+    const next = isRecord22(body.cursor) && typeof body.cursor.next === "string" ? body.cursor.next : undefined;
     if (!next)
       break;
     cursor = next;
@@ -258067,20 +258277,20 @@ async function listSessions(origin, fetchImpl) {
 }
 async function activeSessions(origin, fetchImpl) {
   const body = await getJson(new URL("/api/session/active", origin).toString(), fetchImpl);
-  const source = isRecord21(body) && isRecord21(body.data) ? body.data : isRecord21(body) ? body : {};
+  const source = isRecord22(body) && isRecord22(body.data) ? body.data : isRecord22(body) ? body : {};
   const status = {};
   for (const sessionID of Object.keys(source))
     status[sessionID] = { type: "busy" };
   return status;
 }
 var jsonHeaders = { "content-type": "application/json" };
-var unwrap2 = (body) => isRecord21(body) && "data" in body ? body.data : body;
+var unwrap2 = (body) => isRecord22(body) && "data" in body ? body.data : body;
 async function getSessionRecord(origin, sessionID, fetchImpl) {
   const response = await serverFetch(`${origin}/api/session/${encodeURIComponent(sessionID)}`, { headers: jsonHeaders }, fetchImpl);
   if (!response.ok)
     throw new SessionHttpError(response.status);
   const session = unwrap2(await response.json());
-  return isRecord21(session) ? session : {};
+  return isRecord22(session) ? session : {};
 }
 async function patchSessionMetadata(origin, sessionID, metadata, fetchImpl) {
   const response = await serverFetch(`${origin}/api/session/${encodeURIComponent(sessionID)}`, {
@@ -258094,8 +258304,8 @@ async function patchSessionMetadata(origin, sessionID, metadata, fetchImpl) {
 
 // packages/omo-opencode/src/v2/session-db.ts
 import { existsSync as existsSync127 } from "fs";
-import { join as join169 } from "path";
-function isRecord22(value) {
+import { join as join171 } from "path";
+function isRecord23(value) {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 async function openReadonly(file) {
@@ -258112,7 +258322,7 @@ async function openReadonly(file) {
   }
 }
 function openCodeDatabasePath() {
-  return join169(getDataDir(), "opencode", "opencode.db");
+  return join171(getDataDir(), "opencode", "opencode.db");
 }
 async function sessionsFromDatabase(file = openCodeDatabasePath()) {
   const db = await openReadonly(file);
@@ -258122,21 +258332,21 @@ async function sessionsFromDatabase(file = openCodeDatabasePath()) {
     const rows = db.prepare("SELECT id, title, directory, parent_id AS parentID, time_created AS created, time_updated AS updated FROM session_v2").all();
     if (!Array.isArray(rows))
       return [];
-    return rows.filter(isRecord22);
+    return rows.filter(isRecord23);
   } finally {
     db.close();
   }
 }
 
 // packages/omo-opencode/src/v2/catalog.ts
-function isRecord23(value) {
+function isRecord24(value) {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 function rowsFrom(value) {
   if (Array.isArray(value))
-    return value.filter(isRecord23);
-  if (isRecord23(value) && Array.isArray(value.data))
-    return value.data.filter(isRecord23);
+    return value.filter(isRecord24);
+  if (isRecord24(value) && Array.isArray(value.data))
+    return value.data.filter(isRecord24);
   return [];
 }
 function agentsFrom(value) {
@@ -258192,14 +258402,14 @@ function stripJsonc(text) {
 }
 function configData(directory = getOpenCodeConfigDir2({ binary: "opencode" })) {
   for (const name of ["opencode.jsonc", "opencode.json"]) {
-    const file = join170(directory, name);
+    const file = join172(directory, name);
     if (!existsSync128(file))
       continue;
-    const parsed = JSON.parse(stripJsonc(readFileSync93(file, "utf8")));
-    if (!isRecord23(parsed))
+    const parsed = JSON.parse(stripJsonc(readFileSync94(file, "utf8")));
+    if (!isRecord24(parsed))
       return { data: {} };
     const model = parsed.model;
-    if (isRecord23(model) && typeof model.providerID === "string" && typeof model.model === "string") {
+    if (isRecord24(model) && typeof model.providerID === "string" && typeof model.model === "string") {
       return { data: { ...parsed, model: `${model.providerID}/${model.model}` } };
     }
     return { data: parsed };
@@ -258231,9 +258441,9 @@ async function sessionCatalog(input) {
   }
 }
 function presentSession(session) {
-  const location = isRecord23(session.location) ? session.location : undefined;
+  const location = isRecord24(session.location) ? session.location : undefined;
   const directory = typeof session.directory === "string" ? session.directory : location && typeof location.directory === "string" ? location.directory : undefined;
-  const time = isRecord23(session.time) ? { ...session.time } : {};
+  const time = isRecord24(session.time) ? { ...session.time } : {};
   if (typeof time.created !== "number" && typeof session.created === "number")
     time.created = session.created;
   if (typeof time.updated !== "number") {
@@ -258263,8 +258473,8 @@ function rememberSession(merged, session) {
     return;
   }
   const metadata = {
-    ...isRecord23(current.metadata) ? current.metadata : {},
-    ...isRecord23(presented.metadata) ? presented.metadata : {}
+    ...isRecord24(current.metadata) ? current.metadata : {},
+    ...isRecord24(presented.metadata) ? presented.metadata : {}
   };
   merged.set(presented.id, presentSession({
     ...current,
@@ -258326,7 +258536,7 @@ async function serveOrigin(argv, listenPort) {
 }
 
 // packages/omo-opencode/src/v2/message-shape.ts
-function isRecord24(value) {
+function isRecord25(value) {
   return typeof value === "object" && value !== null;
 }
 var OMITTED_STORED_TYPES = new Set([
@@ -258341,14 +258551,14 @@ function textPart(text) {
 function partsFromContent(content) {
   if (!Array.isArray(content))
     return [];
-  return content.filter(isRecord24).map((part) => ({ ...part }));
+  return content.filter(isRecord25).map((part) => ({ ...part }));
 }
 function contentFromParts(parts) {
   return parts.map((part) => ({ ...part }));
 }
 function storedMessage(message, sessionID) {
   const translated = storedMessageWithoutTime(message, sessionID);
-  if (translated && isRecord24(message.time))
+  if (translated && isRecord25(message.time))
     translated.info.time = { ...message.time };
   return translated;
 }
@@ -258367,13 +258577,13 @@ function storedMessageWithoutTime(message, sessionID) {
         model: message.model,
         ...message.finish !== undefined ? { finish: message.finish } : {},
         ...message.error !== undefined ? { error: message.error } : {},
-        ...isRecord24(message.tokens) ? { tokens: { ...message.tokens } } : {}
+        ...isRecord25(message.tokens) ? { tokens: { ...message.tokens } } : {}
       },
       parts: partsFromContent(message.content)
     };
   }
   if (type === "shell") {
-    const output = isRecord24(message.output) && typeof message.output.output === "string" ? message.output.output : typeof message.command === "string" ? message.command : "";
+    const output = isRecord25(message.output) && typeof message.output.output === "string" ? message.output.output : typeof message.command === "string" ? message.command : "";
     return {
       info: { id, sessionID, role: "assistant" },
       parts: textPart(output)
@@ -258403,7 +258613,7 @@ function storedMessagesToV1(messages, sessionID) {
     return [];
   const view = [];
   for (const message of messages) {
-    if (!isRecord24(message))
+    if (!isRecord25(message))
       continue;
     const translated = storedMessage(message, sessionID);
     if (translated)
@@ -258413,7 +258623,7 @@ function storedMessagesToV1(messages, sessionID) {
 }
 function hookMessagesToV1(messages, sessionID) {
   return messages.map((message) => {
-    if (!isRecord24(message)) {
+    if (!isRecord25(message)) {
       return { info: { sessionID, role: "user" }, parts: textPart("") };
     }
     if (typeof message.type === "string" && message.role === undefined) {
@@ -258434,7 +258644,7 @@ function hookMessagesToV1(messages, sessionID) {
 function writeHookMessagesBack(original, edited) {
   const byID = new Map;
   original.forEach((message, index) => {
-    if (isRecord24(message) && typeof message.id === "string")
+    if (isRecord25(message) && typeof message.id === "string")
       byID.set(message.id, index);
   });
   const used = new Set;
@@ -258442,7 +258652,7 @@ function writeHookMessagesBack(original, edited) {
   const findIDLess = (role) => {
     for (let index = cursor + 1;index < original.length; index += 1) {
       const candidate = original[index];
-      if (used.has(index) || !isRecord24(candidate) || typeof candidate.id === "string")
+      if (used.has(index) || !isRecord25(candidate) || typeof candidate.id === "string")
         continue;
       if (candidate.role === role)
         return index;
@@ -258454,7 +258664,7 @@ function writeHookMessagesBack(original, edited) {
     const id = typeof message.info.id === "string" ? message.info.id : undefined;
     const matchedIndex = id !== undefined ? byID.get(id) : findIDLess(message.info.role);
     const current = matchedIndex !== undefined && !used.has(matchedIndex) ? original[matchedIndex] : undefined;
-    if (matchedIndex !== undefined && isRecord24(current) && Array.isArray(current.content)) {
+    if (matchedIndex !== undefined && isRecord25(current) && Array.isArray(current.content)) {
       used.add(matchedIndex);
       cursor = Math.max(cursor, matchedIndex);
       if (current.role === "tool") {
@@ -258476,22 +258686,22 @@ function writeHookMessagesBack(original, edited) {
 }
 
 // packages/omo-opencode/src/v2/session-actions.ts
-function isRecord25(value) {
+function isRecord26(value) {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 function sessionIDFrom(input) {
-  if (!isRecord25(input))
+  if (!isRecord26(input))
     return;
   if (typeof input.sessionID === "string")
     return input.sessionID;
-  if (isRecord25(input.path) && typeof input.path.id === "string")
+  if (isRecord26(input.path) && typeof input.path.id === "string")
     return input.path.id;
   return;
 }
 function bodyOf(input) {
-  if (!isRecord25(input))
+  if (!isRecord26(input))
     return {};
-  return isRecord25(input.body) ? input.body : input;
+  return isRecord26(input.body) ? input.body : input;
 }
 function textFromPrompt(input) {
   const body = bodyOf(input);
@@ -258499,16 +258709,16 @@ function textFromPrompt(input) {
     return body.text;
   if (!Array.isArray(body.parts))
     return "";
-  return body.parts.map((part) => isRecord25(part) && part.type === "text" && typeof part.text === "string" ? part.text : "").filter((text) => text.length > 0).join(`
+  return body.parts.map((part) => isRecord26(part) && part.type === "text" && typeof part.text === "string" ? part.text : "").filter((text) => text.length > 0).join(`
 `);
 }
 function promptDelivery(input) {
   const body = bodyOf(input);
-  const delivery = isRecord25(input) && (input.delivery === "steer" || input.delivery === "queue") ? input.delivery : body.delivery;
+  const delivery = isRecord26(input) && (input.delivery === "steer" || input.delivery === "queue") ? input.delivery : body.delivery;
   return delivery === "steer" || delivery === "queue" ? delivery : undefined;
 }
 function modelRef(value, variant) {
-  if (!isRecord25(value) || typeof value.providerID !== "string")
+  if (!isRecord26(value) || typeof value.providerID !== "string")
     return;
   const id = typeof value.modelID === "string" ? value.modelID : typeof value.id === "string" ? value.id : undefined;
   if (!id)
@@ -258532,7 +258742,7 @@ function permissionsFrom(value) {
     return [];
   const rules = [];
   for (const entry of value) {
-    if (!isRecord25(entry) || typeof entry.permission !== "string" || typeof entry.pattern !== "string")
+    if (!isRecord26(entry) || typeof entry.permission !== "string" || typeof entry.pattern !== "string")
       continue;
     const effect = entry.action;
     if (effect !== "allow" && effect !== "deny" && effect !== "ask")
@@ -258542,14 +258752,14 @@ function permissionsFrom(value) {
   return rules;
 }
 function toolDenies(value) {
-  if (!isRecord25(value))
+  if (!isRecord26(value))
     return [];
   return Object.entries(value).flatMap(([action, enabled]) => enabled === false ? [{ action, resource: "*", effect: "deny" }] : []);
 }
 function withParent(session, state) {
   const id = typeof session.id === "string" ? session.id : undefined;
   const recorded = id ? state.parentOf(id) : undefined;
-  const metadata = isRecord25(session.metadata) ? session.metadata : {};
+  const metadata = isRecord26(session.metadata) ? session.metadata : {};
   const fromMetadata = typeof metadata.omoParentID === "string" ? metadata.omoParentID : undefined;
   const parentID = typeof session.parentID === "string" ? session.parentID : recorded ?? fromMetadata;
   return parentID ? { ...session, parentID, directory: directoryOf(session) } : { ...session, directory: directoryOf(session) };
@@ -258557,22 +258767,22 @@ function withParent(session, state) {
 function directoryOf(session) {
   if (typeof session.directory === "string")
     return session.directory;
-  return isRecord25(session.location) ? session.location.directory : undefined;
+  return isRecord26(session.location) ? session.location.directory : undefined;
 }
 function childSessions(sessions, parentID, state) {
   const links = state.parents();
   return sessions.filter((session) => {
     const id = typeof session.id === "string" ? session.id : undefined;
-    const metadata = isRecord25(session.metadata) ? session.metadata : {};
+    const metadata = isRecord26(session.metadata) ? session.metadata : {};
     return session.parentID === parentID || metadata.omoParentID === parentID || id !== undefined && links[id] === parentID;
   }).map((session) => withParent(session, state));
 }
 async function createSession(api, input, state, directory, variantsOf) {
   const body = bodyOf(input);
-  const query = isRecord25(input) && isRecord25(input.query) ? input.query : {};
+  const query = isRecord26(input) && isRecord26(input.query) ? input.query : {};
   const parentID = typeof body.parentID === "string" ? body.parentID : undefined;
   const metadata = {
-    ...isRecord25(body.metadata) ? body.metadata : {},
+    ...isRecord26(body.metadata) ? body.metadata : {},
     ...parentID ? { omoParentID: parentID } : {}
   };
   const model = await supportedModel(modelRef(body.model, body.variant), variantsOf);
@@ -258585,7 +258795,7 @@ async function createSession(api, input, state, directory, variantsOf) {
     ...Object.keys(metadata).length > 0 ? { metadata } : {},
     ...permissions.length > 0 ? { permissions } : {}
   });
-  const session = withParent(isRecord25(created) ? created : {}, state);
+  const session = withParent(isRecord26(created) ? created : {}, state);
   if (typeof session.id === "string" && parentID)
     state.recordParent(session.id, parentID);
   if (typeof session.id === "string")
@@ -258617,7 +258827,7 @@ async function readMessages3(api, input) {
   return storedMessagesToV1(await api.context({ sessionID }), sessionID);
 }
 async function readMessage(api, input) {
-  const messageID = isRecord25(input) && isRecord25(input.path) && typeof input.path.messageID === "string" ? input.path.messageID : undefined;
+  const messageID = isRecord26(input) && isRecord26(input.path) && typeof input.path.messageID === "string" ? input.path.messageID : undefined;
   const messages = await readMessages3(api, input);
   return messages.find((message) => message.info.id === messageID);
 }
@@ -258833,13 +259043,13 @@ function createV1PluginInput(ctx, deps = {}) {
 init_logger2();
 
 // packages/omo-opencode/src/v2/event-shape.ts
-function isRecord26(value) {
+function isRecord27(value) {
   return typeof value === "object" && value !== null;
 }
 function toV1Event(event) {
-  const record = isRecord26(event) ? event : {};
+  const record = isRecord27(event) ? event : {};
   const type = typeof record.type === "string" ? record.type : "unknown";
-  const data = isRecord26(record.data) ? record.data : isRecord26(record.properties) ? record.properties : {};
+  const data = isRecord27(record.data) ? record.data : isRecord27(record.properties) ? record.properties : {};
   const sessionID = typeof data.sessionID === "string" ? data.sessionID : undefined;
   if (type === "session.created") {
     return {
@@ -258885,20 +259095,20 @@ var LOOSE_OBJECT_SCHEMA = {
   type: "object",
   additionalProperties: true
 };
-function isRecord27(value) {
+function isRecord28(value) {
   return typeof value === "object" && value !== null;
 }
 function isZodSchema(value) {
-  return isRecord27(value) && isRecord27(value._zod);
+  return isRecord28(value) && isRecord28(value._zod);
 }
 function isZodShape(value) {
-  if (!isRecord27(value) || isZodSchema(value))
+  if (!isRecord28(value) || isZodSchema(value))
     return false;
   const fields = Object.values(value);
   return fields.length > 0 && fields.every(isZodSchema);
 }
 function isJsonSchema(value) {
-  return isRecord27(value) && (value.type === "object" || Array.isArray(value.type) || value.properties !== undefined);
+  return isRecord28(value) && (value.type === "object" || Array.isArray(value.type) || value.properties !== undefined);
 }
 function asZod(value) {
   return isZodSchema(value) ? value : undefined;
@@ -258933,7 +259143,7 @@ function defToJsonSchema(schema) {
     case "array":
       return { json: described({ type: "array", items: inner("element").json }), optional: false };
     case "enum":
-      return { json: described({ type: "string", enum: Object.values(isRecord27(def.entries) ? def.entries : {}) }), optional: false };
+      return { json: described({ type: "string", enum: Object.values(isRecord28(def.entries) ? def.entries : {}) }), optional: false };
     case "literal":
       return { json: described({ enum: Array.isArray(def.values) ? def.values : [] }), optional: false };
     case "union":
@@ -258947,7 +259157,7 @@ function defToJsonSchema(schema) {
     case "record":
       return { json: described({ type: "object", additionalProperties: inner("valueType").json }), optional: false };
     case "object":
-      return { json: described(shapeToJsonSchema(isRecord27(def.shape) ? def.shape : {})), optional: false };
+      return { json: described(shapeToJsonSchema(isRecord28(def.shape) ? def.shape : {})), optional: false };
     default:
       return { json: described({}), optional: false };
   }
@@ -258995,7 +259205,7 @@ function toolInputSchema(tool) {
 function jsonMetadata(metadata) {
   try {
     const plain = JSON.parse(JSON.stringify(metadata));
-    return isRecord27(plain) && !Array.isArray(plain) ? plain : {};
+    return isRecord28(plain) && !Array.isArray(plain) ? plain : {};
   } catch (error) {
     log3("[oh-my-openagent] dropped tool metadata that is not JSON", {
       error: error instanceof Error ? error.message : String(error)
@@ -259006,9 +259216,9 @@ function jsonMetadata(metadata) {
 function toolResult(result) {
   if (typeof result === "string")
     return { content: result };
-  if (!isRecord27(result))
+  if (!isRecord28(result))
     return { content: result == null ? "" : String(result) };
-  const metadata = isRecord27(result.metadata) ? jsonMetadata(result.metadata) : undefined;
+  const metadata = isRecord28(result.metadata) ? jsonMetadata(result.metadata) : undefined;
   if (typeof result.content === "string")
     return { content: result.content, ...metadata ? { metadata } : {} };
   if (typeof result.output === "string")
@@ -259020,14 +259230,14 @@ function toolResult(result) {
 function asHandler(value) {
   return typeof value === "function" ? value : undefined;
 }
-function isRecord28(value) {
+function isRecord29(value) {
   return typeof value === "object" && value !== null;
 }
 function textParts(parts) {
   if (!Array.isArray(parts))
     return "";
   return parts.map((part) => {
-    if (!isRecord28(part) || part.type !== "text" || typeof part.text !== "string")
+    if (!isRecord29(part) || part.type !== "text" || typeof part.text !== "string")
       return "";
     return part.text;
   }).filter((text) => text.length > 0).join(`
@@ -259056,10 +259266,10 @@ function noteRuntimeEvent(state, event) {
     state.noteStatus(sessionID, "idle");
   if (event.type === "session.deleted")
     state.sessions.delete(sessionID);
-  if (event.type === "session.created" && isRecord28(event.properties.info)) {
+  if (event.type === "session.created" && isRecord29(event.properties.info)) {
     state.noteSession({ id: sessionID, ...event.properties.info });
   }
-  if (event.type === "session.status" && isRecord28(event.properties.status) && typeof event.properties.status.type === "string") {
+  if (event.type === "session.status" && isRecord29(event.properties.status) && typeof event.properties.status.type === "string") {
     state.noteStatus(sessionID, event.properties.status.type);
   }
 }
@@ -259095,7 +259305,7 @@ function toolErrorText(error) {
     return error;
   if (error instanceof Error)
     return error.message;
-  if (isRecord28(error) && typeof error.message === "string")
+  if (isRecord29(error) && typeof error.message === "string")
     return error.message;
   return "tool failed";
 }
@@ -259124,7 +259334,7 @@ function resultText(content) {
   if (typeof content === "string")
     return content;
   if (Array.isArray(content)) {
-    return content.map((part) => isRecord28(part) && part.type === "text" && typeof part.text === "string" ? part.text : "").join("");
+    return content.map((part) => isRecord29(part) && part.type === "text" && typeof part.text === "string" ? part.text : "").join("");
   }
   return JSON.stringify(content ?? "");
 }
@@ -259219,7 +259429,7 @@ async function registerV1Hooks(ctx, hooks, state, promptClient) {
     await ctx.tool.hook("execute.before", (event) => {
       return safeCall("tool.execute.before", async () => {
         const input = { tool: event.tool, sessionID: event.sessionID, callID: event.id };
-        const output = { args: isRecord28(event.input) ? event.input : {} };
+        const output = { args: isRecord29(event.input) ? event.input : {} };
         await toolBefore(input, output);
         event.tool = input.tool;
         event.input = output.args;
@@ -259291,7 +259501,7 @@ async function registerV1Hooks(ctx, hooks, state, promptClient) {
     (async () => {
       try {
         for await (const raw of ctx.event.subscribe({ signal: controller.signal })) {
-          const location = isRecord28(raw) && isRecord28(raw.location) ? raw.location.directory : undefined;
+          const location = isRecord29(raw) && isRecord29(raw.location) ? raw.location.directory : undefined;
           if (typeof location === "string" && location !== ctx.location.directory)
             continue;
           for (const event of withV1Lifecycle(toV1Event(raw))) {
@@ -259316,11 +259526,11 @@ async function registerV1Hooks(ctx, hooks, state, promptClient) {
 }
 
 // packages/omo-opencode/src/v2/goal-sync.ts
-import { existsSync as existsSync129, readdirSync as readdirSync42, readFileSync as readFileSync94 } from "fs";
-import { join as join171 } from "path";
+import { existsSync as existsSync129, readdirSync as readdirSync42, readFileSync as readFileSync95 } from "fs";
+import { join as join173 } from "path";
 init_logger2();
 var OMO_GOAL_DRIVER = "omo";
-var isRecord29 = (value) => typeof value === "object" && value !== null && !Array.isArray(value);
+var isRecord30 = (value) => typeof value === "object" && value !== null && !Array.isArray(value);
 function goalMirror(goal) {
   return {
     id: goal.id,
@@ -259339,28 +259549,28 @@ function goalMirror(goal) {
   };
 }
 var MIRROR_KEYS = ["id", "objective", "status", "tokenBudget", "tokensUsed", "turnsUsed", "statusReason", "driver"];
-var sameMirror = (left, right) => isRecord29(left) && MIRROR_KEYS.every((key) => (left[key] ?? null) === (right[key] ?? null));
+var sameMirror = (left, right) => isRecord30(left) && MIRROR_KEYS.every((key) => (left[key] ?? null) === (right[key] ?? null));
 var USER_KEYS = ["status", "objective", "tokenBudget"];
 var userChanged = (mirror, written) => USER_KEYS.some((key) => (mirror[key] ?? null) !== (written[key] ?? null));
 function readGoals(projectDir) {
   const goals = new Map;
-  const goalDir = join171(projectDir, ".omo", "goal");
+  const goalDir = join173(projectDir, ".omo", "goal");
   if (!existsSync129(goalDir))
     return goals;
   for (const name of readdirSync42(goalDir)) {
     if (!name.endsWith(".json"))
       continue;
     try {
-      const goal = GoalFileSchema.parse(JSON.parse(readFileSync94(join171(goalDir, name), "utf8"))).goal;
+      const goal = GoalFileSchema.parse(JSON.parse(readFileSync95(join173(goalDir, name), "utf8"))).goal;
       if (goal)
         goals.set(goal.sessionID, goal);
     } catch {}
   }
   return goals;
 }
-var metadataOf = (session) => isRecord29(session) && isRecord29(session.metadata) ? session.metadata : {};
+var metadataOf = (session) => isRecord30(session) && isRecord30(session.metadata) ? session.metadata : {};
 var withGoal = (metadata, goal) => {
-  const namespace = isRecord29(metadata.openchamber) ? { ...metadata.openchamber } : {};
+  const namespace = isRecord30(metadata.openchamber) ? { ...metadata.openchamber } : {};
   if (goal)
     namespace.goal = goal;
   else
@@ -259400,8 +259610,8 @@ function createGoalSync(input) {
   };
   const syncSession = async (sessionID, current) => {
     const metadata = metadataOf(await input.session.get({ sessionID }));
-    const namespace = isRecord29(metadata.openchamber) ? metadata.openchamber : {};
-    const mirror = isRecord29(namespace.goal) ? namespace.goal : null;
+    const namespace = isRecord30(metadata.openchamber) ? metadata.openchamber : {};
+    const mirror = isRecord30(namespace.goal) ? namespace.goal : null;
     let goal = current;
     if (mirrored.get(sessionID) === goal.id && (!mirror || mirror.id !== goal.id)) {
       controller.clearGoal(sessionID);
@@ -259452,7 +259662,7 @@ function createGoalSync(input) {
   };
   const unmirror = async (sessionID, goalID) => {
     const metadata = metadataOf(await input.session.get({ sessionID }));
-    const mirror = isRecord29(metadata.openchamber) && isRecord29(metadata.openchamber.goal) ? metadata.openchamber.goal : null;
+    const mirror = isRecord30(metadata.openchamber) && isRecord30(metadata.openchamber.goal) ? metadata.openchamber.goal : null;
     if (mirror?.driver === OMO_GOAL_DRIVER && mirror.id === goalID)
       await write(sessionID, metadata, null);
     mirrored.delete(sessionID);
@@ -259486,123 +259696,7 @@ function createGoalSync(input) {
 // packages/omo-opencode/src/v2/project-config.ts
 init_logger2();
 import { existsSync as existsSync130, readFileSync as readFileSync96, statSync as statSync25 } from "fs";
-import { join as join173 } from "path";
-
-// packages/omo-opencode/src/v2/agent-markdown.ts
-import { mkdirSync as mkdirSync37, readFileSync as readFileSync95, writeFileSync as writeFileSync39 } from "fs";
-import { join as join172 } from "path";
-var ACTION_ALIASES = {
-  bash: "shell"
-};
-function agentMarkdownDirectory(override) {
-  if (override)
-    return override;
-  return join172(getOpenCodeConfigDir2({ binary: "opencode" }), "agents");
-}
-function agentFileName(name) {
-  const cleaned = name.replace(/[\\/]/g, "-").replace(/^\.+/, "").trim();
-  return `${cleaned.length > 0 ? cleaned : "agent"}.md`;
-}
-function nestedAgentID(name) {
-  return name;
-}
-function isRecord30(value) {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-function permissionEffect(value) {
-  if (value === "allow" || value === "deny" || value === "ask")
-    return value;
-  return;
-}
-function permissionsFromV1(permission) {
-  if (!isRecord30(permission))
-    return [];
-  const rules = [];
-  for (const [rawAction, value] of Object.entries(permission)) {
-    const action = ACTION_ALIASES[rawAction] ?? rawAction;
-    const effect = permissionEffect(value);
-    if (effect) {
-      rules.push({ action, resource: "*", effect });
-      continue;
-    }
-    if (!isRecord30(value))
-      continue;
-    for (const [resource, nested] of Object.entries(value)) {
-      const nestedEffect = permissionEffect(nested);
-      if (!nestedEffect)
-        continue;
-      rules.push({ action, resource, effect: nestedEffect });
-    }
-  }
-  return rules;
-}
-function yamlString(value) {
-  return JSON.stringify(value);
-}
-function agentMode(value) {
-  if (value === "primary" || value === "subagent" || value === "all")
-    return value;
-  return;
-}
-function renderAgentMarkdown(name, config) {
-  const prompt = typeof config.prompt === "string" ? config.prompt : typeof config.system === "string" ? config.system : undefined;
-  if (prompt === undefined && typeof config.description !== "string")
-    return;
-  const lines = ["---"];
-  if (typeof config.description === "string")
-    lines.push(`description: ${yamlString(config.description)}`);
-  const mode = agentMode(config.mode);
-  if (mode)
-    lines.push(`mode: ${mode}`);
-  if (typeof config.model === "string" && config.model.length > 0)
-    lines.push(`model: ${yamlString(config.model)}`);
-  if (typeof config.color === "string")
-    lines.push(`color: ${yamlString(config.color)}`);
-  if (config.hidden === true)
-    lines.push("hidden: true");
-  if (typeof config.steps === "number" && Number.isInteger(config.steps) && config.steps > 0) {
-    lines.push(`steps: ${config.steps}`);
-  }
-  const permissions = permissionsFromV1(config.permission ?? config.permissions);
-  if (permissions.length > 0) {
-    lines.push("permissions:");
-    for (const rule of permissions) {
-      lines.push(`  - action: ${yamlString(rule.action)}`);
-      lines.push(`    resource: ${yamlString(rule.resource)}`);
-      lines.push(`    effect: ${rule.effect}`);
-    }
-  }
-  lines.push("---", "", prompt ?? "");
-  if (!lines[lines.length - 1]?.endsWith(`
-`))
-    lines.push("");
-  return `${lines.join(`
-`)}`;
-}
-function writeAgentMarkdown(input) {
-  mkdirSync37(input.directory, { recursive: true });
-  const written = [];
-  for (const [name, value] of Object.entries(input.agents)) {
-    if (!isRecord30(value) || value.disable === true || value.disabled === true)
-      continue;
-    const markdown = renderAgentMarkdown(name, value);
-    if (!markdown)
-      continue;
-    const path = join172(input.directory, agentFileName(name));
-    let changed = true;
-    try {
-      changed = readFileSync95(path, "utf8") !== markdown;
-    } catch {
-      changed = true;
-    }
-    if (changed)
-      writeFileSync39(path, markdown);
-    written.push({ name, id: nestedAgentID(name), path, changed });
-  }
-  return written;
-}
-
-// packages/omo-opencode/src/v2/project-config.ts
+import { join as join174 } from "path";
 var DIRECT_TOOL = { codemode: false };
 function isRecord31(value) {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -259643,7 +259737,7 @@ function skillRecords(skills) {
   for (const entry of skills.paths) {
     if (typeof entry !== "string" || !existsSync130(entry))
       continue;
-    const file = statSync25(entry).isDirectory() ? join173(entry, "SKILL.md") : entry;
+    const file = statSync25(entry).isDirectory() ? join174(entry, "SKILL.md") : entry;
     if (!existsSync130(file))
       continue;
     const content = readFileSync96(file, "utf8");
@@ -259777,8 +259871,9 @@ async function registerTodoTools(ctx, todos) {
 }
 async function projectV1Surface(input) {
   const agents = isRecord31(input.config.agent) ? input.config.agent : {};
-  const written = writeAgentMarkdown({
+  const written = syncAgentFiles({
     directory: input.agentDirectory ?? agentMarkdownDirectory(),
+    owner: input.directory,
     agents
   });
   const agentIDs = new Map(written.map((agent) => [agent.name, agent.id]));
