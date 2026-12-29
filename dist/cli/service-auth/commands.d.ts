@@ -30,7 +30,6 @@ type ServiceAuthAction = "login" | "logout" | "whoami";
  * were. Other actions and other errors exit 1. The SDK's exit projection for these verbs is checked against this.
  */
 export declare const serviceAuthExit: (action: ServiceAuthAction, error: unknown) => 1 | 9;
-export { SERVICE_ACCOUNTS_OPEN } from "@oh-my-opencode/account-core/accounts-gate";
 /** #13265: the forms of omo login that still refuse while accounts are closed hear a refusal that names the route. */
 export declare const CLOSED_LOGIN_MESSAGE = "This form of omo login isn't available while OmO accounts are closed. Run plain omo login to sign in by device code (the route for a computer without the OmO desktop app's sign-in), or omo login --device.";
 export declare function configureServiceAuthCommands(program: Command, open?: boolean, hooks?: ServiceAuthHooks): void;

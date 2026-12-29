@@ -1,1 +1,1 @@
-export declare function scheduleDeferredStartupCheck(runCheck: () => void): void;
+export declare function scheduleDeferredStartupCheck(runCheck: () => void, delayMs?: number): () => void;

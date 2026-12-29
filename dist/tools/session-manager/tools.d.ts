@@ -1,7 +1,7 @@
 import type { PluginInput } from "@opencode-ai/plugin";
 import { type ToolDefinition } from "@opencode-ai/plugin/tool";
 import { getAllSessions, getMainSessions, getSessionInfo, readSessionMessages, readSessionTodos, sessionExists, setStorageClient } from "./storage";
-import { filterSessionsByDate, formatSessionInfo, formatSessionList, formatSessionMessages, formatSearchResults, searchInSession } from "./session-formatter";
+import { filterSessionsByUpdatedDate, formatSessionInfo, formatSessionList, formatSessionMessages, formatSearchResults, searchInSession } from "./session-formatter";
 type SessionManagerToolDeps = {
     getAllSessions: typeof getAllSessions;
     getMainSessions: typeof getMainSessions;
@@ -10,7 +10,7 @@ type SessionManagerToolDeps = {
     readSessionTodos: typeof readSessionTodos;
     sessionExists: typeof sessionExists;
     setStorageClient: typeof setStorageClient;
-    filterSessionsByDate: typeof filterSessionsByDate;
+    filterSessionsByUpdatedDate: typeof filterSessionsByUpdatedDate;
     formatSessionInfo: typeof formatSessionInfo;
     formatSessionList: typeof formatSessionList;
     formatSessionMessages: typeof formatSessionMessages;

@@ -3,6 +3,7 @@ import type { CheckResult, CodexDoctorSummary } from "../framework/types";
 type DetectCodexInstallation = () => Promise<CodexInstallationDetection>;
 export interface CodexDoctorDeps {
     readonly codexHome?: string;
+    readonly claudeHome?: string;
     readonly binDir?: string;
     readonly detectCodexInstallation?: DetectCodexInstallation;
     readonly installerVersion?: string;

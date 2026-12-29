@@ -11,6 +11,7 @@ type DisposableHook = {
     dispose?: () => void;
 } | null | undefined;
 export type DisposableCreatedHooks = {
+    autoUpdateChecker?: DisposableHook;
     claudeCodeHooks?: DisposableHook;
     commentChecker?: DisposableHook;
     runtimeFallback?: DisposableHook;

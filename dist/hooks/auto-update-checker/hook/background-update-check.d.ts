@@ -7,6 +7,7 @@ import { getOpenCodeCacheDir, getOpenCodeConfigPaths } from "../../../shared";
 import { invalidatePackage } from "../cache";
 import { extractChannel } from "../version-channel";
 import { findPluginEntry, getCachedVersion, getLatestVersion, syncCachePackageJsonToIntent } from "../checker";
+import { stagePluginSandboxUpdate } from "../checker/sandbox-stage";
 import { showAutoUpdatedToast, showUpdateAvailableToast } from "./update-toasts";
 type BackgroundUpdateCheckDeps = {
     existsSync: typeof existsSync;
@@ -37,8 +38,17 @@ type BackgroundUpdateCheckDeps = {
      * applied, or null.
      */
     scheduleSandboxRefresh: (sandboxDir: string) => string | null;
+    stageSandboxUpdate: typeof stagePluginSandboxUpdate;
 };
-type BackgroundUpdateCheckRunner = (ctx: PluginInput, autoUpdate: boolean, getToastMessage: (isUpdate: boolean, latestVersion?: string) => string) => Promise<void>;
+export interface BackgroundUpdateCheckResult {
+    readonly status: "up-to-date" | "update-available" | "updated" | "fetch-failed" | "skipped";
+    readonly latestVersion?: string;
+    readonly noticeKey?: string;
+}
+export interface BackgroundUpdateCheckOptions {
+    readonly shouldNotify?: (noticeKey: string) => boolean;
+}
+type BackgroundUpdateCheckRunner = (ctx: PluginInput, autoUpdate: boolean, getToastMessage: (isUpdate: boolean, latestVersion?: string) => string, options?: BackgroundUpdateCheckOptions) => Promise<BackgroundUpdateCheckResult>;
 export declare function createBackgroundUpdateCheckRunner(overrides?: Partial<BackgroundUpdateCheckDeps>): BackgroundUpdateCheckRunner;
 export declare const runBackgroundUpdateCheck: BackgroundUpdateCheckRunner;
 export {};

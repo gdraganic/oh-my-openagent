@@ -20,6 +20,10 @@ export type AncestorCliCandidate = {
     readonly exists: boolean;
     readonly runtimeAvailable: boolean;
 };
-export declare function resolveJavaScriptRuntime(resolveExecutable: RuntimeExecutableResolver): RuntimeExecutable;
+/** A runtime and the options its script is started with. */
+export type ScriptRuntime = RuntimeExecutable & {
+    readonly args: readonly string[];
+};
+export declare function resolveJavaScriptRuntime(resolveExecutable: RuntimeExecutableResolver, packageRoot: string): ScriptRuntime;
 export declare function createAncestorCliCandidates(options: AncestorCliResolverOptions): AncestorCliCandidate[];
 export {};

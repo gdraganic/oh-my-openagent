@@ -1,4 +1,4 @@
-import type { SessionInfo, SessionMessage, SearchResult } from "./types";
+import type { SessionInfo, SessionMessage, SearchResult, SessionMetadata } from "./types";
 export declare function formatSessionList(sessionIDs: string[], signal?: AbortSignal): Promise<string>;
 export declare function formatSessionMessages(messages: SessionMessage[], includeTodos?: boolean, todos?: Array<{
     id?: string;
@@ -7,5 +7,5 @@ export declare function formatSessionMessages(messages: SessionMessage[], includ
 }>): string;
 export declare function formatSessionInfo(info: SessionInfo): string;
 export declare function formatSearchResults(results: SearchResult[]): string;
-export declare function filterSessionsByDate(sessionIDs: string[], fromDate?: string, toDate?: string, signal?: AbortSignal): Promise<string[]>;
+export declare function filterSessionsByUpdatedDate(sessions: SessionMetadata[], fromDate?: string, toDate?: string): SessionMetadata[];
 export declare function searchInSession(sessionID: string, query: string, caseSensitive?: boolean, maxResults?: number, signal?: AbortSignal): Promise<SearchResult[]>;
