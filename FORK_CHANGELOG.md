@@ -10,6 +10,14 @@ Releases of [gdraganic/oh-my-openagent](https://github.com/gdraganic/oh-my-opena
 
 To release: add a `## [<version>] - YYYY-MM-DD` section here on `main` (with the `Fork-Patch: v2-support` trailer), then run the **Fork release** workflow with that version.
 
+## [5.1.202-fork.2] - 2026-12-29
+
+### Fixes
+
+- **Agent files in `~/.config/opencode/agents/`.** OpenCode 2 loads that folder itself and OMO's agent loader reads it too, so the adapter read its own files back as input. The retired `librarian` agent came back on every start, and the user's own agent files were rewritten with one more `(opencode)` prefix in their description each time. The adapter now records the files it writes in `.omo-agents.json`, the loader skips them, files the user created or edited are never written, and a file is removed once no project produces it. On the first start, only builtin agent files are adopted and an unedited `librarian.md` is removed.
+
+Verified on OpenCode 2.6.7.
+
 ## [5.1.202-fork.1] - 2026-12-29
 
 Rebased on upstream `dev` of 2026-12-29 (3,000 commits since 5.1.155-fork.1): upstream releases 5.1.156 to 5.1.202. Relevant to the OpenCode edition:
